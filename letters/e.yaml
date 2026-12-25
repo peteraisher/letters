@@ -56,8 +56,8 @@ lines:
         ends: { round: true }
         seen: { photo: mesha, at: [886, 668], scale: 12 }
         strokes:
-          stem: { d: M89 -567 L372 18 }
-          top: { d: M89 -567 L-420 -300 }
+          stem: { d: M101 -584 L372 18 }
+          top: { d: M101 -584 L-420 -300 }
           middle: { d: M163 -399 L-381 -120 }
           bottom: { d: M239 -236 L-150 -43 }
 
@@ -216,7 +216,7 @@ lines:
         ground: vellum
         pen: { width: 100, thin: 0.28, angle: 38 }
         soft: 5
-        seen: { photo: corbie, at: [802, 798], scale: 7.62 }
+        seen: { photo: corbie, at: [802, 798], scale: 7.62, not: [[262, -1150, 620, 500]] }
         strokes:
           stem: { d: M-62 -320 C-147 -286 -148 -200 -121 -122 }
           top: { d: M-62 -320 C37 -359 150 -359 232 -261 }
@@ -310,7 +310,7 @@ lines:
         note: Round, because a pen likes curves.
         pen: { width: 121, thin: 0.13, angle: 10 }
         soft: 4
-        seen: { photo: amiatinus, at: [488, 136], scale: 10.2 }
+        seen: { photo: amiatinus, at: [488, 136], scale: 10.2, not: [[365, -1150, 620, 500]] }
         strokes:
           stem: { d: M-106 -430 C-204 -381 -196 -218 -122 -114 }
           top: { d: M-106 -430 C-4 -481 144 -484 255 -440 }
@@ -331,7 +331,7 @@ lines:
         ground: vellum
         pen: { width: 128, thin: 0.1, angle: 40 }
         soft: 5
-        seen: { photo: herbal, at: [72, 407], scale: 6.7 }
+        seen: { photo: herbal, at: [72, 407], scale: 6.7, not: [[155, -480, 620, 500]] }
         strokes:
           stem: { d: M-53 -401 C-87 -396 -132 -408 -136 -382 C-147 -298 -126 -229 -132 -144 }
           bottom: { d: M-132 -144 C-69 -102 -29 -49 48 -31 C92 -21 137 -57 201 -61 }
@@ -347,7 +347,7 @@ lines:
         note: Its bar shrinks to a hair.
         pen: { width: 128, thin: 0.1, angle: 40 }
         soft: 3
-        seen: { photo: malmesbury, at: [1325, 996], scale: 5.6 }
+        seen: { photo: malmesbury, at: [1325, 996], scale: 5.6, not: [[135, -1150, 620, 500]] }
         strokes:
           stem: { d: M3 -435 L-54 -398 L-54 -76 }
           bottom: { d: M-54 -76 L37 1 L143 -74 }

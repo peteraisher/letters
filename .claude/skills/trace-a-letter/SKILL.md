@@ -34,6 +34,9 @@ Everything runs from the root of the repository. Python tools need `python3 -m v
 - `scripts/fit-all.sh x "small 510" "capital 113 place" "small 1457 pen"` moves the drawing onto the ink. `place` moves the photograph instead; `pen` fits the nib too.
 - Look at the result large: `$P tools/fitsheet.py x-small-510`. A low number is not enough, and a high one may only mean faint ink.
 
+- `fit … check` also names ink we LEFT OUT (a serif, a thickened stem top) and fails from 60 units on. `HOW=missed SHEET=sheet scripts/check-seen.sh x` draws the spots, numbered, into `proofs/missed/`.
+  If the ink belongs to a neighbouring letter, mask it: `seen: { …, not: [[left, top, right, bottom]] }`, in letter units. Stone, leather and metal are `rough: true` in `photos.yaml`: there only the eye can judge.
+
 ## 4. Look, and look at what moves
 
 - `npm run proof -- x`: read `x-large.png` for the joints and `x-morphs.png` for the in-betweens.

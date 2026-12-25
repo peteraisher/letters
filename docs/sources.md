@@ -299,6 +299,7 @@ specimen is one unbroken line; no source for that. Closed Carolingian tails exis
 
 ## Printed letters
 
+- **Venice, 1471:** the small letters of the Quintilian were redrawn with the slab feet and slanted flags that the enlargement shows. The top of its h is worn, so h has no flag.
 - **Venice, 1470:** capital C and small a, c, g are traced from Jenson's Eusebius; capital A and G from his
   [Quintilian](https://archive.org/details/quintilianumeloq00quin) of 1471, page image 40, “Apud” and “Gracchis” (see Photographs). His A ends in a plain blunt top.
 - **Aldus, 1501:** the italic a is traced from his [Juvenal and Persius](https://archive.org/details/ita-bnc-ald-00000880-001), page image 12, “patuit”.

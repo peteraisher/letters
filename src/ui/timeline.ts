@@ -177,7 +177,7 @@ export class Timeline {
 
   /** Nearest documented year, if it is within a few pixels. */
   snap(year: number) {
-    const near = this.history.stops.reduce((a, b) => (Math.abs(this.x(b) - this.x(year)) < Math.abs(this.x(a) - this.x(year)) ? b : a));
+    const near = [...this.history.stops, this.history.now].reduce((a, b) => (Math.abs(this.x(b) - this.x(year)) < Math.abs(this.x(a) - this.x(year)) ? b : a));
     return Math.abs(this.x(near) - this.x(year)) < 14 ? near : year;
   }
 }

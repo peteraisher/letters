@@ -36,10 +36,10 @@ lines:
         ends: { round: true }
         seen: { photo: mesha, at: [1865, 1315], scale: 11 }
         strokes:
-          spine: { d: M-120 -102 L-9 -436 }
-          top: { d: M-120 -102 L-392 -594 }
-          foot: { d: M209 -118 L-9 -436 }
-          foot.tail: { d: M209 -118 L388 -529 }
+          spine: { d: M-120 -58 L-9 -478 }
+          top: { d: M-120 -58 L-392 -594 }
+          foot: { d: M209 -92 L-9 -478 }
+          foot.tail: { d: M209 -92 L388 -529 }
 
       - year: -650
         circa: true
@@ -229,8 +229,8 @@ lines:
         soft: 5
         seen: { photo: hilary, at: [1015, 270], scale: 10 }
         strokes:
-          spine: { d: M-154 -364 L-167 -93 C-171 -24 -164 2 -138 22 }
-          top: { d: M-154 -364 C-84 -388 22 -452 98 -452 C158 -452 196 -432 189 -362 }
+          spine: { d: M-164 -400 L-167 -93 C-171 -24 -164 2 -138 22 }
+          top: { d: M-164 -400 C-84 -404 22 -452 98 -452 C158 -452 196 -432 189 -362 }
         hand: { tool: Broad pen, order: [spine, top] }
 
       - year: 777
@@ -241,10 +241,10 @@ lines:
         ground: vellum
         pen: { width: 106, thin: 0.26, angle: 30 }
         soft: 5
-        seen: { photo: corbie, at: [729, 477], scale: 7 }
+        seen: { photo: corbie, at: [730.3, 475.8], scale: 7.14 }
         strokes:
-          spine: { d: M-60 -444 L-54 4 }
-          top: { d: M-60 -444 C-32 -491 48 -574 114 -578 C150 -580 176 -569 193 -539 }
+          spine: { d: M-92 -466 L-54 4, swell: [1.7, 1.3, 1, 1, 1] }
+          top: { d: M-92 -466 C-42 -491 48 -574 114 -578 C150 -580 176 -569 193 -539 }
         hand: { tool: Quill, order: [spine, top], pace: 1.1 }
 
       - year: 1457
@@ -269,9 +269,10 @@ lines:
         pen: { width: 92, thin: 0.42, angle: 22 }
         soft: 4
         ends: { round: true }
+        serif: { slab: 36, bracket: 46 }
         seen: { photo: venice, at: [1047, 303], scale: 7.5 }
         strokes:
-          spine: { d: M-115 -388 L-115 38, start: { round: false } }
+          spine: { d: M-115 -388 L-115 36, start: { round: false }, end: { cut: 0, serif: [44, 76], round: false } }
           top: { d: M-115 -388 C-115 -559 -16 -655 76 -674 C133 -686 160 -642 186 -606, start: { round: false } }
 
   - id: uncial

@@ -35,8 +35,8 @@ lines:
         ends: { round: true }
         seen: { photo: mesha, at: [862.5, 532.0], scale: 16.59 }
         strokes:
-          stem: { d: M-2 -632 L292 -98 }
-          bowl: { d: M-2 -632 L-137 -221 L292 -98 }
+          stem: { d: M-20 -646 L292 -98 }
+          bowl: { d: M-20 -646 L-137 -221 L292 -98 }
 
       - year: -650
         circa: true
@@ -88,9 +88,10 @@ lines:
         pen: { width: 80, thin: 0.5, angle: 18 }
         soft: 4
         ends: { round: true }
+        serif: { slab: 34, bracket: 44 }
         seen: { photo: venice, at: [75, 1097], scale: 7.2 }
         strokes:
-          stem: { d: M-247 -653 L-247 -19 }
+          stem: { d: M-247 -676 L-247 6, start: { cut: 0, serif: [72, 0], round: false }, end: { cut: 0, serif: [72, 0], round: false } }
           bowl: { d: M-247 -653 L-42 -661 C206 -665 340 -520 342 -340 C345 -118 148 2 -68 3 L-247 -19 }
 
       - year: 1784
@@ -206,7 +207,7 @@ lines:
         strokes:
           stem: { d: M-60 -352 C-182 -359 -240 -294 -236 -190 C-229 -40 -52 -32 84 -76 }
           stem.top: { d: M-60 -352 L87 -343 }
-          bowl: { d: M86 -730 L80 -104 L124 -50 }
+          bowl: { d: M62 -722 L80 -104 L124 -50, swell: [1.4, 1.05, 1, 1, 1] }
         hand: { tool: Quill, order: [stem, stem.top, bowl], pace: 1.1 }
 
       - year: 1471
@@ -217,10 +218,11 @@ lines:
         pen: { width: 92, thin: 0.42, angle: 22 }
         soft: 4
         ends: { round: true }
+        serif: { slab: 36, bracket: 46 }
         seen: { photo: venice, at: [305, 309], scale: 7.5 }
         strokes:
           stem: { d: M124 -361 C-68 -405 -198 -323 -200 -177 C-202 -9 -20 31 112 -23 }
-          bowl: { d: M154 -765 L138 3 }
+          bowl: { d: M154 -750 L142 40, start: { cut: 24, serif: [50, 0], round: false }, end: { cut: 6, serif: [8, 78], round: false } }
 
       - year: 1784
         name: Modern face
@@ -281,7 +283,7 @@ lines:
         ground: vellum
         pen: { width: 128, thin: 0.1, angle: 40 }
         soft: 5
-        seen: { photo: herbal, at: [145, 198], scale: 7.5 }
+        seen: { photo: herbal, at: [145, 198], scale: 7.5, not: [[-620, -540, -140, -430]] }
         strokes:
           stem: { d: M-78 -564 C-79 -527 -89 -501 -91 -462 C-97 -351 -115 -260 -83 -154 C-65 -96 -7 -78 34 -32 }
           bowl: { d: M-36 -720 C49 -640 127 -589 200 -498 C234 -456 247 -409 252 -354 C258 -296 259 -243 224 -198 C168 -125 102 -94 34 -32, angle: 32 }
@@ -296,6 +298,6 @@ lines:
         soft: 3
         seen: { photo: malmesbury, at: [370, 308], scale: 6.5 }
         strokes:
-          stem: { d: M-91 -472 L-117 -404 L-117 -70 L2 20 }
-          bowl: { d: M-91 -472 L130 -364 L139 -48 L2 20 }
+          stem: { d: M-98 -500 L-117 -404 L-117 -70 L2 20 }
+          bowl: { d: M-98 -500 L130 -364 L139 -48 L2 20 }
         hand: { tool: Broad quill, order: [stem, bowl], pace: 0.8 }

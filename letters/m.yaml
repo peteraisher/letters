@@ -213,7 +213,7 @@ lines:
         ground: vellum
         pen: { width: 106, thin: 0.26, angle: 30 }
         soft: 5
-        seen: { photo: corbie, at: [510, 456], scale: 7 }
+        seen: { photo: corbie, at: [510, 456], scale: 7, not: [[-620, -1150, -308, 500]] }
         strokes:
           stem: { d: M-258 -236 L-227 6 }
           down: { d: M-270 -170 C-198 -201 -138 -227 -72 -231 }
@@ -230,13 +230,14 @@ lines:
         pen: { width: 92, thin: 0.42, angle: 22 }
         soft: 4
         ends: { round: true }
+        serif: { slab: 36, bracket: 46 }
         seen: { photo: venice, at: [1777, 306], scale: 7.5 }
         strokes:
-          stem: { d: M-284 -388 L-284 -7 }
-          down: { d: M-282 -316 C-232 -362 -172 -400 -110 -399 }
-          up: { d: M-110 -399 C-22 -397 -6 -330 -2 -258 L-15 -8 }
-          last: { d: M140 -392 C242 -392 281 -340 279 -256 L264 -2 }
-          last.arch: { d: M-6 -308 C40 -358 92 -392 140 -392 }
+          stem: { d: M-276 -414 L-276 -14, start: { cut: 24, serif: [62, 0], round: false }, end: { cut: 0, serif: [62, 40], round: false } }
+          down: { d: M-268 -340 C-222 -382 -172 -402 -110 -402, start: { round: false }, end: { round: false } }
+          up: { d: M-110 -402 C-22 -402 -8 -330 -6 -258 L-6 -14, start: { round: false }, end: { cut: 0, serif: [58, 60], round: false } }
+          last: { d: M150 -398 C242 -398 278 -340 278 -256 L278 -14, start: { round: false }, end: { cut: 0, serif: [42, 86], round: false } }
+          last.arch: { d: M-14 -330 C36 -376 92 -398 150 -398, start: { round: false }, end: { round: false } }
 
       - year: 1784
         name: Modern face

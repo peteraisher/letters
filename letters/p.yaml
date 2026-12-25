@@ -164,7 +164,7 @@ lines:
         pen: { width: 106, thin: 0.26, angle: 30 }
         soft: 5
         strokes:
-          stem: { d: M-179 -325 L-179 420 }
+          stem: { d: M-206 -322 C-192 -250 -179 -200 -179 -100 L-179 420, swell: [1.6, 1.2, 1, 1, 1] }
           bowl: { d: M-163 -264 C-22 -340 194 -312 198 -170 C201 -85 152 5 70 11 }
           bowl.foot: { d: M-165 29 L70 11 }
         hand: { tool: Quill, order: [stem, bowl.foot, bowl], pace: 1.1 }
@@ -177,9 +177,10 @@ lines:
         pen: { width: 92, thin: 0.42, angle: 22 }
         soft: 4
         ends: { round: true }
+        serif: { slab: 36, bracket: 46 }
         seen: { photo: venice, at: [433, 303], scale: 7.5 }
         strokes:
-          stem: { d: M-145 -352 L-150 384 }
+          stem: { d: M-146 -366 L-146 384, start: { cut: 24, serif: [46, 0], round: false }, end: { cut: 0, serif: [54, 54], round: false } }
           bowl: { d: M-136 -320 C14 -400 195 -346 195 -154 C195 26 24 48 -133 10 }
 
       - year: 1784
@@ -245,7 +246,7 @@ lines:
         ground: vellum
         pen: { width: 128, thin: 0.1, angle: 40 }
         soft: 5
-        seen: { photo: herbal, at: [432, 69], scale: 7.5 }
+        seen: { photo: herbal, at: [432, 69], scale: 7.5, not: [[-620, -1150, -225, 500]] }
         strokes:
           stem: { d: M-173 -454 L-99 170 }
           bowl: { d: M-78 -420 C-36 -430 -5 -462 38 -446 C98 -424 145 -388 170 -330 C199 -263 195 -198 176 -130 C163 -80 120 -60 86 -24 }

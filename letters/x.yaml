@@ -135,7 +135,7 @@ lines:
         ground: vellum
         pen: { width: 104, thin: 0.36, angle: 12 }
         soft: 5
-        seen: { photo: hilary, at: [1977, 731], scale: 9 }
+        seen: { photo: hilary, at: [1977, 731], scale: 9, not: [[-620, 425, -150, 500]] }
         strokes:
           fall: { d: M-132 -296 C-76 -292 -59 -216 -45 -164 C-14 -54 72 48 198 71 }
           rise: { d: M169 -330 C88 -392 -11 -294 -50 -138 C-89 21 -252 348 -300 470, angle: 65 }
@@ -163,10 +163,11 @@ lines:
         pen: { width: 84, thin: 1, angle: 8 }
         soft: 4
         ends: { round: true }
+        serif: { slab: 36, bracket: 46 }
         seen: { photo: venice, at: [361, 460], scale: 7.5 }
         strokes:
-          fall: { d: M-67 -381 L187 53 }
-          rise: { d: M264 -380 L-122 49, width: 44 }
+          fall: { d: M-60 -372 L194 42, start: { cut: 0, serif: [46, 40], round: false }, end: { cut: 0, serif: [44, 40], round: false } }
+          rise: { d: M250 -372 L-94 42, width: 44, start: { cut: 0, serif: [56, 14], round: false }, end: { cut: 0, serif: [34, 56], round: false } }
 
       - year: 1784
         name: Modern face
@@ -214,7 +215,7 @@ lines:
         ground: vellum
         pen: { width: 128, thin: 0.1, angle: 40 }
         soft: 5
-        seen: { photo: herbal, at: [215, 297], scale: 7 }
+        seen: { photo: herbal, at: [215, 297], scale: 7, not: [[255, -1150, 620, 500]] }
         strokes:
           fall: { d: M-156 -412 C-121 -408 -75 -446 -54 -410 C-4 -326 -41 -239 -16 -144 C0 -82 36 -45 76 6 }
           rise: { d: M106 -380 C138 -353 201 -352 198 -314 C194 -248 125 -227 66 -194 C16 -148 -14 -122 -52 -88 C-80 -62 -114 -24 -148 10 }
@@ -227,7 +228,7 @@ lines:
         ground: vellum
         pen: { width: 128, thin: 0.1, angle: 40 }
         soft: 3
-        seen: { photo: malmesbury, at: [829, 460], scale: 6.2 }
+        seen: { photo: malmesbury, at: [829, 460], scale: 6.2, not: [[-620, -1150, -125, 500], [235, -1150, 620, 500]] }
         strokes:
           fall: { d: M-132 -368 L-20 -386 L-20 -70 L86 26 }
           rise: { d: M196 -338 L98 -414 L34 -316 L-16 -72 L-226 112 }

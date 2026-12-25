@@ -194,7 +194,7 @@ lines:
         soft: 5
         seen: { photo: corbie, at: [1070, 637], scale: 7 }
         strokes:
-          stem: { d: M-8 -660 L-8 -176 }
+          stem: { d: M-38 -655 C-26 -560 -8 -520 -8 -420 L-8 -176, swell: [1.65, 1.1, 1, 1, 1] }
           foot: { d: M-8 -176 C-8 -37 44 6 140 -12 }
         hand: { tool: Quill, order: [stem, foot], pace: 1.1 }
 
@@ -207,10 +207,11 @@ lines:
         pen: { width: 92, thin: 0.42, angle: 22 }
         soft: 4
         ends: { round: true }
+        serif: { slab: 36, bracket: 46 }
         seen: { photo: venice, at: [1035, 150], scale: 7.2 }
         strokes:
-          stem: { d: M4 -728 L4 -36 }
-          foot: { d: M-84 -16 L128 -16 }
+          stem: { d: M4 -712 L4 2, start: { cut: 24, serif: [58, 0], round: false }, end: { cut: 0, serif: [58, 72], round: false } }
+          foot: { d: M-92.5 -16 L115.8 -16, width: 36, thin: 1, start: { cut: 90, round: false }, end: { cut: 90, round: false } }
 
       - year: 1784
         name: Modern face
@@ -289,7 +290,7 @@ lines:
         ground: vellum
         pen: { width: 128, thin: 0.1, angle: 40 }
         soft: 3
-        seen: { photo: malmesbury, at: [170, 185], scale: 6.5 }
+        seen: { photo: malmesbury, at: [170, 185], scale: 6.5, not: [[-620, -560, -60, -380]] }
         strokes:
           stem: { d: M6 -636 L-12 -128 }
           foot: { d: M-12 -128 L46 -68 }

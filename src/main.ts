@@ -113,8 +113,9 @@ async function play() {
   const mine = turn;
   document.body.classList.add('playing');
   $('play').textContent = 'Pause';
-  if (year >= history.stops.at(-1)!) await go(history.stops[0], 2.5);
-  for (const stop of history.stops.filter((s) => s > year)) {
+  if (year >= history.now) await go(history.stops[0], 2.5);
+  // On to today, past the last new form: what died out since then has to go.
+  for (const stop of [...history.stops, history.now].filter((s) => s > year)) {
     if (mine !== turn) return;
     await go(stop);
     if (mine !== turn) return;
@@ -125,7 +126,7 @@ async function play() {
 
 function step(way: 1 | -1) {
   halt();
-  const next = way > 0 ? history.stops.find((s) => s > year + 0.5) : history.stops.findLast((s) => s < year - 0.5);
+  const next = way > 0 ? [...history.stops, history.now].find((s) => s > year + 0.5) : history.stops.findLast((s) => s < year - 0.5);
   if (next !== undefined) void visit(next);
 }
 

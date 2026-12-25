@@ -163,7 +163,7 @@ lines:
         note: The stem curls to meet the next letter.
         pen: { width: 40, thin: 0.55, angle: 35 }
         soft: 6
-        seen: { photo: hermopolis, at: [1477, 120], scale: 9 }
+        seen: { photo: hermopolis, at: [1477, 120], scale: 9, not: [[265, -1150, 620, 500]] }
         strokes:
           stem: { d: M94 -361 C-66 -331 -149 -148 -93 -39 C-33 78 92 64 189 -68 }
           bar: { d: M-165 -412 L288 -479 }
@@ -177,7 +177,7 @@ lines:
         ground: vellum
         pen: { width: 104, thin: 0.36, angle: 12 }
         soft: 5
-        seen: { photo: hilary, at: [385, 90], scale: 9 }
+        seen: { photo: hilary, at: [385, 90], scale: 9, not: [[292, -1150, 620, 500]] }
         strokes:
           stem: { d: M-86 -253 C-208 -212 -224 -60 -140 2 C-54 52 60 36 125 -20 }
           bar: { d: M-263 -334 C-168 -270 -42 -252 244 -278 }
@@ -191,7 +191,7 @@ lines:
         ground: vellum
         pen: { width: 106, thin: 0.26, angle: 30 }
         soft: 5
-        seen: { photo: corbie, at: [1120, 467], scale: 7 }
+        seen: { photo: corbie, at: [1120, 467], scale: 7, not: [[-620, -1150, -230, 500]] }
         strokes:
           stem: { d: M-31 -310 C-70 -196 -112 -60 -18 -37 L44 -32 }
           bar: { d: M-182 -338 L264 -318 }
@@ -256,7 +256,7 @@ lines:
         ground: vellum
         pen: { width: 114, thin: 0.2, angle: 12 }
         soft: 4
-        seen: { photo: amiatinus, at: [245, 135], scale: 10.2 }
+        seen: { photo: amiatinus, at: [245, 135], scale: 10.2, not: [[-620, -1150, -262, 500]] }
         strokes:
           stem: { d: M32 -400 L46 -10 L108 28 }
           bar: { d: M-221 -394 C-142 -438 66 -426 256 -425 }
@@ -275,7 +275,7 @@ lines:
         ground: vellum
         pen: { width: 128, thin: 0.1, angle: 40 }
         soft: 5
-        seen: { photo: herbal, at: [325, 400], scale: 7.5 }
+        seen: { photo: herbal, at: [325, 400], scale: 7.5, not: [[-620, -1150, -190, 500]] }
         strokes:
           stem: { d: M-66 -532 C-60 -379 -90 -254 -44 -104 C-26 -45 57 -42 114 -4 }
           bar: { d: M-210 -418 L206 -417 }
@@ -288,7 +288,7 @@ lines:
         ground: vellum
         pen: { width: 128, thin: 0.1, angle: 40 }
         soft: 3
-        seen: { photo: malmesbury, at: [989, 325], scale: 6.5 }
+        seen: { photo: malmesbury, at: [989, 325], scale: 6.5, not: [[-620, -1150, -180, 500]] }
         strokes:
           stem: { d: M-42 -416 L-53 -54 L30 30 }
           bar: { d: M-196 -380 L133 -359 }

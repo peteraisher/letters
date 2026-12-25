@@ -147,7 +147,7 @@ lines:
         soft: 5
         seen: { photo: wax, at: [68, 1358], scale: 14 }
         strokes:
-          stem: { d: M-215 -422 L-253 41 }
+          stem: { d: M-248 -430 C-222 -432 -214 -420 -216 -380 L-253 41 }
           diag: { d: M-197 -393 C-120 -371 126 -96 245 0 }
           right: { d: M334 -436 C212 -426 256 -216 245 0 }
         hand: { tool: Iron stylus, order: [stem, diag, -right], pace: 2 }
@@ -206,7 +206,7 @@ lines:
         note: The slope becomes an arch.
         pen: { width: 106, thin: 0.26, angle: 30 }
         soft: 5
-        seen: { photo: corbie, at: [1410, 458], scale: 7 }
+        seen: { photo: corbie, at: [1410, 458], scale: 7, not: [[-620, -1150, -220, 500]] }
         strokes:
           stem: { d: M-170 -272 L-136 -5 }
           diag: { d: M-132 -172 C-94 -235 -52 -268 9 -268 }
@@ -221,11 +221,12 @@ lines:
         pen: { width: 92, thin: 0.42, angle: 22 }
         soft: 4
         ends: { round: true }
+        serif: { slab: 36, bracket: 46 }
         seen: { photo: venice, at: [206, 306], scale: 7.5 }
         strokes:
-          stem: { d: M-155 -360 L-139 38 }
-          diag: { d: M-137 -272 C-86 -309 -37 -331 16 -335 }
-          right: { d: M16 -335 C116 -342 145 -282 141 -190 L139 60 }
+          stem: { d: M-144 -372 L-144 48, start: { cut: 24, serif: [34, 0], round: false }, end: { cut: 0, serif: [48, 44], round: false } }
+          diag: { d: M-137 -276 C-86 -314 -37 -335 16 -338, start: { round: false }, end: { round: false } }
+          right: { d: M16 -338 C112 -343 146 -282 146 -190 L146 48, start: { round: false }, end: { cut: 0, serif: [50, 62], round: false } }
 
       - year: 1784
         name: Modern face
@@ -278,7 +279,7 @@ lines:
         strokes:
           stem: { d: M-234 -472 L-254 -32, angle: 78 }
           diag: { d: M-207 -470 L211 -72 }
-          right: { d: M258 -484 L258 -190 L209 -50, angle: 78 }
+          right: { d: M200 -466 C240 -466 258 -462 258 -430 L258 -190 L209 -50, angle: 78, swell: [0.45, 0.8, 1, 1, 1] }
         hand: { tool: Broad pen, order: [stem, diag, right] }
 
   - id: textura

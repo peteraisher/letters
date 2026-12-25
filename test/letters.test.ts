@@ -378,6 +378,33 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
     expect(faults).toEqual([]);
   });
 
+  it('shows nothing today that has died out', () => {
+    const history = new History(file);
+    expect(history.figures(history.now).filter((f) => f.line.until !== undefined).map((f) => f.line.id)).toEqual([]);
+  });
+
+  it('does not round off the ends where two printed strokes run on into each other, which would leave a neck', () => {
+    const necks: string[] = [];
+    for (const s of stages) {
+      if (s.hand) continue;
+      const tips = Object.entries(s.strokes).flatMap(([key, k]) => {
+        const p = new svgPathProperties(k.d);
+        const long = p.getTotalLength();
+        return (['start', 'end'] as const).map((w) => {
+          const { x, y, tangentX, tangentY } = p.getPropertiesAtLength(w === 'start' ? 0 : long);
+          const out = w === 'start' ? 1 : -1;
+          return { key, x, y, u: tangentX * out, v: tangentY * out, round: !!{ ...s.ends, ...k[w] }.round, even: (k.thin ?? s.pen.thin ?? 1) > 0.97 };
+        });
+      });
+      // Two halves of an even line may both be round: a round end in the middle of its neighbour fills the joint.
+      tips.forEach((p, i) => tips.slice(i + 1).forEach((q) => {
+        if (p.key === q.key || !(p.round || q.round) || (p.even && q.even)) return;
+        if (Math.hypot(p.x - q.x, p.y - q.y) < 6 && p.u * q.u + p.v * q.v < -0.9) necks.push(`${s.name} ${s.year}: ${p.key} and ${q.key}`);
+      }));
+    }
+    expect(necks).toEqual([]);
+  });
+
   it('pulls a broad nib, and hardly ever pushes it', () => {
     for (const s of stages.filter((x) => x.hand)) {
       // Passes joined without a lift are one stroke, and are judged as one.

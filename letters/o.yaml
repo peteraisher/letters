@@ -204,7 +204,7 @@ lines:
         ground: vellum
         pen: { width: 106, thin: 0.26, angle: 30 }
         soft: 5
-        seen: { photo: corbie, at: [416, 467], scale: 7 }
+        seen: { photo: corbie, at: [416, 467], scale: 7, not: [[-620, -1150, -192, 500]] }
         strokes:
           left: { d: M-101 -298 C-168 -264 -183 -158 -136 -79 C-93 -7 -1 18 75 -12 }
           right: { d: M-101 -298 C-17 -341 90 -314 136 -233 C182 -152 161 -46 75 -12 }
@@ -220,8 +220,8 @@ lines:
         ends: { round: true }
         seen: { photo: venice, at: [135, 311], scale: 7.5 }
         strokes:
-          left: { d: M-78 -376 C-163 -335 -198 -218 -165 -121 C-133 -26 -25 29 66 -4 }
-          right: { d: M-78 -376 C12 -420 117 -364 155 -251 C188 -152 154 -35 66 -4 }
+          left: { d: M-78 -376 C-163 -335 -198 -218 -165 -121 C-133 -26 -25 28 66 -4, start: { round: false }, end: { round: false } }
+          right: { d: M-78 -376 C12 -420 117 -364 155 -251 C188 -152 154 -35 66 -4, start: { round: false }, end: { round: false } }
 
       - year: 1784
         name: Modern face
@@ -286,7 +286,7 @@ lines:
         ground: vellum
         pen: { width: 128, thin: 0.1, angle: 40 }
         soft: 5
-        seen: { photo: herbal, at: [724, 300], scale: 7 }
+        seen: { photo: herbal, at: [724, 300], scale: 7, not: [[-620, -470, -150, -300]] }
         strokes:
           left: { d: M-20 -434 C-130 -402 -156 -300 -139 -208 C-122 -115 -56 -20 20 10 }
           right: { d: M-20 -434 C90 -400 136 -290 137 -196 C138 -114 80 -82 20 10 }

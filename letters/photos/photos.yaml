@@ -71,6 +71,7 @@ herbal:
   licence: Public domain
   source: https://wellcomecollection.org/works/dbdy7m9q
 trajan:
+  rough: true
   # Squared up from a photograph taken from below; its height is set so that the O is nearly round.
   file: trajan.jpg
   size: [3600, 1422]
@@ -177,6 +178,7 @@ caxton:
   licence: Public domain
   source: https://commons.wikimedia.org/wiki/File:Caxton_dictes_and_sayings_1477.jpg
 hengwrt:
+  rough: true
   # Cut at (60, 370) and enlarged three times.
   file: hengwrt.jpg
   size: [1140, 1050]
@@ -185,6 +187,7 @@ hengwrt:
   licence: CC0
   source: https://commons.wikimedia.org/wiki/File:Hengwrt_Chaucer_(f.2.r)_title_page.jpg
 regius:
+  rough: true
   # Cut from the page at (880, 3420), 1180 × 400, enlarged twice.
   file: regius.jpg
   size: [2360, 800]
@@ -274,6 +277,7 @@ kylver:
   licence: CC BY-SA 3.0
   source: https://commons.wikimedia.org/wiki/File:Kylverstenen_1383.jpg
 casket:
+  rough: true
   # Cut at (140, 740), turned over, and enlarged three times.
   file: casket.jpg
   size: [4380, 840]
@@ -323,6 +327,7 @@ thorncap:
   licence: Public domain
   source: https://commons.wikimedia.org/wiki/File:An_Icelandic-English_Dictionary_-_Cleasby_%26_Vigfusson_-_1874.djvu
 holar:
+  rough: true
   # Cut from the title page at (940, 1200), 360 × 250, enlarged four times.
   file: holar.jpg
   size: [1440, 1000]

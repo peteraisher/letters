@@ -125,7 +125,8 @@ export class History {
       const born = parent ? steps[0].year : this.stops.findLast((y) => y < steps[0].year);
       if (born !== undefined && year <= born) return [];
       const apart = born === undefined ? 1 : smooth(this.between(born, steps[parent ? 1 : 0].year, year));
-      const gone = line.until === undefined ? 0 : clamp01((this.axis(year) - this.axis(line.until)) / FADE);
+      // What has died out is gone by today, however late it died.
+      const gone = line.until === undefined ? 0 : clamp01((this.axis(year) - this.axis(line.until)) / Math.min(FADE, this.axis(this.now) - this.axis(line.until)));
       if (gone >= 1) return [];
       const settled = smooth(clamp01((this.axis(year) - this.axis(steps.at(-1)!.year)) / FADE));
       const size = 1 + ((line.size ?? 1) - 1) * settled;

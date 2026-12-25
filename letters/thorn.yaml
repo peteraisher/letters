@@ -47,7 +47,7 @@ lines:
         pen: { width: 78 }
         soft: 3
         ends: { round: true }
-        seen: { photo: casket, at: [534, 651], scale: 1.81, eye: true }
+        seen: { photo: casket, at: [534, 651], scale: 1.81, eye: true, not: [[-620, -1150, 620, -690]] }
         strokes:
           stem: { d: M-29 -690 L-74 -10 }
           bowl: { d: M-42 -492 L87 -340 L-58 -229 }
@@ -63,7 +63,7 @@ lines:
         soft: 4
         seen: { photo: beowulf, at: [1180, 320], scale: 10 }
         strokes:
-          stem: { d: M-76 -700 L-64 -308 L-88 346 }
+          stem: { d: M-105 -690 C-85 -600 -70 -450 -64 -308 L-88 346, swell: [1.7, 1, 1, 1, 1] }
           bowl: { d: M-24 -270 C32 -330 122 -314 115 -200 C106 -57 34 38 -54 99 }
         hand: { tool: Quill, order: [stem, bowl], pace: 1.4 }
 
@@ -88,10 +88,10 @@ lines:
         at: [-1.26, 51.75]
         ground: smooth
         pen: { width: 105, thin: 0.45, angle: 0 }
-        serif: { slab: 40, bracket: 20 }
+        serif: { slab: 40, bracket: 60 }
         seen: { photo: cleasby, at: [3076, 568], scale: 6.5 }
         strokes:
-          stem: { d: M-129 -670 L-129 314, width: 135, thin: 1, start: { cut: 0, serif: [60, 0] }, end: { cut: 0, serif: [60, 60] } }
+          stem: { d: M-129 -670 L-129 314, width: 135, thin: 1, start: { cut: 0, serif: [60, 0], bracket: 95 }, end: { cut: 0, serif: [60, 60] } }
           bowl: { d: M-137 -334 C-86 -386 -29 -416 30 -417 C129 -418 184 -320 186 -201 C188 -80 140 10 38 6 C-24 3 -84 -14 -137 -70 }
 
       - year: 1927

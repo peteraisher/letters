@@ -35,8 +35,8 @@ lines:
         soft: 10
         ends: { round: true }
         strokes:
-          stem: { d: M-210 -610 L192 -562 C284 -554 342 -424 312 -278 }
-          top: { d: M-210 -610 C-246 -378 -240 -232 -182 -80 }
+          stem: { d: M-268 -640 L192 -562 C284 -554 342 -424 318 -258 }
+          top: { d: M-268 -640 C-246 -378 -240 -232 -182 -80 }
           bottom: { d: M-182 -80 C-38 -48 138 -60 302 -60 }
 
       - year: -840
@@ -177,7 +177,7 @@ lines:
         soft: 5
         seen: { photo: corbie, at: [2158, 467], scale: 7 }
         strokes:
-          stem: { d: M-57 -706 C-48 -530 -58 -391 -81 -268 C-103 -148 -84 -37 36 -36 }
+          stem: { d: M-80 -700 C-52 -530 -58 -391 -81 -268 C-103 -148 -84 -37 36 -36, swell: [1.5, 1.05, 1, 1, 1] }
           bottom: { d: M136 -330 C200 -284 234 -195 217 -144 C194 -76 111 -36 36 -36 }
         hand: { tool: Quill, order: [stem, bottom], pace: 1.1 }
 
@@ -190,9 +190,10 @@ lines:
         pen: { width: 92, thin: 0.42, angle: 22 }
         soft: 4
         ends: { round: true }
+        serif: { slab: 36, bracket: 46 }
         seen: { photo: venice, at: [2348, 149], scale: 7.5 }
         strokes:
-          stem: { d: M-146 -706 L-110 -566 L-110 -38 }
+          stem: { d: M-120 -700 L-110 -38, start: { cut: 24, serif: [48, 0], round: false } }
           bottom: { d: M-97 -354 C-30 -410 82 -431 156 -384 C263 -316 253 -120 156 -52 C85 -2 -42 6 -110 -38 }
 
       - year: 1784
@@ -295,7 +296,7 @@ lines:
         ground: vellum
         pen: { width: 128, thin: 0.1, angle: 40 }
         soft: 5
-        seen: { photo: herbal, at: [1185, 198], scale: 7.5 }
+        seen: { photo: herbal, at: [1185, 198], scale: 7.5, not: [[-620, -440, -150, -300]] }
         strokes:
           stem: { d: M-79 -600 C-79 -555 -85 -520 -82 -474 C-75 -352 -109 -249 -68 -132 C-44 -66 36 -62 102 -24 }
           bottom: { d: M64 -414 C163 -385 234 -338 238 -271 L238 -182 L102 -24 }
@@ -308,7 +309,7 @@ lines:
         ground: vellum
         pen: { width: 128, thin: 0.1, angle: 40 }
         soft: 3
-        seen: { photo: malmesbury, at: [436, 308], scale: 6.5 }
+        seen: { photo: malmesbury, at: [436, 308], scale: 6.5, not: [[238, -1150, 620, 500]] }
         strokes:
           stem: { d: M-30 -516 L-22 -34 L106 40 }
           bottom: { d: M106 -412 L234 -312 L240 -58 L106 40, angle: 32 }

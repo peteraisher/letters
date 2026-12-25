@@ -110,7 +110,7 @@ lines:
         pen: { width: 78 }
         strokes:
           stem: { d: M166 -700 L166 -200, start: { cut: 0 }, end: { cut: 0 } }
-          tail: { d: M166 -200 C166 -95 95 -40 -5 -40 C-95 -40 -165 -90 -175 -200, start: {}, end: { cut: 0 } }
+          tail: { d: M166 -200 C166 -95 95 -40 -5 -40 C-95 -40 -172 -90 -172 -245, start: {}, end: { cut: 0 } }
 
       - year: 1927
         name: Geometric

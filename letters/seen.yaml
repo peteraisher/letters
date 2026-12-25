@@ -34,7 +34,7 @@ p capital -1850: {"file": "specimens/sinai/Proto-Canaanite_letter_pit.png", "siz
 p capital 1784: {"file": "specimens/faces/didot_cap_p.png", "size": [653, 1400], "at": [278, 910], "scale": 1.4}
 p capital 1898: {"file": "specimens/ag48.jpg", "size": [2060, 2560], "at": [1680.0, 883.0], "scale": 7.2}
 p capital 1927: {"file": "specimens/faces/futura_cap_p.png", "size": [578, 1400], "at": [271, 910], "scale": 1.326}
-p small 777: {"file": "letters/photos/corbie.jpg", "size": [2406, 1158], "at": [1634.0, 1101.0], "scale": 8.0}
+p small 777: {"file": "letters/photos/corbie.jpg", "size": [2406, 1158], "at": [1634.0, 1101.0], "scale": 8.0, "not": [[-620, -1150, -285, 500]] }
 p small 1784: {"file": "specimens/faces/didot_low_p.png", "size": [615, 1400], "at": [260, 910], "scale": 1.4}
 p small 1898: {"file": "specimens/ag48.jpg", "size": [2060, 2560], "at": [1195.0, 1305.0], "scale": 7.0}
 p small 1927: {"file": "specimens/faces/futura_low_p.png", "size": [619, 1400], "at": [278, 910], "scale": 1.326}
@@ -171,7 +171,7 @@ j capital 1927: {"file": "specimens/faces/futura_cap_j.png", "size": [487, 1400]
 a capital -1850: { file: specimens/sinai/Proto-Canaanite_letter_alp.png, size: [500, 239], at: [120, 232], scale: 3 }
 c capital -1850: { file: specimens/sinai/Proto-Canaanite_letter_gaml.png, size: [500, 307], at: [250, 295], scale: 1.45 }
 c capital -290: { file: specimens/wallace/mont.png, size: [2624, 511], at: [330, 296], scale: 8 }
-c capital -700: { file: specimens/orig/gamma.png, size: [600, 300], at: [376, 235], scale: 3.75 }
+c capital -700: {"file":"specimens/orig/gamma.png","size":[600,300],"at":[375.2,248.7],"scale":3.62}
 a capital 1927: {"file":"specimens/faces/futura_cap_a.png","size":[718,1400],"at":[320,910],"scale":1.33}
 c capital 1927: {"file":"specimens/faces/futura_cap_c.png","size":[690,1400],"at":[303.6,909.6],"scale":1.33}
 g capital 1927: {"file":"specimens/faces/futura_cap_g.png","size":[789,1400],"at":[352.7,910],"scale":1.33}
@@ -194,8 +194,8 @@ eth eth-again 1927: {"file":"specimens/faces/futura_uf0.png","size":[620,1400],"
 thorn thorn 1927: {"file":"specimens/faces/futura_ufe.png","size":[619,1400],"at":[275,910],"scale":1.33}
 c capital -580: {"file":"specimens/orig/duenos_c.png","size":[560,640],"at":[244.5,536.9],"scale":1.14}
 g capital 1816: {"file":"specimens/orig/mackellar.jpg","size":[1882,2400],"at":[1169,1094.9],"scale":11.41}
-thorn thorn 200: { file: specimens/orig/chape_thorn.png, size: [700, 700], at: [375, 550.9], scale: 1.74 }
-wynn wynn 200: { file: specimens/orig/chape_wynn.png, size: [700, 700], at: [375, 508.6], scale: 2.21 }
+thorn thorn 200: { file: specimens/orig/chape_thorn.png, size: [700, 700], at: [375, 550.9], scale: 1.74, "not": [[-130, -30, 30, 100]] }
+wynn wynn 200: { file: specimens/orig/chape_wynn.png, size: [700, 700], at: [375, 508.6], scale: 2.21, "not": [[-160, -110, 80, 90]] }
 ash ash 1927: { file: specimens/faces/futura_ue6.png, size: [802, 1400], at: [363, 910], scale: 1.33 }
 ash capital 1927: { file: specimens/faces/futura_cap_ae.png, size: [933, 1400], at: [427, 910], scale: 1.326 }
 eth capital 1927: { file: specimens/faces/futura_cap_eth.png, size: [708, 1400], at: [330, 910], scale: 1.326 }

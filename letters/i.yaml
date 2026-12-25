@@ -185,9 +185,10 @@ lines:
         pen: { width: 92, thin: 0.42, angle: 22 }
         soft: 4
         ends: { round: true }
+        serif: { slab: 36, bracket: 46 }
         seen: { photo: venice, at: [1443, 303], scale: 7.5 }
         strokes:
-          stem: { d: M-5 -403 L-5 46 }
+          stem: { d: M0 -396 L0 46, start: { cut: 24, serif: [76, 0], round: false }, end: { cut: 0, serif: [66, 70], round: false } }
           dot: { d: M72 -670 L72 -620, width: 48, thin: 1 }
 
       - year: 1784

@@ -4,7 +4,7 @@
  * Points that coincide stay together, smooth joins stay smooth (also from one stroke into the next), and upright or level lines stay so.
  * Options: `stiff=3` trusts the drawing more, `near=40` looks less far around it, `pen` also fits the nib, `raw` accepts light ink on dark, `keep=bar,top` leaves strokes alone,
  * `place` moves and sizes the photograph instead of the drawing, `check` measures how far off it is, and fails if the photograph would lie clearly better elsewhere;
- * it also names holes in the letter that we inked over, and strokes drawn in straight lines where the ink is round. `holes` does only that, quickly.
+ * it also names holes in the letter that we inked over, and strokes drawn in straight lines where the ink is round. `holes` does only that, quickly, and `missed` only names ink we left out, such as a serif.
  * `round` rounds the corners of a drawing in straight lines where the ink is round (`round dry` only says what that would gain;
  * `round all` rounds every corner, for a fit to straighten where it should).
  * Letters we may measure but not show are listed in letters/seen.yaml: `e small 510: { file, size, at, scale }`.
@@ -104,6 +104,8 @@ first.forEach((v, i) => {
     for (const j of [i + dx + dy * cols, i + dx + 1 + dy * cols, i + dx + (dy + 1) * cols, i + dx + 1 + (dy + 1) * cols]) if (j >= 0 && j < near.length) near[j] = 1;
   }
 });
+// Neighbours that touch this letter, or crowd it, are not measured.
+for (const [l, t, r, b] of (seen.not ?? []) as number[][]) near.forEach((_, i) => { const [x, y] = [X + (i % COLS) * STEP, Y + Math.floor(i / COLS) * STEP]; if (x >= l && x <= r && y >= t && y <= b) near[i] = 0; });
 // Paper and ink: the shades either side of the best split (Otsu), turned into 0 and 1.
 const shades = [...photo].filter((_, i) => near[i]).sort((a, b) => a - b);
 const sums = [0];
@@ -123,20 +125,48 @@ const weigh = () => (area = ink.reduce((s, v, i) => s + (near[i] ? v : 0), 0));
 weigh();
 const miss = (s: Stage) => { const d = drawn(s); let sum = 0; for (let i = 0; i < d.length; i++) if (near[i]) sum += Math.abs(d[i] - ink[i]); return sum / area; };
 
-/** The widest spot where we drew and the scribe did not: a side that leans or a stroke that overshoots hides well in an average. */
-const worst = () => {
-  const d = drawn(stage);
-  const deep: number[] = Array.from(d, (v, i) => (v > 0.5 && ink[i] < 0.5 ? 1 : 0));
-  let top = [0, 0, 0];
+/** How deep inside a marked area each spot lies, in pixels. */
+const depths = (deep: number[]) => {
   // Distance to the nearest spot that agrees, by two sweeps.
   const pass = (from: number, to: number, by: number, around: [number, number][]) => { for (let i = from; i !== to; i += by) if (deep[i]) deep[i] = Math.min(...around.map(([j, far]) => (deep[i + j * by] ?? 0) + far)); };
   const around: [number, number][] = [[-1, 1], [-COLS, 1], [-COLS - 1, Math.SQRT2], [-COLS + 1, Math.SQRT2]];
   deep.forEach((v, i) => { if (v) deep[i] = 1e6; });
   pass(0, deep.length, 1, around);
   pass(deep.length - 1, -1, -1, [...around, [0, 0]]);
-  deep.forEach((v, i) => { if (v > top[0]) top = [v, X + (i % COLS) * STEP, Y + Math.floor(i / COLS) * STEP]; });
-  return [Math.round(2 * top[0] * STEP), top[1], top[2]];
+  return deep;
 };
+const spot = (i: number) => [X + (i % COLS) * STEP, Y + Math.floor(i / COLS) * STEP];
+/** The widest spot where we drew and the scribe did not: a side that leans or a stroke that overshoots hides well in an average. */
+const worst = () => {
+  const d = drawn(stage);
+  const deep = depths(Array.from(d, (v, i) => (v > 0.5 && ink[i] < 0.5 && near[i] ? 1 : 0)));
+  const top = deep.reduce((a, v, i) => (v > deep[a] ? i : a), 0);
+  return [Math.round(2 * deep[top] * STEP), ...spot(top)];
+};
+/** Ink spreads a little around every stroke; a part this wide is more than that. From 60 on, `check` fails. */
+const LEFT = 36;
+/** Parts of the letter that we left out, a serif or a whole stroke: ink that hangs together with ours, but that we never drew. [width, x, y] of each. */
+const missed = () => {
+  if (stage.seen && (stage.seen.eye || photos[stage.seen.photo].rough)) return [];
+  const d = drawn(stage);
+  // What touches our drawing is this letter; the rest is its neighbours.
+  const ours = new Uint8Array(d.length);
+  const pool = [...d.keys()].filter((i) => d[i] > 0.5 && ink[i] > 0.5);
+  for (const i of pool) ours[i] = 1;
+  for (let n = 0; n < pool.length; n++) for (const j of [pool[n] - 1, pool[n] + 1, pool[n] - COLS, pool[n] + COLS]) if (!ours[j] && near[j] && ink[j] > 0.5) { ours[j] = 1; pool.push(j); }
+  const deep = depths(Array.from(d, (v, i) => (ours[i] && v < 0.5 ? 1 : 0)));
+  const found: number[][] = [];
+  for (let k = 0; k < 12; k++) {
+    const top = deep.reduce((a, v, i) => (v > deep[a] ? i : a), 0);
+    if (2 * deep[top] * STEP < LEFT) break;
+    const [x, y] = spot(top);
+    found.push([Math.round(2 * deep[top] * STEP), x, y]);
+    deep.forEach((_, i) => { const [u, v] = spot(i); if (Math.hypot(u - x, v - y) < 90) deep[i] = 0; });
+  }
+  return found;
+};
+const left = () => missed().map(([size, x, y]) => `, LEFT OUT ink ${size} wide at ${x} ${y}`).join('');
+if (options.includes('missed')) { console.log(`${name} ${id} ${when}${left()}`); if (options.includes('sheet') && missed().length) draw(); process.exit(); }
 
 /** Holes in the letter that we inked over, and holes we drew where the scribe left none: [size, x, y] of each. */
 const holes = (mine: ArrayLike<number>, theirs: ArrayLike<number>) => {
@@ -251,8 +281,8 @@ if (options.includes('place') || options.includes('check')) {
   });
   // Three points is more than noise: the photograph would lie better somewhere else.
   const astray = !place && !stage.seen?.eye && was - now > 0.03;
-  if (!place) { [ax, ay, seen.scale] = sure; process.exitCode = astray ? 1 : 0; }
-  console.log(`${name} ${id} ${when}: off by ${(was * 100).toFixed(0)}%${astray ? ' MISPLACED' : ''}, ${bare} wide with no ink at ${bx} ${by}${place ? '' : filled()}${bent > 0.012 ? `, drawn STRAIGHT where the ink is round (${(bent * 100).toFixed(1)}%)` : ''}${place ? ` → ${(now * 100).toFixed(0)}%, at ${ax.toFixed(1)}, ${ay.toFixed(1)}, scale ${seen.scale.toFixed(2)}` : ''}`);
+  if (!place) { [ax, ay, seen.scale] = sure; process.exitCode = astray || missed().some(([size]) => size >= 60) ? 1 : 0; }
+  console.log(`${name} ${id} ${when}: off by ${(was * 100).toFixed(0)}%${astray ? ' MISPLACED' : ''}, ${bare} wide with no ink at ${bx} ${by}${place ? '' : filled() + left()}${bent > 0.012 ? `, drawn STRAIGHT where the ink is round (${(bent * 100).toFixed(1)}%)` : ''}${place ? ` → ${(now * 100).toFixed(0)}%, at ${ax.toFixed(1)}, ${ay.toFixed(1)}, scale ${seen.scale.toFixed(2)}` : ''}`);
   draw();
   process.exit();
 }
@@ -410,6 +440,16 @@ function draw() {
   const picture = (body: string, x: number) => `<svg x="${x}" width="${W}" height="${H}" viewBox="${X} ${Y} ${W} ${H}"><rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="#fff"/>${body}</svg>`;
   const shot = `<image transform="scale(${seen.scale}) translate(${-ax} ${-ay})" width="${seen.size[0]}" height="${seen.size[1]}" href="data:image/${mime};base64,${readFileSync(seen.file).toString('base64')}"/>`;
   const over = Object.entries(stage.strokes).map(([, k], i) => { const c = ['#d0103a', '#1060d0', '#109040', '#b06000', '#8020b0'][i % 5]; return `<path d="${ribbonPath(inkStroke(k, stage))}" fill="${c}" fill-opacity=".3" stroke="${c}" stroke-width="6"/><path d="${k.d}" fill="none" stroke="#000" stroke-width="5"/>`; }).join('');
+  // For looking: the spots left out numbered on the photograph, in the order they are named, and the masks.
+  if (options.includes('sheet')) {
+    const spots = missed().map(([size, x, y], i) => `<circle cx="${x}" cy="${y}" r="${size / 2 + 14}" fill="none" stroke="#f0f" stroke-width="9"/><text x="${x + 34}" y="${y - 30}" font-size="88" font-weight="bold" fill="#f0f">${i + 1}</text>`).join('');
+    const lines = Object.values(stage.strokes).map((k) => `<path d="${ribbonPath(inkStroke(k, stage))}" fill="#1060d0" fill-opacity=".25" stroke="#1060d0" stroke-width="7"/>`).join('');
+    const boxes = ((seen.not ?? []) as number[][]).map(([l, t, r, b]) => `<rect x="${l}" y="${t}" width="${r - l}" height="${b - t}" fill="#f80" fill-opacity=".25"/>`).join('');
+    const grid = [-400, -200, 0, 200, 400].map((v) => `<path d="M${v} ${Y}V${Y + H}M${X} ${v - 200}h${W}" stroke="#0aa" stroke-width="2" opacity=".5"/>`).join('');
+    mkdirSync('proofs/missed', { recursive: true });
+    writeFileSync(`proofs/missed/${name}-${id}-${when}.png`, new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${picture(shot + grid + lines + boxes + spots + `<text x="${X + 15}" y="${Y + 90}" font-size="88" font-weight="bold" fill="#c00">${name} ${id} ${when}</text>`, 0)}</svg>`, { fitTo: { mode: 'width', value: 320 }, font: { loadSystemFonts: true } }).render().asPng());
+    return;
+  }
   const rule = [0, -470, -700].map((y) => `<path d="M${X} ${y}h${W}" stroke="#0aa" stroke-width="3"/>`).join('');
   mkdirSync('proofs/fit', { recursive: true });
   writeFileSync(`proofs/fit/${name}-${id}-${when}.png`, new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${2 * W}" height="${H}">${picture(shot + rule, 0)}${picture(shot + rule + over, W)}</svg>`, { fitTo: { mode: 'width', value: 900 } }).render().asPng());

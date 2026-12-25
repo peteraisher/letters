@@ -72,6 +72,8 @@ export interface Seen {
   scale: number;
   /** Placed by eye: too faint for `fit check` to judge. */
   eye?: boolean;
+  /** Neighbouring letters that touch this one, or crowd it: boxes [left, top, right, bottom] in letter units that measuring and fitting pass over. */
+  not?: [number, number, number, number][];
 }
 
 export interface Photo {
@@ -82,6 +84,8 @@ export interface Photo {
   dates?: [number, number, number][];
   /** Light ink on a dark ground. */
   light?: boolean;
+  /** Stone, leather or metal whose grain and shadows look like ink: `fit missed` cannot tell what was left out. */
+  rough?: boolean;
   /** What it shows, in a few words. */
   what: string;
   /** Who to thank, and under which licence it may be shown. */

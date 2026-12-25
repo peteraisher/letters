@@ -77,7 +77,7 @@ lines:
         seen: { photo: beowulf, at: [915, 585], scale: 10 }
         strokes:
           left: { d: M-4 2 L-156 -336 }
-          right: { d: M-4 2 C48 -74 180 -170 190 -324 }
+          right: { d: M-4 2 C48 -74 160 -170 165 -322, swell: [1, 1, 1, 1.1, 1.5] }
           stem: { d: M-4 2 L-156 228 L-269 378 }
           stem.dot: { d: M-5 -468 L25 -448 }
         hand: { tool: Quill, order: [-left, -right, stem, stem.dot], pace: 1.4 }
@@ -92,7 +92,7 @@ lines:
         soft: 4
         seen: { photo: yogh, at: [505, 215], scale: 6 }
         strokes:
-          left: { d: M40 56 C8 -106 -42 -325 -102 -334 C-153 -342 -202 -246 -235 -168 }
+          left: { d: M40 56 C8 -106 -42 -312 -102 -318 C-153 -342 -186 -236 -222 -164, swell: [1, 1, 1, 1.45, 1.4] }
           right: { d: M40 56 C126 -23 232 -100 245 -196 C236 -246 174 -248 132 -228 }
           stem: { d: M40 56 C-44 134 -292 284 -276 412 }
           stem.curl: { d: M-276 412 C-263 512 -104 512 130 309 }

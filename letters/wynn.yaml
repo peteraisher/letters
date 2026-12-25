@@ -48,7 +48,7 @@ lines:
         pen: { width: 78 }
         soft: 3
         ends: { round: true }
-        seen: { photo: casket, at: [3906, 660], scale: 1.77, eye: true }
+        seen: { photo: casket, at: [3906, 660], scale: 1.77, eye: true, not: [[-620, -1150, 620, -690]] }
         strokes:
           stem: { d: M-34 -672 L-40 0 }
           bowl: { d: M-34 -664 L84 -528 L-37 -430 }

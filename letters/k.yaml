@@ -83,8 +83,8 @@ lines:
         serif: { slab: 13, bracket: 14 }
         strokes:
           stem: { d: M-194 -700 L-194 0, start: { cut: 0, serif: [110, 110] }, end: { cut: 0, serif: [110, 110] } }
-          arm: { d: M-165 -252.4 L177 -700, width: 15, end: { cut: 0, serif: [110, 110] } }
-          leg: { d: M-81.3 -366.9 L224 0, width: 95, start: { cut: 52.6 }, end: { cut: 0, serif: [110, 110] } }
+          arm: { d: M-142 -352 L181 -700, width: 15, end: { cut: 0, serif: [110, 110] } }
+          leg: { d: M-103 -394 L224 0, width: 95, start: { cut: 47.1 }, end: { cut: 0, serif: [110, 110] } }
 
       - year: 1898
         name: Grotesque
@@ -192,9 +192,9 @@ lines:
         pen: { width: 190, thin: 0.2, angle: 40 }
         soft: 5
         ends: { cut: 40 }
-        seen: { photo: caxton, at: [925, 212], scale: 7.8 }
+        seen: { photo: caxton, at: [925, 212], scale: 7.8, not: [[325, -1150, 620, 500]] }
         strokes:
           stem: { d: M-133 -720 C-125 -510 -140 -343 -119 -133 C-112 -66 -59 -22 -19 44 }
-          arm: { d: M3 -359 C57 -441 125 -487 161 -572 C179 -613 164 -662 130 -688 C88 -720 35 -714 -22 -715 C-68 -716 -99 -694 -141 -678 }
+          arm: { d: M-46 -272 C57 -441 125 -487 161 -572 C179 -613 164 -662 130 -688 C88 -720 35 -714 -22 -715 C-68 -716 -99 -694 -141 -678 }
           leg: { d: M-128 -11 C-80 -29 -40 -33 12 -40 C39 -44 62 -50 88 -36 C136 -10 166 26 211 60 }
           leg.ear: { d: M66 -354 L258 -276 }

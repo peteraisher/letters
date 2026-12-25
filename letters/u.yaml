@@ -36,7 +36,7 @@ lines:
         seen: { photo: corbie, at: [290, 465], scale: 7 }
         strokes:
           left: { d: M126 -60 C62 -28 12 -11 -24 -16 C-98 -27 -140 -82 -134 -162 L-132 -322 }
-          right: { d: M167 -14 L164 -302 }
+          right: { d: M167 -14 L147 -322, swell: [1, 1, 1, 1.1, 1.5] }
         hand: { tool: Quill, order: [-left, -right], pace: 1.1 }
 
       - year: 1471
@@ -47,10 +47,11 @@ lines:
         pen: { width: 102, thin: 0.62, angle: 16 }
         soft: 4
         ends: { round: true }
+        serif: { slab: 36, bracket: 46 }
         seen: { photo: venice, at: [950, 150], scale: 7.5 }
         strokes:
-          left: { d: M134 -72 C94 -39 42 -30 -8 -20 C-102 -1 -149 -52 -141 -162 L-141 -433 }
-          right: { d: M164 8 L142 -433 }
+          left: { d: M134 -72 C94 -39 42 -30 -8 -20 C-102 -1 -141 -52 -141 -162 L-141 -414, end: { cut: 14, serif: [46, 0], round: false } }
+          right: { d: M160 -4 L148 -414, start: { cut: 0, serif: [6, 66], round: false }, end: { cut: 14, serif: [62, 0], round: false } }
 
       - year: 1784
         name: Modern face
@@ -161,7 +162,7 @@ lines:
         ground: vellum
         pen: { width: 128, thin: 0.1, angle: 40 }
         soft: 5
-        seen: { photo: herbal, at: [422, 293], scale: 7 }
+        seen: { photo: herbal, at: [422, 293], scale: 7, not: [[-620, -1150, -210, 500]] }
         strokes:
           left: { d: M60 -27 C23 -55 -30 -60 -44 -106 C-75 -207 -8 -300 -56 -390 C-76 -428 -148 -388 -215 -404 }
           right: { d: M275 -24 C250 -41 216 -47 209 -78 C186 -187 225 -277 187 -380 C174 -414 131 -392 101 -396 }
