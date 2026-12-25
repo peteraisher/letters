@@ -41,4 +41,4 @@ above; Marc Drogin, *Medieval Calligraphy*; Bischoff, *Latin Palaeography*.
 - [Eran Lupu, on Greek inscriptions from Jaffa, Jerusalem and Gaza, *Scripta Classica Israelica*](https://scriptaclassica.org/index.php/sci/article/download/3717/3177/7027)
   (first pages read). A marble stele from Jaffa, 217 BCE, has "Α with a broken crossbar": earlier than our 150 BCE example.
 - [Thomas Drew-Bear, *A Hellenistic Metrical Epitaph*, GRBS 16.3 (1975)](https://grbs.library.duke.edu/index.php/grbs/article/download/8481/4721/14567)
-  (first pages searched). Uses the broken cross-bar to tell an alpha from a lambda or delta.
+  (first pages searched). Uses the broken cross-bar, usual for alpha in this inscription, to rule out an alpha in a damaged spot.
