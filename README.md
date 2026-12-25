@@ -1,5 +1,7 @@
 # Letters
 
+**See it: <https://peteraisher.github.io/letters/>**
+
 The life of each letter of the Latin alphabet, drawn as living strokes. Scrub through time and an
 ox's horns become the legs of an A; then the A divides, and one half becomes a.
 
@@ -60,7 +62,7 @@ Sources, and what is still unproven, are in [docs/sources.md](docs/sources.md). 
 ## Git
 
 `npm install` points git at `.githooks/`. Merging into local `main` pushes it to `origin` in the background
-(log: `.git/mirror.log`). `scripts/merge.sh branch "message"` tests, commits everything and merges. `scripts/mirror.sh` pushes again; `--check` compares.
+(log: `.git/mirror.log`). `scripts/merge.sh branch "message"` tests, commits everything and merges. `scripts/mirror.sh` pushes again; `--check` compares. GitHub then tests, builds and publishes it (`.github/workflows/pages.yml`).
 
 ## Licence
 
