@@ -1,4 +1,4 @@
-import { CAP, write, type Nib, type Ribbon, type Shape } from './ribbon';
+import { bluntness, CAP, ROUND, write, type Nib, type Ribbon, type Shape } from './ribbon';
 
 type Points = Float64Array;
 /** A stroke being blended: spine, direction, and the two edges as seen by someone walking along it. */
@@ -20,6 +20,7 @@ const TOUCH = 90;
 /** How strongly matching keeps to equal distance along the stroke, against equal direction. */
 const STAY = 2;
 
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const less = (x: Points, y?: Points) => (y ? x.map((v, i) => v - y[i]) : x);
 const mix = (x: Points, y: Points, t: number) => x.map((v, i) => v + (y[i] - v) * t);
 const around = (points: Points, angle: number, [cx, cy]: readonly number[] = [0, 0], [ox, oy]: readonly number[] = [0, 0]) => {
@@ -50,6 +51,25 @@ const pick = (points: Points, at: number[], size = 2) => {
     for (let k = 0; k < size; k++) out[n * size + k] = points[i * size + k] * (1 - x + i) + points[(i + 1) * size + k] * (x - i);
   });
   return out;
+};
+/** Takes needles off an edge: where it runs out and comes back within a hair's breadth, it goes straight on instead. */
+const pinch = (e: Points) => {
+  const n = e.length / 2;
+  const gap = (i: number, j: number) => Math.hypot(e[2 * j] - e[2 * i], e[2 * j + 1] - e[2 * i + 1]);
+  for (let i = CAP - 4; i < n - CAP; i++) {
+    let run = 0;
+    let end = i;
+    for (let j = i + 1; j < Math.min(i + 40, n - CAP + 4) && run < 160; j++) {
+      run += gap(j - 1, j);
+      if (gap(i, j) < 5 && run > 2.5 * gap(i, j) + 3) end = j;
+    }
+    for (let j = i + 1; j < end; j++) {
+      const f = (j - i) / (end - i);
+      for (const k of [0, 1]) e[2 * j + k] = e[2 * i + k] * (1 - f) + e[2 * end + k] * f;
+    }
+    i = Math.max(i, end - 1);
+  }
+  return e;
 };
 /** Eases sudden jumps in a matching; its two ends stay where they are. */
 const ease = (at: number[]) => {
@@ -215,14 +235,23 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
     return { ...w, c };
   };
 
+  /** What a printed stroke has that a pen could not give it, such as a cut end: its edges, less those the same nib would write. */
+  const print = (w: Walk) => {
+    if (!w.nib) return undefined;
+    const pen = write(around(w.c, turn).slice(2 * CAP, -2 * CAP), w.nib, w.nib.size.slice(CAP, -CAP), w.soft, w.angle.slice(CAP, -CAP).map((v) => v + turn), ROUND);
+    const across = (side: 'a' | 'b') => less(w[side], turnEach(less(pen[side], pen.c), pen.angle, -1));
+    return { a: across('a'), b: across('b') };
+  };
+
   const leaving = (t: number) => Math.max(0, 1 - 2 * t);
   const arriving = (t: number) => Math.max(0, 2 * t - 1);
-  const blends: { key: string; p: Walk & { bud?: number[] }; q: Walk & { bud?: number[] }; ink: (t: number) => number }[] = [...new Set([...from.keys(), ...to.keys()])].map((key) => {
+  const blends: { key: string; p: Walk & { bud?: number[] }; q: Walk & { bud?: number[] }; ink: (t: number) => number; print?: { a: Points; b: Points } }[] = [...new Set([...from.keys(), ...to.keys()])].map((key) => {
     const [p, q] = [starts.get(key), goals.get(key)];
     if (p && q) {
       const pairs = matches.get(key)!;
       const lap = Math.round((p.angle[p.angle.length >> 1] - q.angle[q.angle.length >> 1]) / (2 * Math.PI)) * 2 * Math.PI;
-      return { key, p: along(p, pairs.map((m) => m[0])), q: along(q, pairs.map((m) => m[1]), lap), ink: () => 1 };
+      const [here, there] = [along(p, pairs.map((m) => m[0])), along(q, pairs.map((m) => m[1]), lap)];
+      return { key, p: here, q: there, ink: () => 1, print: here.written && !there.written ? print(there) : undefined };
     }
     return p
       ? { key, p, q: carry(p, starts, goals, 0), ink: leaving }
@@ -234,7 +263,7 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
     if (t >= 1) return to;
     const centre = [c0[0] + (c1[0] - c0[0]) * t, c0[1] + (c1[1] - c0[1]) * t];
     return new Map(
-      blends.flatMap(({ key, p, q, ink }) => {
+      blends.flatMap(({ key, p, q, ink, print }) => {
         const wet = ink(t);
         if (!wet) return [];
         // A bud stays on its spot and shrinks into it, spine and all.
@@ -259,6 +288,21 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
         const out = (local?: Points) => local && turnEach(local, angle, 1).map((v) => v * wet);
         const edge = (side: 'a' | 'b', serif?: Points) => out(mix(p[side], q[side], t))!.map((v, i) => c[i] + v + (serif?.[i] ?? 0));
         const [fa, fb] = [out(feet('a')), out(feet('b'))];
+        if (nib && size && print) {
+          // From a written form to a printed one the pen goes on writing, and what only print has grows in: blending the
+          // edges would leave the loops of a sharp corner hanging open. At its ends, the nib's mark does turn into the cut.
+          // Its nib rounds off as it goes.
+          const pen = write(c.slice(2 * CAP, -2 * CAP), nib, size.slice(CAP, -CAP), soft, undefined, at(bluntness(m.thin), ROUND));
+          const both = (side: 'a' | 'b', serif?: Points) => {
+            const [own, blend] = [turnEach(print[side], pen.angle, 1), edge(side, serif)];
+            const last = blend.length / 2 - 1;
+            return pinch(blend.map((v, i) => {
+              const body = clamp01((Math.min(i >> 1, last - (i >> 1)) - CAP) / 12);
+              return v + (pen[side][i] + own[i] * t * t + (serif?.[i] ?? 0) - v) * body;
+            }));
+          };
+          return [[key, { ...pen, written: false, a: both('a', fa), b: both('b', fb), serif: fa && fb && { a: fa, b: fb } }] as const];
+        }
         return [[key, { c, angle, a: edge('a', fa), b: edge('b', fb), serif: fa && fb && { a: fa, b: fb }, soft, fold: Math.max(p.fold, q.fold), nib: nib && size && { ...nib, size } }] as const];
       }),
     );

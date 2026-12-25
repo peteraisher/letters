@@ -49,8 +49,8 @@ lines:
         serif: { slab: 14, bracket: 14 }
         strokes:
           stem: { d: M82 -420 L82 100, start: { cut: 0, serif: [70, 0] }, end: { cut: 0 } }
-          tail: { d: M82 100 C82 210 45 256 -10 256 C-45 256 -66 238 -86 212, start: { cut: 0 }, swell: [1, 0.7, 0.3, 0.16, 0.16] }
-          tail.ball: { d: M-86 143 L-86 212, width: 69, start: { round: true }, end: { round: true } }
+          tail: { d: M82 100 C82 195 50 262 -14 262 C-60 262 -91 232 -91 178, start: { cut: 0 }, end: { round: true }, swell: [1, 1, 0.98, 0.85, 0.5, 0.17, 0.2, 0.35, 0.5] }
+          tail.ball: { d: M-91 144 L-91 222, width: 79, start: { round: true }, end: { round: true } }
           dot: { d: M82 -702 L82 -598, width: 104, start: { round: true }, end: { round: true } }
 
       - year: 1898
@@ -61,7 +61,7 @@ lines:
         pen: { width: 77 }
         strokes:
           stem: { d: M19 -460 L19 90, start: { cut: 0 }, end: { cut: 0 } }
-          tail: { d: M19 90 C19 150 -10 178 -60 178 L-100 178, width: 74, start: {}, end: {} }
+          tail: { d: M19 90 C19 150 -10 178 -60 178 L-100 178, start: {}, end: {} }
           dot: { d: M19 -700 L19 -620, start: { cut: 0 }, end: { cut: 0 } }
 
       - year: 1927
@@ -88,8 +88,8 @@ lines:
         serif: { slab: 13, bracket: 14 }
         strokes:
           stem: { d: M49 -700 L49 -200, start: { cut: 0, serif: [110, 110] } }
-          tail: { d: M49 -200 C49 -50 10 2 -55 2 C-100 2 -126 -4 -150 -36, swell: [1, 0.75, 0.35, 0.14, 0.14, 0.3] }
-          tail.ball: { d: M-150 -154 L-150 -36, width: 118, start: { round: true }, end: { round: true } }
+          tail: { d: M49 -200 C49 -90 30 7 -60 7 C-112 7 -150 -24 -151 -112, swell: [1, 1, 0.98, 0.85, 0.5, 0.17, 0.2, 0.35, 0.5], end: { round: true } }
+          tail.ball: { d: M-151 -156 L-151 -40, width: 116, start: { round: true }, end: { round: true } }
 
       - year: 1816
         name: First sans serif
@@ -120,4 +120,4 @@ lines:
         pen: { width: 106 }
         strokes:
           stem: { d: M103 -700 L103 -230, start: { cut: 0 }, end: { cut: 0 } }
-          tail: { d: M103 -230 C103 -110 40 -45 -40 -45 L-102 -45, width: 98, start: {}, end: { cut: 63 } }
+          tail: { d: M103 -230 C103 -100 65 -37 -22 -37 C-65 -37 -100 -48 -133 -66, start: {}, end: { cut: 60 } }

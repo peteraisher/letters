@@ -44,8 +44,7 @@ export function swellAt(swell: number[] | undefined, t: number): number {
   if (i < 0) return swell[0];
   const rise = (j: number) => swell[j + 1] - swell[j];
   const slope = (j: number) => {
-    if (j === 0) return rise(0);
-    if (j === swell.length - 1) return rise(j - 1);
+    if (j === 0 || j === swell.length - 1) return 0; // even at the ends, so that it carries on smoothly into the next stroke
     const [p, q] = [rise(j - 1), rise(j)];
     return p * q > 0 ? (2 * p * q) / (p + q) : 0;
   };
@@ -70,8 +69,10 @@ function nibReach(half: number, thick: number, nx: number, ny: number, q: number
   return [Math.sign(nx) * half * (u / h) ** (q - 1), Math.sign(ny) * thick * (v / h) ** (q - 1)];
 }
 
+/** How round the nib of a printed form is. */
+export const ROUND = 2;
 /** 2 for a round nib; near 1 for one with a straight edge. In a morph from one to the other, the change is gradual. */
-const bluntness = (thin: number) => 1.15 + 0.85 * clamp01((thin - 0.45) / 0.05);
+export const bluntness = (thin: number) => 1.15 + 0.85 * clamp01((thin - 0.45) / 0.05);
 
 /** From the middle of a tilted nib to its furthest point in a direction. */
 function reachOf({ width, thin, angle }: Nib, q: number) {
@@ -84,9 +85,9 @@ function reachOf({ width, thin, angle }: Nib, q: number) {
 }
 
 /** Writes a stroke: a nib, held at its angle, drawn down a spine. Ends in the nib's own mark. */
-export function write(spine: Float64Array, nib: Nib, size: Float64Array, soft: number, headings?: Float64Array): Ribbon {
+export function write(spine: Float64Array, nib: Nib, size: Float64Array, soft: number, headings?: Float64Array, blunt = bluntness(nib.thin)): Ribbon {
   const n = spine.length / 2;
-  const reach = reachOf(nib, bluntness(nib.thin));
+  const reach = reachOf(nib, blunt);
   const angle = new Float64Array(n);
   for (let i = 0; i < n; i++) {
     let heading = headings?.[i];
@@ -173,7 +174,7 @@ export function inkStroke(stroke: Stroke, stage: Stage): Ribbon {
   }
 
   // The nib swept along the path: the ink's edges are the nib's furthest points to either side.
-  const reach = reachOf(pen, 2);
+  const reach = reachOf(pen, ROUND);
 
   const a = new Float64Array(SAMPLES * 2);
   const b = new Float64Array(SAMPLES * 2);
@@ -188,51 +189,43 @@ export function inkStroke(stroke: Stroke, stage: Stage): Ribbon {
   const ts = samples(path).map((t) => (inset[0] + t * (length - inset[0] - inset[1])) / length);
   const feet = { a: new Float64Array(SAMPLES * 2), b: new Float64Array(SAMPLES * 2) };
   for (let i = 0; i < SAMPLES; i++) {
-    const t = ts[i];
-    const at = path.getPropertiesAtLength(t * length);
+    const at = path.getPropertiesAtLength(ts[i] * length);
     [c[2 * i], c[2 * i + 1]] = [at.x, at.y];
     const heading = Math.atan2(at.tangentY, at.tangentX);
     angle[i] = i ? heading + Math.round((angle[i - 1] - heading) / (2 * Math.PI)) * 2 * Math.PI : heading;
-    const [nx, ny] = [-at.tangentY, at.tangentX];
-    let [vx, vy] = reach(nx, ny, swellAt(pen.swell, t));
-    let growA = 0;
-    let growB = 0;
-    let [ux, uy] = [0, 0];
-
-    ends.forEach((end, which) => {
-      const dist = (which === 0 ? t : 1 - t) * length;
-      const along = end.cut === undefined ? 1 : Math.abs(Math.cos(rad(end.cut)) * at.tangentX - Math.sin(rad(end.cut)) * at.tangentY);
-      // A cut that runs along the stroke means nothing: crossbars ignore the stage's level feet.
-      if (end.cut !== undefined && along < 0.94) {
-        // Turn the edge towards the cut while keeping the stem's sides where they are.
-        const shape = { ...serif, bracket: end.bracket ?? serif.bracket };
-        const zone = pen.width * 1.5 + shape.slab + shape.bracket;
-        const w = smooth(1 - clamp01(dist / Math.min(zone, length / 2)));
-        if (w > 0) {
-          let [cx, cy] = [Math.cos(rad(end.cut)), -Math.sin(rad(end.cut))];
-          const forward = cx * vx + cy * vy >= 0 ? 1 : -1;
-          const size = Math.hypot(vx, vy) || 1e-6;
-          let [dx, dy] = [(vx / size) * (1 - w) + cx * forward * w, (vy / size) * (1 - w) + cy * forward * w];
-          const across = dx * nx + dy * ny;
-          const keep = (vx * nx + vy * ny) / (Math.abs(across) < 0.2 ? 0.2 * Math.sign(across || 1) : across);
-          [vx, vy] = [dx * keep, dy * keep];
-          if (end.serif) {
-            const f = serifAt(dist, shape);
-            const [left, right] = end.serif;
-            [ux, uy] = [cx, cy];
-            growA += (forward > 0 ? right : -left) * f;
-            growB += (forward > 0 ? -left : right) * f;
-          }
-        }
+    const [vx, vy] = reach(-at.tangentY, at.tangentX, swellAt(pen.swell, ts[i]));
+    a.set([at.x + vx, at.y + vy], 2 * i);
+    b.set([at.x - vx, at.y - vy], 2 * i);
+  }
+  ends.forEach((end, which) => {
+    if (end.cut === undefined) return;
+    const tip = which === 0 ? 0 : SAMPLES - 1;
+    const [cx, cy] = [Math.cos(rad(end.cut)), -Math.sin(rad(end.cut))];
+    const [tx, ty] = [Math.cos(angle[tip]), Math.sin(angle[tip])];
+    // A cut that runs along the stroke means nothing: crossbars ignore the stage's level feet.
+    if (Math.abs(cx * tx + cy * ty) >= 0.94) return;
+    const shape = { ...serif, bracket: end.bracket ?? serif.bracket };
+    const zone = Math.min(pen.width * 1.5 + shape.slab + shape.bracket, length / 2);
+    const dist = ts.map((t) => (which === 0 ? t : 1 - t) * length);
+    // Each edge ends on the line of the cut: its points slide along it, never off it.
+    slide(a, tip, [c[2 * tip], c[2 * tip + 1], cx, cy], dist, zone);
+    slide(b, tip, [c[2 * tip], c[2 * tip + 1], cx, cy], dist, zone);
+    if (!end.serif) return;
+    const forward = cx * -ty + cy * tx >= 0;
+    const [left, right] = end.serif;
+    dist.forEach((d, i) => {
+      if (d >= zone) return;
+      const f = serifAt(d, shape);
+      const [ga, gb] = forward ? [right * f, -left * f] : [-left * f, right * f];
+      for (const [k, u] of [cx, cy].entries()) {
+        feet.a[2 * i + k] += u * ga;
+        feet.b[2 * i + k] += u * gb;
       }
     });
-
-    feet.a.set([ux * growA, uy * growA], 2 * i);
-    feet.b.set([ux * growB, uy * growB], 2 * i);
-    a[2 * i] = at.x + vx + ux * growA;
-    a[2 * i + 1] = at.y + vy + uy * growA;
-    b[2 * i] = at.x - vx + ux * growB;
-    b[2 * i + 1] = at.y - vy + uy * growB;
+  });
+  for (let i = 0; i < 2 * SAMPLES; i++) {
+    a[i] += feet.a[i];
+    b[i] += feet.b[i];
   }
   ends.forEach((end, which) => {
     if (end.point !== undefined) trim(a, b, which === 0 ? 0 : SAMPLES - 1, which === 0 ? 1 : SAMPLES - 2, end.point);
@@ -271,6 +264,33 @@ export function inkStroke(stroke: Stroke, stage: Stage): Ribbon {
   };
 }
 
+/** Brings the end of an edge to a line, given by a point and a direction, by moving points along the edge; past its tip it runs on straight. */
+function slide(edge: Float64Array, tip: number, [ox, oy, cx, cy]: number[], dist: number[], zone: number) {
+  const step = tip ? -1 : 1;
+  const n = edge.length / 2;
+  // The edge from its tip inwards, with the distance walked.
+  const line = Array.from({ length: n }, (_, i) => [edge[2 * (tip + i * step)], edge[2 * (tip + i * step) + 1]]);
+  const run = [0];
+  for (let i = 1; i < n; i++) run.push(run[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]));
+  const side = ([x, y]: number[]) => (x - ox) * cy - (y - oy) * cx;
+  const along = (s: number) => {
+    let i = 1;
+    while (i < n - 1 && run[i] < s) i++;
+    const f = (s - run[i - 1]) / (run[i] - run[i - 1] || 1);
+    return line[i].map((v, k) => line[i - 1][k] + (v - line[i - 1][k]) * f);
+  };
+  // Where the edge, or the straight line it leaves along, meets the cut.
+  let move = 0;
+  const inwards = side(line[1]) - side(line[0]);
+  if (side(line[0]) * inwards < 0) {
+    const i = line.findIndex((p, k) => k > 0 && side(p) * side(line[0]) <= 0);
+    if (i < 0) return;
+    move = run[i - 1] + (run[i] - run[i - 1]) * (side(line[i - 1]) / (side(line[i - 1]) - side(line[i])));
+  } else if (inwards) move = (-side(line[0]) / inwards) * run[1];
+  const moved = line.map((_, i) => along(run[i] + move * smooth(1 - clamp01(dist[tip + i * step] / zone))));
+  moved.forEach((p, i) => edge.set(p, 2 * (tip + i * step)));
+}
+
 /** Points at equal distances along a line of points, its two ends included. */
 function evenly(line: number[][], count: number): number[][] {
   const run = [0];
@@ -289,7 +309,7 @@ const halfway = (l: number[], r: number[], from: number[], share: number) =>
   from.map((v, k) => v + ((l[k] + r[k]) / 2 - v) * share);
 
 /** Inside a tight bend an edge crosses itself and doubles back. Cuts loops up to a given length off where they cross. */
-function unfold(raw: Float64Array, longest: number) {
+export function unfold(raw: Float64Array, longest: number) {
   if (!longest) return raw;
   const e = raw.slice();
   const n = e.length / 2;

@@ -109,8 +109,8 @@ lines:
         strokes:
           left: { d: M27 -32 L-112 -420, start: { cut: 66 }, end: { cut: 0, serif: [70, 70] } }
           right: { d: M2 26 L192 -420, width: 15, end: { cut: 0, serif: [60, 70] } }
-          stem: { d: M2 26 L-60 172 C-100 255 -120 274 -158 274 C-176 274 -187 263 -203 239, width: 15 }
-          stem.ball: { d: M-203 149 L-203 239, width: 90, start: { round: true }, end: { round: true } }
+          stem: { d: M2 26 L-60 172 C-92 240 -120 272 -160 272 C-190 272 -204 250 -205 214, width: 15, swell: [1, 1, 1, 1, 1, 1, 1.1, 1.8, 2.8], end: { round: true } }
+          stem.ball: { d: M-205 156 L-205 246, width: 91, start: { round: true }, end: { round: true } }
 
       - year: 1898
         name: Grotesque

@@ -10,6 +10,7 @@ import { CAP, inkStage, inkStroke, penFor, strandOf, type Ribbon } from '../src/
 import { MAP, Places } from '../src/engine/places';
 import { morph } from '../src/engine/morph';
 import { inkBox, SOFT, windowOn } from '../src/engine/window';
+import { loose, needle, steps } from './faults';
 import type { LetterFile, Palette, Photo, Stage } from '../src/engine/types';
 
 const read = (f: string) => parse(readFileSync(`letters/${f}`, 'utf8'));
@@ -110,7 +111,7 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
         return [0, path.getTotalLength()].map((at) => ({ key, out: at ? -1 : 1, ...path.getPropertiesAtLength(at) }));
       });
       for (const [i, p] of ends.entries()) {
-        for (const q of ends.slice(i + 1).filter((e) => e.key !== p.key)) {
+        for (const q of ends.slice(i + 1).filter((e) => e.key !== p.key && !`${e.key} ${p.key}`.includes('.ball'))) {
           const gap = Math.hypot(p.x - q.x, p.y - q.y);
           const bend = Math.abs(p.tangentX * q.tangentY - p.tangentY * q.tangentX);
           const apart = (p.tangentX * q.tangentX + p.tangentY * q.tangentY) * p.out * q.out < 0;
@@ -120,6 +121,26 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
         }
       }
     }
+  });
+
+  it('keeps the ink one width where a stroke carries on from another', () => {
+    expect(stages.flatMap(steps)).toEqual([]);
+  });
+
+  it('tucks each hairline into its ball', () => {
+    expect(stages.flatMap(loose)).toEqual([]);
+  });
+
+  it('grows no needles on the way from pen to print', () => {
+    const faults: string[] = [];
+    for (const { line, steps: forms, blends } of new History(file).tracks) blends.forEach((blend, i) => {
+      if (!forms[i].stage?.hand || forms[i + 1].stage?.hand) return;
+      for (const t of [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]) {
+        const { depth, key } = needle(blend(t));
+        if (depth > 45) faults.push(`${line.id}, after ${forms[i].year}, ${key}: ${depth} at ${t}`);
+      }
+    });
+    expect(faults).toEqual([]);
   });
 
   it('gives a round end room to be round', () => {

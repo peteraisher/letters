@@ -3,6 +3,9 @@ import { ribbonPath, strandOf, type Shape } from '../engine/ribbon';
 import type { LetterFile } from '../engine/types';
 import { svg } from './dom';
 
+/** Ink spreads by a fraction of a screen pixel, or the ground would glint through where two flat ends meet. In units. */
+const SPREAD = 0.6;
+
 /** A set of inked strokes that can be redrawn as the shape changes. */
 export class Glyph {
   readonly el = svg('g', { class: 'glyph' });
@@ -33,7 +36,7 @@ export class Glyph {
       }
       const span = inked ? (inked.get(key) ?? [0, 0]) : undefined;
       path.setAttribute('d', ribbonPath(ribbon, ...(span ?? [])));
-      path.setAttribute('stroke-width', ribbon.soft.toFixed(1));
+      path.setAttribute('stroke-width', Math.max(ribbon.soft, SPREAD).toFixed(1));
     }
   }
 }
