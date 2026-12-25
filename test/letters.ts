@@ -393,27 +393,31 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
     expect(tight).toEqual([]);
   });
 
-  it('says on the front page what it was, briefly, in a year when it looked like that', () => {
-    const { origin, home, history } = new Lineage(new History(file));
+  it('says on the front page what it was, briefly, and has a form for it', () => {
+    const { stages: way } = new Lineage(file);
     expect(`${file.letter} was ${file.was.what}.`.length).toBeLessThanOrEqual(32);
     expect(file.was.what).not.toMatch(/[.]$/);
-    expect(history.stops).toContain(origin);
-    expect(origin).toBeLessThan(home);
+    if (file.was.year) expect(way.at(-1)!.year).toBe(file.was.year);
+    expect(way.length).toBeGreaterThan(1);
   });
 
-  it('can go all the way back to what it was, without a jump', () => {
-    const line = new Lineage(new History(file));
-    const [from, to] = [line.history.axis(line.home), line.history.axis(line.origin)];
-    const middle = (f: ReturnType<typeof reach>) => [f.left, f.right, f.up];
-    const at = (u: number) => middle(reach(line.at(line.history.axis.invert(from + (to - from) * u))));
-    const far = (a: number[], b: number[]) => Math.max(...a.map((v, k) => Math.abs(v - b[k])));
-    // A quick move gets smaller when looked at more closely; a jump does not.
-    const jump = (a: number, b: number, deep: number): boolean => {
-      if (far(at(a), at(b)) < 60) return false;
-      const m = (a + b) / 2;
-      return !deep || jump(a, m, deep - 1) || jump(m, b, deep - 1);
-    };
-    for (let i = 0; i < 60; i++) expect(jump(i / 60, (i + 1) / 60, 9), `at ${i} of 60`).toBe(false);
+  it('goes back to what it was at an even pace, without a wait or a jump', () => {
+    const line = new Lineage(file);
+    const [n, moves] = [240, [] as number[]];
+    let last: Map<string, Ribbon> | undefined;
+    for (let i = 0; i <= n; i++) {
+      const { shape } = line.at(i / n);
+      let most = 0;
+      for (const [key, { c }] of shape) {
+        const d = last?.get(key)?.c;
+        if (d?.length === c.length) for (let k = 0; k < c.length; k += 2) most = Math.max(most, Math.hypot(c[k] - d[k], c[k + 1] - d[k + 1]));
+      }
+      if (i) moves.push(most);
+      last = shape;
+    }
+    const mean = moves.reduce((a, b) => a + b) / n;
+    expect(Math.max(...moves) / mean, 'fastest against mean').toBeLessThan(6);
+    expect(moves.filter((m) => m < mean / 20).length / n, 'share of standing still').toBeLessThan(0.1);
   });
 
   it('keeps the one caption on the latest form, and moves it at most once between two dates', () => {

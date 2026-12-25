@@ -18,7 +18,7 @@ export const latest = (figures: Figure[]) => {
 const HAIR = 12;
 
 /** How far the ink of a form reaches to the left, to the right and up, in stage units. A stroke that thins away lets go little by little. */
-export const reach = ({ shape, size }: Figure) => {
+export const reach = ({ shape, size }: Pick<Figure, 'shape' | 'size'>) => {
   const far = { left: 0, right: 0, up: 0 };
   for (const { a, b } of shape.values()) {
     let wide = 0;

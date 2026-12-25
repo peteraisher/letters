@@ -1,29 +1,76 @@
-import type { Figure, History } from './history';
+import { morph } from './morph';
+import { inkStage, type Shape } from './ribbon';
+import type { LetterFile, Stage } from './types';
 
-/** One line of a letter, followed back through whatever it grew out of. */
+/** How many points along a stroke tell how far it has to go. */
+const PROBE = 24;
+/** Even a small change takes a moment. In units. */
+const LEAST = 40;
+
+/** The furthest any part of a stroke that both shapes have must travel. */
+const way = (a: Shape, b: Shape) => {
+  let most = 0;
+  for (const [key, { c }] of a) {
+    const d = b.get(key)?.c;
+    if (!d) continue;
+    for (let i = 0; i <= PROBE; i++) {
+      const [m, n] = [c, d].map((e) => 2 * Math.round((i / PROBE) * (e.length / 2 - 1)));
+      most = Math.max(most, Math.hypot(c[m] - d[n], c[m + 1] - d[n + 1]));
+    }
+  }
+  return most + LEAST;
+};
+
+/**
+ * One line of a letter, followed back through whatever it grew out of, from form to form at an even speed.
+ * History itself moves by the calendar, and waits at every date; this is for a quick look.
+ */
 export class Lineage {
-  /** Where the capital, or whatever stands for it, is today; or was last seen. */
-  readonly home: number;
-  /** When it looked like what the letter's file says it was. */
-  readonly origin: number;
-  private readonly id: string;
+  /** The forms on the way: the latest first, and last what the letter's file says it was. */
+  readonly stages: Stage[] = [];
+  private readonly size: number;
+  private readonly shapes: Shape[] = [];
+  private readonly blends: ((t: number) => Shape)[] = [];
+  /** Where on the way each form is reached, 0–1. */
+  private marks?: number[];
 
-  constructor(readonly history: History) {
-    const { lines, was } = history.file;
-    const line = lines.find((l) => l.id === 'capital') ?? lines[0];
-    this.id = line.id;
-    this.home = line.until === undefined ? history.now : line.stages.at(-1)!.year;
-    this.origin = was.year ?? history.stops[0];
+  constructor(readonly file: LetterFile) {
+    const { lines, was } = file;
+    let line = lines.find((l) => l.id === 'capital') ?? lines[0];
+    this.size = line.size ?? 1;
+    for (let before = Infinity; ; ) {
+      this.stages.push(...line.stages.filter((s) => s.year < before).toReversed());
+      const parent = lines.find((l) => l.id === line.from);
+      if (!parent) break;
+      before = line.stages[0].year;
+      line = parent;
+    }
+    const end = this.stages.findIndex((s) => s.year <= (was.year ?? -Infinity));
+    if (end >= 0) this.stages.splice(end + 1);
   }
 
-  at(year: number): Figure {
-    const { figures, file } = { figures: this.history.figures(year), file: this.history.file };
-    let id: string | undefined = this.id;
-    while (id) {
-      const found = figures.find((f) => f.line.id === id);
-      if (found) return found;
-      id = file.lines.find((l) => l.id === id)?.from;
+  private shape = (i: number) => (this.shapes[i] ??= inkStage(this.stages[i]));
+
+  /** Does one piece of the slow work; false when there is none left. */
+  prepare(): boolean {
+    const i = this.blends.length;
+    if (i >= this.stages.length - 1) return false;
+    this.blends.push(morph(this.shape(i), this.shape(i + 1)));
+    return true;
+  }
+
+  /** 0 is the latest form, 1 what it was. */
+  at(past: number): { shape: Shape; size: number } {
+    const size = this.size + (1 - this.size) * past;
+    if (past <= 0) return { shape: this.shape(0), size };
+    if (past >= 1) return { shape: this.shape(this.stages.length - 1), size };
+    while (this.prepare());
+    if (!this.marks) {
+      let sum = 0;
+      const ends = [0, ...this.blends.map((_, i) => (sum += way(this.shape(i), this.shape(i + 1))))];
+      this.marks = ends.map((v) => v / sum);
     }
-    throw new Error(`${file.letter}: nothing to show for ${year}`);
+    const i = this.marks.findLastIndex((m) => m <= past);
+    return { shape: this.blends[i]((past - this.marks[i]) / (this.marks[i + 1] - this.marks[i])), size };
   }
 }

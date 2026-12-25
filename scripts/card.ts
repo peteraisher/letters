@@ -2,17 +2,16 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { Resvg } from '@resvg/resvg-js';
 import { parse } from 'yaml';
-import { History } from '../src/engine/history';
 import { Lineage } from '../src/engine/lineage';
-import { ribbonPath, strandOf } from '../src/engine/ribbon';
+import { inkStage, ribbonPath, strandOf } from '../src/engine/ribbon';
 import type { LetterFile, Palette } from '../src/engine/types';
 
 const read = <T>(name: string): T => parse(readFileSync(`letters/${name}.yaml`, 'utf8'));
 const { grounds, inks }: Palette = read('palette');
 const file: LetterFile = read('a');
-const line = new Lineage(new History(file));
+const { stages } = new Lineage(file);
 
-const glyph = (year: number) => [...line.at(year).shape].map(([key, ribbon]) => `<path d="${ribbonPath(ribbon)}" fill="${inks[file.strands[strandOf(key)].ink]}" style="mix-blend-mode:multiply"/>`).join('');
+const glyph = (year: number) => [...inkStage(stages.find((s) => s.year === year)!)].map(([key, ribbon]) => `<path d="${ribbonPath(ribbon)}" fill="${inks[file.strands[strandOf(key)].ink]}" style="mix-blend-mode:multiply"/>`).join('');
 const own = file.lines.find((l) => l.id === 'capital')!.stages.map((s) => s.year);
 // The ox, the sign turned on its side, the first that stands, Rome, today.
 const steps = [own[0], own[2], own[4], 113, own.at(-1)!];
