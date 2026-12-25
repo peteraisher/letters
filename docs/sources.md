@@ -95,7 +95,12 @@ already existed in Greek, so the curve is not purely an Italian change.
 
 [Cedilla, Wiktionary](https://en.wiktionary.org/wiki/cedilla) (search extract) goes further: ç is the Visigothic z itself (ꝣ), whose top grew until it read as a c.
 
-**Open:** both cedillas are drawn from memory, and we show a c gaining a tail, which may be the wrong way round.
+- [Muñoz y Rivero, *Paleografía visigoda*, 1881](https://archive.org/details/paleografavisigo00muoz), fold-out alphabet after page 111 (image 126; looked at).
+  One of its four small z's is a small z under a top like a c. Page 65 describes the capitals and page 76 says the small letters are the same.
+  His spelling chapter has z written for c: “rezedere por recedere”. His C row shows no ç.
+
+**Open:** both cedillas are drawn from memory, and we show a c gaining a tail. The plate and Wiktionary point the other way: a z whose top became a c.
+Still wanted: a dated manuscript with that z, and an early ç.
 
 ## G
 
@@ -168,6 +173,6 @@ Wikimedia Commons limits downloads; go to the libraries first. Always look at th
   - Jenson: [Quintilian, 1471](https://archive.org/details/quintilianumeloq00quin) and [Pliny, 1472](https://archive.org/details/caiiplyniisecund00plin), both marked public domain.
   - P. Didot: [type specimen, 1819](https://archive.org/details/20233) (one page looked at).
   - Tory: [Champ fleury, 1529](https://archive.org/details/champfleuryauque00tory) (one page looked at): how he built each capital.
-  - Spanish hands: [Muñoz y Rivero, 1880](https://archive.org/details/munoz-y-rivero-j.-manual-de-paleografia-diplomatica-espanola-de-los-siglos-xii-al-xvii-ocr-1880), marked public domain (not read yet): for the cedilla.
+  - Visigothic hands: Muñoz y Rivero, 1881 (see Cedilla): every letter, capital and small, on one plate. Later Spanish hands: [Muñoz y Rivero, 1880](https://archive.org/details/munoz-y-rivero-j.-manual-de-paleografia-diplomatica-espanola-de-los-siglos-xii-al-xvii-ocr-1880), marked public domain (not read yet): for the cedilla.
 - **Wellcome Collection:** [works](https://wellcomecollection.org/search/works), with the licence on each. Large scans, cut to any size through IIIF.
   - [MS.409](https://wellcomecollection.org/works/a6p5e6mk): English, c. 1400, public domain; has ȝ, þ and ſ.

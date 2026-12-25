@@ -22,6 +22,11 @@ Collect for several letters at once: one good page serves most of the alphabet.
 Wanted: a Visigothic z and an early ç; the Sinai letters; the Marsiliana tablet and the Duenos vase.
 Ready to trace: E, F and the other early Greek and Phoenician letters (Roberts); ȝ, þ and ſ (Wellcome MS.409); gothic small letters (Wellcome MS.573).
 
+## The cedilla
+
+ç seems to be a z whose top became a c, not a c that gained a tail. To show that, a form must be able to join a page from another letter,
+as thorn and wynn also will: the engine can only branch forms off, or carry a whole letter over (`begins`). Then redraw both cedillas from specimens.
+
 ## Ligatures
 
 Shown as an aside, where there is a good place for one. Not a branch: the letter goes on unchanged.
