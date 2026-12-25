@@ -30,7 +30,7 @@ above; Marc Drogin, *Medieval Calligraphy*; Bischoff, *Latin Palaeography*.
 - [Carolingian Minuscule: Letter Forms and Aspect, Lancaster](https://www.lancaster.ac.uk/users/yorkdoom/palweb/week10/palwk10d.htm)
   (search summary). Letter forms rest on Roman half-uncial, with some insular influence.
 
-### Blackletter (c. 1455)
+### Blackletter (1457)
 
 - [Gothic Textura Quadrata: An Alternate Ductus, The Pensive Pen](http://www.thepensivepen.com/2013/11/technique-gothic-textura-quadrata.html)
   (found, not read). About stroke order in textura.
@@ -77,7 +77,7 @@ already existed in Greek, so the curve is not purely an Italian change.
 - [New Roman cursive](https://medievalwritings.atillo.com.au/scripts/examples/newroman.htm) (read): 4th-century letter on papyrus from Egypt.
 - [Merovingian chancery](https://medievalwritings.atillo.com.au/scripts/examples/merov2.htm) (read): Charlemagne's diploma for Fulda, 781; script
   in use 7th to 10th centuries; c has a curl on top. Its place of writing is not given; we show Fulda.
-- [Gothic textura](https://medievalwritings.atillo.com.au/scripts/examples/textura7.htm) (read): Dutch book of hours, c. 1470. Our blackletter c.
+- Our blackletter c is traced from the Malmesbury Bible; see Photographs.
 
 **Open:** stroke order after Vindolanda, and in the chancery c (drawn as loop, stem, then bowl).
 
@@ -107,8 +107,9 @@ already existed in Greek, so the curve is not purely an Italian change.
   Our reading: the half-uncial's back becomes the right side of the bowl, the left side is new, and the flat cap's right end is left over as the ear.
   Stroke order is a reconstruction: like a 3, in one movement.
 
-- The blackletter g follows [Gothic textura](https://medievalwritings.atillo.com.au/scripts/examples/textura7.htm) (specimen looked at; Dutch, c. 1470):
-  the right side is one stem down to a diamond foot, with hairlines closing the lower loop. Its stroke order is a reconstruction.
+- The blackletter g is traced from the Malmesbury Bible (see Photographs): one stem down the right to a diamond foot.
+  [Gothic textura](https://medievalwritings.atillo.com.au/scripts/examples/textura7.htm) (Dutch, c. 1470, specimen looked at) has it too.
+  The stroke order is a reconstruction.
 
 **Open:** that the ear became the top of the open g's stem is our way to join the two shapes, not a sourced descent. Yogh and all the type forms are drawn from memory; its dates (c. 1200, gone by 1500) are round figures without a source. Stroke orders
 after Vindolanda are reconstructions. The later Roman cursive g (350) is drawn as one pull from the top, because its
@@ -121,4 +122,11 @@ Shown behind the letters traced from them; credits are in `letters/photos/photos
 - [Bible of Maurdramnus, Amiens, Bibliothèque municipale, ms 7, f. 1v](https://commons.wikimedia.org/wiki/File:%C3%89criture_de_Maurdramnus_(Corbie).png)
   (CC BY 3.0; dated 771–783, so our 777). Our Carolingian a, c and early g are traced from it. The line closing the bowl of the a can hardly
   be seen in this photograph; we draw it as in the other a's of the page.
-- [Vindolanda tablet 291](https://commons.wikimedia.org/wiki/File:Vindolanda_tablet_291.jpg) (CC BY-SA 3.0, by Fæ; not used yet). For the Roman handwriting of c. 100.
+- [Vindolanda tablet 291](https://commons.wikimedia.org/wiki/File:Vindolanda_tablet_291.jpg) (CC BY-SA 3.0, by Fæ). The Roman a and c are
+  traced from "ad nos iucundiorem", line 6 of the [published reading](https://romaninscriptionsofbritain.org/inscriptions/TabVindol291) (read).
+  Its only g, in "rogo" (line 4), is too faint to trace; the long-tailed letter before it is an r. So our g of c. 100 has no photograph.
+- [Malmesbury Bible](https://commons.wikimedia.org/wiki/File:Calligraphy.malmesbury.bible.arp.jpg) (public domain, by Adrian Pingstone). The blackletter
+  a and c are from "ac domos", the g from "ginta". Commons says 1407, without a source. We use 1457:
+  [Medieval Manuscripts Provenance](https://mssprovenance.blogspot.com/2021/04/the-malmsbury-bible-1766-rubimpre-sale.html) (search extract, not read whole)
+  quotes a 1766 sale catalogue on the receipt of the scribe, Geraldt Brilis, who finished on 15 May 1457; written for the Charterhouse at Herne (Hérinnes).
+  The [IRHT record](https://telma.irht.cnrs.fr/outils/luxury-bound/manuscrit2155/) (search extract; the page was down) also has 1457.

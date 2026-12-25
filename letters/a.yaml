@@ -192,9 +192,10 @@ lines:
         note: Written fast, it loses its crossbar.
         pen: { width: 40, thin: 0.6, angle: 35 }
         soft: 6
+        seen: { photo: vindolanda, at: [130, 176], scale: 4.4 }
         strokes:
-          right: { d: M215 -10 C120 -110 10 -330 -75 -530, swell: [0.6, 1.1, 1.1, 1] }
-          left: { d: M-185 -20 C-130 -110 -70 -215 -12 -350, swell: [0.8, 1.1, 0.8] }
+          right: { d: M194 -92 C141 -101 110 -136 66 -185 C18 -242 -44 -299 -101 -361, swell: [0.8, 1.1, 1.2, 1.3] }
+          left: { d: M-207 220 C-141 141 -101 84 -53 -9 C-31 -53 -9 -88 18 -132, swell: [1, 0.9, 1, 0.9] }
         hand: { tool: Ink pen on wood, order: [-left, -right], pace: 2 }
 
       - year: 350
@@ -370,16 +371,16 @@ lines:
     until: 1941
     size: 0.5
     stages:
-      - year: 1455
-        circa: true
+      - year: 1457
         name: Blackletter
-        place: Gutenberg, Mainz
-        at: [8.27, 50.0]
+        place: Herne, near Brussels
+        at: [4.02, 50.72]
         ground: vellum
-        pen: { width: 118, thin: 0.12, angle: 42 }
+        pen: { width: 128, thin: 0.1, angle: 40 }
         soft: 3
+        seen: { photo: malmesbury, at: [975, 731], scale: 5.6 }
         strokes:
-          right: { d: M205 -74 L112 -38 L112 -400 L-5 -480 L-120 -400 }
-          left: { d: M112 -110 L-10 -30 L-125 -100 L-125 -225 }
-          bar: { d: M112 -300 L-125 -225 }
+          right: { d: M140 -28 L78 -98 L78 -372 L-26 -426 }
+          left: { d: M16 -80 L-50 -22 L-112 -74 L-112 -178 L-78 -210 }
+          bar: { d: M34 -246 C-39 -230 -112 -314 -90 -386 C-73 -410 -52 -414 -26 -426, swell: [0.25, 0.25, 0.12, 0.12] }
         hand: { tool: Broad quill, order: [-right, -left, -bar], pace: 0.8 }

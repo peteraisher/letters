@@ -7,3 +7,18 @@ corbie:
   credit: Amiens, Bibliothèque municipale, ms 7, f. 1v
   licence: CC BY 3.0
   source: https://commons.wikimedia.org/wiki/File:%C3%89criture_de_Maurdramnus_(Corbie).png
+vindolanda:
+  # Cut from the photograph at (300, 1080); the same size.
+  file: vindolanda.jpg
+  size: [720, 320]
+  what: Claudia Severa's birthday invitation, Vindolanda, c. 100
+  credit: Fæ, British Museum, tablet 291
+  licence: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Vindolanda_tablet_291.jpg
+malmesbury:
+  file: malmesbury.jpg
+  size: [1500, 1011]
+  what: Bible at Malmesbury Abbey, written by Gerard Brilis, 1457
+  credit: Photograph by Adrian Pingstone
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Calligraphy.malmesbury.bible.arp.jpg

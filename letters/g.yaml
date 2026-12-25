@@ -278,18 +278,19 @@ lines:
     until: 1941
     size: 0.5
     stages:
-      - year: 1470
-        circa: true
+      - year: 1457
         name: Blackletter
-        place: Netherlands
-        at: [4.9, 52.1]
+        place: Herne, near Brussels
+        at: [4.02, 50.72]
         ground: vellum
-        pen: { width: 112, thin: 0.12, angle: 42 }
+        pen: { width: 128, thin: 0.1, angle: 40 }
         soft: 3
+        seen: { photo: malmesbury, at: [112, 582], scale: 5.6 }
         strokes:
-          top.curl: { d: M-10 -470 L-110 -380 L-110 -210 L-8 -128 }
+          top.curl: { d: M-17 -448 L-112 -381 L-112 -101 L-11 -45 }
           # One stem, from the top corner to the foot.
-          back: { d: M-10 -470 L95 -384 L95 -20 L-30 98 }
-          tail.left: { d: M-8 -128 L-125 -18 L-30 98 }
-          top: { d: M90 -412 L225 -424 }
-        hand: { tool: Broad quill, order: [top.curl, back, tail.left, top], pace: 0.8 }
+          back: { d: M-17 -448 L84 -392 L90 -151 L134 34 L34 140 }
+          tail: { d: M-11 -45 L-95 73 }
+          tail.left: { d: M-95 73 L34 140 }
+          top: { d: M67 -403 L218 -398 }
+        hand: { tool: Broad quill, order: [top.curl, back, tail, tail.left, top], pace: 0.8 }

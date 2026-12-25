@@ -58,7 +58,8 @@ main { position: relative; }
 /* The real letter shows through, ringed by ours. */
 .real { opacity: 0; transition: opacity 0.35s; pointer-events: none; }
 .is-real .real { opacity: 1; }
-.is-real .ink { fill-opacity: 0.12; stroke-width: 9; }
+/* A pale edge, so that the outline shows on black ink too. */
+.is-real .ink { fill-opacity: 0.12; stroke-width: 9; mix-blend-mode: normal; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff); }
 .credit { position: absolute; left: clamp(16px, 2.4vw, 34px); top: calc(8px + 1.15 * clamp(30px, 4.6vw, 68px)); width: min(210px, 44vw); font-size: 13px; line-height: 1.35; color: inherit; }
 .credit[hidden] { display: none; }
 
@@ -154,6 +155,10 @@ footer { padding: 0 0 6px; }
   pointer-events: none;
 }
 
+/* Beside the buttons, where no letter ever comes. */
+@media (min-width: 900px) {
+  .credit { top: auto; bottom: -28px; left: 250px; width: auto; }
+}
 @media (max-width: 700px) {
   .caption { font-size: 13px; }
   .caption strong { font-size: 14px; }

@@ -176,9 +176,10 @@ lines:
         note: "Two strokes: back, then cap."
         pen: { width: 40, thin: 0.6, angle: 35 }
         soft: 6
+        seen: { photo: vindolanda, at: [570, 190], scale: 4.4 }
         strokes:
-          back: { d: M-60 -500 C-150 -380 -190 -130 -90 -40 C-50 -5 10 -10 70 -40, swell: [0.8, 1.1, 1.1, 0.8] }
-          top: { d: M-60 -500 C10 -520 80 -540 170 -600, swell: [0.8, 1.1, 0.9] }
+          back: { d: M-207 -202 C-246 -172 -282 -114 -282 -70 C-286 -40 -282 -18 -268 4, swell: [1.2, 1.2, 1.1, 1.3] }
+          top: { d: M-207 -202 C-88 -295 44 -343 154 -392 C264 -444 330 -488 422 -541, swell: [1.1, 0.8, 0.8, 0.9] }
         hand: { tool: Ink pen on wood, order: [back, top], pace: 2 }
 
       - year: 350
@@ -323,16 +324,16 @@ lines:
     until: 1941
     size: 0.5
     stages:
-      - year: 1470
-        circa: true
+      - year: 1457
         name: Blackletter
-        place: Netherlands
-        at: [4.9, 52.1]
+        place: Herne, near Brussels
+        at: [4.02, 50.72]
         ground: vellum
-        note: "The cap goes flat: almost a t."
-        pen: { width: 118, thin: 0.12, angle: 42 }
+        note: The curves break into straight strokes.
+        pen: { width: 128, thin: 0.1, angle: 40 }
         soft: 3
+        seen: { photo: malmesbury, at: [1035, 730], scale: 5.6 }
         strokes:
-          back: { d: M-60 -430 L-110 -380 L-110 -100 L-10 -30 L110 -90 }
-          top: { d: M-60 -430 C0 -410 80 -400 170 -440 }
+          back: { d: M-28 -448 L-73 -392 L-73 -84 L11 -34 L95 -106 }
+          top: { d: M-28 -448 L95 -398 }
         hand: { tool: Broad quill, order: [back, top], pace: 0.8 }
