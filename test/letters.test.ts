@@ -1,3 +1,4 @@
+import { geoMercator } from 'd3-geo';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { svgPathProperties } from 'svg-path-properties';
@@ -6,6 +7,7 @@ import { Ductus } from '../src/engine/ductus';
 import { family } from '../src/engine/family';
 import { History } from '../src/engine/history';
 import { CAP, inkStage, inkStroke, penFor, strandOf, type Ribbon } from '../src/engine/ribbon';
+import { MAP, Places } from '../src/engine/places';
 import { morph } from '../src/engine/morph';
 import { inkBox, SOFT, windowOn } from '../src/engine/window';
 import type { LetterFile, Palette, Photo, Stage } from '../src/engine/types';
@@ -346,6 +348,22 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
     for (const s of stages.filter((x) => x.hand)) {
       const pens = Object.values(s.strokes).map((k) => penFor(k, s));
       expect(new Set(pens.map((p) => `${p.width} by ${p.thin}`)).size, s.name).toBe(1);
+    }
+  });
+
+  it('moves letters over the map without a hop', () => {
+    const history = new History(file);
+    const project = geoMercator().fitExtent([[34, 34], [MAP.w - 34, MAP.h - 30]], { type: 'MultiPoint', coordinates: stages.map((s) => s.at) });
+    const places = new Places(history, (at) => project(at)!);
+    let last = places.offsets(history.stops[0]);
+    for (let i = 1; i <= 1500; i++) {
+      const year = history.axis.invert(i / 1500);
+      const now = places.offsets(year);
+      for (const [id, [x, y]] of now) {
+        const [px, py] = last.get(id) ?? [x, y];
+        expect(Math.hypot(x - px, y - py), `${id}, ${Math.round(year)}: jumps beside its dot`).toBeLessThan(4);
+      }
+      last = now;
     }
   });
 
