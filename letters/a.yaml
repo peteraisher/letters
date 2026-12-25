@@ -119,8 +119,8 @@ lines:
         ends: { cut: 0 }
         serif: { slab: 4, bracket: 85 }
         strokes:
-          right: { d: M256 0 L-18 -680, end: { cut: 67 }, start: { serif: [66, 72] }, swell: [1.03, 0.98, 1] }
-          left: { d: M-268 0 L6 -676, width: 30, end: { cut: 67 }, start: { serif: [74, 64] } }
+          right: { d: M256 0 L-37.7 -728.8, end: { point: 68.6 }, start: { serif: [66, 72] }, swell: [1.03, 0.98, 1] }
+          left: { d: M-268 0 L17.2 -728.8, width: 30, end: { point: -68 }, start: { serif: [74, 64] } }
           bar: { d: M158 -256 L-176 -256, width: 29, ends: {} }
 
       - year: 1470
@@ -135,7 +135,7 @@ lines:
         serif: { slab: 13, bracket: 60 }
         strokes:
           right: { d: M242 0 L-6 -700, start: { serif: [78, 78] }, end: { serif: [68, 34] } }
-          left: { d: M-246 0 L8 -672, width: 32, start: { serif: [76, 74] } }
+          left: { d: M-246 0 L18.6 -700, width: 32, start: { serif: [76, 74] } }
           bar: { d: M152 -242 L-160 -242, width: 30 }
 
       - year: 1784
@@ -149,7 +149,7 @@ lines:
         serif: { slab: 15, bracket: 2 }
         strokes:
           right: { d: M233 0 L-10 -700, start: { serif: [108, 78] } }
-          left: { d: M-257 0 L-10 -690, width: 17, start: { serif: [82, 102] } }
+          left: { d: M-257 0 L-6.4 -700, width: 17, start: { serif: [82, 102] } }
           bar: { d: M130 -212 L-172 -212, width: 17 }
 
       - year: 1816
