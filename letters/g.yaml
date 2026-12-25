@@ -47,7 +47,7 @@ lines:
         strokes:
           back: { d: M-147 -588 C-231 -525 -273 -420 -273 -308 C-273 -133 -140 -23.8 42 -23.8 C154 -23.8 238 -42 322 -77, end: { cut: 90 } }
           top: { d: M-147 -588 C-63 -651 0 -658 84 -658 C154 -658 210 -658 266 -646.8, end: { cut: 86, serif: [84, 14] } }
-          tail: { d: M286 -318 L286 -32, width: 84, thin: 1, start: { cut: 0, serif: [66, 60] }, end: { cut: 22 } }
+          tail: { d: M286 -319 L286 -32, width: 84, thin: 1, start: { cut: 0, serif: [66, 60] }, end: { cut: 22 } }
           # The flat top of the stem, which outlives it as the bar.
           tail.bar: { d: M102 -309 L366 -309, width: 20, thin: 1 }
 
@@ -59,9 +59,9 @@ lines:
         pen: { width: 148, thin: 0.13, angle: 0 }
         serif: { slab: 13, bracket: 60 }
         strokes:
-          back: { d: M-45.6 -669.2 C-148.2 -644.1 -205.2 -507.3 -205.2 -342 C-205.2 -165.3 -136.8 -4.6 45.6 -4.6 C185 -4.6 222 -50 222 -262, swell: [1, 1, 1, 1, 0.9, 0.6, 0.5], end: { cut: 0 } }
+          back: { d: M-45.6 -669.2 C-148.2 -644.1 -205.2 -507.3 -205.2 -342 C-205.2 -165.3 -136.8 -4.6 45.6 -4.6 C185 -4.6 222 -50 222 -263.5, swell: [1, 1, 1, 1, 0.9, 0.6, 0.5], end: { cut: 0 } }
           top: { d: M-45.6 -669.2 C-11.4 -677.5 11.4 -686.3 45.6 -686.3 C148.2 -686.3 216.6 -666.9 267.9 -627, swell: [1, 1, 0.45], end: { cut: 90, serif: [120, 62] } }
-          tail: { d: M222 -262 L222 -46, width: 104, thin: 1, start: { cut: 0 }, end: { cut: 0, serif: [6, 6] } }
+          tail: { d: M222 -263.5 L222 -46, width: 104, thin: 1, start: { cut: 0 }, end: { cut: 0, serif: [6, 6] } }
           tail.bar: { d: M70 -256 L362 -256, width: 15, thin: 1 }
 
       - year: 1816
@@ -76,7 +76,7 @@ lines:
           top: { d: M-91 -611.7 A270 304.5 0 0 1 246 -550 }
           tail.bar: { d: M74 -290 L363 -290, width: 113, thin: 1 }
           # The spur, down to the baseline.
-          tail: { d: M307 -342 L307 0, width: 113, thin: 1, start: { cut: 0 }, end: { cut: 0 } }
+          tail: { d: M307 -346.5 L307 0, width: 113, thin: 1, start: { cut: 0 }, end: { cut: 0 } }
 
       - year: 1927
         name: Geometric

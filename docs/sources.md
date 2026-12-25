@@ -4,6 +4,27 @@ What each source says that we use, and what it does not settle. Add to this when
 turns up. "Read" means the page itself was read; "search summary" means only a search engine's summary
 of it was, so check the page before relying on it.
 
+## Specimens for every letter
+
+Drawings and photographs that hold most of the alphabet. The cuts we show are in `letters/photos/photos.yaml`; whole books are kept out of the repository.
+
+- [Roberts, *An Introduction to Greek Epigraphy*, 1887](https://archive.org/details/roberts-an-introduction-to-greek-epigraphy-1887) (pages 5 and 17 read). The Phoenician letters of Mesha's stele, and
+  the alphabets on the vases of Formello and Caere, A to X. On the Formello vase the first alphabet swaps E and F, so our E is its sixth sign.
+- [Marsiliana tablet, drawing on Commons](https://commons.wikimedia.org/wiki/File:Abecedarium_von_Marsiliana_d%27Albegna.jpg) (seen). A to X, written from right to left.
+- [Edward Maunde Thompson, *An Introduction to Greek and Latin Palaeography*, 1912](https://archive.org/details/greeklatin00thomuoft) (public domain; plates read). Tables of Roman handwriting, pp. 335–6: letters
+  scratched in plaster and wax at Pompeii and in Dacia, and dated papyri. No. 93 Codex Amiatinus (uncial, c. 700), no. 98 Hilary (half-uncial, before 510),
+  no. 110 a letter of the 4th century, no. 113 a deed of Ravenna, 572. No. 110 concerns a man of Hermopolis; that it was written there is our inference.
+- Franz Steffens, *Lateinische Paläographie*, 1903 (public domain). Plates from the 1st century BCE to the 18th.
+- [Trajan's Column, by MumblerJamie](https://commons.wikimedia.org/wiki/File:Inscription,_Trajan%27s_Column.jpg) (CC BY-SA 2.0). Nineteen capitals; none of H, J, K, U, W, Y or Z. We squared the photograph up,
+  taking O to be nearly round, so its proportions rest on that.
+- [Proto-Canaanite letters, by Mintz l](https://commons.wikimedia.org/wiki/File:Proto-Canaanite_letter_haw.svg) (CC BY 2.5). Tidied signs, two of each, dated c. 1500 BCE by their maker: a guide to shape, not a facsimile.
+- Accidenz-Grotesk sheet, 1898; Futura and Didot as supplied with macOS: measured, not shown. The Didot is Adrian Frutiger's of 1991, after Firmin Didot's of 1784 and later.
+
+## E
+
+- The figure with raised arms (Gardiner's A28) as the source of hē is the usual reading ([Proto-Sinaitic script, Wikipedia](https://en.wikipedia.org/wiki/Proto-Sinaitic_script), search summary). Which arm became which bar of E is our reading of the shapes.
+- E as two upright strokes: Thompson's table of wax and plaster hands, 1st and 2nd centuries.
+
 ## A
 
 ### Half-uncial (c. 510)

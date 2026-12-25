@@ -1,5 +1,6 @@
 import { animate } from 'motion';
 import { inks, photos, picture } from '../data';
+import { SOFT, windowOn } from '../engine/window';
 import { Ductus } from '../engine/ductus';
 import { formatDate, formatYear, type Figure, type History } from '../engine/history';
 import { nibPath } from '../engine/ribbon';
@@ -174,13 +175,13 @@ export class StageView {
     const photo = photos[seen.photo];
     const [[x, y], [w, h], k] = [seen.at, photo.size, seen.scale];
     real.replaceChildren();
-    // A window on the page: the letter with its neighbours, soft at the edges, ending above the caption.
-    const [left, top, wide] = [-520, -720, 1040];
-    const tall = drop({ ...figure, size: 1 }) + 100 - top;
+    // A window on the page: the letter with its neighbours, soft at the edges.
+    const { left, top, right, bottom } = windowOn(figure.shape, seen, photo);
+    const [wide, tall] = [right - left, bottom - top];
     const id = `window-${figure.line.id}`;
     svg('feGaussianBlur', { stdDeviation: 14 }, svg('filter', { id: `${id}-soft` }, real));
     const mask = svg('mask', { id, maskUnits: 'userSpaceOnUse', x: left, y: top, width: wide, height: tall }, real);
-    svg('rect', { x: left + 34, y: top + 34, width: wide - 68, height: tall - 68, rx: 60, fill: '#fff', filter: `url(#${id}-soft)` }, mask);
+    svg('rect', { x: left + SOFT, y: top + SOFT, width: wide - 2 * SOFT, height: tall - 2 * SOFT, rx: 60, fill: '#fff', filter: `url(#${id}-soft)` }, mask);
     const view = svg('g', { mask: `url(#${id})` }, real);
     svg('image', { href: picture(photo), width: w, height: h, transform: `scale(${k}) translate(${-x} ${-y})` }, view);
     this.credit.href = photo.source;

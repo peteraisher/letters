@@ -36,12 +36,21 @@ const rad = (deg: number) => (deg * Math.PI) / 180;
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
 
+/** How wide the pen is a share `t` of the way along: one even curve through the given sizes, never past them. */
 export function swellAt(swell: number[] | undefined, t: number): number {
   if (!swell?.length) return 1;
   const x = t * (swell.length - 1);
   const i = Math.min(Math.floor(x), swell.length - 2);
   if (i < 0) return swell[0];
-  return swell[i] + (swell[i + 1] - swell[i]) * smooth(x - i);
+  const rise = (j: number) => swell[j + 1] - swell[j];
+  const slope = (j: number) => {
+    if (j === 0) return rise(0);
+    if (j === swell.length - 1) return rise(j - 1);
+    const [p, q] = [rise(j - 1), rise(j)];
+    return p * q > 0 ? (2 * p * q) / (p + q) : 0;
+  };
+  const u = x - i;
+  return swell[i] + smooth(u) * rise(i) + u * (1 - u) * ((1 - u) * slope(i) - u * slope(i + 1));
 }
 
 export const penFor = (stroke: Stroke, stage: Stage): Required<Omit<Pen, 'swell'>> & Pen => ({

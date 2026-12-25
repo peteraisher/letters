@@ -1,0 +1,228 @@
+/**
+ * Fits a form to the ink of the real letter: `npm run fit -- e small 510` nudges the numbers in letters/e.yaml until our pen
+ * covers what the photograph shows. Start from a rough drawing; it moves points, it does not invent strokes.
+ * Points that coincide stay together, smooth joins stay smooth (also from one stroke into the next), and upright or level lines stay so.
+ * Options: `stiff=3` trusts the drawing more, `near=40` looks less far around it, `pen` also fits the nib, `raw` accepts light ink on dark, `keep=bar,top` leaves strokes alone.
+ * Letters we may measure but not show are listed in specimens/seen.yaml: `e small 510: { file, size, at, scale }`.
+ */
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { Resvg } from '@resvg/resvg-js';
+import { isScalar, parse, parseDocument } from 'yaml';
+import { inkStroke, ribbonPath } from '../src/engine/ribbon';
+import type { LetterFile, Photo, Stage } from '../src/engine/types';
+
+const [name, id, when, ...options] = process.argv.slice(2);
+const path = `letters/${name}.yaml`;
+const text = readFileSync(path, 'utf8');
+const file: LetterFile = parse(text);
+const line = file.lines.findIndex((l) => l.id === id);
+const nth = file.lines[line].stages.findIndex((s) => s.year === +when);
+const stage: Stage = structuredClone(file.lines[line].stages[nth]);
+const photos: Record<string, Photo> = parse(readFileSync('letters/photos/photos.yaml', 'utf8'));
+const extra = existsSync('specimens/seen.yaml') ? parse(readFileSync('specimens/seen.yaml', 'utf8')) : {};
+const seen = stage.seen ? { ...stage.seen, file: `letters/photos/${photos[stage.seen.photo].file}`, size: photos[stage.seen.photo].size } : extra[`${name} ${id} ${when}`];
+if (!seen) throw new Error(`${name} ${id} ${when}: no photograph to fit to`);
+
+// Both the photograph and our drawing are looked at through this window, STEP units to a pixel.
+const [X, Y, W, H, STEP] = [-620, -1150, 1240, 1650, 5];
+const look = (body: string) => new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${W / STEP}" height="${H / STEP}" viewBox="${X} ${Y} ${W} ${H}"><rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="#fff"/>${body}</svg>`).render().pixels;
+const grey = (p: Uint8Array) => Float64Array.from({ length: p.length / 4 }, (_, i) => 1 - (p[4 * i] * 0.3 + p[4 * i + 1] * 0.59 + p[4 * i + 2] * 0.11) / 255);
+const COLS = W / STEP;
+const ROWS = H / STEP;
+/** Fills a shape, two scan lines to a pixel: quicker by far than a real renderer, and near enough to measure with. */
+function fill(outline: string): Float32Array {
+  const p = outline.match(/-?[\d.]+/g)!.map(Number);
+  const out = new Float32Array(COLS * ROWS);
+  const lines: [number, number][][] = Array.from({ length: 2 * ROWS }, () => []);
+  for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) {
+    const [x1, y1, x2, y2] = [(p[j] - X) / STEP, ((p[j + 1] - Y) / STEP) * 2, (p[i] - X) / STEP, ((p[i + 1] - Y) / STEP) * 2];
+    const [from, to] = [Math.max(0, Math.ceil(Math.min(y1, y2) - 0.5)), Math.min(2 * ROWS - 1, Math.ceil(Math.max(y1, y2) - 0.5) - 1)];
+    for (let r = from; r <= to; r++) lines[r].push([x1 + ((r + 0.5 - y1) / (y2 - y1)) * (x2 - x1), y2 > y1 ? 1 : -1]);
+  }
+  lines.forEach((cuts, r) => {
+    cuts.sort((m, n) => m[0] - n[0]);
+    let wind = 0;
+    for (let i = 0; i + 1 < cuts.length; i++) {
+      wind += cuts[i][1];
+      if (!wind) continue;
+      const [l, e] = [Math.max(0, cuts[i][0]), Math.min(COLS, cuts[i + 1][0])];
+      for (let x = Math.floor(l); x < e; x++) out[(r >> 1) * COLS + x] += (Math.min(e, x + 1) - Math.max(l, x)) / 2;
+    }
+  });
+  return out;
+}
+const known = new Map<string, Float32Array>();
+const drawn = (s: Stage) => {
+  const all = new Float32Array(COLS * ROWS);
+  for (const [key, stroke] of Object.entries(s.strokes)) {
+    const code = JSON.stringify([key, stroke, s.pen]);
+    if (!known.has(code)) {
+      if (known.size > 400) known.clear();
+      known.set(code, fill(ribbonPath(inkStroke(stroke, s))));
+    }
+    const one = known.get(code)!;
+    for (let i = 0; i < all.length; i++) if (one[i] > all[i]) all[i] = one[i] > 1 ? 1 : one[i];
+  }
+  return all;
+};
+
+const [ax, ay] = seen.at;
+const mime = seen.file.endsWith('png') ? 'png' : 'jpeg';
+const photo = grey(look(`<image transform="scale(${seen.scale}) translate(${-ax} ${-ay})" width="${seen.size[0]}" height="${seen.size[1]}" href="data:image/${mime};base64,${readFileSync(seen.file).toString('base64')}"/>`));
+if (options.includes('raw')) photo.forEach((v, i) => (photo[i] = 1 - v));
+
+// Only the surroundings of the rough drawing count, so that neighbouring letters do not pull.
+const first = drawn(stage);
+const cols = W / STEP;
+const reach = Math.round(+(options.find((o) => o.startsWith('near='))?.slice(5) ?? 70) / STEP);
+const near = new Uint8Array(first.length);
+first.forEach((v, i) => {
+  if (v < 0.5) return;
+  for (let dy = -reach; dy <= reach; dy += 2) for (let dx = -reach; dx <= reach; dx += 2) {
+    if (dx * dx + dy * dy > reach * reach) continue;
+    for (const j of [i + dx + dy * cols, i + dx + 1 + dy * cols, i + dx + (dy + 1) * cols, i + dx + 1 + (dy + 1) * cols]) if (j >= 0 && j < near.length) near[j] = 1;
+  }
+});
+// Paper and ink: the shades either side of the best split (Otsu), turned into 0 and 1.
+const shades = [...photo].filter((_, i) => near[i]).sort((a, b) => a - b);
+const sums = [0];
+for (const v of shades) sums.push(sums.at(-1)! + v);
+let [best, split] = [-1, 0.5];
+for (let t = 0.05; t < 0.95; t += 0.01) {
+  const k = shades.findIndex((v) => v > t);
+  if (k < 1) continue;
+  const spread = k * (shades.length - k) * (sums[k] / k - (sums.at(-1)! - sums[k]) / (shades.length - k)) ** 2;
+  if (spread > best) [best, split] = [spread, t];
+}
+const soft = 0.06;
+const ink = photo.map((v) => Math.min(1, Math.max(0, (v - split) / soft + 0.5)));
+const area = ink.reduce((s, v, i) => s + (near[i] ? v : 0), 0);
+const miss = (s: Stage) => { const d = drawn(s); let sum = 0; for (let i = 0; i < d.length; i++) if (near[i]) sum += Math.abs(d[i] - ink[i]); return sum / area; };
+
+// The numbers we may move. Equal points, and the ends of upright and level lines, move as one.
+const kept = new Set(options.find((o) => o.startsWith('keep='))?.slice(5).split(','));
+type Coord = { key: string; at: number; axis: number };
+const parts: Record<string, (string | number)[]> = {};
+const coords: Coord[] = [];
+const smooth: [Coord[], Coord[], Coord[]][] = [];
+const tips: { key: string; point: Coord[]; next: Coord[] }[] = []; // ends of curves, with the handle beside each
+for (const [key, { d }] of Object.entries(stage.strokes)) {
+  const tokens = d.match(/[A-Za-z]|-?[\d.]+/g)!.map((t) => (/[A-Za-z]/.test(t) ? t : +t));
+  parts[key] = tokens;
+  if (/[^MLC\s\d.\-,]/.test(d)) { kept.add(key); continue; } // arcs are drawn, not traced
+  let axis = 0;
+  const own: Coord[] = [];
+  const role: string[] = [];
+  let command = 'M';
+  let n = 0;
+  tokens.forEach((t, at) => {
+    if (typeof t === 'string') { command = t; n = 0; return; }
+    own.push({ key, at, axis });
+    if (axis === 0) role.push(command === 'C' ? ['h', 'h', 'p'][n++ % 3] : command === 'L' ? 'l' : 'p');
+    axis = 1 - axis;
+  });
+  coords.push(...own);
+  const pts = role.map((_, i) => own.slice(2 * i, 2 * i + 2));
+  const xy = (c: Coord[]) => c.map((v) => tokens[v.at] as number);
+  if (role[1] === 'h') tips.push({ key, point: pts[0], next: pts[1] });
+  if (role.at(-2) === 'h') tips.push({ key, point: pts.at(-1)!, next: pts.at(-2)! });
+  for (let i = 1; i + 1 < pts.length; i++) {
+    if (role[i] !== 'p' || role[i + 1] !== 'h' || role[i - 1] !== 'h') continue;
+    const [[a, b], [c, e], [f, g]] = [pts[i - 1], pts[i], pts[i + 1]].map(xy);
+    const [u, v] = [Math.atan2(e - b, c - a), Math.atan2(g - e, f - c)];
+    if (Math.abs(Math.sin(u - v)) < 0.15 && Math.cos(u - v) > 0) smooth.push([pts[i - 1], pts[i], pts[i + 1]]);
+  }
+}
+const value = (c: Coord) => parts[c.key][c.at] as number;
+// Where one stroke carries on from another, a nearly smooth join was meant to be smooth: line the two handles up.
+tips.forEach((p, i) => tips.slice(i + 1).forEach((q) => {
+  if (p.key === q.key || kept.has(p.key) || kept.has(q.key)) return;
+  const [[x, y], [x2, y2], [ax, ay], [bx, by]] = [p.point, q.point, p.next, q.next].map((c) => c.map(value));
+  if (x !== x2 || y !== y2) return;
+  const [u, v] = [Math.atan2(y - ay, x - ax), Math.atan2(by - y, bx - x)];
+  if (Math.abs(Math.sin(u - v)) > 0.45 || Math.cos(u - v) < 0) return;
+  const [cos, sin] = [Math.cos(u) + Math.cos(v), Math.sin(u) + Math.sin(v)].map((n, _, [c, d]) => n / Math.hypot(c, d));
+  for (const [handle, way] of [[p.next, -1], [q.next, 1]] as const) {
+    const length = Math.hypot(value(handle[0]) - x, value(handle[1]) - y);
+    parts[handle[0].key][handle[0].at] = x + way * cos * length;
+    parts[handle[1].key][handle[1].at] = y + way * sin * length;
+  }
+  smooth.push([p.next, p.point, q.next]);
+}));
+const group = coords.map((_, i) => i);
+const root = (i: number): number => (group[i] === i ? i : (group[i] = root(group[i])));
+const tie = (i: number, j: number) => (group[root(i)] = root(j));
+for (let i = 0; i < coords.length; i += 2) {
+  for (let j = 0; j < i; j += 2) if (value(coords[i]) === value(coords[j]) && value(coords[i + 1]) === value(coords[j + 1])) { tie(i, j); tie(i + 1, j + 1); }
+  const c = coords[i];
+  if (parts[c.key][c.at - 1] === 'L' && i >= 2 && coords[i - 2].key === c.key) for (const k of [0, 1]) if (value(coords[i + k]) === value(coords[i - 2 + k])) tie(i + k, i - 2 + k);
+}
+const free = [...new Set(coords.map((_, i) => root(i)))].filter((r) => coords.every((c, i) => root(i) !== r || !kept.has(c.key)))
+  .map((r) => coords.filter((_, i) => root(i) === r));
+
+const write = () => { for (const [key, p] of Object.entries(parts)) if (!kept.has(key)) stage.strokes[key].d = p.map((t) => (typeof t === 'number' ? +t.toFixed(1) : t)).join(' ').replace(/([A-Z]) /g, '$1'); };
+const lone = (c: Coord) => free.some((f) => f.length === 1 && f[0] === c);
+/** Keeps smooth joins smooth: the handle that was not moved swings round to stay in line. */
+const settle = (moved: Coord[]) => {
+  for (const [a, p, b] of smooth) {
+    const xy = (q: Coord[]) => q.map(value);
+    const [[ax, ay], [px, py], [bx, by]] = [a, p, b].map(xy);
+    const turn = (still: Coord[], from: number[], sx: number, sy: number) => {
+      if (!still.every(lone)) return;
+      const [len, r] = [Math.hypot(from[0], from[1]), Math.hypot(sx, sy) || 1];
+      parts[still[0].key][still[0].at] = px + (sx / r) * len;
+      parts[still[1].key][still[1].at] = py + (sy / r) * len;
+    };
+    if (moved.some((m) => b.includes(m))) turn(a, [px - ax, py - ay], px - bx, py - by);
+    else if (moved.some((m) => a.includes(m) || p.includes(m))) turn(b, [bx - px, by - py], px - ax, py - ay);
+  }
+};
+const nib = options.includes('pen') ? (['width', 'thin', 'angle'] as const).filter((k) => stage.pen[k] !== undefined) : [];
+const copy = () => JSON.stringify([parts, stage.pen]);
+const restore = (s: string) => { const [p, pen] = JSON.parse(s); Object.assign(parts, p); stage.pen = pen; write(); };
+
+// A hand moves smoothly: straying from the rough drawing costs a little, and bending a handle away from its point costs more.
+const origin = coords.map(value);
+const stiff = +(options.find((o) => o.startsWith('stiff='))?.slice(6) ?? 1);
+const strain = () => {
+  let sum = 0;
+  coords.forEach((c, i) => {
+    const moved = value(c) - origin[i];
+    sum += 0.0012 * (moved / 30) ** 2;
+    if (i >= 2 && coords[i - 2].key === c.key) sum += 0.006 * ((moved - (value(coords[i - 2]) - origin[i - 2])) / 30) ** 2;
+  });
+  return sum * stiff;
+};
+const cost = () => miss(stage) + strain();
+const before = miss(stage);
+let now = cost();
+for (const step of [26, 14, 8, 4, 2]) {
+  for (let round = 0; round < 7; round++) {
+    const start = now;
+    const attempt = (change: () => void) => { const old = copy(); change(); write(); const m = cost(); if (m < now - 1e-5) { now = m; return true; } restore(old); return false; };
+    if (round === 0) for (const axis of [0, 1]) for (const by of [step, -step]) while (attempt(() => coords.filter((c) => c.axis === axis && !kept.has(c.key)).forEach((c) => ((parts[c.key][c.at] as number) += by))));
+    for (const f of free) for (const by of [step, -step]) if (attempt(() => { for (const c of f) (parts[c.key][c.at] as number) += by; settle(f); })) break;
+    for (const k of nib) for (const by of [step, -step]) if (attempt(() => { const v = stage.pen[k]! + by * (k === 'thin' ? 0.01 : 0.8); stage.pen[k] = k === 'thin' ? Math.min(1, Math.max(0.06, v)) : Math.max(8, v); })) break;
+    if (start - now < 0.0008) break;
+  }
+}
+
+// Put the numbers back where they stood; comments and layout stay as they are. Read afresh: other fits may be running.
+const latest = readFileSync(path, 'utf8');
+const doc = parseDocument(latest);
+const changes: [number, number, string][] = [];
+const put = (keys: string[], v: string) => {
+  const node = doc.getIn(['lines', line, 'stages', nth, ...keys], true);
+  if (isScalar(node) && node.range) changes.push([node.range[0], node.range[1], v]);
+};
+for (const key of Object.keys(parts)) if (!kept.has(key)) put(['strokes', key, 'd'], stage.strokes[key].d.replace(/-?\d+\.\d+/g, (n) => String(Math.round(+n))));
+for (const k of nib) put(['pen', k], String(+stage.pen[k]!.toFixed(k === 'thin' ? 2 : 0)));
+writeFileSync(path, changes.sort((p, q) => q[0] - p[0]).reduce((out, [from, to, v]) => out.slice(0, from) + v + out.slice(to), latest));
+console.log(`${name} ${id} ${when}: off by ${(before * 100).toFixed(0)}% → ${(miss(stage) * 100).toFixed(0)}%${nib.length ? ` pen ${JSON.stringify(stage.pen)}` : ''}`);
+
+const picture = (body: string, x: number) => `<svg x="${x}" width="${W}" height="${H}" viewBox="${X} ${Y} ${W} ${H}"><rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="#fff"/>${body}</svg>`;
+const shot = `<image transform="scale(${seen.scale}) translate(${-ax} ${-ay})" width="${seen.size[0]}" height="${seen.size[1]}" href="data:image/${mime};base64,${readFileSync(seen.file).toString('base64')}"/>`;
+const over = Object.entries(stage.strokes).map(([, k], i) => { const c = ['#d0103a', '#1060d0', '#109040', '#b06000', '#8020b0'][i % 5]; return `<path d="${ribbonPath(inkStroke(k, stage))}" fill="${c}" fill-opacity=".3" stroke="${c}" stroke-width="6"/><path d="${k.d}" fill="none" stroke="#000" stroke-width="5"/>`; }).join('');
+const rule = [0, -470, -700].map((y) => `<path d="M${X} ${y}h${W}" stroke="#0aa" stroke-width="3"/>`).join('');
+mkdirSync('proofs/fit', { recursive: true });
+writeFileSync(`proofs/fit/${name}-${id}-${when}.png`, new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${2 * W}" height="${H}">${picture(shot + rule, 0)}${picture(shot + rule + over, W)}</svg>`, { fitTo: { mode: 'width', value: 900 } }).render().asPng());

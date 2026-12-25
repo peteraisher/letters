@@ -5,11 +5,13 @@ import { parse } from 'yaml';
 import { Ductus } from '../src/engine/ductus';
 import { family } from '../src/engine/family';
 import { History } from '../src/engine/history';
-import { CAP, inkStroke, penFor, strandOf, type Ribbon } from '../src/engine/ribbon';
-import type { LetterFile, Palette } from '../src/engine/types';
+import { CAP, inkStage, inkStroke, penFor, strandOf, type Ribbon } from '../src/engine/ribbon';
+import { inkBox, SOFT, windowOn } from '../src/engine/window';
+import type { LetterFile, Palette, Photo } from '../src/engine/types';
 
 const read = (f: string) => parse(readFileSync(`letters/${f}`, 'utf8'));
 const palette: Palette = read('palette.yaml');
+const photos: Record<string, Photo> = read('photos/photos.yaml');
 
 // Every letter file, present and future, is held to the same rules.
 type Point = [number, number];
@@ -161,6 +163,34 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
     expect(stray).toEqual([]);
   });
 
+  it('sets an upright flush with the bar that crosses its end, never nearly so', () => {
+    const near: string[] = [];
+    for (const s of stages.filter((x) => !x.hand)) {
+      const inks = Object.entries(s.strokes).map(([key, stroke]) => ({ key, ends: { ...s.ends, ...stroke.end }, ...inkStroke(stroke, s) }));
+      for (const up of inks) for (const [i, j] of [[CAP, CAP + 6], [up.c.length / 2 - 1 - CAP, up.c.length / 2 - 7 - CAP]]) {
+        const [x, y] = [up.c[2 * i], up.c[2 * i + 1]];
+        if (up.ends.round || Math.abs(up.c[2 * j] - x) > 0.2 * Math.abs(up.c[2 * j + 1] - y)) continue;
+        for (const bar of inks.filter((o) => o.key !== up.key)) for (const edge of [bar.a, bar.b]) for (let k = 2 * CAP; k < edge.length - 2 * CAP - 2; k += 2) {
+          const [x1, y1, x2, y2] = edge.subarray(k, k + 4);
+          if ((x1 - x) * (x2 - x) > 0 || Math.abs(y2 - y1) > 0.05 * Math.abs(x2 - x1)) continue;
+          const step = Math.abs(y1 - y);
+          if (step > 0.6 && step < 14) near.push(`${s.name} ${s.year}: ${up.key} ends ${step.toFixed(1)} off the edge of ${bar.key}`);
+        }
+      }
+    }
+    expect([...new Set(near)]).toEqual([]);
+  });
+
+  it('shows the whole of the real letter in its photograph', () => {
+    for (const s of stages.filter((x) => x.seen)) {
+      const photo = photos[s.seen!.photo];
+      expect(photo, `${s.name}: photo ${s.seen!.photo}`).toBeDefined();
+      const [ink, view] = [inkBox(inkStage(s)), windowOn(inkStage(s), s.seen!, photo)];
+      const spare = Math.min(ink.left - view.left, ink.top - view.top, view.right - ink.right, view.bottom - ink.bottom);
+      expect(spare, `${s.name} ${s.year}: ink runs into the edge of the photograph`).toBeGreaterThan(SOFT);
+    }
+  });
+
   it('keeps a meeting point whole while it changes shape', () => {
     // Where two strokes meet at the top in one form and the next, no notch may open between them on the way.
     const history = new History(file);
@@ -199,7 +229,9 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
         for (let i = 1; i < x.length; i++) {
           const [dx, dy] = [x[i] - x[i - 1], y[i] - y[i - 1]];
           all += Math.hypot(dx, dy);
-          if (dx < 0 && -dx > dy * 1.2) pushed += Math.hypot(dx, dy); // mostly leftward
+          // Sliding along its own edge, a nib draws a hairline: the bar of a Gothic e.
+          const slide = Math.abs(Math.sin(Math.atan2(-dy, dx) - (pen.angle * Math.PI) / 180)) < 0.25;
+          if (dx < 0 && -dx > dy * 1.2 && !slide) pushed += Math.hypot(dx, dy); // mostly leftward
         }
         // Room for the leftward start of a bowl, as in italic; not for a whole stroke.
         expect(pushed / all, `${s.name}, ${key}, nib ${pen.thin}`).toBeLessThan(0.25);

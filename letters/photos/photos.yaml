@@ -41,7 +41,7 @@ didot:
 caslon:
   # Cut from the photograph at (440, 2480).
   file: caslon.jpg
-  size: [740, 320]
+  size: [4560, 320]
   what: Two Lines English Egyptian, William Caslon IV, London, 1816
   credit: Specimen sheet
   licence: Public domain
@@ -70,3 +70,83 @@ herbal:
   credit: Wellcome Collection, MS.573
   licence: Public domain
   source: https://wellcomecollection.org/works/dbdy7m9q
+trajan:
+  # Squared up from a photograph taken from below; its height is set so that the O is nearly round.
+  file: trajan.jpg
+  size: [3600, 1422]
+  what: Trajan's Column, Rome, 113
+  credit: MumblerJamie; squared up
+  licence: CC BY-SA 2.0
+  source: https://commons.wikimedia.org/wiki/File:Inscription,_Trajan%27s_Column.jpg
+mesha:
+  # Cut from page 5 at (330, 1800), 2480 × 1960, reduced to 0.8.
+  file: mesha.jpg
+  size: [1984, 1568]
+  what: Stele of Mesha, Moab, c. 840 BCE, drawn in 1887
+  credit: E. S. Roberts, Greek Epigraphy
+  licence: Public domain
+  source: https://archive.org/details/roberts-an-introduction-to-greek-epigraphy-1887
+formello:
+  # Cut from page 17 at (340, 960).
+  file: formello.jpg
+  size: [2560, 420]
+  what: Vase from Formello, near Veii, 7th century BCE, drawn in 1887
+  credit: E. S. Roberts, Greek Epigraphy
+  licence: Public domain
+  source: https://archive.org/details/roberts-an-introduction-to-greek-epigraphy-1887
+marsiliana:
+  # Whole.
+  file: marsiliana.jpg
+  size: [1850, 200]
+  what: Writing tablet from Marsiliana, Etruria, 7th century BCE, drawing
+  credit: Wikimedia Commons
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Abecedarium_von_Marsiliana_d%27Albegna.jpg
+hermopolis:
+  # Cut from page 326, turned, at (290, 340).
+  file: hermopolis.jpg
+  size: [2290, 1070]
+  what: Letter from Hermopolis, Egypt, 4th century
+  credit: E. M. Thompson, 1912, no. 110
+  licence: Public domain
+  source: https://archive.org/details/greeklatin00thomuoft
+hilary:
+  # Cut from page 306, turned, at (200, 130).
+  file: hilary.jpg
+  size: [2360, 1245]
+  what: Hilary of Poitiers, before 510
+  credit: E. M. Thompson, 1912, no. 98
+  licence: Public domain
+  source: https://archive.org/details/greeklatin00thomuoft
+amiatinus:
+  # Cut from page 295 at (120, 300).
+  file: amiatinus.jpg
+  size: [1500, 1700]
+  what: Codex Amiatinus, Wearmouth–Jarrow, c. 700
+  credit: E. M. Thompson, 1912, no. 93
+  licence: Public domain
+  source: https://archive.org/details/greeklatin00thomuoft
+wax:
+  # Cut from page 335 at (20, 300).
+  file: wax.jpg
+  size: [1722, 2200]
+  what: Letters scratched in walls and wax, 1st and 2nd centuries, redrawn
+  credit: E. M. Thompson, 1912, table 1
+  licence: Public domain
+  source: https://archive.org/details/greeklatin00thomuoft
+ink:
+  # Cut from page 336 at (100, 150).
+  file: ink.jpg
+  size: [1640, 2500]
+  what: Letters written in ink, 1st and 2nd centuries, redrawn
+  credit: E. M. Thompson, 1912, table 2
+  licence: Public domain
+  source: https://archive.org/details/greeklatin00thomuoft
+ravenna:
+  # Cut from page 330 at (200, 300).
+  file: ravenna.jpg
+  size: [1500, 1900]
+  what: Deed from Ravenna, 572, redrawn
+  credit: E. M. Thompson, 1912, no. 113
+  licence: Public domain
+  source: https://archive.org/details/greeklatin00thomuoft

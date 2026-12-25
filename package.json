@@ -9,6 +9,7 @@
     "test": "vitest run",
     "proof": "vite-node scripts/proof.ts",
     "seen": "vite-node scripts/seen.ts",
+    "fit": "vite-node scripts/fit.ts",
     "prepare": "git config core.hooksPath \"$PWD/.githooks\" && git config receive.denyCurrentBranch updateInstead"
   },
   "dependencies": {
