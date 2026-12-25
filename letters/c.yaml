@@ -16,12 +16,12 @@ lines:
         at: [32.6, 25.7]
         ground: papyrus
         note: Or a sling. Or a camel.
-        pen: { width: 74 }
+        pen: { width: 46 }
         soft: 8
         ends: { round: true }
         strokes:
-          back: { d: M92 -520 C120 -380 20 -190 -60 0, start: { round: false }, swell: [1, 1.05, 0.9, 0.75] }
-          top: { d: M92 -520 C78 -590 -20 -680 -190 -690, start: { round: false }, swell: [1, 1.1, 1, 0.7] }
+          back: { d: M20 -527 L20 0 }
+          top: { d: M20 -527 L-96 -697 }
 
       - year: -1850
         circa: true
@@ -30,12 +30,12 @@ lines:
         at: [33.46, 29.04]
         ground: sandstone
         note: Kept for its first sound, a hard g.
-        pen: { width: 40 }
+        pen: { width: 78 }
         soft: 10
         ends: { round: true }
         strokes:
-          back: { d: M119 -660 L120 -640 C128 -430 112 -210 122 0 }
-          top: { d: M140 -643 L120 -640 C30 -625 -90 -590 -190 -520 }
+          back: { d: M-195 -23 C-22 -31 190 -40 355 -49 }
+          top: { d: M-195 -23 C-238 -134 -294 -306 -343 -419 }
 
       - year: -840
         circa: true
@@ -43,12 +43,13 @@ lines:
         place: Stele of Mesha, Moab
         at: [35.78, 31.5]
         ground: basalt
-        pen: { width: 60 }
+        pen: { width: 76 }
         soft: 8
         ends: { round: true }
+        seen: { photo: mesha, at: [880, 421], scale: 12 }
         strokes:
-          back: { d: M196 -655 L165 -30 }
-          top: { d: M196 -655 L-194 -543 }
+          back: { d: M222 -632 L182 12 }
+          top: { d: M222 -632 L-204 -502 }
 
       - year: -700
         circa: true
@@ -57,12 +58,12 @@ lines:
         at: [23.6, 38.46]
         ground: pottery
         note: It faces left, as the writing does.
-        pen: { width: 42, swell: [0.9, 1, 1.05, 0.9] }
+        pen: { width: 70 }
         soft: 6
         ends: { round: true }
         strokes:
-          back: { d: M89 -709 L90 -690 C100 -460 104 -230 112 0 }
-          top: { d: M105 -701 L90 -690 C20 -640 -70 -560 -160 -470 }
+          back: { d: M-60 -664 L374 1 }
+          top: { d: M-60 -664 L-278 -188 }
 
       - year: -650
         circa: true
@@ -74,9 +75,10 @@ lines:
         pen: { width: 44 }
         soft: 6
         ends: { round: true }
+        seen: { photo: marsiliana, at: [1672, 150], scale: 7 }
         strokes:
-          back: { d: M92 -590 C122 -420 128 -200 132 0, start: { round: false } }
-          top: { d: M92 -590 C72 -703 -30 -720 -150 -650, start: { round: false } }
+          back: { d: M40 -542 C70 -383 76 -170 76 26, start: { round: false } }
+          top: { d: M40 -542 C22 -636 -48 -668 -118 -624, start: { round: false } }
 
       - year: -580
         circa: true
@@ -89,8 +91,8 @@ lines:
         soft: 4
         ends: { round: true }
         strokes:
-          back: { d: M60 -640 C250 -500 240 -90 -150 -20, start: { round: false } }
-          top: { d: M60 -640 C10 -677 -70 -690 -165 -680, start: { round: false } }
+          back: { d: M60 -400 C150 -330 185 -200 130 -100 C90 -50 -60 -10 -162 0, start: { round: false } }
+          top: { d: M60 -400 C0 -450 -80 -490 -162 -522, start: { round: false } }
 
       - year: -290
         circa: true
@@ -99,12 +101,12 @@ lines:
         at: [12.09, 41.93]
         ground: tufa
         note: The writing turns round, and so does C.
-        pen: { width: 50 }
+        pen: { width: 72 }
         soft: 4
         ends: { round: true }
         strokes:
-          back: { d: M-60 -640 C-250 -500 -240 -90 150 -20, start: { round: false } }
-          top: { d: M-60 -640 C-10 -677 70 -690 165 -680, start: { round: false } }
+          back: { d: M-34 -568 C-69 -437 -73 -324 -76 -254 C-81 -126 -36 -24 62 -8, start: { round: false } }
+          top: { d: M-34 -568 C-18 -627 6 -677 64 -726, start: { round: false } }
 
       - year: 113
         name: Roman capital
@@ -114,6 +116,7 @@ lines:
         note: Almost a full circle.
         pen: { width: 74, thin: 0.4, angle: 18 }
         serif: { slab: 3, bracket: 70 }
+        seen: { photo: trajan, at: [579.9, 450.2], scale: 5.15 }
         strokes:
           back: { d: M-142 -657.3 A345 348 0 1 0 250.9 -91.4, swell: [1, 1, 1, 1, 0.9, 0.5] }
           top: { d: M-142 -657.3 A345 348 0 0 1 232.4 -624.2, end: { cut: 82, serif: [30, 10] } }
@@ -187,15 +190,16 @@ lines:
       - year: 350
         circa: true
         name: Later Roman cursive
-        place: Egypt
-        at: [30.66, 28.53]
+        place: Hermopolis, Egypt
+        at: [30.8, 27.78]
         ground: papyrus
         note: The cap reaches for the next letter.
         pen: { width: 40, thin: 0.55, angle: 35 }
         soft: 6
+        seen: { photo: hermopolis, at: [1255, 633], scale: 7 }
         strokes:
-          back: { d: M-150 -300 C-150 -190 -160 -30 -70 -14 C-20 -8 30 -40 50 -90 }
-          top: { d: M-150 -300 C-40 -380 120 -490 260 -580 }
+          back: { d: M-157 -297 C-254 -220 -292 -106 -268 -40 C-243 29 -177 26 -102 6 C-26 -14 46 -34 61 -103 }
+          top: { d: M-157 -297 C-68 -367 146 -526 362 -650 }
         hand: { tool: Reed pen, order: [back, top], pace: 1.8 }
 
       - year: 510
@@ -204,11 +208,12 @@ lines:
         place: Cagliari, Sardinia
         at: [9.12, 39.22]
         ground: vellum
-        pen: { width: 78, thin: 0.3, angle: 12 }
+        pen: { width: 104, thin: 0.36, angle: 12 }
         soft: 5
+        seen: { photo: hilary, at: [542, 88], scale: 9 }
         strokes:
-          back: { d: M-60 -440 C-270 -380 -270 -20 10 -14 C90 -14 160 -30 215 -66 }
-          top: { d: M-60 -440 C20 -464 120 -466 190 -380 }
+          back: { d: M-172 -250 C-212 -52 -101 21 6 10 C50 6 82 -5 94 -7 }
+          top: { d: M-172 -250 C-60 -356 68 -384 126 -362 C168 -346 180 -278 190 -214 }
         hand: { tool: Broad pen, order: [back, top] }
 
       - year: 777
@@ -245,9 +250,9 @@ lines:
         ground: smooth
         pen: { width: 100, thin: 0.17, angle: 0 }
         strokes:
-          back: { d: M-60 -396 C-115 -365 -143 -300 -143 -215 C-143 -90 -60 5 50 5 C125 5 165 -35 191 -100, swell: [1, 1, 1, 1, 0.8, 0.2] }
-          top: { d: M-60 -396 C-25 -415.7 10 -426 45 -426 C110 -426 150 -400 172 -350, swell: [1, 0.9, 0.35] }
-          top.ball: { d: M147 -372 L147 -278, width: 94, thin: 1, start: { round: true }, end: { round: true } }
+          back: { d: M-60 -400 C-119 -366 -139 -296 -141 -207 C-143 -82 -62 7 46 5 C121 4 159 -19 179 -64, swell: [1, 1, 1, 1, 0.8, 0.2] }
+          top: { d: M-60 -400 C-24 -421 12 -433 47 -432 C112 -431 158 -412 172 -350, swell: [1, 0.9, 0.35] }
+          top.ball: { d: M155 -392 L155 -278, width: 94, thin: 1, start: { round: true }, end: { round: true } }
 
       - year: 1898
         name: Grotesque
@@ -277,31 +282,32 @@ lines:
     stages:
       - year: 1050
         circa: true
-        name: Cedilla
+        name: Visigothic z
         place: Spain
         at: [-4.03, 39.86]
         ground: vellum
-        note: "Zedilla, “little z”: a softer c."
-        pen: { width: 62, thin: 0.32, angle: 30 }
+        note: A Spanish z. Its top grew into a c.
+        pen: { width: 78, thin: 0.55, angle: 45 }
         soft: 5
         strokes:
-          back: { d: M-40 -440 C-210 -370 -210 -20 0 -16 C70 -16 130 -40 175 -80 }
-          top: { d: M-40 -440 C20 -464 90 -462 150 -400 }
-          hook: { d: M22 0 L-40 58 C60 52 104 92 72 134 C58 156 22 166 -20 164 }
+          back: { d: M-144 -441 C-208 -394 -202 -246 -78 -246 L114 -246 }
+          top: { d: M-144 -441 C-107 -468 -58 -470 -43 -451 C-12 -432 -8 -422 -21 -427 }
+          hook: { d: M87 -234 L6 -115 C214 -121 235 42 132 120 C48 184 -44 184 -81 124, angle: 0 }
         hand: { tool: Quill, order: [back, top, hook], pace: 1.1 }
 
-      - year: 1533
+      - year: 1531
         name: C cedilla
-        place: Paris
+        place: Geoffroy Tory, Paris
         at: [2.35, 48.86]
         ground: paper
-        note: Printers bring it to French.
-        pen: { width: 82, thin: 0.42, angle: 22 }
+        note: The tail is still a little z.
+        pen: { width: 104, thin: 0.5, angle: 22 }
         ends: { round: true }
+        seen: { photo: tory, at: [1150, 176], scale: 6.5 }
         strokes:
-          back: { d: M-42 -348.6 C-94.5 -325.5 -115.5 -262.5 -115.5 -189 C-115.5 -94.5 -63 -16.8 21 -16.8 C84 -16.8 136.5 -42 168 -84, swell: [1, 1, 1, 1, 0.9, 0.7], start: { round: false } }
-          top: { d: M-42 -348.6 C0 -367.1 42 -367.5 136.5 -352.8, swell: [1, 1.1, 1.4], start: { round: false } }
-          hook: { d: M22 -14 L4 46 C64 44 92 74 74 108 C58 138 4 144 -40 126, width: 48 }
+          back: { d: M-42 -330 C-97 -251 -111 -89 -60 -40 C-3 16 90 -8 150 -68, start: { round: false } }
+          top: { d: M-42 -330 C6 -399 62 -398 168 -308, start: { round: false } }
+          hook: { d: M-6 -20 L-6 82 C76 112 83 194 24 215 C-32 235 -90 250 -137 266, width: 70 }
 
   # Forms that did not make it.
   - id: chancery
@@ -309,17 +315,18 @@ lines:
     until: 1000
     size: 0.5
     stages:
-      - year: 781
+      - year: 797
         name: Royal chancery
-        place: Charlemagne’s diploma, Fulda
-        at: [9.68, 50.55]
+        place: Charlemagne’s diploma, Aachen
+        at: [6.08, 50.78]
         ground: vellum
         note: Stretched and curled, for royal charters.
         pen: { width: 38, thin: 0.55, angle: 35 }
         soft: 5
+        seen: { photo: diploma, at: [432, 308], scale: 5.75 }
         strokes:
-          back: { d: M-20 -330 C-90 -270 -100 -30 -10 -14 C20 -10 50 -30 70 -60 }
-          top: { d: M-20 -330 C38 -380 -45 -480 -40 -610 C-36 -720 20 -790 78 -760 C130 -730 100 -640 40 -650 C10 -655 -6 -668 -16 -688 }
+          back: { d: M-117 -212 C-121 -89 -138 10 -26 35 C54 24 94 -16 113 -86 }
+          top: { d: M-117 -212 C-114 -321 -188 -444 -173 -570 C-159 -682 -94 -728 -91 -664 C-92 -610 -116 -600 -140 -610 }
         hand: { tool: Quill, order: [-top, back], pace: 1.4 }
 
   - id: textura

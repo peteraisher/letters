@@ -21,18 +21,18 @@ lines:
         soft: 6
         ends: { round: true }
         strokes:
-          right:
-            d: M-335 -725 C-240 -660 -210 -490 -100 -365 C-140 -300 -200 -230 -270 -185 C-330 -140 -330 -10 -200 0
+          left:
+            d: M-195 -725 C-260 -640 -250 -440 -84 -380 C-140 -270 -190 -240 -309 -153 C-315 -60 -280 5 -190 5
             end: { round: false }
             swell: [0.3, 1.5, 2.2, 1, 1, 1.1, 1]
-          left:
-            d: M330 -745 C250 -690 210 -450 65 -350 C130 -310 270 -370 255 -290 C230 -110 130 -25 10 -28 C-60 -32 -122 6 -200 0
+          right:
+            d: M231 -725 C290 -600 240 -460 84 -380 C190 -385 320 -370 304 -315 C270 -180 200 -27 63 -27 C-30 -50 -60 5 -190 5
             end: { round: false }
             swell: [0.3, 1.4, 2.2, 1, 1, 1.1, 1, 1, 1]
-          bar: { d: M-105 -370 C-60 -410 10 -410 70 -350 }
-          detail.ear: { d: M110 -325 C150 -385 215 -395 235 -372 C225 -320 170 -295 110 -310, width: 18 }
-          detail.eye: { d: M-85 -235 C-60 -268 -10 -265 12 -222 C-20 -205 -60 -205 -85 -235, width: 18 }
-          detail.nose: { d: M-262 -95 C-250 -112 -238 -104 -234 -90, width: 20 }
+          bar: { d: M-84 -380 C-40 -450 40 -450 84 -380 }
+          detail.ear: { d: M116 -321 C160 -375 210 -390 267 -384 C270 -330 240 -290 145 -286, width: 18 }
+          detail.eye: { d: M-48 -223 C-25 -280 10 -280 36 -223 C10 -212 -25 -212 -48 -223, width: 18 }
+          detail.nose: { d: M-206 -112 C-245 -112 -245 -70 -206 -70, width: 20 }
 
       - year: -1850
         circa: true
@@ -41,15 +41,14 @@ lines:
         at: [33.46, 29.04]
         ground: sandstone
         note: Kept only for its first sound.
-        pen: { width: 38 }
+        pen: { width: 58 }
         soft: 10
         ends: { round: true }
         strokes:
-          right: { d: M-255 -690 C-310 -570 -260 -470 -165 -432 C-150 -260 -100 -90 0 -26 L16 -16 }
-          left: { d: M270 -705 C315 -580 255 -480 172 -440 C165 -250 95 -80 0 -26 L-17 -17 }
-          bar: { d: M-168 -430 C-60 -452 70 -452 175 -438 }
-          detail.eye: { d: M-70 -300 L-66 -268, width: 30 }
-          detail.nose: { d: M72 -302 L68 -270, width: 30 }
+          left: { d: M-105 -678 C-93 -570 -97 -486 -146 -382 C-197 -274 -305 -183 -316 -86 C-322 -35 -280 -8 -255 -12 }
+          right: { d: M336 -656 C339 -548 297 -455 212 -408 C145 -371 80 -350 66 -308 C36 -190 -33 -50 -255 -12 }
+          bar: { d: M-103 -468 C-40 -378 126 -368 212 -408 }
+          detail.eye: { d: M-168 -312 L-136 -288, width: 40 }
 
       - year: -840
         circa: true
@@ -58,13 +57,14 @@ lines:
         at: [35.78, 31.5]
         ground: basalt
         note: The ox falls on its side.
-        pen: { width: 60 }
+        pen: { width: 80 }
         soft: 8
         ends: { round: true }
+        seen: { photo: mesha, at: [888, 175], scale: 12 }
         strokes:
-          right: { d: M243 -612 L-261 -306 }
-          left: { d: M261 -207 L-261 -306 }
-          bar: { d: M36 -666 L9 -27 }
+          left: { d: M282 -644 L-284 -304 }
+          right: { d: M320 -200 L-284 -304 }
+          bar: { d: M40 -712 L18 -6 }
 
       - year: -740
         circa: true
@@ -73,13 +73,14 @@ lines:
         at: [23.73, 37.98]
         ground: pottery
         note: In Greek it becomes a vowel.
-        pen: { width: 40, swell: [0.7, 1, 1, 1.05, 0.9] }
+        pen: { width: 75 }
         soft: 6
         ends: { round: true }
+        seen: { photo: dipylon, at: [1340, 560], scale: 3 }
         strokes:
-          right: { d: M270 -610 C90 -530 -110 -420 -274 -322 L-289 -313 }
-          left: { d: M285 -120 C100 -180 -100 -250 -274 -322 L-291 -329 }
-          bar: { d: M70 -640 C85 -450 90 -260 85 -80 }
+          left: { d: M-348 -357 C-218 -428 44 -422 301 -320 }
+          right: { d: M-238 -20 C-82 -148 162 -194 301 -320 }
+          bar: { d: M-21 -164 L71 -592 }
 
       - year: -650
         circa: true
@@ -88,27 +89,29 @@ lines:
         at: [11.35, 42.53]
         ground: ivory
         note: On its feet. The horns are now legs.
-        pen: { width: 44 }
+        pen: { width: 60 }
         soft: 6
         ends: { round: true }
+        seen: { photo: marsiliana, at: [1787, 150], scale: 8 }
         strokes:
-          right: { d: M235 0 C205 -240 90 -560 -148 -668 L-168 -677 }
-          left: { d: M-185 0 C-175 -230 -160 -460 -148 -668 L-147 -690 }
-          bar: { d: M132 -365 L-178 -150 }
+          right: { d: M172 20 C168 -236 156 -486 102 -678 }
+          left: { d: M-194 -114 L102 -678 }
+          bar: { d: M140 -200 L-44 -410 }
 
-      - year: -550
+      - year: -620
         circa: true
-        name: Archaic Latin
-        place: Rome
-        at: [12.48, 41.89]
-        ground: tufa
-        pen: { width: 50 }
+        name: Alpha
+        place: Formello, near Veii
+        at: [12.4, 42.08]
+        ground: pottery
+        pen: { width: 42 }
         soft: 5
         ends: { round: true }
+        seen: { photo: formello, at: [88, 180], scale: 4.6 }
         strokes:
-          right: { d: M265 0 L12 -668 L3 -691 }
-          left: { d: M-250 0 L12 -668 L21 -691 }
-          bar: { d: M145 -320 L-195 -175 }
+          right: { d: M164 29 C144 -118 120 -229 78 -308 C21 -414 -15 -556 -35 -711 }
+          left: { d: M-169 -1 C-110 -120 -106 -260 -101 -378 C-96 -498 -88 -628 -35 -711 }
+          bar: { d: M41 -359 L-105 -253 }
 
       - year: 113
         name: Roman capital
@@ -120,6 +123,7 @@ lines:
         soft: 1
         ends: { cut: 0 }
         serif: { slab: 4, bracket: 85 }
+        seen: { photo: trajan, at: [715.1, 444.1], scale: 5.68 }
         strokes:
           right: { d: M256 0 L-37.7 -728.8, end: { point: 68.6 }, start: { serif: [66, 72] }, swell: [1.03, 0.98, 1] }
           left: { d: M-268 0 L17.2 -728.8, width: 30, end: { point: -68 }, start: { serif: [74, 64] } }
@@ -204,15 +208,16 @@ lines:
       - year: 350
         circa: true
         name: Later Roman cursive
-        place: Oxyrhynchus, Egypt
-        at: [30.66, 28.53]
+        place: Hermopolis, Egypt
+        at: [30.8, 27.78]
         ground: papyrus
         note: The left leg curls into a bowl.
         pen: { width: 44, thin: 0.55, angle: 35 }
         soft: 6
+        seen: { photo: hermopolis, at: [915, 350], scale: 6 }
         strokes:
-          right: { d: M235 -35 C165 10 110 -20 105 -140 C102 -250 100 -340 92 -430 }
-          left: { d: M108 -130 C70 -10 -160 50 -170 -150 C-175 -280 -120 -390 -40 -440 }
+          right: { d: M166 -58 C124 -20 102 -5 102 -42 C101 -148 113 -242 108 -308 C103 -372 88 -410 48 -410 }
+          left: { d: M-4 2 C-78 62 -175 24 -160 -80 C-142 -211 -114 -316 -84 -346 C-56 -374 8 -410 48 -410 }
         hand: { tool: Reed pen, order: [-left, -right], pace: 1.8 }
 
       - year: 510
@@ -221,12 +226,13 @@ lines:
         place: Cagliari, Sardinia
         at: [9.12, 39.22]
         ground: vellum
-        pen: { width: 78, thin: 0.3, angle: 12 }
+        pen: { width: 104, thin: 0.36, angle: 12 }
         soft: 5
+        seen: { photo: hilary, at: [437, 173], scale: 10 }
         strokes:
-          right: { d: M258 -48 C200 -34 118 24 118 -150 C118 -290 122 -390 140 -470 }
-          left: { d: M118 -137 C67 10 -210 50 -210 -215 C-210 -301 -180 -362 -134 -400 }
-          bar: { d: M128 -420 C39 -462 -65 -457 -134 -400 }
+          right: { d: M458 -28 C356 24 202 54 198 -80 L198 -306 }
+          left: { d: M198 -80 C120 10 -151 30 -142 -128 C-138 -203 -98 -278 -40 -278 }
+          bar: { d: M210 -246 C150 -235 82 -279 -40 -278 }
         hand: { tool: Broad pen, order: [-left, -right, -bar] }
 
       - year: 777
@@ -266,10 +272,10 @@ lines:
         ground: smooth
         pen: { width: 86, thin: 0.17, angle: 0 }
         strokes:
-          right: { d: M225 -30 C215 -5 195 5 175 4 C135 4 104 -20 104 -75 L104 -290 C104 -385 70 -428 0 -428 C-60 -428 -112 -410 -146 -340, swell: [0.2, 0.6, 1, 1, 1, 1, 0.8, 0.3] }
-          right.ball: { d: M-124 -357 L-124 -275, width: 82, thin: 1, start: { round: true }, end: { round: true } }
-          left: { d: M104 -100 C85 -40 20 2 -55 2 C-115 2 -153 -30 -153 -85 C-153 -150 -110 -180 -40 -203, swell: [0.6, 0.9, 1, 0.8] }
-          bar: { d: M104 -290 C85 -240 30 -226 -40 -203, swell: [0.4, 0.5, 0.8] }
+          right: { d: M235 -30 C219 -9 196 -2 175 4 C133 17 104 -12 102 -71 L102 -290 C102 -381 66 -424 -4 -428 C-60 -431 -112 -410 -142 -342, swell: [0.2, 0.6, 1, 1, 1, 1, 0.8, 0.3] }
+          right.ball: { d: M-124 -383 L-124 -283, width: 82, thin: 1, start: { round: true }, end: { round: true } }
+          left: { d: M98 -102 C83 -42 18 -6 -59 2 C-115 8 -153 -30 -153 -87 C-153 -152 -110 -179 -44 -201, swell: [0.6, 0.9, 1, 0.8] }
+          bar: { d: M102 -290 C83 -238 28 -225 -44 -201, swell: [0.4, 0.5, 0.8] }
 
       - year: 1898
         name: Grotesque
@@ -291,12 +297,13 @@ lines:
         at: [12.33, 45.44]
         ground: paper
         note: A quicker hand keeps the round form.
-        pen: { width: 74, thin: 0.5, angle: 38 }
+        pen: { width: 92, thin: 0.5, angle: 38 }
         soft: 5
+        seen: { photo: aldus, at: [270, 258], scale: 7.33 }
         strokes:
-          right: { d: M196 -85 C160 -40 56 50 72 -60 C85 -165 122 -290 150 -388 }
-          left: { d: M88 -140 C40 -50 -125 30 -140 -60 C-146 -105 -130 -150 -100 -195 }
-          bar: { d: M134 -365 C60 -320 -60 -260 -100 -195 }
+          right: { d: M168 -50 C162 18 91 49 106 -56 C123 -175 156 -294 180 -400 }
+          left: { d: M94 -190 C48 -74 -18 6 -62 14 C-117 24 -89 -77 -52 -172 }
+          bar: { d: M195 -380 C136 -392 13 -337 -52 -172 }
         hand: { tool: Quill, order: [bar, -left, -right], pace: 1.5 }
 
       - year: 1927
@@ -318,38 +325,40 @@ lines:
     until: 300
     size: 0.5
     stages:
-      - year: -150
+      - year: -100
         circa: true
         name: Broken-bar alpha
-        place: Pergamon
-        at: [27.18, 39.13]
+        place: Assos, Troad
+        at: [26.34, 39.49]
         ground: marble
-        pen: { width: 42 }
-        soft: 2
-        ends: { cut: 0 }
-        serif: { slab: 3, bracket: 60 }
+        pen: { width: 70 }
+        soft: 6
+        ends: { round: true }
+        seen: { photo: assos, at: [995, 318], scale: 6.4 }
         strokes:
-          right: { d: M265 0 L-14 -700, start: { serif: [22, 22] } }
-          left: { d: M-265 0 L0 -664, start: { serif: [22, 22] } }
-          bar: { d: M172 -292 C110 -230 50 -170 0 -120 C-50 -170 -110 -230 -172 -292, width: 38, start: { cut: 112 }, end: { cut: 68 } }
+          right: { d: M541 30 L-56 -658 }
+          left: { d: M-586 26 L74 -654 }
+          bar: { d: M213 -386 C140 -364 102 -220 -6 -152 C-98 -194 -122 -302 -244 -254, width: 60 }
 
   - id: rustic
     from: capital
     until: 520
     size: 0.5
     stages:
-      - year: 50
+      - year: 480
         circa: true
         name: Rustic capital
-        place: Pompeii
-        at: [14.49, 40.75]
-        ground: marble
+        place: Rome?
+        at: [12.48, 41.89]
+        ground: vellum
         pen: { width: 92, thin: 0.25, angle: 55 }
         soft: 4
+        note: No crossbar. Slim, to save space.
+        seen: { photo: eclogues, at: [984, 198], scale: 5.33 }
         strokes:
-          right: { d: M205 -12 C130 -170 20 -480 -62 -690 }
-          left: { d: M-165 -15 C-120 -190 -70 -370 -12 -560, angle: 74 }
-          left.foot: { d: M-250 -28 C-210 -52 -160 12 -105 -26 }
+          right: { d: M212 4 C116 18 102 -56 78 -110 L-144 -646 }
+          left: { d: M-250 -62 L-110 -560, angle: 74 }
+          left.foot: { d: M-314 -42 C-262 -60 -204 -8 -132 4 }
         hand: { tool: Flat brush, order: [-left, left.foot, -right] }
 
   - id: uncial
@@ -357,17 +366,18 @@ lines:
     until: 850
     size: 0.5
     stages:
-      - year: 400
+      - year: 700
         circa: true
         name: Uncial
-        place: North Africa
-        at: [10.18, 36.8]
+        place: Wearmouth–Jarrow, Northumbria
+        at: [-1.47, 54.98]
         ground: vellum
-        pen: { width: 84, thin: 0.25, angle: 18 }
+        pen: { width: 114, thin: 0.2, angle: 12 }
         soft: 4
+        seen: { photo: amiatinus, at: [145, 143], scale: 10.2 }
         strokes:
-          right: { d: M228 -6 C150 2 95 -90 45 -220 C5 -330 -50 -450 -130 -530 }
-          left: { d: M78 -165 C30 -60 -60 -10 -130 -25 C-220 -60 -120 -250 15 -290 }
+          right: { d: M214 32 C116 59 68 -57 -6 -194 C-62 -297 -100 -376 -151 -432 }
+          left: { d: M-35 -172 C-104 -94 -172 -2 -205 18 C-220 -8 -98 -112 -6 -194 }
         hand: { tool: Broad pen, order: [-right, -left] }
 
   - id: textura

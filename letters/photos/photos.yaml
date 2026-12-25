@@ -200,3 +200,68 @@ cleasby:
   credit: Richard Cleasby and Gudbrand Vigfusson, p. 93
   licence: Public domain
   source: https://commons.wikimedia.org/wiki/File:An_Icelandic-English_Dictionary_-_Cleasby_%26_Vigfusson_-_1874.djvu
+dipylon:
+  # Cut from the drawing on page 73, enlarged.
+  file: dipylon.jpg
+  size: [1800, 771]
+  what: The Dipylon jug, Athens, c. 740 BCE, as drawn in 1887
+  credit: E. S. Roberts, An Introduction to Greek Epigraphy, no. 34
+  licence: Public domain
+  source: https://archive.org/details/roberts-an-introduction-to-greek-epigraphy-1887
+assos:
+  # Cut from the photograph at (1000, 1080).
+  file: assos.jpg
+  size: [1700, 360]
+  what: Stele for the judge Lanthes, Assos, after 166 BCE
+  credit: Photograph by Mark Landon, Museum of Fine Arts, Boston, 84.53
+  licence: CC BY 4.0
+  source: https://commons.wikimedia.org/wiki/File:Stele_honoring_the_judge_Lanthes_(Boston_MFA_84.53).jpg
+durrow:
+  # Cut from the photograph at (1300, 2650).
+  file: durrow.jpg
+  size: [1700, 500]
+  what: Book of Durrow, c. 700
+  credit: Trinity College Dublin, MS 57, f. 6r
+  licence: CC BY 4.0
+  source: https://doi.org/10.48495/wm117t53k
+aldus:
+  # Cut from the page at (430, 420), 550 × 360, enlarged three times.
+  file: aldus.jpg
+  size: [1650, 1080]
+  what: Virgil, printed by Aldus Manutius, Venice, 1501
+  credit: British Library, C.19.f.7
+  licence: CC0
+  source: https://commons.wikimedia.org/wiki/File:Page_from_the_edition_of_Virgil_printed_by_Aldus_Manutius_in_1501.jpg
+tory:
+  # Cut from the lines at (0, 0), 1000 × 200, enlarged twice.
+  file: tory.jpg
+  size: [2000, 400]
+  what: Bochetel, Le Sacre et Coronnement de la Royne, Paris, 1531
+  credit: Printed by Geoffroy Tory, f. 8r
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/Category:%C3%87
+eclogues:
+  # Cut from the page at (60, 740), 600 × 160, enlarged three times.
+  file: eclogues.jpg
+  size: [1800, 480]
+  what: Vergilius Romanus, 5th century
+  credit: Vatican Library, Vat. lat. 3867, f. 1r
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:RomanVirgilFolio001rEclogues.jpg
+diploma:
+  # Cut from the photograph at (230, 320), 400 × 110, enlarged four times.
+  file: diploma.jpg
+  size: [1600, 440]
+  what: Diploma of Charlemagne, Aachen, 31 March 797
+  credit: Archives nationales, Paris, AE/II/42
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Dipl%C3%B4me_de_Charlemagne_donn%C3%A9_le_31_mars_797._-_Archives_Nationales_-_AE-II-42.jpg
+godescalc:
+  # Cut from the detail at (50, 340), 600 × 150, enlarged three times.
+  file: godescalc.jpg
+  light: true
+  size: [1800, 450]
+  what: Godescalc Evangelistary, written for Charlemagne, 781–783
+  credit: Bibliothèque nationale de France, NAL 1203, f. 126v
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Paris_BnF_nal_1206_fol_126va_detail.jpg

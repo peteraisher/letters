@@ -352,6 +352,16 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
     }
   });
 
+  it('leaves room on the timeline between one form and the next', () => {
+    const { axis } = new History(file);
+    // The line runs over about 860 of the screen's 960 parts; a form is about 20 wide.
+    const tight = file.lines.flatMap((l) => l.stages.slice(1).flatMap((s, i) => {
+      const gap = (axis(s.year) - axis(l.stages[i].year)) * 860;
+      return gap < 22 ? [`${l.id} ${l.stages[i].year} to ${s.year}: ${gap.toFixed(0)}`] : [];
+    }));
+    expect(tight).toEqual([]);
+  });
+
   it('moves letters over the map without a hop', () => {
     const history = new History(file);
     const project = geoMercator().fitExtent([[34, 34], [MAP.w - 34, MAP.h - 30]], { type: 'MultiPoint', coordinates: stages.map((s) => s.at) });

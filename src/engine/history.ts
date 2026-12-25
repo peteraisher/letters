@@ -38,6 +38,8 @@ const smooth = (t: number) => t * t * t * (t * (6 * t - 15) + 10);
 const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
 /** How much of the axis (0–1) a lost form takes to fade. */
 const FADE = 0.035;
+/** The least room between two forms of one line, where a year apart is 7. */
+const ROOM = 13;
 
 /** Everything about a letter that can be worked out from its file. */
 export class History {
@@ -51,9 +53,14 @@ export class History {
   constructor(readonly file: LetterFile) {
     this.stops = [...new Set(file.lines.flatMap((l) => l.stages.map((s) => s.year)))].sort((a, b) => a - b);
     const marks = [...this.stops, this.now];
-    let sum = 0;
-    const places = marks.map((y, i) => (sum += i ? Math.sqrt(y - marks[i - 1]) + 6 : 0));
-    this.axis = scaleLinear().domain(marks).range(places.map((p) => p / sum)).clamp(true);
+    const places: number[] = [];
+    for (const [i, y] of marks.entries()) {
+      // Two forms of one line stand side by side on the timeline, so they need room, however close in time.
+      const before = file.lines.map((l) => l.stages[l.stages.findIndex((s) => s.year === y) - 1]).filter((s) => s);
+      const room = before.map((s) => places[marks.indexOf(s.year)] + ROOM);
+      places.push(i ? Math.max(places[i - 1] + Math.sqrt(y - marks[i - 1]) + 6, ...room) : 0);
+    }
+    this.axis = scaleLinear().domain(marks).range(places.map((p) => p / places.at(-1)!)).clamp(true);
 
     const waiting = [...file.lines];
     while (waiting.length) {

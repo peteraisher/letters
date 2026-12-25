@@ -80,6 +80,8 @@ export interface Photo {
   size: [number, number];
   /** A table with dated columns: the right edge of each in pixels, and its first and last year. */
   dates?: [number, number, number][];
+  /** Light ink on a dark ground. */
+  light?: boolean;
   /** What it shows, in a few words. */
   what: string;
   /** Who to thank, and under which licence it may be shown. */

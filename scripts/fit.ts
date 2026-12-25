@@ -33,6 +33,7 @@ const nth = file.lines[line].stages.findIndex((s) => s.year === +when);
 const stage: Stage = structuredClone(file.lines[line].stages[nth]);
 const photos: Record<string, Photo> = parse(readFileSync('letters/photos/photos.yaml', 'utf8'));
 const extra = existsSync('specimens/seen.yaml') ? parse(readFileSync('specimens/seen.yaml', 'utf8')) : {};
+const light = options.includes('raw') || !!(stage.seen && photos[stage.seen.photo].light); // light ink on dark
 const seen = stage.seen ? { ...stage.seen, file: `letters/photos/${photos[stage.seen.photo].file}`, size: photos[stage.seen.photo].size } : extra[`${name} ${id} ${when}`];
 if (!seen) throw new Error(`${name} ${id} ${when}: no photograph to fit to`);
 
@@ -84,7 +85,7 @@ const mime = seen.file.endsWith('png') ? 'png' : 'jpeg';
 const data = `data:image/${mime};base64,${readFileSync(seen.file).toString('base64')}`;
 const expose = () => {
   const p = grey(look(`<image transform="scale(${seen.scale}) translate(${-ax} ${-ay})" width="${seen.size[0]}" height="${seen.size[1]}" href="${data}"/>`));
-  return options.includes('raw') ? p.map((v) => 1 - v) : p;
+  return light ? p.map((v) => 1 - v) : p;
 };
 const photo = expose();
 
@@ -149,7 +150,7 @@ if (options.includes('place') || options.includes('check')) {
     const [fx, fy] = [((px - ox) * ok - X + M) / FINE - 1, ((py - oy) * ok - Y + M) / FINE - 1].map((v, k) => Math.min((k ? ch : cw) - 2, Math.max(0, Math.round(v))));
     const j = fy * cw + fx;
     const v = (wideShot[j] + wideShot[j + 1] + wideShot[j + cw] + wideShot[j + cw + 1]) / 4;
-    return options.includes('raw') ? 1 - v : v;
+    return light ? 1 - v : v;
   });
   const shift = (dx: number, dy: number, grow: number) => {
     const old = [ax, ay, seen.scale, ink, area] as const;

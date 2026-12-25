@@ -193,11 +193,18 @@ above; Marc Drogin, *Medieval Calligraphy*; Bischoff, *Latin Palaeography*.
 - [Proto-Sinaitic script, Wikipedia](https://en.wikipedia.org/wiki/Proto-Sinaitic_script) (search summary).
   Serabit el-Khadim is dated anywhere from about 2100 to 1500 BCE; our 1850 is one point in a disputed range.
 - [Dipylon inscription, Wikipedia](https://en.wikipedia.org/wiki/Dipylon_inscription) (search summary).
-  About 740 BCE, written right to left. **Open:** nothing found confirms that its alpha lies on its side.
+  About 740 BCE, written right to left.
+- Roberts, 1887 (see C), page 73 (image 104, no. 34): a drawing of the Dipylon inscription. **Its alphas do lie on their sides**, point to the right. Ours is traced from it.
+- The oldest A's are traced from the same originals as C's (below). The hieroglyph is F1 in Noto Sans Egyptian Hieroglyphs, not a photograph.
 - [Eran Lupu, on Greek inscriptions from Jaffa, Jerusalem and Gaza, *Scripta Classica Israelica*](https://scriptaclassica.org/index.php/sci/article/download/3717/3177/7027)
   (first pages read). A marble stele from Jaffa, 217 BCE, has "Α with a broken crossbar": earlier than our 150 BCE example.
 - [Thomas Drew-Bear, *A Hellenistic Metrical Epitaph*, GRBS 16.3 (1975)](https://grbs.library.duke.edu/index.php/grbs/article/download/8481/4721/14567)
   (first pages searched). Uses the broken cross-bar, usual for alpha in this inscription, to rule out an alpha in a damaged spot.
+
+- **Broken bar**: traced from the [stele for the judge Lanthes](https://collections.mfa.org/objects/151278/stele-documenting-mylasa-and-alabanda-honoring-the-judge-lan), Assos, "after 166 BCE" (we show 100).
+  We used to say Pergamon, from memory. The [gate of Athena at Pergamon](https://commons.wikimedia.org/wiki/File:The_propylon_of_the_Sanctuary_of_Athena_Nikephoros_from_the_Pergamon_Acropolis,_Pergamon_Museum_Berlin_(8404176285).jpg) has straight bars.
+- **Rustic**: traced from the Vergilius Romanus, 5th century; it has no crossbar. Where it was written is not known: "Rome?" is a guess. **Uncial**: from the Codex Amiatinus.
+- **Italic**: from Aldus's Virgil of 1501 ("fagi", first lines).
 
 ## C
 
@@ -220,8 +227,9 @@ above; Marc Drogin, *Medieval Calligraphy*; Bischoff, *Latin Palaeography*.
   we show 840, the usual date now (from memory). Page 17 (image 46) draws the alphabets on the Formello and Caere vases, A to X in one row: early E, F and the rest.
   Their C already faces right, small and pointed at Formello, round at Caere, so our C turns round later than the first ones did.
 
-**Open:** the Egyptian, Sinai, Chalcis, Marsiliana and Duenos shapes are drawn from memory; no specimen was checked. The rounded C
-already existed in Greek, so the curve is not purely an Italian change.
+- Now all traced: the throwing stick is sign T14 (Noto Sans Egyptian Hieroglyphs); Chalcis from Roberts's table (image 418); Marsiliana and Mesha from
+  photographs; Duenos and Monteroni from Wallace's figures 2.4 and 2.6. Drawn from memory before, the hieroglyph and Duenos were wrong.
+  Roberts's table has a pointed gamma for Chalcis and a round one for its colonies, so the curve is not purely an Italian change.
 
 ### Handwriting
 
@@ -233,8 +241,8 @@ already existed in Greek, so the curve is not purely an Italian change.
   exists for every letter. New Roman cursive: small hook with a long straight cap. Gothic: the top "extended into a horizontal line,
   making it look rather like a t". c "hardly varies" otherwise, which is why C has few branches.
 - [New Roman cursive](https://medievalwritings.atillo.com.au/scripts/examples/newroman.htm) (read): 4th-century letter on papyrus from Egypt.
-- [Merovingian chancery](https://medievalwritings.atillo.com.au/scripts/examples/merov2.htm) (read): Charlemagne's diploma for Fulda, 781; script
-  in use 7th to 10th centuries; c has a curl on top. Its place of writing is not given; we show Fulda.
+- [Merovingian chancery](https://medievalwritings.atillo.com.au/scripts/examples/merov2.htm) (read): script in use 7th to 10th centuries; c has a curl on top.
+  Ours is traced from another [diploma of Charlemagne](https://commons.wikimedia.org/wiki/File:Dipl%C3%B4me_de_Charlemagne_donn%C3%A9_le_31_mars_797._-_Archives_Nationales_-_AE-II-42.jpg), Aachen, 31 March 797 ("Conpelleretur").
 - Our blackletter c is traced from the Malmesbury Bible; see Photographs.
 - The early gothic a, c and g (c. 1250) are traced from a [herbal](https://wellcomecollection.org/works/dbdy7m9q) (Wellcome MS.573, page image 21: “cicatrices nigras”, “acceto”).
   The catalogue says mid 13th century, “a rounded gothic hand”, and names a 17th-century owner in Milan, but not where it was written. “Italy?” is our guess from those two.
@@ -252,13 +260,14 @@ already existed in Greek, so the curve is not purely an Italian change.
   One of its four small z's is a small z under a top like a c. Page 65 describes the capitals and page 76 says the small letters are the same.
   His spelling chapter has z written for c: “rezedere por recedere”. His C row shows no ç.
 
-**Open:** both cedillas are drawn from memory, and we show a c gaining a tail. The plate and Wiktionary point the other way: a z whose top became a c.
-Still wanted: a dated manuscript with that z, and an early ç.
+- The z of c. 1050 is traced from a [modern drawing](https://commons.wikimedia.org/wiki/File:Visigothic_Z-C_cedille.png), whose shape agrees with Muñoz y Rivero's plate. **Still wanted:** a dated manuscript with that z.
+- The printed ç is traced from Bochetel, *Le Sacre et Coronnement de la Royne*, printed by Geoffroy Tory, 1531 ("commença"). Its tail is still a small z. This is two years before the book of 1533 above.
 
 ## G
 
 - Wallace (see C) (read). G is C with "a vertical bar" added "to the bottom of its curved stroke", soon after the middle of the 3rd century BCE;
   perhaps by Spurius Carvilius Ruga. Fig. 2.5 is the sarcophagus of Scipio Barbatus, with an early G. We show 230 BCE.
+  Ours is traced from that figure (the g of "subigit"). [Photographs](https://commons.wikimedia.org/wiki/Category:Sarcophagus_of_Lucius_Cornelius_Scipio_Barbatus) are too worn to trace; they agree.
 - [G, Wikipedia](https://en.wikipedia.org/wiki/G) (read). Ruga's school opened about 230 BCE. The loop-tail g is the older form, in 9th-century
   Carolingian; the open tail grew out of copying; humanist type brought the closed tail back. Hempl (1899) thought G came from zeta: a minority view.
 - [Vindolanda tablets, letter forms](https://romaninscriptionsofbritain.org/tabvindol/vol-I/introduction/ch4-d) (G entry read). Three strokes; the cap "is made last".
@@ -267,6 +276,9 @@ Still wanted: a dated manuscript with that z, and an early ç.
   insular, Carolingian and blackletter g follow its pictures.
 - [Insular G, Wikipedia](https://en.wikipedia.org/wiki/Insular_G) (read). From Roman cursive to Irish half-uncial to Old English, where it became yogh.
 
+- **The closed bowl** is traced from the Godescalc Evangelistary, 781–783. It did not simply replace the open form: the Moutier-Grandval Bible, Tours,
+  c. 840 ([detail](https://commons.wikimedia.org/wiki/File:Prologus_Galeatus_-_London_BL_Add_10546_fol_99ra_detail.png), looked at), still writes the half-uncial g with a flat cap.
+- The g of 103 is from Thompson's table of papyri; the insular g from the Book of Durrow (Ireland or Northumbria: disputed).
 - **The g at Corbie (777)** is traced from a photograph, below. Other g's still open at the top:
   [Corbie a-b](https://medievalwritings.atillo.com.au/scripts/examples/corbie.htm) (read; specimen from a codex of c. 800),
   [Germanic minuscule](https://medievalwritings.atillo.com.au/scripts/examples/germanic1.htm) (read; Lorsch annals of 791, open and closed g on one page) and
@@ -282,7 +294,7 @@ Still wanted: a dated manuscript with that z, and an early ç.
 [leech-book of c. 1400](https://wellcomecollection.org/works/a6p5e6mk) (Wellcome MS.409, page image 120: “ȝyf þey be whyte”), its two strokes read off the ink. The smaller ȝ in the text has a long
 straight tail. [Yogh, Wikipedia](https://en.wikipedia.org/wiki/Yogh) (search extract) gives its use as about 1150 to 1500. Stroke orders
 after Vindolanda are reconstructions. The later Roman cursive g (350) is drawn as one pull from the top, because its
-specimen is one unbroken line; no source for that. Our Carolingian g has an open tail; closed ones existed too.
+specimen is one unbroken line; no source for that. Closed Carolingian tails existed too (Lorsch, [Clm 21218](https://commons.wikimedia.org/wiki/File:M%C3%BCnchen_BSB_Clm_21218_fol_1r.jpg), early 9th century).
 
 ## Printed letters
 
