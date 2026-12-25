@@ -25,7 +25,7 @@ for (const l of alphabet) {
 }
 addEventListener('hashchange', () => location.reload());
 
-const stage = new StageView($('stage'), history);
+const stage = new StageView($('stage'), history, $('map'));
 const map = new MapView($('map'), history);
 const timeline = new Timeline($('timeline'), history, {
   scrub: (y) => (halt(), show(y)),

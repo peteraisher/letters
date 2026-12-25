@@ -184,3 +184,19 @@ hengwrt:
   credit: National Library of Wales, Peniarth MS 392D, f. 2r
   licence: CC0
   source: https://commons.wikimedia.org/wiki/File:Hengwrt_Chaucer_(f.2.r)_title_page.jpg
+regius:
+  # Cut from the page at (880, 3420), 1180 × 400, enlarged twice.
+  file: regius.jpg
+  size: [2360, 800]
+  what: The Poetic Edda, the poem of Thor's stolen hammer, Iceland, c. 1270
+  credit: Codex Regius, GKS 2365 4to, f. 17r
+  licence: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:GKS_2365_4to,_0017r_-_42.jpg
+cleasby:
+  # Cut from page 93 at (1600, 905), 880 × 170, enlarged four times.
+  file: cleasby.jpg
+  size: [3520, 680]
+  what: An Icelandic–English Dictionary, Oxford, 1874
+  credit: Richard Cleasby and Gudbrand Vigfusson, p. 93
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:An_Icelandic-English_Dictionary_-_Cleasby_%26_Vigfusson_-_1874.djvu

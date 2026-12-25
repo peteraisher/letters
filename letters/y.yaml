@@ -136,7 +136,6 @@ lines:
           stem: { d: M5 -90 L-163 240 }
 
   - id: thorn
-    until: 1500
     size: 0.8
     stages:
       - year: 1000
@@ -153,3 +152,40 @@ lines:
           stem: { d: M-76 -700 L-64 -308 L-88 346 }
           bowl: { d: M-24 -270 C32 -330 122 -314 115 -200 C106 -57 34 38 -54 99 }
         hand: { tool: Quill, order: [stem, bowl], pace: 1.4 }
+
+      - year: 1270
+        circa: true
+        name: Icelandic thorn
+        place: Iceland
+        at: [-20.5, 64.13]
+        ground: vellum
+        note: The Edda. Iceland never lost it.
+        pen: { width: 110, thin: 0.35, angle: 30 }
+        soft: 5
+        seen: { photo: regius, at: [2000, 260], scale: 5 }
+        strokes:
+          stem: { d: M-162 -800 L-134 368 }
+          bowl: { d: M-102 -420 C14 -446 129 -356 132 -234 C135 -88 50 6 -72 -2 }
+        hand: { tool: Quill, order: [stem, bowl], pace: 1.4 }
+
+      - year: 1874
+        name: Thorn in print
+        place: Oxford
+        at: [-1.26, 51.75]
+        ground: smooth
+        pen: { width: 105, thin: 0.45, angle: 0 }
+        serif: { slab: 40, bracket: 20 }
+        seen: { photo: cleasby, at: [3076, 568], scale: 6.5 }
+        strokes:
+          stem: { d: M-129 -670 L-129 314, width: 135, thin: 1, start: { cut: 0, serif: [60, 0] }, end: { cut: 0, serif: [60, 60] } }
+          bowl: { d: M-137 -334 C-86 -386 -29 -416 30 -417 C129 -418 184 -320 186 -201 C188 -80 140 10 38 6 C-24 3 -84 -14 -137 -70 }
+
+      - year: 1927
+        name: Geometric thorn
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        pen: { width: 101, thin: 0.88, angle: 0 }
+        strokes:
+          stem: { d: M-169 -766 L-169 240, width: 102, thin: 1, start: { cut: 0 }, end: { cut: 0 } }
+          bowl: { d: M-169 -330 C-126 -385 -56 -405 4 -405 C109 -405 172 -320 172 -221 C172 -115 109 -36 4 -36 C-56 -36 -126 -55 -169 -110 }

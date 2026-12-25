@@ -52,12 +52,17 @@ export class StageView {
   private credit: HTMLAnchorElement;
   private actors = new Map<string, Actor>();
   private year = 0;
+  /** The corner the map takes up, without its faded edges. */
+  private map = { left: Infinity, bottom: 0 };
 
-  constructor(private host: HTMLElement, private history: History) {
+  constructor(private host: HTMLElement, private history: History, map: HTMLElement) {
     this.root = svg('svg', { class: 'letters', role: 'img' }, host);
     this.captions = html('div', { class: 'captions' }, host);
     this.credit = html('a', { class: 'credit', target: '_blank', rel: 'noreferrer', hidden: '' }, host);
-    new ResizeObserver(() => this.draw(this.year)).observe(host);
+    new ResizeObserver(() => {
+      this.map = { left: map.offsetLeft + map.offsetWidth * 0.14, bottom: map.offsetTop + map.offsetHeight * 0.84 };
+      this.draw(this.year);
+    }).observe(host);
   }
 
   private actor(figure: Figure): Actor {
@@ -94,13 +99,28 @@ export class StageView {
     return actor;
   }
 
-  /** Side by side as they branched: the newest nearest its parent, so that nothing crosses another form on its way out. */
+  /**
+   * Side by side as they branched: the newest nearest its parent, so that nothing crosses another form on its way out.
+   * The order is the same in every year: a form keeps its place when the one it came from dies out.
+   */
   private inRow(figures: Figure[]): Figure[] {
-    const alive = new Set(figures.map((f) => f.line.id));
-    const under = (id?: string): Figure[] =>
-      figures.filter((f) => (alive.has(f.line.from ?? '') ? f.line.from : undefined) === id).sort((a, b) => b.line.stages[0].year - a.line.stages[0].year)
-        .flatMap((f) => [f, ...under(f.line.id)]);
-    return under();
+    const { lines } = this.history.file;
+    const under = (id?: string): string[] => {
+      const next = lines.filter((l) => l.from === id);
+      if (id) next.sort((a, b) => b.stages[0].year - a.stages[0].year);
+      return next.flatMap((l) => [l.id, ...under(l.id)]);
+    };
+    return under().flatMap((id) => figures.filter((f) => f.line.id === id));
+  }
+
+  /** How far a form reaches into the map's corner, in pixels. Nothing if it stays below or to the left of it. */
+  private intrusion({ shape, size, opacity }: Figure, x: number, base: number, k: number): number {
+    let [right, top] = [-Infinity, Infinity];
+    for (const { a, b } of shape.values()) for (const e of [a, b]) for (let i = 1; i < e.length; i += 2) {
+      right = Math.max(right, x + e[i - 1] * size * k);
+      top = Math.min(top, base + e[i] * size * k);
+    }
+    return opacity * Math.max(0, Math.min(right - this.map.left, 3 * (this.map.bottom - top)));
   }
 
   draw(year: number) {
@@ -115,21 +135,38 @@ export class StageView {
     const low = figures.map(drop);
     const drops = new Map(figures.map((f, i) => [f, Math.max(low[i].own, low[i - 1]?.right ?? 0, low[i + 1]?.left ?? 0)]));
     const deepest = Math.max(0, ...drops.values());
-    const k = Math.min(w / (total * WIDE), Math.max(80, h - HEAD - FOOT) / (TALL + deepest));
-    const base = Math.min(h - FOOT - deepest * k, h / 2 + 330 * k);
+    let k = Math.min(w / (total * WIDE), Math.max(80, h - HEAD - FOOT) / (TALL + deepest));
+    let middle = w / 2;
+    const foot = () => Math.min(h - FOOT - deepest * k, h / 2 + 330 * k);
 
     // Each form has a slot; until it is fully apart it sits part-way back inside its parent.
-    let left = w / 2 - (total * WIDE * k) / 2;
-    const slots = new Map(figures.map((f) => {
-      const width = f.weight * WIDE * k;
-      left += width;
-      return [f.line.id, { f, x: left - width / 2, width }];
-    }));
+    const slots = new Map<string, { f: Figure; x: number; width: number }>();
     const place = (id: string): number => {
       const { f, x } = slots.get(id)!;
       const parent = f.line.from;
       return parent && slots.has(parent) && f.apart < 1 ? x * f.apart + place(parent) * (1 - f.apart) : x;
     };
+    const settle = () => {
+      let left = middle - (total * WIDE * k) / 2;
+      for (const f of figures) {
+        const width = f.weight * WIDE * k;
+        left += width;
+        slots.set(f.line.id, { f, x: left - width / 2, width });
+      }
+    };
+    settle();
+    // Tall forms make way for the map: the row moves left as far as it can, and shrinks by the rest.
+    const crowd = Math.max(0, ...figures.map((f) => this.intrusion(f, place(f.line.id), foot(), k)));
+    if (crowd > 0) {
+      const start = middle - (total * WIDE * k) / 2;
+      const shift = Math.min(crowd, Math.max(0, start - 8));
+      const room = total * WIDE * k;
+      const less = Math.min(room * 0.4, crowd - shift);
+      k *= 1 - less / room;
+      middle -= shift + less / 2;
+      settle();
+    }
+    const base = foot();
 
     for (const [id, actor] of this.actors) {
       const on = slots.has(id);
@@ -160,8 +197,8 @@ export class StageView {
         link.textContent = `Follow ${stage.link.letter} →`;
       }
       const wide = Math.max(72, Math.min(width - 10, 300));
-      const middle = Math.min(Math.max(x, wide / 2 + 6), w - wide / 2 - 6);
-      actor.caption.style.cssText = `left:${middle}px;top:${base + 18 + drops.get(f)! * k}px;width:${wide}px;opacity:${(f.opacity * Math.max(0, f.apart * 8 - 7) * Math.min(1, f.near * 5)).toFixed(3)}`;
+      const centre = Math.min(Math.max(x, wide / 2 + 6), w - wide / 2 - 6);
+      actor.caption.style.cssText = `left:${centre}px;top:${base + 18 + drops.get(f)! * k}px;width:${wide}px;opacity:${(f.opacity * Math.max(0, f.apart * 8 - 7) * Math.min(1, f.near * 5)).toFixed(3)}`;
       actor.group.classList.toggle('writable', ready);
       const seen = !!stage.seen && f.near > 0.97 && Math.abs(year - stage.year) < 1;
       actor.text.real.hidden = !seen;

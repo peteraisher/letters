@@ -78,7 +78,8 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
     for (let u = 0; u <= 1; u += 0.001) {
       const figures = history.figures(history.axis.invert(u));
       for (const f of figures.filter((x) => x.line.from && x.apart < 0.05)) {
-        const parent = figures.find((x) => x.line.id === f.line.from)!;
+        const parent = figures.find((x) => x.line.id === f.line.from);
+        if (!parent) continue; // eth came back long after it had died out
         const near = (e: Float64Array, x: number, y: number) =>
           Math.min(...Array.from({ length: e.length / 2 }, (_, j) => Math.hypot(e[2 * j] - x, e[2 * j + 1] - y)));
         for (const [key, { c }] of f.shape) {

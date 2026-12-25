@@ -120,7 +120,7 @@ Drawings and photographs that hold most of the alphabet. The cuts we show are in
   That Thompson's column of 156 is this papyrus is our inference from the date and his reference, *Pal. Soc.* ii 165.
 - The dotted y of Beowulf is seen in the manuscript. We found no source on when the dot began.
 - Thorn (þ) is also a rune. As its upright shrank it came to look like y, hence "ye olde"
-  ([Thorn](https://en.wikipedia.org/wiki/Thorn_(letter)), search summary). Its end is given roughly, 1500: accounts differ, from the late 14th century on.
+  ([Thorn](https://en.wikipedia.org/wiki/Thorn_(letter)), search summary). In English it went between the late 14th century and about 1500: accounts differ. In Icelandic it lives on.
 
 ## X
 
@@ -145,7 +145,16 @@ Drawings and photographs that hold most of the alphabet. The cuts we show are in
 
 ## Eth and ash
 
-- Eth (ð): the round-backed d with a stroke across it ([Eth](https://en.wikipedia.org/wiki/Eth), search summary). Used like thorn, and gone before it, early in Middle English: our 1300 is rough.
+- Eth (ð): the round-backed d with a stroke across it ([Eth](https://en.wikipedia.org/wiki/Eth), search summary). In Beowulf the stroke is a hairline
+  on the left of the back and heavy on the right, so at a glance it seems not to cross. It does.
+- Eth in Iceland: Cleasby and Vigfusson's *Icelandic–English Dictionary*, Oxford, 1874, p. 93 (read on the page): borrowed from Old English at the end of
+  the 12th century; prevailed early in the 14th; gave way to d from about 1350; in print again in the Njála of 1772; brought into common use by Rask.
+  They report that it is called *stungið dé*, "cut d".
+  Others say it came by way of Norway early in the 13th century and went about 1400
+  ([Vísindavefurinn](https://www.visindavefur.is/svar.php?id=6095), [Hugrás](https://hugras.is/2016/02/serislenskir-bokstafir-sjalfsmynd-islendinga-og-framtidarthroun-islensku/), search summaries;
+  [Saga ð-sins](https://www.mbl.is/greinasafn/grein/404680/) also gives 1772). We end it at 1350 and say "after 400 years".
+- Thorn never left Icelandic. Both letters are drawn from the Codex Regius of the Poetic Edda, c. 1270, f. 17r (*garða*, *þa*), then from the dictionary's own type, then from Futura.
+  Where in Iceland the Codex Regius was written is not known: our dot is only "Iceland".
 - Ash (æ): a and e joined. We found no good source for its end; 1300 is our rough figure, to check.
 
 ## A
