@@ -101,4 +101,5 @@ already existed in Greek, so the curve is not purely an Italian change.
 - [Insular G, Wikipedia](https://en.wikipedia.org/wiki/Insular_G) (read). From Roman cursive to Irish half-uncial to Old English, where it became yogh.
 
 **Open:** yogh and all the type forms are drawn from memory; its dates (c. 1200, gone by 1500) are round figures without a source. Stroke orders
-after Vindolanda are reconstructions. Our Carolingian g has an open tail; closed ones existed too.
+after Vindolanda are reconstructions. The later Roman cursive g (350) is drawn as one pull from the top, because its
+specimen is one unbroken line; no source for that. Our Carolingian g has an open tail; closed ones existed too.

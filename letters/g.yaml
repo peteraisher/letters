@@ -22,7 +22,7 @@ lines:
         strokes:
           back: { d: M-60 -640 C-250 -500 -240 -90 150 -20, start: { round: false } }
           top: { d: M-60 -640 C-10 -677 70 -690 165 -680, start: { round: false } }
-          tail: { d: M150 -235 L150 -20 }
+          tail: { d: M125 -235 L125 0 }
 
       - year: 113
         name: Roman capital
@@ -32,9 +32,9 @@ lines:
         pen: { width: 74, thin: 0.4, angle: 18 }
         serif: { slab: 3, bracket: 70 }
         strokes:
-          back: { d: M-142 -657.3 A345 348 0 1 0 232.4 -75.8 }
+          back: { d: M-142.0 -657.3 A345 348 0 1 0 257.5 -97.6, end: { cut: 90 } }
           top: { d: M-142 -657.3 A345 348 0 0 1 232.4 -624.2, end: { cut: 82, serif: [30, 10] } }
-          tail: { d: M232 -292 L232 -72, start: { cut: 0, serif: [50, 46] }, end: { cut: 28 } }
+          tail: { d: M222 -292 L222 -49, start: { cut: 0, serif: [50, 46] }, end: { cut: 32 } }
 
       - year: 1470
         name: Humanist capital
@@ -44,9 +44,9 @@ lines:
         pen: { width: 80, thin: 0.42, angle: 20 }
         serif: { slab: 8, bracket: 60 }
         strokes:
-          back: { d: M-131.2 -655.5 A322 346 0 1 0 218.2 -77.3 }
-          top: { d: M-131.2 -655.5 A322 346 0 0 1 227 -615.1, end: { cut: 86, serif: [52, 14] } }
-          tail: { d: M218 -300 L218 -72, start: { cut: 0, serif: [72, 66] }, end: { cut: 28 } }
+          back: { d: M-131.2 -655.5 A322 346 0 1 0 246.0 -103.6, end: { cut: 90 } }
+          top: { d: M-131.2 -655.5 A322 346 0 0 1 227 -615.1, end: { cut: 86, serif: [52, 4] } }
+          tail: { d: M208 -300 L208 -48, start: { cut: 0, serif: [72, 66] }, end: { cut: 33 } }
 
       - year: 1784
         name: Modern face
@@ -54,11 +54,12 @@ lines:
         at: [2.35, 48.86]
         ground: smooth
         pen: { width: 92, thin: 0.17, angle: 0 }
-        serif: { slab: 13, bracket: 4 }
+        serif: { slab: 13, bracket: 60 }
         strokes:
-          back: { d: M-69.6 -684.8 A290 352 0 1 0 221.5 -96.8, swell: [1, 1, 1, 1, 0.8, 0.3] }
-          top: { d: M-69.6 -684.8 A290 352 0 0 1 242.2 -576.3, swell: [1, 1, 0.55], end: { cut: 90, serif: [120, 18] } }
-          tail: { d: M222 -290 L222 -90, start: { cut: 0, serif: [92, 62] }, end: { cut: 38 } }
+          back: { d: M-69.6 -684.8 A290 352 0 1 0 246.0 -129.4, swell: [1, 1, 1, 1, 0.8, 0.45], end: { cut: 90 } }
+          top: { d: M-69.6 -684.8 A290 352 0 0 1 242.2 -576.3, swell: [1, 1, 0.55], end: { cut: 90, serif: [120, 0] } }
+          tail: { d: M200 -290 L200 -57, start: { cut: 0 }, end: { cut: 38 } }
+          tail.slab: { d: M66 -284 L306 -284, width: 13, thin: 1 }
 
       - year: 1816
         name: First sans serif
@@ -109,14 +110,14 @@ lines:
         place: Egypt
         at: [30.66, 28.53]
         ground: papyrus
-        note: Almost one long wriggle.
+        note: One long wriggle.
         pen: { width: 40, thin: 0.55, angle: 35 }
         soft: 6
         strokes:
           back: { d: M-40 -400 C-110 -290 -40 -200 40 -110 }
           tail: { d: M40 -110 C120 -20 110 110 0 200 }
           top: { d: M-40 -400 C4 -469 60 -540 120 -580 }
-        hand: { tool: Reed pen, order: [back, tail, top], pace: 1.8 }
+        hand: { tool: Reed pen, order: [-top, back, tail], pace: 1.8 }
 
       - year: 510
         circa: true
@@ -177,7 +178,7 @@ lines:
           top: { d: M-29.8 -462.5 A112 138 0 1 1 -29.8 -187.5 }
           top.ear: { d: M60 -416 C90 -462 130 -474 166 -452, width: 16, thin: 1 }
           top.ball: { d: M176 -462 L176 -386, width: 76, thin: 1, start: { round: true }, end: { round: true } }
-          tail: { d: M-84 -214 C-160 -160 -130 -76 -30 -76 C80 -76 196 -90 196 30 C196 130 100 172 0 172, width: 76, thin: 0.2, angle: 80, swell: [0.3, 0.7, 1, 1, 0.8, 0.4, 0.2] }
+          tail: { d: M-80 -236 C-156 -176 -140 -76 -30 -76 C80 -76 196 -90 196 30 C196 130 100 172 0 172, width: 76, thin: 0.2, angle: 80, swell: [0.3, 0.7, 1, 1, 0.8, 0.4, 0.2] }
           tail.left: { d: M-96 -84 C-160 -40 -200 20 -186 74 C-168 144 -90 172 0 172, width: 16, thin: 1 }
 
   - id: open

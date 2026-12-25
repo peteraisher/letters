@@ -39,8 +39,14 @@ const tweens = tracks.flatMap((t) =>
 const between = Array.from({ length: Math.ceil(tweens.length / COLUMNS) }, (_, row) =>
   tweens.slice(row * COLUMNS, (row + 1) * COLUMNS).map(({ shape, label }, i) => draw(shape, S * (i + 0.5), S * (row + 0.85), S / 960, label)));
 
+// Every form large enough to see its joints. Look at these, not only at the small ones.
+const LARGE = 4;
+const stages = tracks.flatMap((t) => t.steps.filter((s) => s.stage).map((s) => ({ shape: s.shape, label: `${t.line.id} ${s.year}` })));
+const large = Array.from({ length: Math.ceil(stages.length / LARGE) }, (_, row) =>
+  stages.slice(row * LARGE, (row + 1) * LARGE).map(({ shape, label }, i) => draw(shape, S * (i + 0.5), S * (row + 0.74), S / 1010, label)));
+
 mkdirSync('proofs', { recursive: true });
-for (const [suffix, sheet] of [['', cells(forms, S)], ['-morphs', cells(between, S)]] as const) {
+for (const [suffix, sheet] of [['', cells(forms, S)], ['-morphs', cells(between, S)], ['-large', cells(large, S)]] as const) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${sheet.w} ${sheet.h}"><rect width="100%" height="100%" fill="#fff"/>${sheet.svg}</svg>`;
   writeFileSync(`proofs/${name}${suffix}.png`, new Resvg(svg, { fitTo: { mode: 'width', value: 2000 } }).render().asPng());
   console.log(`proofs/${name}${suffix}.png`);

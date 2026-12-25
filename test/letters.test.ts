@@ -5,13 +5,31 @@ import { parse } from 'yaml';
 import { Ductus } from '../src/engine/ductus';
 import { family } from '../src/engine/family';
 import { History } from '../src/engine/history';
-import { inkStroke, penFor, strandOf } from '../src/engine/ribbon';
+import { CAP, inkStroke, penFor, strandOf, type Ribbon } from '../src/engine/ribbon';
 import type { LetterFile, Palette } from '../src/engine/types';
 
 const read = (f: string) => parse(readFileSync(`letters/${f}`, 'utf8'));
 const palette: Palette = read('palette.yaml');
 
 // Every letter file, present and future, is held to the same rules.
+type Point = [number, number];
+/** The edge of a stroke, all the way round. */
+const outline = ({ a, b }: Ribbon): Point[] => {
+  const points = (e: Float64Array) => Array.from({ length: e.length / 2 }, (_, i): Point => [e[2 * i], e[2 * i + 1]]);
+  return [...points(a), ...points(b).reverse()];
+};
+/** How far a point lies outside an outline; 0 if it is within. */
+const outside = (line: Point[], [x, y]: Point) => {
+  let [within, near] = [false, Infinity];
+  line.forEach(([x1, y1], i) => {
+    const [x2, y2] = line[(i + 1) % line.length];
+    if (y1 > y !== y2 > y && x < x1 + ((y - y1) / (y2 - y1)) * (x2 - x1)) within = !within;
+    const t = Math.max(0, Math.min(1, ((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / ((x2 - x1) ** 2 + (y2 - y1) ** 2 || 1)));
+    near = Math.min(near, Math.hypot(x1 + t * (x2 - x1) - x, y1 + t * (y2 - y1) - y));
+  });
+  return within ? 0 : near;
+};
+
 const files = readdirSync('letters').filter((f) => /^[a-z]\.yaml$/.test(f)).map((f): LetterFile => read(f));
 describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, file) => {
   const stages = file.lines.flatMap((l) => l.stages);
@@ -110,6 +128,37 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
         }
       }
     }
+  });
+
+  it('ends each stroke flush with the stroke it meets, with no corner left over', () => {
+    // An end that runs into another stroke must be buried in it, or lie along its edge.
+    const stray: string[] = [];
+    for (const s of stages.filter((x) => !x.hand)) {
+      const inks = Object.entries(s.strokes).map(([key, stroke]) => ({ key, stroke, ink: inkStroke(stroke, s) }));
+      for (const { key, stroke, ink } of inks) {
+        for (const which of ['start', 'end'] as const) {
+          const end = { ...s.ends, ...stroke[which] };
+          if (end.round || end.serif || end.point !== undefined) continue;
+          const i = which === 'start' ? CAP : ink.a.length / 2 - 1 - CAP;
+          const corners = [ink.a, ink.b].map((e): Point => [e[2 * i], e[2 * i + 1]]);
+          const middle: Point = [ink.c[2 * i], ink.c[2 * i + 1]];
+          const flush = inks.some((o) => o.key !== key && [CAP, o.ink.a.length / 2 - 1 - CAP].some((j) => {
+            // Two legs cut off along one line, like the flat top of a heavy A.
+            const [[x1, y1], [x2, y2]] = corners;
+            const off = (e: Float64Array) => Math.abs((e[2 * j] - x1) * (y2 - y1) - (e[2 * j + 1] - y1) * (x2 - x1)) / Math.hypot(x2 - x1, y2 - y1);
+            return Math.max(off(o.ink.a), off(o.ink.b)) < 1;
+          }));
+          if (flush) continue;
+          const others = inks.filter((o) => o.key !== key).map((o) => outline(o.ink));
+          if (Math.min(...others.map((o) => outside(o, middle))) > 3) continue; // a free end
+          for (const p of corners) {
+            const gap = Math.min(...others.map((o) => outside(o, p)));
+            if (gap > 5) stray.push(`${s.name} ${s.year}: ${which} of ${key} sticks out by ${gap.toFixed(0)}`);
+          }
+        }
+      }
+    }
+    expect(stray).toEqual([]);
   });
 
   it('keeps a meeting point whole while it changes shape', () => {
