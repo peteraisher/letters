@@ -120,10 +120,20 @@ export class History {
     });
   }
 
-  /** Where a line has been, up to a year. */
-  trail(track: Track, year: number): [number, number][] {
-    if (track.parent && year < track.steps[0].year) return [];
-    return [...track.steps.filter((s) => s.year <= year).map((s) => s.at), this.pose(track, year).at];
+  /** The move a line is making, or the last one it made: how much of it is done, and how fresh it still is. */
+  journey(track: Track, year: number): { from: [number, number]; to: [number, number]; done: number; fresh: number } | undefined {
+    const { steps, parent } = track;
+    const i = steps.findLastIndex((s) => s.year <= year);
+    if (i < 0) return undefined;
+    const [here, next] = [steps[i], steps[i + 1]];
+    const leaves = next && Math.max(here.year, this.stops.findLast((y) => y < next.year) ?? here.year);
+    if (next && year > leaves) {
+      const from = i === 0 && parent ? this.pose(parent, year).at : here.at;
+      return { from, to: next.at, done: smooth(this.between(leaves, next.year, year)), fresh: 1 };
+    }
+    if (!i) return undefined;
+    const after = this.stops.find((y) => y > here.year) ?? this.now;
+    return { from: steps[i - 1].at, to: here.at, done: 1, fresh: 1 - this.between(here.year, after, year) };
   }
 
   /** The ground each year is written on, following the forms that survived. */

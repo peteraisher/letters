@@ -60,11 +60,12 @@ export class Timeline {
     this.nodes = [];
 
     const { row, rows } = this.lanes();
-    const pitch = (height - 34) / rows;
-    const y = (id: string) => pitch * (row(id) + 0.5) + 4;
-    // Small enough that a capital clears the small letter in the row below.
-    const thumb = Math.min(THUMB, (pitch - 3) / 0.78);
+    // Letters are small enough that a capital clears the small letter in the row below, and rings fit inside the edges.
+    const room = height - 34;
+    const thumb = Math.min(THUMB, (room / (rows + 0.6) - 3) / 0.78);
     const ring = thumb * 0.62;
+    const pitch = rows > 1 ? (room - 2 * ring - 4) / (rows - 1) : room;
+    const y = (id: string) => (rows > 1 ? ring + 2 + pitch * row(id) : room / 2);
 
     const branches = svg('g', { class: 'branches' }, root);
     for (const { line, steps, parent } of history.tracks) {
