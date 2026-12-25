@@ -75,6 +75,36 @@ Drawings and photographs that hold most of the alphabet. The cuts we show are in
 
 - "Mark" for taw is the usual reading. As a signature mark: compare Job 31:35, where "my taw" is a signature (to check).
 
+## O
+
+- Eye: *ʿayn* is still the word for eye in Hebrew and Arabic. The Phoenician letter kept only the outline.
+
+## S
+
+- What the sign shows is disputed: a tooth (Albright), or a composite bow (Encyclopaedia Judaica, 1972), Semitic *ṯann*.
+  [Shin](https://en.wikipedia.org/wiki/Shin_(letter)). The page says "or perhaps teeth".
+- Four strokes in Phoenician, three in the Marsiliana abecedary. That our three are the first three is our reading, not a sourced fact.
+- Long s: used at the start and in the middle of words, round s at the end. English printers dropped it between the 1790s and
+  the early 1800s; good London printing hardly used it after 1800.
+  [Typefoundry: Long s](https://typefoundry.blogspot.com/2008/01/long-s.html),
+  [Long s](https://en.wikipedia.org/wiki/Long_s),
+  [Long s in Late Modern English manuscripts](https://www.cambridge.org/core/product/978CC5E6B0C576751E201F4DD36CDD9F).
+
+## M, N
+
+- Water (*mem*) and snake (*naḥš*), after Hassani bin Park's chart, as for the other early signs.
+- The wax tablets of Pompeii also write M as four upright strokes and N as three. Not shown yet.
+- Hilary (c. 510) still writes a capital N among small letters: a mark of half-uncial.
+
+## Q
+
+- What the sign shows is unknown: "what the letter depicts is a puzzle" (A. H. Sayce, 1920,
+  [The Origin of the Semitic Alphabet](https://gospelstudies.org.uk/biblicalarchaeology/pdf/jras/1920-3_297.pdf)). Monkey, from the Hebrew name, and a cord
+  wound on a stick are both guesses. The page says so.
+- Greek had two letters for one sound before o and u, and let qoppa go, except as the number 90. Etruscan kept it, and Latin took it from there.
+  [Koppa](https://en.wikipedia.org/wiki/Koppa_(letter)), [Q](https://en.wikipedia.org/wiki/Q).
+- No Q in the letter from Hermopolis (c. 320) stands clear enough of its neighbours to trace.
+
 ## A
 
 ### Half-uncial (c. 510)

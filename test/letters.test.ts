@@ -97,13 +97,15 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
     for (const s of stages) {
       const ends = Object.entries(s.strokes).flatMap(([key, { d }]) => {
         const path = new svgPathProperties(d);
-        return [0, path.getTotalLength()].map((at) => ({ key, ...path.getPropertiesAtLength(at) }));
+        // Which way the stroke heads as it leaves its end.
+        return [0, path.getTotalLength()].map((at) => ({ key, out: at ? -1 : 1, ...path.getPropertiesAtLength(at) }));
       });
       for (const [i, p] of ends.entries()) {
         for (const q of ends.slice(i + 1).filter((e) => e.key !== p.key)) {
           const gap = Math.hypot(p.x - q.x, p.y - q.y);
           const bend = Math.abs(p.tangentX * q.tangentY - p.tangentY * q.tangentX);
-          if (gap > 45 || bend > 0.4) continue; // not a continuation
+          const apart = (p.tangentX * q.tangentX + p.tangentY * q.tangentY) * p.out * q.out < 0;
+          if (gap > 45 || bend > 0.4 || !apart) continue; // not a continuation: two legs may lean on each other
           expect(gap, `${s.name}: ${p.key} to ${q.key}, gap`).toBeLessThan(1);
           expect(bend, `${s.name}: ${p.key} to ${q.key}, bend`).toBeLessThan(0.05);
         }

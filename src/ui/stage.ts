@@ -14,11 +14,22 @@ const TALL = 740;
 const HEAD = 76;
 const FOOT = 150;
 
-/** How far a form hangs below the line, in stage units, beyond the usual dip of a round letter. */
-const drop = ({ shape, size }: Figure) => {
-  let low = 0;
-  for (const { a, b } of shape.values()) for (const e of [a, b]) for (let i = 1; i < e.length; i += 2) low = Math.max(low, e[i]);
-  return Math.max(0, low - 30) * size;
+/**
+ * How far a form hangs below the line, in stage units, beyond the usual dip of a round letter:
+ * over its own caption, and over those to its left and right, which a long tail may reach.
+ */
+const drop = ({ shape, size, weight }: Figure) => {
+  const low = { own: 0, left: 0, right: 0 };
+  const edge = (weight * WIDE) / 2;
+  for (const { a, b } of shape.values()) for (const e of [a, b]) for (let i = 1; i < e.length; i += 2) {
+    const [x, y] = [e[i - 1] * size, Math.max(0, e[i] - 30) * size];
+    // Eased in as the tail nears the next column, so that no caption jumps.
+    const over = Math.min(1, Math.max(0, (Math.abs(x) - edge) / 80 + 1));
+    const side = x < 0 ? 'left' : 'right';
+    low.own = Math.max(low.own, y);
+    low[side] = Math.max(low[side], y * over);
+  }
+  return low;
 };
 
 interface Actor {
@@ -101,7 +112,8 @@ export class StageView {
 
     const figures = this.inRow(this.history.figures(year));
     const total = figures.reduce((sum, f) => sum + f.weight, 0);
-    const drops = new Map(figures.map((f) => [f, drop(f)]));
+    const low = figures.map(drop);
+    const drops = new Map(figures.map((f, i) => [f, Math.max(low[i].own, low[i - 1]?.right ?? 0, low[i + 1]?.left ?? 0)]));
     const deepest = Math.max(0, ...drops.values());
     const k = Math.min(w / (total * WIDE), Math.max(80, h - HEAD - FOOT) / (TALL + deepest));
     const base = Math.min(h - FOOT - deepest * k, h / 2 + 330 * k);

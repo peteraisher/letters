@@ -134,14 +134,16 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
     return [x / n, y / n] as const;
   };
   const [c0, c1] = [middle(from), middle(to)];
-  let [dot, cross] = [0, 0];
+  let [dot, cross, flip] = [0, 0, 0];
   for (const k of shared) for (let i = 0; i < probe; i++) {
     const [px, py] = spine(from.get(k)!, i);
     const [qx, qy] = spine(to.get(k)!, i);
     dot += (px - c0[0]) * (qx - c1[0]) + (py - c0[1]) * (qy - c1[1]);
     cross += (px - c0[0]) * (qy - c1[1]) - (py - c0[1]) * (qx - c1[0]);
+    flip += (py - c0[1]) * (qy - c1[1]) - (px - c0[0]) * (qx - c1[0]);
   }
-  const turn = Math.atan2(cross, dot);
+  // When writing changed direction, letters were mirrored: they turn like a page, not like a wheel.
+  const turn = flip > Math.hypot(dot, cross) ? 0 : Math.atan2(cross, dot);
 
   // Everything below happens in the first shape's orientation, about the shared centre.
   const walk = (r: Ribbon, spin: number, centre: readonly [number, number]): Walk => ({
