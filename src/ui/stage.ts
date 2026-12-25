@@ -79,7 +79,7 @@ export class StageView {
     }));
     const place = (id: string): number => {
       const { f, x } = slots.get(id)!;
-      const parent = f.line.from?.line;
+      const parent = f.line.from;
       return parent && slots.has(parent) && f.apart < 1 ? x * f.apart + place(parent) * (1 - f.apart) : x;
     };
 

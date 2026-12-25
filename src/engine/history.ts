@@ -57,7 +57,7 @@ export class History {
 
     const waiting = [...file.lines];
     while (waiting.length) {
-      const i = waiting.findIndex((l) => !l.from || this.tracks.some((t) => t.line.id === l.from!.line));
+      const i = waiting.findIndex((l) => !l.from || this.tracks.some((t) => t.line.id === l.from));
       if (i < 0) throw new Error(`${file.letter}: "${waiting[0].id}" grows from an unknown line`);
       this.tracks.push(this.track(waiting.splice(i, 1)[0]));
     }
@@ -66,10 +66,12 @@ export class History {
 
   private track(line: Line): Track {
     const steps: Step[] = line.stages.map((stage) => ({ year: stage.year, shape: inkStage(stage), at: stage.at, stage }));
-    const parent = line.from && this.tracks.find((t) => t.line.id === line.from!.line);
+    const parent = this.tracks.find((t) => t.line.id === line.from);
     if (parent) {
-      const { shape, at } = this.pose(parent, line.from!.year);
-      steps.unshift({ year: line.from!.year, shape, at });
+      // It divides on the way to its first form, so no documented year shows a half-made split.
+      const year = this.stops.findLast((y) => y < line.stages[0].year)!;
+      const { shape, at } = this.pose(parent, year);
+      steps.unshift({ year, shape, at });
     }
     return { line, steps, parent, blends: steps.slice(1).map((s, i) => morph(steps[i].shape, s.shape)) };
   }
@@ -80,17 +82,20 @@ export class History {
     return b > a ? clamp01((this.axis(year) - a) / (b - a)) : 1;
   }
 
-  private pose({ steps, blends }: Track, year: number) {
+  private pose({ steps, blends, parent }: Track, year: number): { shape: Shape; at: [number, number]; stage: Stage; near: number } {
     const i = steps.findLastIndex((s) => s.year <= year);
     if (i < 0) return { ...steps[0], stage: steps[0].stage!, near: 1 };
     const [here, next] = [steps[i], steps[i + 1]];
     if (!next) return { ...here, stage: here.stage!, near: 1 };
     const t = this.between(here.year, next.year, year);
-    const at = geoInterpolate(here.at, next.at)(smooth(t));
+    // A branch leaves its parent as the parent is now, which may itself be on the move.
+    const live = i === 0 && parent ? this.pose(parent, year) : undefined;
+    const at = geoInterpolate(live?.at ?? here.at, next.at)(smooth(t));
+    const shape = (live ? morph(live.shape, next.shape) : blends[i])(smooth(t));
     // A form stands until the next has nearly arrived: the past is known, the future is not.
     const turn = here.stage ? 0.8 : 0;
     const [stage, near] = t < turn ? [here.stage!, 1 - t / turn] : [next.stage!, (t - turn) / (1 - turn)];
-    return { shape: blends[i](smooth(t)), at, stage, near };
+    return { shape, at, stage, near };
   }
 
   /** All the forms alive in a given year, in file order. */
@@ -106,7 +111,7 @@ export class History {
       return [{
         line, apart, size,
         weight: apart * (1 - smooth(gone)) * size,
-        opacity: Math.min(1, apart * 5) * (1 - gone),
+        opacity: Math.min(1, apart * 12) * (1 - gone),
         ...this.pose(track, year),
       }];
     });

@@ -19,7 +19,7 @@ Forms are drawn as **strokes, not outlines**: a centre line, and the pen that mo
 | Field | Meaning |
 | --- | --- |
 | `strands` | A stroke followed through its whole life. The same strand is the same ink everywhere. |
-| `lines` | A lineage. `from` says which line it leaves, and when. `until` marks it as lost. |
+| `lines` | A lineage. `from` names the line it grows out of; it divides on the way to its first form. `until` marks it as lost. |
 | `d` | Centre line, as SVG path data. Baseline `y=0`, x-height about `-470`, cap height `-700`, centred on `x=0`. |
 | `pen` | `width`; `thin` (1 round point, 0.2 broad nib); `angle` in degrees; `swell` for pressure along the stroke. |
 | `ends`, `start`, `end` | `round`, `cut` (angle of the end), `serif` (reach to left and right). |

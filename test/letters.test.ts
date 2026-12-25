@@ -23,8 +23,8 @@ describe.each(readdirSync('letters').filter((f) => /^[a-z]\.yaml$/.test(f)))('%s
   });
 
   it('tells each line in order', () => {
-    for (const { id, from, stages: own, until } of file.lines) {
-      const years = [from?.year ?? -Infinity, ...own.map((s) => s.year), until ?? Infinity];
+    for (const { id, stages: own, until } of file.lines) {
+      const years = [...own.map((s) => s.year), until ?? Infinity];
       expect(years, id).toEqual([...years].sort((a, b) => a - b));
       expect(new Set(years).size, id).toBe(years.length);
     }
@@ -36,6 +36,27 @@ describe.each(readdirSync('letters').filter((f) => /^[a-z]\.yaml$/.test(f)))('%s
       for (const f of history.figures(history.axis.invert(u))) {
         for (const { a, b } of f.shape.values()) expect([...a, ...b].every(Number.isFinite)).toBe(true);
       }
+    }
+  });
+
+  it('starts each branch as its parent, not as a shadow beside it', () => {
+    const history = new History(file);
+    for (let u = 0; u <= 1; u += 0.001) {
+      const figures = history.figures(history.axis.invert(u));
+      for (const f of figures.filter((x) => x.line.from && x.apart < 0.05)) {
+        const parent = figures.find((x) => x.line.id === f.line.from)!;
+        for (const [key, { a }] of f.shape) {
+          const own = parent.shape.get(key)?.a;
+          if (own) expect(Math.max(...a.map((v, i) => Math.abs(v - own[i]))), `${f.line.id}, ${key}`).toBeLessThan(60);
+        }
+      }
+    }
+  });
+
+  it('has every form whole or absent in a documented year', () => {
+    const history = new History(file);
+    for (const year of history.stops) {
+      for (const f of history.figures(year)) expect(f.apart, `${f.line.id}, ${year}`).toBe(1);
     }
   });
 

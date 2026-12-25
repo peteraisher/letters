@@ -62,8 +62,8 @@ export interface Hand {
 
 export interface Line {
   id: string;
-  /** Which line this one grows out of, and the year it starts to pull away. */
-  from?: { line: string; year: number };
+  /** The line this one grows out of. */
+  from?: string;
   /** Set when the form died out. */
   until?: number;
   /** Size it settles to after its last documented form (default 1). */

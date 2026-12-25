@@ -70,7 +70,7 @@ function go(to: number, seconds?: number): Promise<void> {
   if (calm() || a === b) return show(to), Promise.resolve();
   return new Promise((resolve) => {
     const run = animate(a, b, {
-      duration: seconds ?? Math.min(3.2, 0.9 + Math.abs(b - a) * 5),
+      duration: seconds ?? Math.min(3.2, 1.3 + Math.abs(b - a) * 5),
       ease: 'easeInOut',
       onUpdate: (u) => show(history.axis.invert(u)),
       onComplete: () => (show(to), resolve()),

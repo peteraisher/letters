@@ -34,7 +34,7 @@ export class Timeline {
     const lane = new Map<string, number>();
     const room = (THUMB * 1.3) / (this.width - 2 * PAD);
     // Latest branches first, so they sit closest in and older ones arch over them.
-    const waiting = tracks.toSorted((a, b) => (b.line.from?.year ?? Infinity) - (a.line.from?.year ?? Infinity));
+    const waiting = tracks.toSorted((a, b) => (b.parent ? b.steps[0].year : Infinity) - (a.parent ? a.steps[0].year : Infinity) || 0);
     while (waiting.length) {
       const t = waiting.splice(waiting.findIndex((w) => !w.parent || lane.has(w.parent.line.id)), 1)[0];
       const home = t.parent ? lane.get(t.parent.line.id)! : 0;

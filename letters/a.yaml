@@ -179,7 +179,7 @@ lines:
           bar: { d: M170 -232 L-170 -232, width: 76 }
 
   - id: small
-    from: { line: capital, year: -400 }
+    from: capital
     stages:
       - year: 100
         circa: true
@@ -277,7 +277,7 @@ lines:
           bar: { d: M148 -285 C60 -262 -20 -256 -100 -237 }
 
   - id: italic
-    from: { line: small, year: 1471 }
+    from: small
     stages:
       - year: 1501
         name: Italic
@@ -306,7 +306,7 @@ lines:
 
   # Forms that did not make it.
   - id: broken-bar
-    from: { line: capital, year: -700 }
+    from: capital
     until: 300
     size: 0.5
     stages:
@@ -326,7 +326,7 @@ lines:
           bar: { d: M165 -285 C110 -230 50 -170 0 -120 C-50 -170 -110 -230 -165 -285, width: 38, start: { cut: 90 }, end: { cut: 90 } }
 
   - id: rustic
-    from: { line: capital, year: -300 }
+    from: capital
     until: 520
     size: 0.5
     stages:
@@ -345,7 +345,7 @@ lines:
         hand: { tool: Flat brush, order: [-left, left.foot, -right] }
 
   - id: uncial
-    from: { line: capital, year: 200 }
+    from: capital
     until: 850
     size: 0.5
     stages:
@@ -363,7 +363,7 @@ lines:
         hand: { tool: Broad pen, order: [-right, -left] }
 
   - id: textura
-    from: { line: small, year: 1000 }
+    from: small
     until: 1941
     size: 0.5
     stages:
