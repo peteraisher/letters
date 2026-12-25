@@ -225,6 +225,8 @@ footer { padding: 0 0 6px; }
 /* The letter as we know it, for those that do not look like it yet. */
 .tiles b { position: absolute; left: 7px; top: 3px; font-size: 12px; font-weight: 600; line-height: 1.2; opacity: 0.75; }
 .tiles a[aria-current] { box-shadow: inset 0 0 0 2px var(--ink); }
+/* It has its ring already. */
+.tiles a[aria-current]:focus-visible { outline: none; }
 .tiles a:active { background: color-mix(in srgb, var(--ink) 14%, transparent); }
 @media (max-height: 500px) {
   #controls { gap: 6px; }

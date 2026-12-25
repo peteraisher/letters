@@ -61,7 +61,8 @@ export class Picker {
     for (const row of rows) for (const letter of row) {
       const link = html('a', { href: `#${letter}`, 'aria-label': letter }, grid);
       if (row !== rows[0] && letter === row[0]) link.classList.add('lost');
-      if (letter === here) link.setAttribute('aria-current', 'page');
+      // The sheet opens on this one. Left to itself, a browser starts at A, and Safari draws a ring there.
+      if (letter === here) (link.setAttribute('aria-current', 'page'), (link.autofocus = true));
       const view = svg('svg', { viewBox: '-500 -780 1000 1010', 'aria-hidden': 'true' }, link);
       html('b', { 'aria-hidden': 'true' }, link, letter);
       this.tiles.set(letter, { link, view });
@@ -72,7 +73,11 @@ export class Picker {
       const tile = (e.target as Element).closest('a');
       if (e.target === this.sheet || tile?.getAttribute('aria-current')) (e.preventDefault(), this.sheet.close());
     });
-    this.sheet.addEventListener('close', () => cancelAnimationFrame(this.filling));
+    this.sheet.addEventListener('close', () => {
+      cancelAnimationFrame(this.filling);
+      // Nor a ring on the button afterwards, for a finger.
+      if (matchMedia('(pointer: coarse)').matches) button.blur();
+    });
     this.pullable();
     this.swipeable();
   }
