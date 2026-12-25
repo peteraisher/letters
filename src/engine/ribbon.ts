@@ -110,7 +110,36 @@ export function inkStroke(stroke: Stroke, stage: Stage): Ribbon {
     b[2 * i] = at.x - vx + ux * growB;
     b[2 * i + 1] = at.y - vy + uy * growB;
   }
+  ends.forEach((end, which) => {
+    if (end.point !== undefined) trim(a, b, which === 0 ? 0 : SAMPLES - 1, which === 0 ? 1 : SAMPLES - 2, end.point);
+  });
   return { a, b, soft: stage.soft ?? 0 };
+}
+
+/** Slides ink that lies beyond a line through one corner of the end back onto that line. */
+function trim(a: Float64Array, b: Float64Array, tip: number, inside: number, angle: number) {
+  const at = (e: Float64Array, i: number) => [e[2 * i], e[2 * i + 1]] as const;
+  // Along the end's edge, then along the trimming line, pointed into the stroke.
+  const [ax, ay] = at(a, tip);
+  const [bx, by] = at(b, tip);
+  let [lx, ly] = [Math.cos(rad(angle)), -Math.sin(rad(angle))];
+  const [ix, iy] = [a[2 * inside] + b[2 * inside] - ax - bx, a[2 * inside + 1] + b[2 * inside + 1] - ay - by];
+  if (lx * ix + ly * iy < 0) [lx, ly] = [-lx, -ly];
+  const [ex, ey] = [bx - ax, by - ay];
+  // Start from the corner whose line crosses the stroke, not the one whose line leaves it.
+  const lean = (lx * iy - ly * ix) / (ex * iy - ey * ix || 1);
+  const [cx, cy, sign] = lean > 0 ? [ax, ay, 1] : [bx, by, -1];
+  const across = (ex * ly - ey * lx) * sign;
+  for (const e of [a, b]) {
+    for (let i = 0; i < SAMPLES; i++) {
+      const [x, y] = at(e, i);
+      const over = ((x - cx) * ly - (y - cy) * lx) / across;
+      if (over > 0) {
+        e[2 * i] = x - ex * sign * over;
+        e[2 * i + 1] = y - ey * sign * over;
+      }
+    }
+  }
 }
 
 export function inkStage(stage: Stage): Shape {

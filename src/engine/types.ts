@@ -17,6 +17,11 @@ export interface End {
   cut?: number;
   /** How far the serif reaches past the stem: [left, right]. */
   serif?: [number, number];
+  /**
+   * Bring the end to a point: trim it along this angle, starting from one corner.
+   * For two legs that meet, give the angle of the other leg. Needs `cut`.
+   */
+  point?: number;
   /** Round the end off. */
   round?: boolean;
 }

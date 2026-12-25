@@ -22,7 +22,7 @@ Forms are drawn as **strokes, not outlines**: a centre line, and the pen that mo
 | `lines` | A lineage. `from` names the line it grows out of; it divides on the way to its first form. `until` marks it as lost. |
 | `d` | Centre line, as SVG path data. Baseline `y=0`, x-height about `-470`, cap height `-700`, centred on `x=0`. |
 | `pen` | `width`; `thin` (1 round point, 0.2 broad nib); `angle` in degrees; `swell` for pressure along the stroke. |
-| `ends`, `start`, `end` | `round`, `cut` (angle of the end), `serif` (reach to left and right). |
+| `ends`, `start`, `end` | `round`, `cut` (angle of the end), `serif` (reach to left and right), `point` (trim to a point along this angle). |
 | `hand` | The tool, stroke `order` (a leading `-` means drawn from end to start) and `pace`. |
 
 To keep a morph clean, draw a strand in the same direction in every stage.

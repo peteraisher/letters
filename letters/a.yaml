@@ -174,8 +174,8 @@ lines:
         pen: { width: 80 }
         ends: { cut: 0 }
         strokes:
-          right: { d: M280 0 L-20 -650, end: { cut: 67 } }
-          left: { d: M-280 0 L20 -650, end: { cut: -67 } }
+          right: { d: M280 0 L-44 -700, end: { point: 65.2 } }
+          left: { d: M-280 0 L44 -700, end: { point: -65.2 } }
           bar: { d: M170 -232 L-170 -232, width: 76 }
 
   - id: small

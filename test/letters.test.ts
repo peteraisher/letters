@@ -79,6 +79,32 @@ describe.each(readdirSync('letters').filter((f) => /^[a-z]\.yaml$/.test(f)))('%s
     }
   });
 
+  it('keeps a meeting point whole while it changes shape', () => {
+    // Where two strokes meet at the top in one form and the next, no notch may open between them on the way.
+    const history = new History(file);
+    const top = (e: Float64Array) => Math.min(...e.filter((_, i) => i % 2));
+    for (const { line, steps, blends } of history.tracks) {
+      blends.forEach((blend, i) => {
+        const tips = (t: number) => ['left', 'right'].map((k) => blend(t).get(k)).filter((r) => r !== undefined);
+        /** Width of the gap between the two strokes' tops; undefined if they end at different heights. */
+        const notch = (t: number) => {
+          const [l, r] = tips(t).map(({ a, b }) => {
+            const y = Math.min(top(a), top(b));
+            const xs = [a, b].flatMap((e) => [...e].flatMap((v, j) => (j % 2 ? [] : e[j + 1] < y + 1 ? [v] : [])));
+            return { y, from: Math.min(...xs), to: Math.max(...xs) };
+          });
+          if (!l || !r || Math.abs(l.y - r.y) > 12) return undefined;
+          return Math.max(0, Math.max(l.from, r.from) - Math.min(l.to, r.to));
+        };
+        const meets = (t: number) => (notch(t) ?? Infinity) < 8;
+        if (!meets(0) || !meets(1)) return;
+        for (let t = 0.1; t < 1; t += 0.1) {
+          expect(notch(t) ?? 0, `${line.id}, after ${steps[i].year}, at ${t.toFixed(1)}`).toBeLessThan(8);
+        }
+      });
+    }
+  });
+
   it('pulls a broad nib, and hardly ever pushes it', () => {
     for (const s of stages.filter((x) => x.hand)) {
       for (const { key, pen, x, y } of new Ductus(s).passes.filter((p) => p.pen.thin < 0.5)) {
