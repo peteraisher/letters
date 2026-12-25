@@ -105,7 +105,7 @@ lines:
         soft: 1
         ends: { cut: 0 }
         serif: { slab: 4, bracket: 70 }
-        seen: { photo: trajan, at: [2070, 469], scale: 5.3 }
+        seen: { photo: trajan, at: [2070.6, 469.0], scale: 5.33 }
         strokes:
           stem: { d: M-129 -688 L-129 -12, start: { serif: [44, 0] }, end: { serif: [44, 0] } }
           top: { d: M-160 -673 L142 -673, width: 30, start: { cut: 90 }, end: { cut: 100, serif: [40, 14] } }
@@ -120,8 +120,8 @@ lines:
         note: A pillar and three hairlines.
         pen: { width: 128 }
         ends: { cut: 0 }
-        serif: { slab: 13, bracket: 105 }
-        seen: { photo: didot, at: [650, 265], scale: 5.7 }
+        serif: { slab: 13, bracket: 150 }
+        seen: { photo: didot, at: [650.0, 261.4], scale: 5.90 }
         strokes:
           stem: { d: M-150 -700 L-150 0 }
           top: { d: M-300 -687 L205 -687, width: 26, start: { cut: 90 }, end: { cut: 96, serif: [160, 0] } }
@@ -135,7 +135,7 @@ lines:
         ground: poster
         pen: { width: 146 }
         ends: { cut: 0 }
-        seen: { photo: caslon, at: [2423, 261], scale: 4.35 }
+        seen: { photo: caslon, at: [2423.0, 261.0], scale: 4.35 }
         strokes:
           stem: { d: M-238 -700 L-238 12 }
           top: { d: M-311 -633 L164 -633, width: 134, start: { cut: 90 }, end: { cut: 90 } }
@@ -336,7 +336,7 @@ lines:
           stem: { d: M-59 -417 L-136 -374 L-136 -144 }
           bottom: { d: M-136 -144 L34 -27 L151 -49 }
           top: { d: M-10 -446 L121 -335 }
-          middle: { d: M121 -335 L-58 -228 }
+          middle: { d: M121 -335 L-58 -228, angle: 24 }
         hand: { tool: Broad quill, order: [stem, bottom, top, middle], pace: 0.8 }
 
       - year: 1457

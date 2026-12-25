@@ -223,18 +223,18 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
       const strokes: Ductus['passes'][] = [];
       for (const p of new Ductus(s).passes) p.joined ? strokes.at(-1)!.push(p) : strokes.push([p]);
       for (const passes of strokes.filter(([p]) => p.pen.thin < 0.5)) {
-        const [{ key, pen }] = passes;
-        const [x, y] = [passes.flatMap((p) => p.x), passes.flatMap((p) => p.y)];
+        const [{ key, pen: { thin } }] = passes;
         let [pushed, all] = [0, 0];
-        for (let i = 1; i < x.length; i++) {
+        for (const { x, y, pen } of passes) for (let i = 1; i < x.length; i++) {
           const [dx, dy] = [x[i] - x[i - 1], y[i] - y[i - 1]];
           all += Math.hypot(dx, dy);
-          // Sliding along its own edge, a nib draws a hairline: the bar of a Gothic e.
-          const slide = Math.abs(Math.sin(Math.atan2(-dy, dx) - (pen.angle * Math.PI) / 180)) < 0.25;
+          // Down and to the left, a nib is pulled if the stroke is steeper than its edge, and draws a hairline if it runs along it:
+          // the bar of a Gothic e. Any shallower, and the edge is pushed.
+          const slide = Math.sin(Math.atan2(dy, -dx) - (pen.angle * Math.PI) / 180) > -0.05;
           if (dx < 0 && -dx > dy * 1.2 && !slide) pushed += Math.hypot(dx, dy); // mostly leftward
         }
         // Room for the leftward start of a bowl, as in italic; not for a whole stroke.
-        expect(pushed / all, `${s.name}, ${key}, nib ${pen.thin}`).toBeLessThan(0.25);
+        expect(pushed / all, `${s.name}, ${key}, nib ${thin}`).toBeLessThan(0.25);
       }
     }
   });

@@ -34,7 +34,7 @@ strokes to one height and trim them with `point`.
 Each form holds until the last step before the next one, so every year marked on the timeline shows documented forms.
 Grounds and inks are in `letters/palette.yaml`.
 
-To trace a real letter, draw it roughly, give it `seen`, and run `npm run fit -- e small 510`: it nudges the points until our ink covers the scribe's, and leaves a picture in `proofs/fit/`. `scripts/fit-all.sh e "small 510" "small 777 pen"` does several at once.
+To trace a real letter, draw it roughly, give it `seen`, and run `npm run fit -- e small 510`: it nudges the points until our ink covers the scribe's, and leaves a picture in `proofs/fit/`. `scripts/fit-all.sh e "small 510" "small 777 pen"` does several at once. If the drawing is right but the photograph sits badly under it, add `place`. `scripts/check-seen.sh e` measures every overlay of a letter and says which photograph is out of place: run it after any change, since setting bars level by hand moves them off the ink.
 
 `npm run proof -- a` draws contact sheets of every form and every in-between into `proofs/`. Look closely at `a-large.png`, where faults at the joints show, and draw one line (`npm run proof -- a small`) to see its in-betweens large; `npm run proof -- a small` draws one line, larger.
 `npm test` checks every letter file.

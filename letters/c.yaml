@@ -125,10 +125,10 @@ lines:
         ground: paper
         pen: { width: 98, thin: 0.38, angle: 20 }
         serif: { slab: 8, bracket: 60 }
-        seen: { photo: jenson, at: [232.0, 952.0], scale: 5.25 }
+        seen: { photo: jenson, at: [231.4, 954.4], scale: 5.01 }
         strokes:
-          back: { d: M-147 -588 C-231 -504 -252 -399 -252 -315 C-252 -126 -126 -10.5 42 -10.5 C147 -10.5 231 -42 273 -126, swell: [1, 1, 1, 1, 1, 0.8] }
-          top: { d: M-147 -588 C-84 -651 0 -651 63 -651 C147 -651 210 -640.5 273 -609, end: { cut: 86, serif: [95, 14] } }
+          back: { d: M-151 -584 C-241 -504 -252 -403 -252 -323 C-252 -136 -122 -24 46 -14 C151 -8 225 -24 259 -100, swell: [1, 1, 1, 1, 1, 0.8] }
+          top: { d: M-151 -584 C-80 -647 2 -647 65 -651 C151 -656 212 -632 277 -599, end: { cut: 86, serif: [95, 14] } }
 
       - year: 1784
         name: Modern face
@@ -138,7 +138,7 @@ lines:
         note: All the weight is in its back.
         pen: { width: 148, thin: 0.13, angle: 0 }
         serif: { slab: 13, bracket: 60 }
-        seen: { photo: didot, at: [206.0, 271.0], scale: 5.7 }
+        seen: { photo: didot, at: [206.5, 269.9], scale: 5.76 }
         strokes:
           back: { d: M-45.6 -669.2 C-148.2 -644.1 -205.2 -507.3 -205.2 -342 C-205.2 -165.3 -136.8 -4.6 45.6 -4.6 C148.2 -4.6 228 -34.2 280.4 -91.2, swell: [1, 1, 1, 1, 0.8, 0.4], end: { cut: 90, serif: [78, 135] } }
           top: { d: M-45.6 -669.2 C-11.4 -677.5 11.4 -686.3 45.6 -686.3 C148.2 -686.3 216.6 -666.9 267.9 -627, swell: [1, 1, 0.45], end: { cut: 90, serif: [120, 62] } }
@@ -149,7 +149,7 @@ lines:
         at: [-0.12, 51.51]
         ground: poster
         pen: { width: 130, thin: 0.87, angle: 0 }
-        seen: { photo: caslon, at: [237.0, 247.0], scale: 4.35 }
+        seen: { photo: caslon, at: [239.1, 247.0], scale: 4.33 }
         strokes:
           back: { d: M-91 -611.7 A270 304.5 0 1 0 246 -146 }
           top: { d: M-91 -611.7 A270 304.5 0 0 1 246 -550 }
@@ -178,7 +178,7 @@ lines:
         note: "Two strokes: back, then cap."
         pen: { width: 40, thin: 0.6, angle: 35 }
         soft: 6
-        seen: { photo: vindolanda, at: [570, 190], scale: 4.4 }
+        seen: { photo: vindolanda, at: [574.1, 190.0], scale: 4.38 }
         strokes:
           back: { d: M-207 -202 C-246 -172 -282 -114 -282 -70 C-286 -40 -282 -18 -268 4, swell: [1.2, 1.2, 1.1, 1.3] }
           top: { d: M-207 -202 C-88 -295 44 -343 154 -392 C264 -444 330 -488 422 -541, swell: [1.1, 0.8, 0.8, 0.9] }
@@ -221,10 +221,10 @@ lines:
         pen: { width: 100, thin: 0.28, angle: 38 }
         soft: 5
         strokes:
-          back: { d: M-10 -408 C-90 -390 -160 -290 -146 -200 C-130 -90 -60 -30 20 -30 C80 -30 120 -45 155 -66 }
-          top: { d: M-10 -408 C30 -417 90 -420 140 -376 }
+          back: { d: M-12 -408 C-96 -391 -162 -293 -146 -200 C-126 -88 -56 -30 32 -32 C94 -33 144 -63 207 -86 }
+          top: { d: M-12 -408 C32 -417 98 -420 156 -362 }
         hand: { tool: Quill, order: [back, top], pace: 1.1 }
-        seen: { photo: corbie, at: [364.8, 465.3], scale: 7.62 }
+        seen: { photo: corbie, at: [364.0, 467.6], scale: 7.54 }
 
       - year: 1470
         name: Humanist small letter
@@ -233,10 +233,10 @@ lines:
         ground: paper
         pen: { width: 82, thin: 0.42, angle: 22 }
         ends: { round: true }
-        seen: { photo: jenson, at: [848.0, 302.0], scale: 5.25 }
+        seen: { photo: jenson, at: [845.2, 304.9], scale: 4.99 }
         strokes:
-          back: { d: M-42 -348.6 C-94.5 -325.5 -115.5 -262.5 -115.5 -189 C-115.5 -94.5 -63 -16.8 21 -16.8 C84 -16.8 136.5 -42 168 -84, swell: [1, 1, 1, 1, 0.9, 0.7], start: { round: false } }
-          top: { d: M-42 -348.6 C0 -367.1 42 -367.5 136.5 -352.8, swell: [1, 1.1, 1.4], start: { round: false } }
+          back: { d: M-34 -351 C-76 -310 -109 -250 -113 -179 C-119 -90 -65 -21 21 -13 C74 -8 115 -34 140 -64, swell: [1, 1, 1, 1, 0.9, 0.7], start: { round: false } }
+          top: { d: M-34 -351 C15 -398 56 -385 163 -339, swell: [1, 1.1, 1.4], start: { round: false } }
 
       - year: 1784
         name: Modern face
@@ -335,10 +335,10 @@ lines:
         ground: vellum
         pen: { width: 128, thin: 0.1, angle: 40 }
         soft: 5
-        seen: { photo: herbal, at: [578.3, 294.2], scale: 6.7 }
+        seen: { photo: herbal, at: [577.9, 290.6], scale: 6.70 }
         strokes:
-          back: { d: M-100.5 -375.2 L-144.1 -328.3 L-144.1 -127.3 L-33.5 -33.5 L87.1 -80.4 }
-          top: { d: M-100.5 -375.2 L174.2 -391.9 }
+          back: { d: M-114 -389 L-140 -344 L-140 -137 L-11 -7 L103 -54 }
+          top: { d: M-114 -389 L166 -368 }
         hand: { tool: Broad quill, order: [back, top], pace: 0.8 }
 
       - year: 1457

@@ -2,7 +2,8 @@
  * Fits a form to the ink of the real letter: `npm run fit -- e small 510` nudges the numbers in letters/e.yaml until our pen
  * covers what the photograph shows. Start from a rough drawing; it moves points, it does not invent strokes.
  * Points that coincide stay together, smooth joins stay smooth (also from one stroke into the next), and upright or level lines stay so.
- * Options: `stiff=3` trusts the drawing more, `near=40` looks less far around it, `pen` also fits the nib, `raw` accepts light ink on dark, `keep=bar,top` leaves strokes alone.
+ * Options: `stiff=3` trusts the drawing more, `near=40` looks less far around it, `pen` also fits the nib, `raw` accepts light ink on dark, `keep=bar,top` leaves strokes alone,
+ * `place` moves and sizes the photograph instead of the drawing, `check` measures how far off it is, and fails if the photograph would lie clearly better elsewhere.
  * Letters we may measure but not show are listed in specimens/seen.yaml: `e small 510: { file, size, at, scale }`.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -66,10 +67,14 @@ const drawn = (s: Stage) => {
   return all;
 };
 
-const [ax, ay] = seen.at;
+let [ax, ay] = seen.at;
 const mime = seen.file.endsWith('png') ? 'png' : 'jpeg';
-const photo = grey(look(`<image transform="scale(${seen.scale}) translate(${-ax} ${-ay})" width="${seen.size[0]}" height="${seen.size[1]}" href="data:image/${mime};base64,${readFileSync(seen.file).toString('base64')}"/>`));
-if (options.includes('raw')) photo.forEach((v, i) => (photo[i] = 1 - v));
+const data = `data:image/${mime};base64,${readFileSync(seen.file).toString('base64')}`;
+const expose = () => {
+  const p = grey(look(`<image transform="scale(${seen.scale}) translate(${-ax} ${-ay})" width="${seen.size[0]}" height="${seen.size[1]}" href="${data}"/>`));
+  return options.includes('raw') ? p.map((v) => 1 - v) : p;
+};
+const photo = expose();
 
 // Only the surroundings of the rough drawing count, so that neighbouring letters do not pull.
 const first = drawn(stage);
@@ -95,9 +100,60 @@ for (let t = 0.05; t < 0.95; t += 0.01) {
   if (spread > best) [best, split] = [spread, t];
 }
 const soft = 0.06;
-const ink = photo.map((v) => Math.min(1, Math.max(0, (v - split) / soft + 0.5)));
-const area = ink.reduce((s, v, i) => s + (near[i] ? v : 0), 0);
+const develop = (p: Float64Array) => p.map((v) => Math.min(1, Math.max(0, (v - split) / soft + 0.5)));
+let ink = develop(photo);
+let area = 0;
+const weigh = () => (area = ink.reduce((s, v, i) => s + (near[i] ? v : 0), 0));
+weigh();
 const miss = (s: Stage) => { const d = drawn(s); let sum = 0; for (let i = 0; i < d.length; i++) if (near[i]) sum += Math.abs(d[i] - ink[i]); return sum / area; };
+
+// `place` leaves the drawing alone and moves the photograph under it. `check` only says whether it should move.
+if (options.includes('place') || options.includes('check')) {
+  const was = miss(stage);
+  let now = was;
+  // One sharp exposure of the surroundings, then read off wherever the photograph is moved to.
+  const [M, FINE] = [200, 2.5];
+  const [cw, ch] = [(W + 2 * M) / FINE, (H + 2 * M) / FINE];
+  const [ox, oy, ok] = [ax, ay, seen.scale];
+  const wideShot = grey(new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}" viewBox="${X - M} ${Y - M} ${W + 2 * M} ${H + 2 * M}"><rect x="-9999" y="-9999" width="19999" height="19999" fill="#fff"/><image transform="scale(${ok}) translate(${-ox} ${-oy})" width="${seen.size[0]}" height="${seen.size[1]}" href="${data}"/></svg>`).render().pixels);
+  const slide = () => Float64Array.from({ length: COLS * ROWS }, (_, i) => {
+    const [ux, uy] = [X + ((i % COLS) + 0.5) * STEP, Y + (Math.floor(i / COLS) + 0.5) * STEP];
+    const [px, py] = [ux / seen.scale + ax, uy / seen.scale + ay]; // the pixel now under this spot
+    const [fx, fy] = [((px - ox) * ok - X + M) / FINE - 1, ((py - oy) * ok - Y + M) / FINE - 1].map((v, k) => Math.min((k ? ch : cw) - 2, Math.max(0, Math.round(v))));
+    const j = fy * cw + fx;
+    const v = (wideShot[j] + wideShot[j + 1] + wideShot[j + cw] + wideShot[j + cw + 1]) / 4;
+    return options.includes('raw') ? 1 - v : v;
+  });
+  const shift = (dx: number, dy: number, grow: number) => {
+    const old = [ax, ay, seen.scale, ink, area] as const;
+    ax += dx / seen.scale; ay += dy / seen.scale; seen.scale *= 1 + grow;
+    ink = develop(slide()); weigh();
+    const m = miss(stage);
+    if (m < now - 1e-4) { now = m; return true; }
+    [ax, ay, seen.scale, ink, area] = old;
+    return false;
+  };
+  const place = options.includes('place');
+  const sure = [ax, ay, seen.scale];
+  {
+    for (const step of place ? [24, 12, 6, 3] : [18, 9]) for (let round = 0; round < (place ? 3 : 2); round++) {
+      const moves = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1], [0, -1.17, 1], [0, 1.17, -1]].map(([x, y, g]) => { let n = 0; while (n < 4 && shift(x * step, y * step, (g * step) / 600)) n++; return n; });
+      if (!moves.some(Boolean)) break;
+    }
+  }
+  if (place) {
+    const text = readFileSync(path, 'utf8');
+    const node = (k: string) => (parseDocument(text).getIn(['lines', line, 'stages', nth, 'seen', k], true) as { range: [number, number] }).range;
+    const [[a, b], [c, d]] = [node('at'), node('scale')];
+    writeFileSync(path, `${text.slice(0, a)}[${ax.toFixed(1)}, ${ay.toFixed(1)}]${text.slice(b, c)}${seen.scale.toFixed(2)}${text.slice(d)}`);
+  }
+  // Three points is more than noise: the photograph would lie better somewhere else.
+  const astray = !place && was - now > 0.03;
+  if (!place) { [ax, ay, seen.scale] = sure; process.exitCode = astray ? 1 : 0; }
+  console.log(`${name} ${id} ${when}: off by ${(was * 100).toFixed(0)}%${astray ? ' MISPLACED' : ''}${place ? ` → ${(now * 100).toFixed(0)}%, at ${ax.toFixed(1)}, ${ay.toFixed(1)}, scale ${seen.scale.toFixed(2)}` : ''}`);
+  draw();
+  process.exit();
+}
 
 // The numbers we may move. Equal points, and the ends of upright and level lines, move as one.
 const kept = new Set(options.find((o) => o.startsWith('keep='))?.slice(5).split(','));
@@ -220,9 +276,14 @@ for (const k of nib) put(['pen', k], String(+stage.pen[k]!.toFixed(k === 'thin' 
 writeFileSync(path, changes.sort((p, q) => q[0] - p[0]).reduce((out, [from, to, v]) => out.slice(0, from) + v + out.slice(to), latest));
 console.log(`${name} ${id} ${when}: off by ${(before * 100).toFixed(0)}% → ${(miss(stage) * 100).toFixed(0)}%${nib.length ? ` pen ${JSON.stringify(stage.pen)}` : ''}`);
 
-const picture = (body: string, x: number) => `<svg x="${x}" width="${W}" height="${H}" viewBox="${X} ${Y} ${W} ${H}"><rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="#fff"/>${body}</svg>`;
-const shot = `<image transform="scale(${seen.scale}) translate(${-ax} ${-ay})" width="${seen.size[0]}" height="${seen.size[1]}" href="data:image/${mime};base64,${readFileSync(seen.file).toString('base64')}"/>`;
-const over = Object.entries(stage.strokes).map(([, k], i) => { const c = ['#d0103a', '#1060d0', '#109040', '#b06000', '#8020b0'][i % 5]; return `<path d="${ribbonPath(inkStroke(k, stage))}" fill="${c}" fill-opacity=".3" stroke="${c}" stroke-width="6"/><path d="${k.d}" fill="none" stroke="#000" stroke-width="5"/>`; }).join('');
-const rule = [0, -470, -700].map((y) => `<path d="M${X} ${y}h${W}" stroke="#0aa" stroke-width="3"/>`).join('');
-mkdirSync('proofs/fit', { recursive: true });
-writeFileSync(`proofs/fit/${name}-${id}-${when}.png`, new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${2 * W}" height="${H}">${picture(shot + rule, 0)}${picture(shot + rule + over, W)}</svg>`, { fitTo: { mode: 'width', value: 900 } }).render().asPng());
+draw();
+
+/** The photograph, and beside it the photograph with our strokes on top. */
+function draw() {
+  const picture = (body: string, x: number) => `<svg x="${x}" width="${W}" height="${H}" viewBox="${X} ${Y} ${W} ${H}"><rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="#fff"/>${body}</svg>`;
+  const shot = `<image transform="scale(${seen.scale}) translate(${-ax} ${-ay})" width="${seen.size[0]}" height="${seen.size[1]}" href="data:image/${mime};base64,${readFileSync(seen.file).toString('base64')}"/>`;
+  const over = Object.entries(stage.strokes).map(([, k], i) => { const c = ['#d0103a', '#1060d0', '#109040', '#b06000', '#8020b0'][i % 5]; return `<path d="${ribbonPath(inkStroke(k, stage))}" fill="${c}" fill-opacity=".3" stroke="${c}" stroke-width="6"/><path d="${k.d}" fill="none" stroke="#000" stroke-width="5"/>`; }).join('');
+  const rule = [0, -470, -700].map((y) => `<path d="M${X} ${y}h${W}" stroke="#0aa" stroke-width="3"/>`).join('');
+  mkdirSync('proofs/fit', { recursive: true });
+  writeFileSync(`proofs/fit/${name}-${id}-${when}.png`, new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${2 * W}" height="${H}">${picture(shot + rule, 0)}${picture(shot + rule + over, W)}</svg>`, { fitTo: { mode: 'width', value: 900 } }).render().asPng());
+}

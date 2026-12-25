@@ -135,7 +135,7 @@ lines:
         soft: 7
         ends: { cut: 0 }
         serif: { slab: 26, bracket: 40 }
-        seen: { photo: quintilian, at: [145.0, 183.0], scale: 7.2 }
+        seen: { photo: quintilian, at: [143.8, 183.0], scale: 7.16 }
         strokes:
           right: { d: M230 0 L7 -703, end: { cut: 0 }, start: { serif: [74, 74] } }
           left: { d: M-238 0 L0 -690, width: 38, start: { serif: [72, 72] } }
@@ -150,7 +150,7 @@ lines:
         pen: { width: 110 }
         ends: { cut: 0 }
         serif: { slab: 24, bracket: 2 }
-        seen: { photo: didot, at: [732.0, 2057.0], scale: 9.7 }
+        seen: { photo: didot, at: [732.3, 2056.1], scale: 9.41 }
         strokes:
           right: { d: M204 0 L-23 -698, start: { serif: [72, 72] }, end: { point: 73.9 } }
           left: { d: M-190 0 L12 -698, width: 27, start: { serif: [92, 92] }, end: { point: -72 } }
@@ -195,7 +195,7 @@ lines:
         note: Written fast, it loses its crossbar.
         pen: { width: 40, thin: 0.6, angle: 35 }
         soft: 6
-        seen: { photo: vindolanda, at: [130, 176], scale: 4.4 }
+        seen: { photo: vindolanda, at: [130.7, 176.7], scale: 4.33 }
         strokes:
           right: { d: M194 -92 C141 -101 110 -136 66 -185 C18 -242 -44 -299 -101 -361, swell: [0.8, 1.1, 1.2, 1.3] }
           left: { d: M-207 220 C-141 141 -101 84 -53 -9 C-31 -53 -9 -88 18 -132, swell: [1, 0.9, 1, 0.9] }
@@ -253,7 +253,7 @@ lines:
         note: Carolingian, mistaken for Roman.
         pen: { width: 88, thin: 0.42, angle: 22 }
         soft: 7
-        seen: { photo: jenson, at: [676.0, 952.0], scale: 5.25 }
+        seen: { photo: jenson, at: [678.3, 953.2], scale: 5.12 }
         strokes:
           right: { d: M189 -29.4 C126 0 50.4 21 50.4 -84 C50.4 -147 50.4 -231 50.4 -262.5 C50.4 -399 -84 -399 -147 -304.5, swell: [0.6, 0.8, 1, 1, 1, 1, 0.9, 0.9], end: { round: true } }
           left: { d: M42 -84 C0 -10.5 -168 42 -172.2 -63 C-174.3 -105 -147 -127 -105 -140.7, swell: [0.8, 0.8, 1, 0.8] }
@@ -383,7 +383,7 @@ lines:
         ground: vellum
         pen: { width: 128, thin: 0.1, angle: 40 }
         soft: 5
-        seen: { photo: herbal, at: [879.5, 199.3], scale: 6.7 }
+        seen: { photo: herbal, at: [879.5, 195.7], scale: 6.97 }
         strokes:
           right: { d: M201 -67 L107.2 -46.9 L100.5 -348.4 L60.3 -408.7 L-46.9 -375.2 L-140.7 -388.6 }
           left: { d: M46.9 -107.2 L-60.3 -53.6 L-134 -93.8 L-134 -127.3 L-73.7 -160.8 }
@@ -403,3 +403,4 @@ lines:
           left: { d: M16 -80 L-50 -22 L-112 -74 L-112 -178 L-78 -210 }
           bar: { d: M34 -246 C-39 -230 -112 -314 -90 -386 C-73 -410 -52 -414 -26 -426, swell: [0.25, 0.25, 0.12, 0.12] }
         hand: { tool: Broad quill, order: [-right, -left, -bar], pace: 0.8 }
+
