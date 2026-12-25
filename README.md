@@ -43,6 +43,10 @@ To trace a real letter, draw it roughly, give it `seen`, and run `npm run fit --
 The whole way from finding an original to merging is in [.claude/skills/trace-a-letter](.claude/skills/trace-a-letter/SKILL.md); `tools/` has what it uses.
 Letters we traced but may not show are listed in `letters/seen.yaml`, with how to get their pictures back into `specimens/`, which is not in git.
 
+## On a phone
+
+One caption shows at a time: that of the letter touched last, or else the newest. A–Z opens a sheet with every letter as it looked in the year on screen (`src/ui/picker.ts`); a swipe goes to the letter before or after. `tools/phones.js` looks for collisions, for every letter at five screen sizes.
+
 ## Pen movement
 
 Thick and thin are not drawn: a nib is swept along the path at its angle, and the ink is what it covers, ends
@@ -57,3 +61,9 @@ Sources, and what is still unproven, are in [docs/sources.md](docs/sources.md). 
 
 `npm install` points git at `.githooks/`. Merging into local `main` pushes it to `origin` in the background
 (log: `.git/mirror.log`). `scripts/merge.sh branch "message"` tests, commits everything and merges. `scripts/mirror.sh` pushes again; `--check` compares.
+
+## Licence
+
+- **Code:** [MIT](LICENSE).
+- **Drawings and text** (`letters/*.yaml`, `docs/`): [CC BY-SA 4.0](letters/LICENSE), © 2026 Peter Aisher. Some forms are traced from CC BY-SA photographs, so all are shared on the same terms.
+- **Photographs** (`letters/photos/`): not ours. Each keeps its own licence, given with its credit and source in [photos.yaml](letters/photos/photos.yaml).

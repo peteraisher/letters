@@ -13,6 +13,14 @@ const TALL = 740;
 /** Pixels kept clear above for the year, and below for captions. */
 const HEAD = 76;
 const FOOT = 150;
+/** On a phone there is room for one caption: upright below the letters, on its side to the left of them. The style sheet has the same two. */
+const NARROW = matchMedia('(max-width: 700px)');
+const LOW = matchMedia('(max-height: 500px)');
+/** Lying down: pixels kept for the caption on the left, and for the map and the buttons on the right. */
+const ASIDE = { left: 232, right: 234 };
+
+/** A caption fades while its form is still leaving its parent, or turning into the next. */
+const clarity = (f: Figure) => f.opacity * Math.max(0, f.apart * 8 - 7) * Math.min(1, f.near * 5);
 
 /**
  * How far a form hangs below the line, in stage units, beyond the usual dip of a round letter:
@@ -30,6 +38,17 @@ const drop = ({ shape, size, weight }: Figure) => {
     low[side] = Math.max(low[side], y * over);
   }
   return low;
+};
+
+/** How far the ink of a form reaches to the left, to the right and up, in stage units. */
+const reach = ({ shape, size }: Figure) => {
+  const far = { left: 0, right: 0, up: 0 };
+  for (const { a, b } of shape.values()) for (const e of [a, b]) for (let i = 1; i < e.length; i += 2) {
+    far.left = Math.max(far.left, -e[i - 1] * size);
+    far.right = Math.max(far.right, e[i - 1] * size);
+    far.up = Math.max(far.up, -e[i] * size);
+  }
+  return far;
 };
 
 interface Actor {
@@ -51,13 +70,21 @@ export class StageView {
   /** Where the photograph on show comes from. Kept clear of the captions, so that nothing moves under the pointer. */
   private credit: HTMLAnchorElement;
   private actors = new Map<string, Actor>();
+  /** Where each form stands, in pixels from the left. */
+  private places = new Map<string, number>();
   private year = 0;
+  /** On a phone, the form whose caption shows: the one touched last, or else the newest. */
+  private picked?: string;
+  private current?: string;
+  private mark: SVGRectElement;
   /** The corner the map takes up, without its faded edges. */
   private map = { left: Infinity, bottom: 0 };
 
   constructor(private host: HTMLElement, private history: History, map: HTMLElement) {
     this.root = svg('svg', { class: 'letters', role: 'img' }, host);
     this.captions = html('div', { class: 'captions' }, host);
+    this.mark = svg('rect', { class: 'picked', width: 28, height: 3, rx: 1.5 }, this.root);
+    this.root.addEventListener('click', (e) => this.pick(e.clientX - this.root.getBoundingClientRect().left));
     this.credit = html('a', { class: 'credit', target: '_blank', rel: 'noreferrer', hidden: '' }, host);
     new ResizeObserver(() => {
       this.map = { left: map.offsetLeft + map.offsetWidth * 0.14, bottom: map.offsetTop + map.offsetHeight * 0.84 };
@@ -94,7 +121,7 @@ export class StageView {
       button.ariaPressed = String(button.ariaPressed !== 'true');
       this.reveal(actor, button.ariaPressed === 'true');
     });
-    actor.glyph.el.addEventListener('click', () => void this.write(id));
+    actor.glyph.el.addEventListener('click', () => void ((!this.current || this.current === id) && this.write(id)));
     this.actors.set(id, actor);
     return actor;
   }
@@ -123,8 +150,23 @@ export class StageView {
     return opacity * Math.max(0, Math.min(right - this.map.left, 3 * (this.map.bottom - top)));
   }
 
+  /** Touching a letter, or near it, brings its caption. */
+  private pick(x: number) {
+    if (!this.current) return;
+    const far = (id: string) => Math.abs((this.places.get(id) ?? Infinity) - x);
+    this.picked = [...this.places.keys()].reduce((a, b) => (far(b) < far(a) ? b : a));
+    for (const [id, actor] of this.actors) if (id !== this.picked && actor.group.classList.contains('is-real')) {
+      actor.text.real.ariaPressed = 'false';
+      this.reveal(actor, false);
+    }
+    this.draw(this.year);
+  }
+
   draw(year: number) {
-    if (year !== this.year) for (const a of this.actors.values()) a.writing?.stop();
+    if (year !== this.year) {
+      for (const a of this.actors.values()) a.writing?.stop();
+      this.picked = undefined;
+    }
     this.year = year;
     const { clientWidth: w, clientHeight: h } = this.host;
     if (!w || !h) return;
@@ -135,9 +177,14 @@ export class StageView {
     const low = figures.map(drop);
     const drops = new Map(figures.map((f, i) => [f, Math.max(low[i].own, low[i - 1]?.right ?? 0, low[i + 1]?.left ?? 0)]));
     const deepest = Math.max(0, ...drops.values());
-    let k = Math.min(w / (total * WIDE), Math.max(80, h - HEAD - FOOT) / (TALL + deepest));
-    let middle = w / 2;
-    const foot = () => Math.min(h - FOOT - deepest * k, h / 2 + 330 * k);
+    const lying = LOW.matches;
+    const single = lying || NARROW.matches;
+    const [left, right, head, under] = lying ? [ASIDE.left, ASIDE.right, 8, 16] : [0, 0, HEAD, FOOT];
+    const reaches = new Map(single ? figures.map((f) => [f, reach(f)]) : []);
+    const tallest = Math.max(TALL, ...[...reaches.values()].map((r) => r.up));
+    let k = Math.min((w - left - right) / (total * WIDE), Math.max(80, h - head - under) / (tallest + deepest));
+    let middle = (left + w - right) / 2;
+    const foot = () => Math.min(h - under - deepest * k, Math.max(h / 2 + 330 * k, single ? head + tallest * k : 0));
 
     // Each form has a slot; until it is fully apart it sits part-way back inside its parent.
     const slots = new Map<string, { f: Figure; x: number; width: number }>();
@@ -166,14 +213,35 @@ export class StageView {
       middle -= shift + less / 2;
       settle();
     }
+    // On a phone every pixel counts: the row fits by its ink, not by its slots.
+    const ink = () => {
+      const x = figures.map((f) => place(f.line.id));
+      return [Math.min(...figures.map((f, i) => x[i] - reaches.get(f)!.left * k)), Math.max(...figures.map((f, i) => x[i] + reaches.get(f)!.right * k))];
+    };
+    if (single && figures.length) {
+      const [from, to] = [left + 8, w - right - 8];
+      const [a, b] = ink();
+      k *= Math.min(1, (to - from) / (b - a));
+      settle();
+      const [c, d] = ink();
+      middle += Math.max(0, from - c) - Math.max(0, d - to);
+      settle();
+    }
     const base = foot();
+    const legible = figures.filter((f) => clarity(f) > 0.5);
+    const newest = (legible.length ? legible : figures).reduce<Figure | undefined>((a, b) => (a && a.stage.year >= b.stage.year ? a : b), undefined);
+    this.current = !single ? undefined : this.picked && slots.has(this.picked) ? this.picked : newest?.line.id;
+    this.places = new Map([...slots.keys()].map((id) => [id, place(id)]));
+    this.mark.style.display = this.current && slots.size > 1 ? '' : 'none';
+    if (this.current) this.mark.setAttribute('transform', `translate(${place(this.current) - 14} ${base + deepest * k + 8})`);
 
     for (const [id, actor] of this.actors) {
       const on = slots.has(id);
       actor.group.style.display = actor.caption.style.display = on ? '' : 'none';
       if (!on) actor.figure = undefined;
     }
-    for (const { f, width } of slots.values()) {
+    for (const { f, width: slot } of slots.values()) {
+      const width = lying ? ASIDE.left - 14 : single ? Math.min(w - 2, 310) : slot;
       const actor = this.actor(f);
       actor.figure = f;
       const x = place(f.line.id);
@@ -198,7 +266,8 @@ export class StageView {
       }
       const wide = Math.max(72, Math.min(width - 10, 300));
       const centre = Math.min(Math.max(x, wide / 2 + 6), w - wide / 2 - 6);
-      actor.caption.style.cssText = `left:${centre}px;top:${base + 18 + drops.get(f)! * k}px;width:${wide}px;opacity:${(f.opacity * Math.max(0, f.apart * 8 - 7) * Math.min(1, f.near * 5)).toFixed(3)}`;
+      const spot = lying ? `left:${16 + wide / 2}px;top:46px` : `left:${centre}px;top:${base + 18 + (single ? deepest : drops.get(f)!) * k}px`;
+      actor.caption.style.cssText = `${spot};width:${wide}px;opacity:${clarity(f).toFixed(3)}${this.current && this.current !== line.id ? ';display:none' : ''}`;
       actor.group.classList.toggle('writable', ready);
       const seen = !!stage.seen && f.near > 0.97 && Math.abs(year - stage.year) < 1;
       actor.text.real.hidden = !seen;

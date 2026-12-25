@@ -1,6 +1,7 @@
 {
   "name": "letters",
   "private": true,
+  "license": "SEE LICENSE IN README.md",
   "type": "module",
   "scripts": {
     "dev": "vite --open",

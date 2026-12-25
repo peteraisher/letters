@@ -28,16 +28,10 @@ body {
 /* The letters English lost stand a little apart. */
 #alphabet .lost { margin-left: 1.2em; }
 #alphabet a[aria-current] { font-weight: 800; box-shadow: 0 2px 0 currentColor; }
-/* Thirty-one letters do not fit across a phone: two rows of them do. */
-@media (max-width: 700px) {
-  #alphabet { display: grid; grid-template-columns: repeat(16, 1fr); padding: 6px 8px; overflow: visible; }
-  #alphabet a { padding: 7px 0; text-align: center; }
-  #alphabet .lost { margin-left: 0; }
-}
 
 /* Stage */
 main { position: relative; }
-#stage { position: absolute; inset: 0; touch-action: pan-x; }
+#stage { position: absolute; inset: 0; touch-action: pinch-zoom; }
 .letters { position: absolute; inset: 0; width: 100%; height: 100%; }
 #year {
   position: absolute;
@@ -91,10 +85,9 @@ main { position: relative; }
 .choices { margin: 0 -60px; white-space: nowrap; pointer-events: none; }
 .choices button { pointer-events: auto; }
 .write { margin: 8px 3px 0; min-height: 32px; padding: 4px 13px; font-size: 14px; }
-/* No room for that on a phone: there they stand one above the other. */
-@media (max-width: 600px) {
-  .choices { margin: 0 -10px; white-space: normal; }
-  .write { padding: 4px 8px; font-size: 13px; }
+.picked { fill: var(--ink); }
+@media (max-width: 700px) {
+  .choices { margin: 0 -4px; }
 }
 
 button {
@@ -178,4 +171,77 @@ footer { padding: 0 0 6px; }
   .caption { font-size: 13px; }
   .caption strong { font-size: 14px; }
   #timeline { height: 200px; }
+}
+@media (max-height: 620px) {
+  #timeline { height: 160px; }
+}
+/* A phone on its side: caption on the left, letters in the middle, map and buttons on the right. */
+@media (max-height: 500px) {
+  #year { top: 0; font-size: 34px; }
+  .caption { text-align: left; font-size: 13px; }
+  .caption strong { font-size: 14px; }
+  .choices { margin: 0 0 0 -3px; white-space: normal; }
+  .write, .link { padding: 4px 10px; font-size: 13px; }
+  #map { width: 180px; }
+  footer { position: relative; }
+  #controls { position: absolute; right: 8px; bottom: 100%; padding: 0 0 6px; }
+  #timeline { height: 132px; }
+  .credit { left: auto; right: 10px; top: 112px; bottom: auto; width: 192px; font-size: 11px; line-height: 1.25; }
+}
+
+/* Choosing a letter by finger: a sheet of the whole alphabet, as it looked in the year on screen. */
+#pick { display: none; }
+@media (max-width: 700px), (max-height: 500px), (pointer: coarse) {
+  #alphabet { display: none; }
+  #pick { display: block; order: 3; margin-left: auto; min-height: 44px; min-width: 64px; background: var(--ink); color: var(--ground); }
+  #controls button { min-height: 44px; }
+  body { grid-template-rows: minmax(0, 1fr) auto; padding-top: max(6px, env(safe-area-inset-top)); }
+}
+#letters {
+  width: 100%;
+  max-width: 660px;
+  max-height: 92%;
+  margin: auto auto 0;
+  padding: 14px 12px max(14px, env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: 22px 22px 0 0;
+  background: var(--ground);
+  color: var(--ink);
+  overscroll-behavior: contain;
+  transition: translate 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), overlay 0.28s allow-discrete, display 0.28s allow-discrete;
+}
+#letters:not([open]) { translate: 0 100%; }
+@starting-style { #letters[open] { translate: 0 100%; } }
+#letters::backdrop { background: #1d171266; }
+#letters h2 { margin: 0 6px 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+.tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.tiles a { position: relative; padding-top: 17px; border-radius: 12px; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.tiles .lost { grid-column-start: 1; }
+.tiles svg { display: block; width: 100%; aspect-ratio: 1000 / 1010; padding: 0 7% 5%; opacity: 0; transition: opacity 0.2s; }
+.tiles .ready svg { opacity: 1; }
+.tiles .absent svg { opacity: 0.2; }
+/* The letter as we know it, for those that do not look like it yet. */
+.tiles b { position: absolute; left: 7px; top: 3px; font-size: 12px; font-weight: 600; line-height: 1.2; opacity: 0.75; }
+.tiles a[aria-current] { box-shadow: inset 0 0 0 2px var(--ink); }
+.tiles a:active { background: color-mix(in srgb, var(--ink) 14%, transparent); }
+@media (max-height: 500px) {
+  #controls { gap: 6px; }
+  #controls button { padding: 6px 11px; min-width: 48px; font-size: 13px; }
+}
+@media (max-height: 500px), (min-width: 900px) {
+  #letters { max-width: 960px; }
+  .tiles { grid-template-columns: repeat(11, 1fr); }
+  .tiles .lost { grid-column-start: 6; }
+}
+/* The next letter, coming in as the page is swiped. */
+.peek { position: absolute; right: 12px; top: calc(50% - 70px); width: 110px; height: 116px; pointer-events: none; transition: scale 0.15s; scale: 0.8; }
+.peek.left { right: auto; left: 12px; }
+.peek.sure { scale: 1.25; }
+.peek[hidden] { display: none; }
+.peek svg { width: 100%; height: 100%; }
+@media (prefers-reduced-motion: reduce) { #letters, .peek { transition: none; } }
+
+/* On a narrow page, the source of a photograph goes below the caption. */
+@media (max-width: 700px) and (min-height: 501px) {
+  .credit { inset: auto 12px 4px; width: auto; font-size: 11px; line-height: 1.25; text-align: center; }
 }

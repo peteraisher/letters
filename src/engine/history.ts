@@ -41,6 +41,12 @@ const FADE = 0.035;
 /** The least room between two forms of one line, where a year apart is 7. */
 const ROOM = 13;
 
+/** Inking is slow, so a form is inked when it is first looked at, and then kept. */
+const inked = (step: Omit<Step, 'shape'>, ink: () => Shape): Step => {
+  let shape: Shape | undefined;
+  return { ...step, get shape() { return (shape ??= ink()); } };
+};
+
 /** Everything about a letter that can be worked out from its file. */
 export class History {
   readonly now = new Date().getFullYear();
@@ -72,15 +78,18 @@ export class History {
   }
 
   private track(line: Line): Track {
-    const steps: Step[] = line.stages.map((stage) => ({ year: stage.year, shape: inkStage(stage), at: stage.at, stage }));
+    const steps: Step[] = line.stages.map((stage) => inked({ year: stage.year, at: stage.at, stage }, () => inkStage(stage)));
     const parent = this.tracks.find((t) => t.line.id === line.from);
     if (parent) {
       // It divides on the way to its first form, so no documented year shows a half-made split.
       const year = this.stops.findLast((y) => y < line.stages[0].year)!;
-      const { shape, at } = this.pose(parent, year);
-      steps.unshift({ year, shape, at });
+      const { at } = this.pose(parent, year);
+      steps.unshift(inked({ year, at }, () => this.pose(parent, year).shape));
     }
-    return { line, steps, parent, blends: steps.slice(1).map((s, i) => morph(steps[i].shape, s.shape)) };
+    return { line, steps, parent, blends: steps.slice(1).map((s, i) => {
+      let blend: ReturnType<typeof morph> | undefined;
+      return (t: number) => (blend ??= morph(steps[i].shape, s.shape))(t);
+    }) };
   }
 
   /** How far a year lies between two others, as seen on the axis. */

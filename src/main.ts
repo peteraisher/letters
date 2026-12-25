@@ -7,6 +7,7 @@ import { grounds, inks, letters } from './data';
 import { formatYear, History } from './engine/history';
 import { calm, html } from './ui/dom';
 import { MapView } from './ui/map';
+import { Picker } from './ui/picker';
 import { StageView } from './ui/stage';
 import { Timeline } from './ui/timeline';
 
@@ -26,7 +27,10 @@ for (const l of [...alphabet, ...lost]) {
   if (l === lost[0]) link.classList.add('lost');
   if (l === letter) link.setAttribute('aria-current', 'page');
 }
-addEventListener('hashchange', () => location.reload());
+addEventListener('hashchange', () => {
+  sessionStorage.setItem('ground', getComputedStyle(document.body).backgroundColor);
+  location.reload();
+});
 
 const stage = new StageView($('stage'), history, $('map'));
 const map = new MapView($('map'), history);
@@ -37,6 +41,8 @@ const timeline = new Timeline($('timeline'), history, {
 });
 
 const stops = history.grounds();
+new Picker([alphabet, lost], letter, $('pick'), $('stage'), () => year, () => halt());
+
 const ground = scaleLinear<string>()
   .domain(stops.map((s) => history.axis(s.year)))
   .range(stops.map((s) => grounds[s.ground]))
@@ -128,6 +134,7 @@ $('ink').addEventListener('click', () => {
   $('ink').setAttribute('aria-pressed', String(!plain));
 });
 addEventListener('keydown', (e) => {
+  if (document.querySelector('dialog[open]')) return;
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'ArrowRight') step(1);
   else if (e.key === 'ArrowLeft') step(-1);
