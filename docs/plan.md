@@ -14,6 +14,13 @@ Each is shown on the page of the letter whose history it belongs to.
 | ƿ wynn | W, which replaced it. Also a rune | to do |
 | œ ethel | O, with a link to E | to do |
 
+## Specimens first
+
+A letter is drawn only once there is a real example of each form to trace. Nearly every printed form drawn from memory was wrong.
+Collect for several letters at once: one good page serves most of the alphabet.
+
+Wanted: a blackletter page of the 13th century (ours is of 1457, so the branch starts too late); a Visigothic z and an early ç; the earliest C shapes.
+
 ## Ligatures
 
 Shown as an aside, where there is a good place for one. Not a branch: the letter goes on unchanged.

@@ -41,14 +41,15 @@ lines:
         place: Venice
         at: [12.33, 45.44]
         ground: paper
-        pen: { width: 98, thin: 0.38, angle: 20 }
+        pen: { width: 91, thin: 0.55, angle: 20 }
         serif: { slab: 8, bracket: 60 }
+        seen: { photo: quintilian, at: [2590.0, 656.0], scale: 7.0 }
         strokes:
-          back: { d: M-147 -588 C-231 -504 -252 -399 -252 -315 C-252 -126 -126 -10.5 42 -10.5 C147 -10.5 210 -42 270.9 -84, end: { cut: 90 } }
-          top: { d: M-147 -588 C-84 -651 0 -651 63 -651 C147 -651 210 -640.5 273 -609, end: { cut: 86, serif: [95, 14] } }
-          tail: { d: M226 -290 L226 -42, start: { cut: 0, serif: [66, 60] }, end: { cut: 22 } }
+          back: { d: M-147 -588 C-231 -525 -273 -420 -273 -308 C-273 -133 -140 -23.8 42 -23.8 C154 -23.8 238 -42 322 -77, end: { cut: 90 } }
+          top: { d: M-147 -588 C-63 -651 0 -658 84 -658 C154 -658 210 -658 266 -646.8, end: { cut: 86, serif: [84, 14] } }
+          tail: { d: M286 -318 L286 -32, width: 84, thin: 1, start: { cut: 0, serif: [66, 60] }, end: { cut: 22 } }
           # The flat top of the stem, which outlives it as the bar.
-          tail.bar: { d: M116 -286 L336 -286, width: 8, thin: 1 }
+          tail.bar: { d: M102 -309 L366 -309, width: 20, thin: 1 }
 
       - year: 1784
         name: Modern face
@@ -259,19 +260,20 @@ lines:
           top: { d: M-200 -446 L210 -452 }
         hand: { tool: Broad pen, order: [back, tail, tail.left, top] }
 
-      - year: 1200
+      - year: 1400
         circa: true
         name: Yogh
         place: England
         at: [-1.5, 52.6]
         ground: vellum
         note: English for y in “ȝere”, gh in “niȝt”.
-        pen: { width: 66, thin: 0.3, angle: 30 }
+        pen: { width: 64, thin: 0.25, angle: 40 }
         soft: 4
+        seen: { photo: yogh, at: [400.0, 240.0], scale: 2.9 }
         strokes:
-          back: { d: M110 -446 C60 -360 0 -290 -50 -220 }
-          tail: { d: M-50 -220 C60 -260 180 -180 160 -30 C146 70 60 170 -60 190 }
-          top: { d: M-130 -440 L110 -446 }
+          back: { d: M43.5 -440.8 C110.2 -440.8 165.3 -382.8 165.3 -319 C165.3 -255.2 87 -217.5 8.7 -153.7 }
+          tail: { d: M-113.1 -107.3 C-63.8 -136.3 -23.2 -142.1 5.8 -133.4 C69.6 -101.5 78.3 -43.5 78.3 0 C78.3 92.8 -14.5 145 -87 217.5 }
+          top: { d: M-81.2 -385.7 C-46.4 -423.4 -5.8 -440.8 43.5 -440.8 }
         hand: { tool: Quill, order: [top, back, tail], pace: 1.1 }
 
   - id: textura

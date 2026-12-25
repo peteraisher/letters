@@ -86,7 +86,9 @@ already existed in Greek, so the curve is not purely an Italian change.
 - [Cedilla, Wikipedia](https://en.wikipedia.org/wiki/Cedilla) (read). The lower half of a small Visigothic z; Spain, about the 11th century, though an
   8th-century date is also quoted. Geoffroy Tory argued for ç in French in 1529; general from a book of 1533.
 
-**Open:** both cedillas are drawn from memory.
+[Cedilla, Wiktionary](https://en.wiktionary.org/wiki/cedilla) (search extract) goes further: ç is the Visigothic z itself (ꝣ), whose top grew until it read as a c.
+
+**Open:** both cedillas are drawn from memory, and we show a c gaining a tail, which may be the wrong way round.
 
 ## G
 
@@ -111,13 +113,18 @@ already existed in Greek, so the curve is not purely an Italian change.
   [Gothic textura](https://medievalwritings.atillo.com.au/scripts/examples/textura7.htm) (Dutch, c. 1470, specimen looked at) has it too.
   The stroke order is a reconstruction.
 
-**Open:** that the ear became the top of the open g's stem is our way to join the two shapes, not a sourced descent. Yogh is drawn from memory; its dates (c. 1200, gone by 1500) are round figures without a source. Stroke orders
+**Open:** that the ear became the top of the open g's stem is our way to join the two shapes, not a sourced descent. Yogh is the red initial in a
+[leech-book of c. 1400](https://wellcomecollection.org/works/a6p5e6mk) (Wellcome MS.409, page image 120: “ȝyf þey be whyte”), its two strokes read off the ink. The smaller ȝ in the text has a long
+straight tail. [Yogh, Wikipedia](https://en.wikipedia.org/wiki/Yogh) (search extract) gives its use as about 1150 to 1500. Stroke orders
 after Vindolanda are reconstructions. The later Roman cursive g (350) is drawn as one pull from the top, because its
 specimen is one unbroken line; no source for that. Our Carolingian g has an open tail; closed ones existed too.
 
 ## Printed letters
 
-- **Venice, 1470:** capital C and small a, c, g are traced from Jenson's Eusebius (see Photographs).
+- **Venice, 1470:** capital C and small a, c, g are traced from Jenson's Eusebius; capital A and G from his
+  [Quintilian](https://archive.org/details/quintilianumeloq00quin) of 1471, page image 40, “Apud” and “Gracchis” (see Photographs). His A ends in a plain blunt top.
+- **Aldus, 1501:** the italic a is traced from his [Juvenal and Persius](https://archive.org/details/ita-bnc-ald-00000880-001), page image 12, “patuit”.
+  The scan carries a ProQuest copyright notice, so we do not show it.
 - **Didot:** capital A and C are traced from the title page of the *Code civil*, 1804, printed by Firmin Didot; the page is
   twenty years younger than our date. Capital G and small a, c, g are measured from the Didot font that comes with macOS, a modern revival.
 - **Caslon, 1816:** A and C are traced from his specimen sheet, which shows only “W CASLON JUNR LETTERFOUNDER”: no G.
@@ -129,8 +136,6 @@ specimen is one unbroken line; no source for that. Our Carolingian g has an open
   He says these are the letters of 1898. No licence is given, so we do not show the photograph. The design was registered at
   Stuttgart (Bauer & Co.) two weeks before Berlin (Berthold, its owner), and probably began there; we still say Berlin.
 - **Futura, 1927:** all letters are measured from the Futura font that comes with macOS (medium weight).
-
-**Open:** Jenson's capital A and G, and the italic a of Aldus, 1501, are not yet checked against a page.
 
 ## Photographs
 
@@ -147,3 +152,15 @@ Shown behind the letters traced from them; credits are in `letters/photos/photos
   [Medieval Manuscripts Provenance](https://mssprovenance.blogspot.com/2021/04/the-malmsbury-bible-1766-rubimpre-sale.html) (search extract, not read whole)
   quotes a 1766 sale catalogue on the receipt of the scribe, Geraldt Brilis, who finished on 15 May 1457; written for the Charterhouse at Herne (Hérinnes).
   The [IRHT record](https://telma.irht.cnrs.fr/outils/luxury-bound/manuscrit2155/) (search extract; the page was down) also has 1457.
+
+## Where to find specimens
+
+Wikimedia Commons limits downloads; go to the libraries first. Always look at the licence of the scan itself.
+
+- **Internet Archive:** [search](https://archive.org/advancedsearch.php) by publisher and date. One page at full size: `https://archive.org/download/ID/page/nPAGE.jpg` (add `_w1400` for a smaller one).
+  - Jenson: [Quintilian, 1471](https://archive.org/details/quintilianumeloq00quin) and [Pliny, 1472](https://archive.org/details/caiiplyniisecund00plin), both marked public domain.
+  - P. Didot: [type specimen, 1819](https://archive.org/details/20233) (one page looked at).
+  - Tory: [Champ fleury, 1529](https://archive.org/details/champfleuryauque00tory) (one page looked at): how he built each capital.
+  - Spanish hands: [Muñoz y Rivero, 1880](https://archive.org/details/munoz-y-rivero-j.-manual-de-paleografia-diplomatica-espanola-de-los-siglos-xii-al-xvii-ocr-1880), marked public domain (not read yet): for the cedilla.
+- **Wellcome Collection:** [works](https://wellcomecollection.org/search/works), with the licence on each. Large scans, cut to any size through IIIF.
+  - [MS.409](https://wellcomecollection.org/works/a6p5e6mk): English, c. 1400, public domain; has ȝ, þ and ſ.

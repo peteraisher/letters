@@ -131,14 +131,15 @@ lines:
         at: [12.33, 45.44]
         ground: paper
         note: Printers pair it with the small letter.
-        pen: { width: 76 }
+        pen: { width: 72 }
         soft: 7
         ends: { cut: 0 }
-        serif: { slab: 13, bracket: 60 }
+        serif: { slab: 26, bracket: 40 }
+        seen: { photo: quintilian, at: [145.0, 183.0], scale: 7.2 }
         strokes:
-          right: { d: M242 0 L-6 -700, start: { serif: [78, 78] }, end: { serif: [68, 34] } }
-          left: { d: M-246 0 L18.6 -700, width: 32, start: { serif: [76, 74] } }
-          bar: { d: M197 -242 L-172 -242, width: 30, start: { cut: 110 }, end: { cut: 69 } }
+          right: { d: M230 0 L7 -703, end: { cut: 0 }, start: { serif: [74, 74] } }
+          left: { d: M-238 0 L0 -690, width: 38, start: { serif: [72, 72] } }
+          bar: { d: M182 -266 L-164 -266, width: 28, start: { cut: 107.6 }, end: { cut: 71 } }
 
       - year: 1784
         name: Modern face
@@ -290,12 +291,12 @@ lines:
         at: [12.33, 45.44]
         ground: paper
         note: A quicker hand keeps the round form.
-        pen: { width: 58, thin: 0.35, angle: 38 }
+        pen: { width: 74, thin: 0.5, angle: 38 }
         soft: 5
         strokes:
-          right: { d: M236 -122 C190 -86 56 60 78 -70 C95 -180 150 -330 182 -424 }
-          left: { d: M92 -150 C20 -20 -180 70 -190 -75 C-192 -152 -150 -248 -85 -316 }
-          bar: { d: M154 -398 C67 -426 -20 -384 -85 -316 }
+          right: { d: M196 -85 C160 -40 56 50 72 -60 C85 -165 122 -290 150 -388 }
+          left: { d: M88 -140 C40 -50 -125 30 -140 -60 C-146 -105 -130 -150 -100 -195 }
+          bar: { d: M134 -365 C60 -320 -60 -260 -100 -195 }
         hand: { tool: Quill, order: [bar, -left, -right], pace: 1.5 }
 
       - year: 1927

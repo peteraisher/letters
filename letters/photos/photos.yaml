@@ -46,3 +46,19 @@ caslon:
   credit: Specimen sheet
   licence: Public domain
   source: https://commons.wikimedia.org/wiki/File:Caslon_Two_Lines_English_Egyptian.jpg
+quintilian:
+  # Cut from page image 40 at (640, 560), 1460 × 370, enlarged twice.
+  file: quintilian.jpg
+  size: [2920, 740]
+  what: Quintilian, printed by Nicolas Jenson, Venice, 1471
+  credit: Internet Archive
+  licence: Public domain
+  source: https://archive.org/details/quintilianumeloq00quin
+yogh:
+  # Cut from page image 120 at (2700, 1050).
+  file: yogh.jpg
+  size: [1400, 900]
+  what: Leech-book, England, c. 1400
+  credit: Wellcome Collection, MS.409
+  licence: Public domain
+  source: https://wellcomecollection.org/works/a6p5e6mk
