@@ -4,7 +4,10 @@
   "license": "SEE LICENSE IN README.md",
   "type": "module",
   "scripts": {
+    "card": "vite-node scripts/card.ts",
+    "predev": "npm run card",
     "dev": "vite --open",
+    "prebuild": "npm run card",
     "build": "tsc && vite build",
     "preview": "vite preview --open",
     "test": "vitest run",

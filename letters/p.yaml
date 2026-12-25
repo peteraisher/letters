@@ -1,5 +1,7 @@
 # A mouth, a hook, and a hook that closed.
 letter: P
+# What it was, for the front page.
+was: { what: "a mouth, or a corner" }
 
 strands:
   stem: { ink: crimson, story: "hook → stem" }

@@ -1,4 +1,6 @@
 letter: G
+# What it was, for the front page.
+was: { what: "a C", year: -290 }
 
 strands:
   back: { ink: crimson, story: "handle → stem → bowl" }

@@ -1,5 +1,7 @@
 # Two bars and a link between them.
 letter: Z
+# What it was, for the front page.
+was: { what: "an eyebrow, perhaps" }
 
 strands:
   top: { ink: blue, story: "upper bar" }

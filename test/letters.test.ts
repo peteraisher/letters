@@ -9,7 +9,8 @@ import { History } from '../src/engine/history';
 import { CAP, inkStage, inkStroke, penFor, strandOf, type Ribbon } from '../src/engine/ribbon';
 import { MAP, Places } from '../src/engine/places';
 import { morph } from '../src/engine/morph';
-import { reach, slot } from '../src/engine/row';
+import { Lineage } from '../src/engine/lineage';
+import { latest, reach, slot } from '../src/engine/row';
 import { inkBox, SOFT, windowOn } from '../src/engine/window';
 import { loops, loose, misses, needle, parted, split, steps } from './faults';
 import type { LetterFile, Palette, Photo, Stage } from '../src/engine/types';
@@ -386,6 +387,40 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
       return row.slice(1).flatMap((f, i) => (slot(row[i]).right - reach(row[i]).right + slot(f).left - reach(f).left < 59 ? [`${year}: ${row[i].line.id} and ${f.line.id}`] : []));
     });
     expect(tight).toEqual([]);
+  });
+
+  it('says on the front page what it was, briefly, in a year when it looked like that', () => {
+    const { origin, home, history } = new Lineage(new History(file));
+    expect(`${file.letter} was ${file.was.what}.`.length).toBeLessThanOrEqual(32);
+    expect(file.was.what).not.toMatch(/[.]$/);
+    expect(history.stops).toContain(origin);
+    expect(origin).toBeLessThan(home);
+  });
+
+  it('can go all the way back to what it was, without a jump', () => {
+    const line = new Lineage(new History(file));
+    const [from, to] = [line.history.axis(line.home), line.history.axis(line.origin)];
+    const middle = (f: ReturnType<typeof reach>) => [f.left, f.right, f.up];
+    const at = (u: number) => middle(reach(line.at(line.history.axis.invert(from + (to - from) * u))));
+    const far = (a: number[], b: number[]) => Math.max(...a.map((v, k) => Math.abs(v - b[k])));
+    // A quick move gets smaller when looked at more closely; a jump does not.
+    const jump = (a: number, b: number, deep: number): boolean => {
+      if (far(at(a), at(b)) < 60) return false;
+      const m = (a + b) / 2;
+      return !deep || jump(a, m, deep - 1) || jump(m, b, deep - 1);
+    };
+    for (let i = 0; i < 60; i++) expect(jump(i / 60, (i + 1) / 60, 9), `at ${i} of 60`).toBe(false);
+  });
+
+  it('keeps the one caption on the latest form, and moves it at most once between two dates', () => {
+    const history = new History(file);
+    const marks = [...history.stops, history.now].map((y) => history.axis(y));
+    const hops = marks.slice(1).flatMap((to, i) => {
+      const seen = Array.from({ length: 25 }, (_, n) => latest(history.figures(history.axis.invert(marks[i] + ((to - marks[i]) * n) / 24)))?.line.id);
+      const changes = seen.filter((id, n) => n && id !== seen[n - 1]).length;
+      return changes > 1 ? [`${Math.round(history.axis.invert(marks[i]))}: ${[...new Set(seen)].join(', ')}`] : [];
+    });
+    expect(hops).toEqual([]);
   });
 
   it('shows nothing today that has died out', () => {

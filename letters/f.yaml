@@ -1,5 +1,7 @@
 # A hook whose two arms became two bars.
 letter: F
+# What it was, for the front page.
+was: { what: "a hook" }
 
 strands:
   stem: { ink: crimson, story: "shaft → stem" }

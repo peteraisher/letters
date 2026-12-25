@@ -1,5 +1,7 @@
 # The islands' g, after the rest of Europe had moved on.
 letter: Ȝ
+# What it was, for the front page.
+was: { what: "a G" }
 
 strands:
   back: { ink: crimson, story: "handle → stem → bowl" }

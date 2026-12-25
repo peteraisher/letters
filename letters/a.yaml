@@ -1,4 +1,6 @@
 letter: A
+# What it was, for the front page.
+was: { what: "an ox" }
 
 # A strand is one stroke followed through its whole life.
 strands:

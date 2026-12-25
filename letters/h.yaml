@@ -1,5 +1,7 @@
 # A courtyard wall that lost its top and its floor.
 letter: H
+# What it was, for the front page.
+was: { what: "a courtyard, perhaps" }
 
 strands:
   left: { ink: crimson, story: "left wall → tall stem" }

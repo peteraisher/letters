@@ -1,5 +1,7 @@
 # Two strokes that have hardly changed.
 letter: X
+# What it was, for the front page.
+was: { what: "an X from the start" }
 
 strands:
   fall: { ink: crimson, story: "falling stroke" }

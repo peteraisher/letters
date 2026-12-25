@@ -29,6 +29,9 @@ body {
 #alphabet .lost { margin-left: 1.2em; }
 #alphabet a[aria-current] { font-weight: 800; box-shadow: 0 2px 0 currentColor; }
 
+/* Back to the front page. */
+#alphabet .home { margin-right: 1em; font-weight: 700; letter-spacing: -0.01em; }
+
 /* Stage */
 main { position: relative; }
 #stage { position: absolute; inset: 0; touch-action: pinch-zoom; }
@@ -108,6 +111,9 @@ button {
 
 button:hover, #play, button[aria-pressed='true'] { background: var(--ink); color: var(--ground); }
 button[hidden] { display: none; }
+#play { display: grid; place-items: center; min-width: 52px; }
+#play svg { width: 20px; fill: currentColor; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+body:not(.playing) #play .stop, .playing #play .go { display: none; }
 :focus-visible { outline: 2.5px solid var(--ink); outline-offset: 3px; }
 .node, .node:focus-visible { outline: none; }
 .node:focus-visible circle { stroke: var(--ink); stroke-width: 2.5; }
@@ -215,7 +221,9 @@ footer { padding: 0 0 6px; }
 #letters:not([open]) { translate: 0 100%; }
 @starting-style { #letters[open] { translate: 0 100%; } }
 #letters::backdrop { background: #1d171266; }
-#letters h2 { margin: 0 6px 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+#letters header { display: flex; justify-content: space-between; align-items: baseline; margin: 0 6px 8px; }
+#letters .home { padding: 8px 0 8px 16px; color: inherit; font-weight: 600; font-size: 15px; }
+#letters h2 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
 .tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
 .tiles a { position: relative; padding-top: 17px; border-radius: 12px; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .tiles .lost { grid-column-start: 1; }
@@ -248,4 +256,51 @@ footer { padding: 0 0 6px; }
 /* On a narrow page, the source of a photograph goes below the caption. */
 @media (max-width: 700px) and (min-height: 501px) {
   .credit { inset: auto 12px 4px; width: auto; font-size: 11px; line-height: 1.25; text-align: center; }
+}
+
+/* The front page: what this is, and the alphabet as its door. */
+#door { display: none; }
+.door body { display: block; overflow-y: auto; }
+.door body > :not(#door) { display: none; }
+.door #door {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(12px, 2.4vh, 28px);
+  min-height: 100%;
+  height: 100%;
+  max-width: 1500px;
+  margin: auto;
+  padding: clamp(14px, 3vh, 36px) clamp(16px, 3.4vw, 56px) 14px;
+}
+#was { margin: 0; font-size: min(6vw, 13vh, 100px); font-weight: 300; letter-spacing: -0.035em; line-height: 1.05; white-space: nowrap; }
+#was b { font-weight: 800; }
+#was span { transition: opacity 0.7s; }
+@starting-style { #was span { opacity: 0; } }
+#door h1 { margin: 0.5em 0 0; font-size: clamp(19px, 1.9vw, 26px); font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+#door header p:last-child { margin: 0.15em 0 0; font-size: clamp(17px, 1.6vw, 22px); line-height: 1.35; }
+#door .tiles { grid-template-columns: repeat(8, 1fr); grid-auto-rows: minmax(0, 1fr); gap: 2px; min-height: 0; }
+#door .tiles a { padding: 0; min-height: 0; }
+/* As large as the row allows. */
+#door .tiles svg { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); aspect-ratio: auto; padding: 0; }
+#door .tiles .lost { grid-column-start: 4; }
+@media (hover: hover) { #door .tiles a:hover { box-shadow: inset 0 0 0 2px var(--ink); } }
+#door .more { margin: 0; font-size: 14px; }
+#door .more a { margin-right: 16px; color: inherit; }
+@media (max-width: 700px) {
+  /* Two lines are kept for the sentence, so that nothing below it jumps. */
+  #was { min-height: 2.1em; display: flex; flex-direction: column; justify-content: end; font-size: min(10.6vw, 52px); white-space: normal; text-wrap: balance; }
+  .door #door { height: auto; }
+  #door .tiles { grid-template-columns: repeat(6, 1fr); }
+  /* Square at least; on a tall phone the rows spread out. */
+  #door .tiles a { min-height: 14.5vw; }
+  #door .tiles .lost { grid-column-start: 1; }
+}
+@media (max-height: 500px) and (min-width: 501px) {
+  .door #door { grid-template: 'text grid' minmax(0, 1fr) 'more grid' auto / minmax(0, 0.62fr) minmax(0, 1fr); column-gap: 24px; }
+  #door header { grid-area: text; }
+  #door .tiles { grid-area: grid; grid-template-columns: repeat(8, 1fr); grid-auto-rows: minmax(0, 1fr); }
+  #door .tiles a { min-height: 0; }
+  #door .tiles .lost { grid-column-start: 4; }
+  #door .more { grid-area: more; }
+  #was { display: block; font-size: 38px; min-height: 2.1em; white-space: normal; }
 }

@@ -6,7 +6,7 @@ import { formatDate, formatYear, type Figure, type History } from '../engine/his
 import { nibPath } from '../engine/ribbon';
 import { html, svg } from './dom';
 import { Glyph } from './glyph';
-import { reach, slot, WIDE } from '../engine/row';
+import { latest, reach, settled, slot, WIDE } from '../engine/row';
 
 const TALL = 740;
 /** Pixels kept clear above for the year, and below for captions. */
@@ -19,7 +19,7 @@ const LOW = matchMedia('(max-height: 500px)');
 const ASIDE = { left: 232, right: 234 };
 
 /** A caption fades while its form is still leaving its parent, or turning into the next. */
-const clarity = (f: Figure) => f.opacity * Math.max(0, f.apart * 8 - 7) * Math.min(1, f.near * 5);
+const clarity = (f: Figure) => settled(f) * Math.min(1, f.near * 5);
 
 /**
  * How far a form hangs below the line, in stage units, beyond the usual dip of a round letter:
@@ -217,9 +217,7 @@ export class StageView {
       settle();
     }
     const base = foot();
-    const legible = figures.filter((f) => clarity(f) > 0.5);
-    const newest = (legible.length ? legible : figures).reduce<Figure | undefined>((a, b) => (a && a.stage.year >= b.stage.year ? a : b), undefined);
-    this.current = !single ? undefined : this.picked && slots.has(this.picked) ? this.picked : newest?.line.id;
+    this.current = !single ? undefined : this.picked && slots.has(this.picked) ? this.picked : latest(figures)?.line.id;
     this.places = new Map([...slots.keys()].map((id) => [id, place(id)]));
     this.mark.style.display = this.current && slots.size > 1 ? '' : 'none';
     if (this.current) this.mark.setAttribute('transform', `translate(${place(this.current) - 14} ${base + deepest * k + 8})`);

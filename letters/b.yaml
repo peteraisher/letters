@@ -1,5 +1,7 @@
 # A house, then one wall and two rooms.
 letter: B
+# What it was, for the front page.
+was: { what: "a house" }
 
 strands:
   stem: { ink: crimson, story: "wall → tail → stem" }

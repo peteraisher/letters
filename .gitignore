@@ -6,3 +6,5 @@ proofs/
 .playwright-mcp/
 specimens/
 __pycache__/
+# Drawn by scripts/card.ts
+public/

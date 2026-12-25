@@ -1,5 +1,7 @@
 # A bow, turned on its end.
 letter: S
+# What it was, for the front page.
+was: { what: "a bow, or teeth" }
 
 strands:
   spine: { ink: crimson, story: "middle of the bow → spine" }

@@ -1,5 +1,7 @@
 # Two Vs, side by side.
 letter: W
+# What it was, for the front page.
+was: { what: "two Vs", year: 1400 }
 
 strands:
   left: { ink: crimson, story: "first v" }

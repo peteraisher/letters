@@ -12,3 +12,7 @@ const pictures = import.meta.glob<string>('../letters/photos/*.{png,jpg}', { eag
 /** Where the browser finds a photograph. */
 export const picture = (photo: Photo) => pictures[`../letters/photos/${photo.file}`];
 export const { grounds, inks } = palette as Palette;
+
+export const alphabet = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+/** The letters English lost. */
+export const lost = [...letters.keys()].filter((l) => !alphabet.includes(l)).sort();

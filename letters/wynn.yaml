@@ -1,5 +1,7 @@
 # A rune for the sound w.
 letter: Ƿ
+# What it was, for the front page.
+was: { what: "a rune" }
 
 strands:
   stem: { ink: green, story: "stave" }

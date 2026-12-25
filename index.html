@@ -3,16 +3,36 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="data:," />
-    <title>Letters</title>
+    <title>Letters: where the alphabet comes from</title>
+    <meta name="description" content="A was an ox. Four thousand years of the alphabet, stroke by stroke: watch every letter change." />
+    <!-- Both pictures are drawn from letters/a.yaml by scripts/card.ts. -->
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://peteraisher.github.io/letters/" />
+    <meta property="og:title" content="A was an ox" />
+    <meta property="og:description" content="Four thousand years of the alphabet, stroke by stroke: watch every letter change." />
+    <meta property="og:image" content="https://peteraisher.github.io/letters/card.png" />
+    <meta property="og:image:alt" content="An ox’s head turns, step by step, into the letter A" />
+    <meta name="twitter:card" content="summary_large_image" />
     <script>
       // The page keeps its colour from one letter to the next.
       const ground = sessionStorage.getItem('ground');
       if (ground) document.documentElement.style.background = ground;
+      // With no letter in the address, this is the front page.
+      if (location.hash.length < 2) document.documentElement.classList.add('door');
     </script>
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
+    <section id="door">
+      <header>
+        <div id="was" aria-hidden="true"></div>
+        <h1>Where our letters come from</h1>
+        <p>Four thousand years of the alphabet, stroke by stroke. Pick a letter to watch it change.</p>
+      </header>
+      <nav class="tiles" aria-label="Letters"></nav>
+      <p class="more"><a href="https://github.com/peteraisher/letters/blob/main/docs/sources.md">Sources</a> <a href="https://github.com/peteraisher/letters">Code</a></p>
+    </section>
     <nav id="alphabet" aria-label="Letters"></nav>
     <main>
       <div id="stage"></div>
@@ -21,7 +41,7 @@
     </main>
     <footer>
       <div id="controls">
-        <button id="play" type="button">Play</button>
+        <button id="play" type="button" aria-label="Play"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="go" d="M6 3.5 16.5 10 6 16.5Z" /><path class="stop" d="M4.5 3.5h4v13h-4ZM11.5 3.5h4v13h-4Z" /></svg></button>
         <button id="pick" type="button" aria-haspopup="dialog">A–Z</button>
         <button id="ink" type="button" aria-pressed="true">Trace strokes</button>
       </div>

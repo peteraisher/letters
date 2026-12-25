@@ -1,5 +1,7 @@
 # A figure of eight that became a ring with a tail.
 letter: Q
+# What it was, for the front page.
+was: { what: "anyone’s guess" }
 
 strands:
   left: { ink: crimson, story: "left curve" }

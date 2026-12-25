@@ -11,6 +11,8 @@ ox's horns become the legs of an A; then the A divides, and one half becomes a.
 Drag the timeline, pick a form, use the arrow keys, or scroll. Space plays the whole history. Point at a
 stroke to follow it everywhere it ever appeared. Click a handwritten form to watch the pen write it.
 
+With no letter in the address you get the front page (`src/door.ts`): the alphabet, going back one letter at a time to what it was. `npm run card` draws the picture for shared links and the tab's icon.
+
 ## How it works
 
 A letter is one file: `letters/a.yaml`. Everything else (family tree, spacing of time, map frame, morphs,
@@ -22,6 +24,7 @@ Forms are drawn as **strokes, not outlines**: a centre line, and the pen that mo
 | Field | Meaning |
 | --- | --- |
 | `strands` | A stroke followed through its whole life. The same strand is the same ink everywhere. |
+| `was` | Ends the sentence “A was …” on the front page: `what`, and the `year` it looked like that if not the first. Say “perhaps” where the sources do. |
 | `lines` | A lineage. `from` names the line it grows out of; it divides on the way to its first form. `until` marks it as lost. |
 | `begins` | The other letter a line began as. Its early forms are borrowed, both pages show the parting, and each links to the other. |
 | `note` | At most 45 characters: it is read while the letters move. Playback waits long enough to read what is new. |

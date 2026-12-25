@@ -5,13 +5,30 @@ export const WIDE = 830;
 /** The least white between the ink of two neighbours. */
 const GAP = 60;
 
-/** How far the ink of a form reaches to the left, to the right and up, in stage units. */
+/** A form that is here, neither leaving its parent nor on its way out: 0 to 1. */
+export const settled = (f: Figure) => f.opacity * Math.max(0, f.apart * 8 - 7);
+
+/** The latest form: where there is room for one caption, it is this one's. It stays so while it changes into its next form, though its caption fades. */
+export const latest = (figures: Figure[]) => {
+  const here = figures.filter((f) => settled(f) > 0.5);
+  return (here.length ? here : figures).reduce<Figure | undefined>((a, b) => (a && a.stage.year >= b.stage.year ? a : b), undefined);
+};
+
+/** A stroke at least this thick counts in full. */
+const HAIR = 12;
+
+/** How far the ink of a form reaches to the left, to the right and up, in stage units. A stroke that thins away lets go little by little. */
 export const reach = ({ shape, size }: Figure) => {
   const far = { left: 0, right: 0, up: 0 };
-  for (const { a, b } of shape.values()) for (const e of [a, b]) for (let i = 1; i < e.length; i += 2) {
-    far.left = Math.max(far.left, -e[i - 1] * size);
-    far.right = Math.max(far.right, e[i - 1] * size);
-    far.up = Math.max(far.up, -e[i] * size);
+  for (const { a, b } of shape.values()) {
+    let wide = 0;
+    for (let i = 0; i < a.length && wide < HAIR; i += 2) wide = Math.max(wide, Math.hypot(a[i] - b[i], a[i + 1] - b[i + 1]));
+    const k = size * Math.min(1, wide / HAIR);
+    for (const e of [a, b]) for (let i = 1; i < e.length; i += 2) {
+      far.left = Math.max(far.left, -e[i - 1] * k);
+      far.right = Math.max(far.right, e[i - 1] * k);
+      far.up = Math.max(far.up, -e[i] * k);
+    }
   }
   return far;
 };

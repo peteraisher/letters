@@ -1,5 +1,7 @@
 # V, written quickly.
 letter: U
+# What it was, for the front page.
+was: { what: "a V" }
 
 strands:
   left: { ink: crimson, story: "left arm → left side and base" }

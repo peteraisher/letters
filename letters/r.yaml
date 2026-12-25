@@ -1,5 +1,7 @@
 # A head on a neck, until it grew a leg.
 letter: R
+# What it was, for the front page.
+was: { what: "a head" }
 
 strands:
   stem: { ink: crimson, story: "back of the head → stem" }

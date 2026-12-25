@@ -1,5 +1,7 @@
 # An eye that lost its lids, then its pupil.
 letter: O
+# What it was, for the front page.
+was: { what: "an eye" }
 
 strands:
   left: { ink: crimson, story: "left lid → left curve" }

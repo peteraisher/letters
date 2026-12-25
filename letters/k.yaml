@@ -1,5 +1,7 @@
 # An open hand, counted down to two fingers.
 letter: K
+# What it was, for the front page.
+was: { what: "an open hand" }
 
 strands:
   stem: { ink: crimson, story: "little finger and palm → stem" }

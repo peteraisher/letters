@@ -1,5 +1,7 @@
 # Two crossed strokes: the mark of someone who could not sign.
 letter: T
+# What it was, for the front page.
+was: { what: "a mark" }
 
 strands:
   stem: { ink: crimson, story: "upright → stem" }

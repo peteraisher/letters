@@ -1,5 +1,7 @@
 # Ripples on water, and the first of them grew a leg.
 letter: M
+# What it was, for the front page.
+was: { what: "water" }
 
 strands:
   stem: { ink: crimson, story: "first ripple → left leg" }

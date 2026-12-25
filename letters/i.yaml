@@ -1,5 +1,7 @@
 # An arm that lost its hand, and later won a dot.
 letter: I
+# What it was, for the front page.
+was: { what: "an arm" }
 
 strands:
   stem: { ink: crimson, story: "arm → stem" }

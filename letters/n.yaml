@@ -1,5 +1,7 @@
 # A snake that raised its head.
 letter: N
+# What it was, for the front page.
+was: { what: "a snake" }
 
 strands:
   stem: { ink: crimson, story: "tail → left leg" }

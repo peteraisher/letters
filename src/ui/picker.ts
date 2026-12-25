@@ -56,7 +56,9 @@ export class Picker {
 
   constructor(rows: string[][], private here: string, button: HTMLElement, private stage: HTMLElement, private year: () => number, private leave: () => void) {
     this.order = rows.flat();
-    this.title = html('h2', {}, this.sheet);
+    const head = html('header', {}, this.sheet);
+    this.title = html('h2', {}, head);
+    html('a', { href: '#', class: 'home' }, head, 'About');
     const grid = html('nav', { class: 'tiles' }, this.sheet);
     for (const row of rows) for (const letter of row) {
       const link = html('a', { href: `#${letter}`, 'aria-label': letter }, grid);
@@ -70,7 +72,7 @@ export class Picker {
     button.addEventListener('click', () => this.open());
     // Outside the sheet, or on the letter already open: just close.
     this.sheet.addEventListener('click', (e) => {
-      const tile = (e.target as Element).closest('a');
+      const tile = (e.target as Element).closest<HTMLAnchorElement>('.tiles a');
       if (e.target === this.sheet || tile?.getAttribute('aria-current')) (e.preventDefault(), this.sheet.close());
     });
     this.sheet.addEventListener('close', () => {

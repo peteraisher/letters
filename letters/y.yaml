@@ -1,5 +1,7 @@
 # The hook came back, with its shaft.
 letter: Y
+# What it was, for the front page.
+was: { what: "a hook, like F" }
 
 strands:
   left: { ink: crimson, story: "left arm" }

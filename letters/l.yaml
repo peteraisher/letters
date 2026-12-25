@@ -1,5 +1,7 @@
 # A goad for driving cattle, set upright.
 letter: L
+# What it was, for the front page.
+was: { what: "a cattle goad" }
 
 strands:
   stem: { ink: crimson, story: "shaft → stem" }

@@ -1,5 +1,7 @@
 # An i with a tail.
 letter: J
+# What it was, for the front page.
+was: { what: "an I", year: 113 }
 
 strands:
   stem: { ink: crimson, story: "stem" }

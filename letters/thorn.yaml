@@ -1,5 +1,7 @@
 # A rune that scribes took into the Latin alphabet.
 letter: Þ
+# What it was, for the front page.
+was: { what: "a rune" }
 
 strands:
   stem: { ink: green, story: "stave" }

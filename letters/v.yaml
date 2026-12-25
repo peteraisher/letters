@@ -1,5 +1,7 @@
 # A hook that lost its shaft.
 letter: V
+# What it was, for the front page.
+was: { what: "a hook" }
 
 strands:
   left: { ink: crimson, story: "left arm of the hook → left stroke" }

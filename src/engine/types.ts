@@ -124,6 +124,8 @@ export interface LetterFile {
   letter: string;
   strands: Record<string, { ink: string; story: string }>;
   lines: Line[];
+  /** Ends the sentence “A was …” on the front page. `year` is when it looked like that; without one, at the start. */
+  was: { what: string; year?: number };
 }
 
 export interface Palette {
