@@ -205,7 +205,8 @@ export function inkStroke(stroke: Stroke, stage: Stage): Ribbon {
       // A cut that runs along the stroke means nothing: crossbars ignore the stage's level feet.
       if (end.cut !== undefined && along < 0.94) {
         // Turn the edge towards the cut while keeping the stem's sides where they are.
-        const zone = pen.width * 1.5 + serif.slab + serif.bracket;
+        const shape = { ...serif, bracket: end.bracket ?? serif.bracket };
+        const zone = pen.width * 1.5 + shape.slab + shape.bracket;
         const w = smooth(1 - clamp01(dist / Math.min(zone, length / 2)));
         if (w > 0) {
           let [cx, cy] = [Math.cos(rad(end.cut)), -Math.sin(rad(end.cut))];
@@ -216,7 +217,7 @@ export function inkStroke(stroke: Stroke, stage: Stage): Ribbon {
           const keep = (vx * nx + vy * ny) / (Math.abs(across) < 0.2 ? 0.2 * Math.sign(across || 1) : across);
           [vx, vy] = [dx * keep, dy * keep];
           if (end.serif) {
-            const f = serifAt(dist, serif);
+            const f = serifAt(dist, shape);
             const [left, right] = end.serif;
             [ux, uy] = [cx, cy];
             growA += (forward > 0 ? right : -left) * f;

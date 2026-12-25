@@ -1,0 +1,296 @@
+# A goad for driving cattle, set upright.
+letter: L
+
+strands:
+  stem: { ink: crimson, story: "shaft → stem" }
+  foot: { ink: blue, story: "curl → foot → serif" }
+
+lines:
+  - id: capital
+    stages:
+      - year: -1850
+        circa: true
+        name: lamd, “goad”
+        place: Serabit el-Khadim, Sinai
+        at: [33.46, 29.04]
+        ground: sandstone
+        note: A stick for driving cattle.
+        pen: { width: 89 }
+        soft: 10
+        ends: { round: true }
+        strokes:
+          stem: { d: M-373 -33 C-208 -198 63 -239 221 -335 }
+          foot.curl: { d: M221 -335 C325 -398 351 -508 334 -556 C301 -650 168 -674 108 -645 C36 -610 10 -540 44 -384 }
+
+      - year: -840
+        circa: true
+        name: lāmed
+        place: Stele of Mesha, Moab
+        at: [35.78, 31.5]
+        ground: basalt
+        note: The stick stands up.
+        pen: { width: 85 }
+        soft: 8
+        ends: { round: true }
+        seen: { photo: mesha, at: [1860, 175], scale: 10 }
+        strokes:
+          stem: { d: M125 -656 C14 -518 -122 -329 -132 -166 }
+          foot.curl: { d: M-132 -166 C-141 -18 16 14 84 -80 L109 -260 }
+
+      - year: -650
+        circa: true
+        name: Lambda
+        place: Marsiliana, Etruria
+        at: [11.35, 42.53]
+        ground: ivory
+        note: The curl becomes a tick.
+        pen: { width: 64 }
+        soft: 6
+        ends: { round: true }
+        seen: { photo: marsiliana, at: [1110, 150], scale: 8.4 }
+        strokes:
+          stem: { d: M214 -702 L95 6 }
+          foot: { d: M95 6 L-204 -174 }
+
+      - year: -620
+        circa: true
+        name: Lambda
+        place: Formello, near Veii
+        at: [12.4, 42.08]
+        ground: pottery
+        pen: { width: 53 }
+        soft: 6
+        ends: { round: true }
+        seen: { photo: formello, at: [910, 240], scale: 4.5 }
+        strokes:
+          stem: { d: M-68 -713 L-68 -2 }
+          foot: { d: M-68 -2 L71 -126 }
+
+      - year: 113
+        name: Roman capital
+        place: Trajan’s Column, Rome
+        at: [12.48, 41.89]
+        ground: marble
+        pen: { width: 64 }
+        soft: 1
+        serif: { slab: 4, bracket: 70 }
+        seen: { photo: trajan, at: [1720, 241], scale: 5.45, eye: true }
+        strokes:
+          stem: { d: M-130 -688 L-130 -12, start: { cut: 0, serif: [44, 44] }, end: { cut: 0, serif: [44, 0] } }
+          foot: { d: M-160 -27 L205 -27, width: 30, start: { cut: 90 }, end: { cut: 72, serif: [14, 48] } }
+
+      - year: 1784
+        name: Modern face
+        place: Didot, Paris
+        at: [2.35, 48.86]
+        ground: smooth
+        pen: { width: 98 }
+        ends: { cut: 0 }
+        serif: { slab: 13, bracket: 14 }
+        strokes:
+          stem: { d: M-143 -700 L-143 0, start: { cut: 0, serif: [110, 110] } }
+          foot: { d: M-300 -7 L293 -7, width: 14, start: { cut: 90 }, end: { cut: 88, serif: [0, 200], bracket: 180 } }
+
+      - year: 1816
+        name: First sans serif
+        place: Caslon, London
+        at: [-0.12, 51.51]
+        ground: poster
+        pen: { width: 146 }
+        ends: { cut: 0 }
+        seen: { photo: caslon, at: [2255.0, 261.4], scale: 4.20 }
+        strokes:
+          stem: { d: M-175 -700 L-175 0, width: 130 }
+          foot: { d: M-240 -55 L270 -55, width: 110, start: { cut: 90 }, end: { cut: 90 } }
+
+      - year: 1898
+        name: Grotesque
+        place: Akzidenz, Berlin
+        at: [13.4, 52.52]
+        ground: handbill
+        pen: { width: 78 }
+        ends: { cut: 0 }
+        strokes:
+          stem: { d: M-221 -700 L-221 0, width: 78 }
+          foot: { d: M-260 -37 L275 -37, width: 74, start: { cut: 90 }, end: { cut: 90 } }
+
+      - year: 1927
+        name: Geometric
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        pen: { width: 106 }
+        ends: { cut: 0 }
+        strokes:
+          stem: { d: M-100 -700 L-100 0 }
+          foot: { d: M-153 -49 L157 -49, width: 98, start: { cut: 90 }, end: { cut: 90 } }
+
+  - id: small
+    from: capital
+    stages:
+      - year: 79
+        name: Scratched in plaster
+        place: Pompeii
+        at: [14.49, 40.75]
+        ground: marble
+        pen: { width: 44 }
+        soft: 5
+        seen: { photo: wax, at: [57, 1150], scale: 13 }
+        strokes:
+          stem: { d: M-50 -668 C-153 -390 -139 -96 -94 4 }
+          foot: { d: M-94 4 L139 16 }
+        hand: { tool: Iron stylus, order: [stem, foot], pace: 2 }
+
+      - year: 103
+        name: Roman handwriting
+        place: Oxyrhynchus, Egypt
+        at: [30.66, 28.53]
+        ground: papyrus
+        pen: { width: 62, thin: 0.72, angle: 40 }
+        soft: 6
+        seen: { photo: ink, at: [970, 1331], scale: 11 }
+        strokes:
+          stem: { d: M-151 -700 C-51 -695 -56 -585 -68 -481 L-84 -229 }
+          foot: { d: M-84 -229 L224 -14 }
+        hand: { tool: Reed pen, order: [stem, foot], pace: 2 }
+
+      - year: 350
+        circa: true
+        name: Later Roman cursive
+        place: Hermopolis, Egypt
+        at: [30.8, 27.78]
+        ground: papyrus
+        note: One stroke, without a stop.
+        pen: { width: 40, thin: 0.55, angle: 35 }
+        soft: 6
+        seen: { photo: hermopolis, at: [1790, 255], scale: 5.4 }
+        strokes:
+          stem: { d: M26 -713 L-33 -397 C-45 -182 -72 11 -38 44 }
+          foot: { d: M-38 44 C4 41 46 -24 99 -77 }
+        hand: { tool: Reed pen, order: [stem, foot], pace: 1.8 }
+
+      - year: 510
+        circa: true
+        name: Half-uncial
+        place: Cagliari, Sardinia
+        at: [9.12, 39.22]
+        ground: vellum
+        pen: { width: 104, thin: 0.36, angle: 12 }
+        soft: 5
+        seen: { photo: hilary, at: [915, 262], scale: 9 }
+        strokes:
+          stem: { d: M-43 -618 L-43 -80 C-41 -18 -16 6 10 6 }
+          foot: { d: M10 6 L165 7 }
+        hand: { tool: Broad pen, order: [stem, foot] }
+
+      - year: 777
+        circa: true
+        name: Carolingian
+        place: Corbie, Francia
+        at: [2.51, 49.91]
+        ground: vellum
+        note: The foot shrinks.
+        pen: { width: 106, thin: 0.26, angle: 30 }
+        soft: 5
+        seen: { photo: corbie, at: [1070, 637], scale: 7 }
+        strokes:
+          stem: { d: M-8 -660 L-8 -176 }
+          foot: { d: M-8 -176 C-8 -37 44 6 140 -12 }
+        hand: { tool: Quill, order: [stem, foot], pace: 1.1 }
+
+      - year: 1471
+        name: Humanist small letter
+        place: Venice
+        at: [12.33, 45.44]
+        ground: paper
+        note: Only a serif is left of it.
+        pen: { width: 92, thin: 0.42, angle: 22 }
+        soft: 4
+        ends: { round: true }
+        seen: { photo: venice, at: [1035, 150], scale: 7.2 }
+        strokes:
+          stem: { d: M0 -670 L0 -20 }
+          foot: { d: M-70 -10 L110 -10 }
+
+      - year: 1784
+        name: Modern face
+        place: Didot, Paris
+        at: [2.35, 48.86]
+        ground: smooth
+        pen: { width: 98 }
+        serif: { slab: 14, bracket: 14 }
+        strokes:
+          stem: { d: M0 -707 L0 0, width: 86, start: { cut: 0, serif: [70, 0] }, end: { cut: 0 } }
+          foot: { d: M-113 -7 L113 -7, width: 14, start: { cut: 90 }, end: { cut: 90 } }
+
+      - year: 1898
+        name: Grotesque
+        place: Akzidenz, Berlin
+        at: [13.4, 52.52]
+        ground: handbill
+        note: Then not even that.
+        pen: { width: 72 }
+        ends: { cut: 0 }
+        strokes:
+          stem: { d: M0 -700 L0 0, width: 78 }
+
+      - year: 1927
+        name: Geometric
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        pen: { width: 104 }
+        ends: { cut: 0 }
+        strokes:
+          stem: { d: M0 -767 L0 0, width: 103 }
+
+  - id: uncial
+    from: capital
+    until: 850
+    size: 0.5
+    stages:
+      - year: 700
+        circa: true
+        name: Uncial
+        place: Wearmouth–Jarrow, Northumbria
+        at: [-1.47, 54.98]
+        ground: vellum
+        pen: { width: 114, thin: 0.2, angle: 12 }
+        soft: 4
+        seen: { photo: amiatinus, at: [500, 937], scale: 8 }
+        strokes:
+          stem: { d: M-100 -681 L-87 -20 }
+          foot: { d: M-87 -20 L208 0 }
+        hand: { tool: Broad pen, order: [stem, foot] }
+
+  - id: textura
+    from: small
+    until: 1941
+    size: 0.5
+    stages:
+      - year: 1250
+        circa: true
+        name: Early Gothic
+        place: Italy?
+        at: [9.19, 45.46]
+        ground: vellum
+        pen: { width: 128, thin: 0.1, angle: 40 }
+        soft: 5
+        seen: { photo: herbal, at: [1405, 405], scale: 7.5 }
+        strokes:
+          stem: { d: M-24 -530 L-2 -76 }
+          foot: { d: M-2 -76 L80 2 }
+        hand: { tool: Broad quill, order: [stem, foot], pace: 0.8 }
+
+      - year: 1457
+        name: Blackletter
+        place: Herne, near Brussels
+        at: [4.02, 50.72]
+        ground: vellum
+        pen: { width: 128, thin: 0.1, angle: 40 }
+        soft: 3
+        seen: { photo: malmesbury, at: [170, 185], scale: 6.5 }
+        strokes:
+          stem: { d: M6 -636 L-12 -128 }
+          foot: { d: M-12 -128 L46 -68 }
+        hand: { tool: Broad quill, order: [stem, foot], pace: 0.8 }

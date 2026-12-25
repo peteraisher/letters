@@ -1,0 +1,282 @@
+# A courtyard wall that lost its top and its floor.
+letter: H
+
+strands:
+  left: { ink: crimson, story: "left wall → tall stem" }
+  right: { ink: blue, story: "right wall → second leg" }
+  bar: { ink: green, story: "cross walls → bar → arch" }
+
+lines:
+  - id: capital
+    stages:
+      - year: -1850
+        circa: true
+        name: het, “courtyard”
+        place: Serabit el-Khadim, Sinai
+        at: [33.46, 29.04]
+        ground: sandstone
+        pen: { width: 97 }
+        soft: 10
+        ends: { round: true }
+        strokes:
+          left: { d: M-154 -664 L-193 -238 L-229 -52 }
+          right: { d: M223 -575 L187 -290 L150 -62 }
+          bar: { d: M-167 -381 C-60 -430 60 -438 190 -459 }
+          bar.top: { d: M-150 -560 C-48 -614 116 -614 223 -575 }
+          bar.low: { d: M-183 -204 C-58 -252 60 -276 170 -302 }
+          bar.foot: { d: M-229 -52 C-108 -45 0 -45 150 -62 }
+
+      - year: -840
+        circa: true
+        name: ḥēt
+        place: Stele of Mesha, Moab
+        at: [35.78, 31.5]
+        ground: basalt
+        pen: { width: 64 }
+        soft: 8
+        ends: { round: true }
+        seen: { photo: mesha, at: [890, 1085], scale: 9 }
+        strokes:
+          left: { d: M-119 -720 L-117 -32 }
+          right: { d: M138 -720 L158 -26 }
+          bar: { d: M-98 -440 L152 -554 }
+          bar.low: { d: M-108 -197 L152 -292 }
+
+      - year: -650
+        circa: true
+        name: Heta
+        place: Marsiliana, Etruria
+        at: [11.35, 42.53]
+        ground: ivory
+        pen: { width: 54 }
+        soft: 6
+        ends: { round: true }
+        seen: { photo: marsiliana, at: [1365, 150], scale: 7 }
+        strokes:
+          left: { d: M-120 -680 L-170 -6 }
+          right: { d: M196 -664 L142 -10 }
+          bar: { d: M-138 -429 L172 -436 }
+          bar.top: { d: M-119 -604 L196 -583 }
+          bar.low: { d: M-149 -217 L163 -213 }
+          bar.foot: { d: M-170 -2 L144 -33 }
+
+      - year: -620
+        circa: true
+        name: Heta
+        place: Formello, near Veii
+        at: [12.4, 42.08]
+        ground: pottery
+        note: One wall across is enough.
+        pen: { width: 53 }
+        soft: 6
+        ends: { round: true }
+        seen: { photo: formello, at: [600, 210], scale: 6 }
+        strokes:
+          left: { d: M-164 -704 L-86 -2 }
+          right: { d: M93 -679 L226 -72 }
+          bar: { d: M-125 -388 L158 -393 }
+          bar.top: { d: M-200 -707 L93 -679 }
+          bar.foot: { d: M-80 -29 L228 6 }
+
+      - year: 79
+        name: Scratched in plaster
+        place: Pompeii
+        at: [14.49, 40.75]
+        ground: marble
+        note: Top and floor are gone.
+        pen: { width: 44 }
+        soft: 5
+        seen: { photo: wax, at: [64, 832], scale: 14 }
+        strokes:
+          left: { d: M-269 -517 L-352 -6 }
+          right: { d: M130 -502 L130 4 }
+          bar: { d: M-262 -244 L397 -278 }
+        hand: { tool: Iron stylus, order: [left, right, bar], pace: 2 }
+
+      - year: 1784
+        name: Modern face
+        place: Didot, Paris
+        at: [2.35, 48.86]
+        ground: smooth
+        pen: { width: 98 }
+        ends: { cut: 0 }
+        serif: { slab: 13, bracket: 14 }
+        strokes:
+          left: { d: M-214 -700 L-214 0, start: { cut: 0, serif: [110, 110] }, end: { cut: 0, serif: [110, 110] } }
+          right: { d: M214 -700 L214 0, start: { cut: 0, serif: [110, 110] }, end: { cut: 0, serif: [110, 110] } }
+          bar: { d: M-214 -360 L214 -360, width: 14, start: { cut: 90 }, end: { cut: 90 } }
+
+      - year: 1898
+        name: Grotesque
+        place: Akzidenz, Berlin
+        at: [13.4, 52.52]
+        ground: handbill
+        pen: { width: 78 }
+        ends: { cut: 0 }
+        strokes:
+          left: { d: M-230 -700 L-230 0, width: 78 }
+          right: { d: M240 -700 L240 0, width: 78 }
+          bar: { d: M-230 -360 L240 -360, width: 74, start: { cut: 90 }, end: { cut: 90 } }
+
+      - year: 1927
+        name: Geometric
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        pen: { width: 106 }
+        ends: { cut: 0 }
+        strokes:
+          left: { d: M-204 -700 L-204 0 }
+          right: { d: M204 -700 L204 0 }
+          bar: { d: M-204 -376 L204 -376, width: 98, start: { cut: 90 }, end: { cut: 90 } }
+
+  - id: small
+    from: capital
+    stages:
+      - year: 103
+        name: Roman handwriting
+        place: Oxyrhynchus, Egypt
+        at: [30.66, 28.53]
+        ground: papyrus
+        pen: { width: 62, thin: 0.72, angle: 40 }
+        soft: 6
+        seen: { photo: ink, at: [940, 995], scale: 14 }
+        strokes:
+          left: { d: M-99 -677 C-201 -458 -197 -227 -240 -84 C-268 9 -298 10 -347 -14 }
+          right: { d: M223 -421 C250 -230 148 -17 296 13 }
+          bar: { d: M-296 -443 C-117 -421 54 -408 189 -396 L405 -473 }
+        hand: { tool: Reed pen, order: [left, bar, right], pace: 2 }
+
+      - year: 350
+        circa: true
+        name: Later Roman cursive
+        place: Hermopolis, Egypt
+        at: [30.8, 27.78]
+        ground: papyrus
+        note: Bar and leg flow into an arch.
+        pen: { width: 40, thin: 0.55, angle: 35 }
+        soft: 6
+        seen: { photo: hermopolis, at: [1497, 425], scale: 8 }
+        strokes:
+          left: { d: M-82 -620 L-128 -20 }
+          right: { d: M94 -335 C184 -337 158 -188 126 -56 }
+          bar: { d: M-89 -142 C-58 -242 26 -333 94 -335 }
+        hand: { tool: Reed pen, order: [left, bar, right], pace: 1.8 }
+
+      - year: 510
+        circa: true
+        name: Half-uncial
+        place: Cagliari, Sardinia
+        at: [9.12, 39.22]
+        ground: vellum
+        pen: { width: 104, thin: 0.36, angle: 12 }
+        soft: 5
+        seen: { photo: hilary, at: [990, 88], scale: 9 }
+        strokes:
+          left: { d: M-34 -694 L-50 -8 }
+          right: { d: M138 -310 C253 -324 226 -138 229 6 }
+          bar: { d: M-21 -238 C12 -284 69 -301 138 -310 }
+        hand: { tool: Broad pen, order: [left, bar, right] }
+
+      - year: 777
+        circa: true
+        name: Carolingian
+        place: Corbie, Francia
+        at: [2.51, 49.91]
+        ground: vellum
+        pen: { width: 106, thin: 0.26, angle: 30 }
+        soft: 5
+        seen: { photo: corbie, at: [1010, 795], scale: 7 }
+        strokes:
+          left: { d: M-153 -670 L-170 -26 }
+          right: { d: M64 -252 C172 -259 246 -158 212 -70 }
+          bar: { d: M-144 -164 C-64 -206 10 -248 64 -252 }
+        hand: { tool: Quill, order: [left, bar, right], pace: 1.1 }
+
+      - year: 1471
+        name: Humanist small letter
+        place: Venice
+        at: [12.33, 45.44]
+        ground: paper
+        pen: { width: 92, thin: 0.42, angle: 22 }
+        soft: 4
+        ends: { round: true }
+        seen: { photo: venice, at: [595, 307], scale: 7.5 }
+        strokes:
+          left: { d: M-82 -626 L-82 42 }
+          right: { d: M102 -392 C214 -398 246 -298 237 24 }
+          bar: { d: M-62 -326 C-10 -372 52 -389 102 -392 }
+
+      - year: 1784
+        name: Modern face
+        place: Didot, Paris
+        at: [2.35, 48.86]
+        ground: smooth
+        pen: { width: 86, thin: 0.16, angle: 0 }
+        serif: { slab: 14, bracket: 14 }
+        strokes:
+          left: { d: M-157 -707 L-157 0, thin: 1, start: { cut: 0, serif: [70, 0] }, end: { cut: 0, serif: [70, 70] } }
+          right: { d: M50 -427 C130 -427 157 -370 157 -300 L157 0, end: { cut: 0, serif: [70, 70] } }
+          bar: { d: M-147 -290 C-110 -390 -20 -427 50 -427, width: 14, thin: 1 }
+
+      - year: 1898
+        name: Grotesque
+        place: Akzidenz, Berlin
+        at: [13.4, 52.52]
+        ground: handbill
+        pen: { width: 78, thin: 0.88, angle: 0 }
+        strokes:
+          left: { d: M-140 -700 L-140 0, thin: 1, start: { cut: 0 }, end: { cut: 0 } }
+          right: { d: M17 -425 C107 -425 140 -370 140 -280 L140 0, end: { cut: 0 } }
+          bar: { d: M-140 -320 C-103 -390 -50 -425 17 -425 }
+
+      - year: 1927
+        name: Geometric
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        pen: { width: 101, thin: 0.9, angle: 0 }
+        strokes:
+          left: { d: M-138 -767 L-138 0, thin: 1, start: { cut: 0 }, end: { cut: 0 } }
+          right: { d: M10 -405 C100 -405 138 -350 138 -270 L138 0, end: { cut: 0 } }
+          bar: { d: M-138 -290 C-138 -370 -80 -405 10 -405 }
+
+  - id: uncial
+    from: small
+    until: 850
+    size: 0.5
+    stages:
+      - year: 700
+        circa: true
+        name: Uncial
+        place: Wearmouth–Jarrow, Northumbria
+        at: [-1.47, 54.98]
+        ground: vellum
+        pen: { width: 114, thin: 0.2, angle: 12 }
+        soft: 4
+        seen: { photo: amiatinus, at: [680, 533], scale: 10.2 }
+        strokes:
+          left: { d: M-209 -722 L-207 2 }
+          right: { d: M26 -451 C158 -428 238 -297 218 -184 C205 -107 170 -60 102 -36 }
+          bar: { d: M-188 -345 C-130 -432 -27 -460 26 -451 }
+        hand: { tool: Broad pen, order: [left, bar, right] }
+
+  - id: textura
+    from: small
+    until: 1941
+    size: 0.5
+    stages:
+      - year: 1250
+        circa: true
+        name: Early Gothic
+        place: Italy?
+        at: [9.19, 45.46]
+        ground: vellum
+        pen: { width: 128, thin: 0.1, angle: 40 }
+        soft: 5
+        seen: { photo: herbal, at: [1010, 195], scale: 7.5 }
+        strokes:
+          left: { d: M-24 -578 L-24 -78 L38 -22 }
+          right: { d: M182 -406 L372 -282 L262 -100 }
+          bar: { d: M56 -368 L182 -406 }
+        hand: { tool: Broad quill, order: [left, bar, right], pace: 0.8 }

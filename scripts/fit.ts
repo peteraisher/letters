@@ -153,7 +153,7 @@ if (options.includes('place') || options.includes('check')) {
     writeFileSync(path, `${text.slice(0, a)}[${ax.toFixed(1)}, ${ay.toFixed(1)}]${text.slice(b, c)}${seen.scale.toFixed(2)}${text.slice(d)}`);
   }
   // Three points is more than noise: the photograph would lie better somewhere else.
-  const astray = !place && was - now > 0.03;
+  const astray = !place && !stage.seen?.eye && was - now > 0.03;
   if (!place) { [ax, ay, seen.scale] = sure; process.exitCode = astray ? 1 : 0; }
   console.log(`${name} ${id} ${when}: off by ${(was * 100).toFixed(0)}%${astray ? ' MISPLACED' : ''}${place ? ` → ${(now * 100).toFixed(0)}%, at ${ax.toFixed(1)}, ${ay.toFixed(1)}, scale ${seen.scale.toFixed(2)}` : ''}`);
   draw();

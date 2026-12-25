@@ -1,0 +1,289 @@
+# A hook whose two arms became two bars.
+letter: F
+
+strands:
+  stem: { ink: crimson, story: "shaft → stem" }
+  top: { ink: blue, story: "left arm → top bar → crook" }
+  middle: { ink: green, story: "right arm → middle bar" }
+
+lines:
+  - id: capital
+    stages:
+      - year: -1850
+        circa: true
+        name: wāw, “hook”
+        place: Serabit el-Khadim, Sinai
+        at: [33.46, 29.04]
+        ground: sandstone
+        note: A loop on a shaft.
+        pen: { width: 59 }
+        soft: 10
+        ends: { round: true }
+        strokes:
+          stem: { d: M-4 -308 L-4 -12 }
+          top: { d: M-4 -308 C-118 -380 -157 -454 -138 -529 C-117 -611 -34 -674 40 -667 }
+          middle.arm: { d: M-4 -308 C56 -362 139 -434 143 -513 C148 -608 97 -662 40 -667 }
+
+      - year: -840
+        circa: true
+        name: wāw
+        place: Stele of Mesha, Moab
+        at: [35.78, 31.5]
+        ground: basalt
+        note: The loop opens into two arms.
+        pen: { width: 96 }
+        soft: 8
+        ends: { round: true }
+        seen: { photo: mesha, at: [894, 814], scale: 12 }
+        strokes:
+          stem: { d: M-28 -386 L-30 36 }
+          top: { d: M-28 -386 C-132 -456 -198 -578 -208 -708 }
+          middle.arm: { d: M-28 -386 C94 -438 188 -536 188 -710 }
+
+      - year: -650
+        circa: true
+        name: Digamma
+        place: Marsiliana, Etruria
+        at: [11.35, 42.53]
+        ground: ivory
+        note: Both arms now on one side.
+        pen: { width: 65 }
+        soft: 6
+        ends: { round: true }
+        seen: { photo: marsiliana, at: [1489, 150], scale: 8.4 }
+        strokes:
+          stem: { d: M152 -696 L167 -4 }
+          top: { d: M152 -696 L-184 -400 }
+          middle: { d: M140 -266 L-38 -102 }
+
+      - year: -620
+        circa: true
+        name: Digamma
+        place: Formello, near Veii
+        at: [12.4, 42.08]
+        ground: pottery
+        note: It spelled the sound w.
+        pen: { width: 71 }
+        soft: 6
+        ends: { round: true }
+        seen: { photo: formello, at: [362, 162], scale: 6.5 }
+        strokes:
+          stem: { d: M-31 -692 L16 10 }
+          top: { d: M-11 -674 L163 -527 }
+          middle: { d: M13 -222 L195 -152 }
+
+      - year: 113
+        name: Roman capital
+        place: Trajan’s Column, Rome
+        at: [12.48, 41.89]
+        ground: marble
+        note: Rome gave it the sound f.
+        pen: { width: 64 }
+        soft: 1
+        serif: { slab: 4, bracket: 70 }
+        seen: { photo: trajan, at: [2690.0, 479.0], scale: 5.22 }
+        strokes:
+          stem: { d: M-153 -688 L-153 -12, start: { cut: 0, serif: [44, 0] }, end: { cut: 0, serif: [44, 44] } }
+          top: { d: M-184 -673 L155 -673, width: 30, start: { cut: 90 }, end: { cut: 100, serif: [40, 14] } }
+          middle: { d: M-184 -373 L125 -373, width: 30, start: { cut: 90 }, end: { cut: 90, serif: [24, 24] } }
+
+      - year: 1784
+        name: Modern face
+        place: Didot, Paris
+        at: [2.35, 48.86]
+        ground: smooth
+        pen: { width: 98 }
+        ends: { cut: 0 }
+        serif: { slab: 13, bracket: 14 }
+        strokes:
+          stem: { d: M-118 -700 L-118 0, end: { cut: 0, serif: [110, 110] } }
+          top: { d: M-275 -693 L275 -693, width: 14, start: { cut: 90 }, end: { cut: 92, serif: [160, 0], bracket: 150 } }
+          middle: { d: M-168 -364 L140 -364, width: 14, start: { cut: 90 }, end: { cut: 90, serif: [140, 140], bracket: 90 } }
+
+      - year: 1816
+        name: First sans serif
+        place: Caslon, London
+        at: [-0.12, 51.51]
+        ground: poster
+        pen: { width: 146 }
+        ends: { cut: 0 }
+        seen: { photo: caslon, at: [3214.3, 261.6], scale: 4.33 }
+        strokes:
+          stem: { d: M-143 -700 L-143 0, width: 130 }
+          top: { d: M-208 -640 L245 -640, width: 120, start: { cut: 90 }, end: { cut: 90 } }
+          middle: { d: M-208 -336 L138 -336, width: 114, start: { cut: 90 }, end: { cut: 90 } }
+
+      - year: 1898
+        name: Grotesque
+        place: Akzidenz, Berlin
+        at: [13.4, 52.52]
+        ground: handbill
+        pen: { width: 78 }
+        ends: { cut: 0 }
+        strokes:
+          stem: { d: M-226 -711 L-226 0, width: 78 }
+          top: { d: M-265 -674 L285 -674, width: 74, start: { cut: 90 }, end: { cut: 90 } }
+          middle: { d: M-265 -369 L212 -369, width: 74, start: { cut: 90 }, end: { cut: 90 } }
+
+      - year: 1927
+        name: Geometric
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        pen: { width: 106 }
+        ends: { cut: 0 }
+        strokes:
+          stem: { d: M-120 -700 L-120 0 }
+          top: { d: M-173 -651 L176 -651, width: 98, start: { cut: 90 }, end: { cut: 90 } }
+          middle: { d: M-173 -381 L167 -381, width: 98, start: { cut: 90 }, end: { cut: 90 } }
+
+  - id: small
+    from: capital
+    stages:
+      - year: 103
+        name: Roman handwriting
+        place: Oxyrhynchus, Egypt
+        at: [30.66, 28.53]
+        ground: papyrus
+        pen: { width: 62, thin: 0.72, angle: 40 }
+        soft: 6
+        seen: { photo: ink, at: [940, 782], scale: 12 }
+        strokes:
+          stem: { d: M-35 -471 L-234 -6 }
+          top: { d: M10 -532 L253 -617 }
+          middle: { d: M-97 -326 L175 -302 }
+        hand: { tool: Reed pen, order: [stem, top, middle], pace: 2 }
+
+      - year: 510
+        circa: true
+        name: Half-uncial
+        place: Cagliari, Sardinia
+        at: [9.12, 39.22]
+        ground: vellum
+        note: The stem hangs below the line.
+        pen: { width: 104, thin: 0.36, angle: 12 }
+        soft: 5
+        seen: { photo: hilary, at: [799, 175], scale: 9 }
+        strokes:
+          stem: { d: M-201 -288 L-192 484 }
+          top: { d: M-162 -254 C-86 -350 20 -380 177 -376 }
+          middle: { d: M-205 -272 L66 -259 }
+        hand: { tool: Broad pen, order: [stem, top, middle] }
+
+      - year: 777
+        circa: true
+        name: Carolingian
+        place: Corbie, Francia
+        at: [2.51, 49.91]
+        ground: vellum
+        note: The top bends into a crook.
+        pen: { width: 106, thin: 0.26, angle: 30 }
+        soft: 5
+        seen: { photo: corbie, at: [990, 637], scale: 7 }
+        strokes:
+          stem: { d: M-10 -392 L5 312 }
+          top: { d: M4 -324 C44 -474 86 -536 296 -490 }
+          middle: { d: M2 -227 L324 -234 }
+        hand: { tool: Quill, order: [stem, top, middle], pace: 1.1 }
+
+      - year: 1471
+        name: Humanist small letter
+        place: Venice
+        at: [12.33, 45.44]
+        ground: paper
+        pen: { width: 92, thin: 0.42, angle: 22 }
+        soft: 4
+        ends: { round: true }
+        seen: { photo: venice, at: [490, 150], scale: 7.2 }
+        strokes:
+          stem: { d: M-101 -369 L-101 34 }
+          top: { d: M-101 -369 C-101 -595 -14 -711 66 -706 C118 -703 164 -666 211 -636 }
+          middle: { d: M-190 -369 L92 -369 }
+
+      - year: 1784
+        name: Modern face
+        place: Didot, Paris
+        at: [2.35, 48.86]
+        ground: smooth
+        pen: { width: 92, thin: 0.14, angle: 0 }
+        serif: { slab: 14, bracket: 14 }
+        strokes:
+          stem: { d: M-74 -440 L-74 0, width: 86, thin: 1, start: { cut: 0 }, end: { cut: 0, serif: [70, 85] } }
+          top: { d: M-74 -390 C-74 -620 -20 -707 70 -707 C130 -707 155 -680 143 -630, thin: 1, swell: [0.94, 0.9, 0.2, 0.55, 0.9], start: { cut: 0 }, end: { round: true } }
+          middle: { d: M-190 -418 L88 -418, width: 14, thin: 1, start: { cut: 90 }, end: { cut: 90 } }
+
+      - year: 1898
+        name: Grotesque
+        place: Akzidenz, Berlin
+        at: [13.4, 52.52]
+        ground: handbill
+        pen: { width: 72 }
+        strokes:
+          stem: { d: M0 -440 L0 0, width: 78, start: { cut: 0 }, end: { cut: 0 } }
+          top: { d: M0 -390 L0 -560 C0 -640 40 -675 125 -665, width: 76, start: { cut: 0 }, end: { cut: 90 } }
+          middle: { d: M-110 -443 L108 -443, width: 66, start: { cut: 90 }, end: { cut: 90 } }
+
+      - year: 1927
+        name: Geometric
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        pen: { width: 104 }
+        strokes:
+          stem: { d: M-40 -440 L-40 0, width: 103, start: { cut: 0 }, end: { cut: 0 } }
+          top: { d: M-40 -390 L-40 -560 C-40 -680 20 -735 122 -712, width: 100, start: { cut: 0 }, end: { cut: 90 } }
+          middle: { d: M-125 -394 L123 -394, width: 92, start: { cut: 90 }, end: { cut: 90 } }
+
+  - id: uncial
+    from: capital
+    until: 850
+    size: 0.5
+    stages:
+      - year: 700
+        circa: true
+        name: Uncial
+        place: Wearmouth–Jarrow, Northumbria
+        at: [-1.47, 54.98]
+        ground: vellum
+        pen: { width: 114, thin: 0.2, angle: 12 }
+        soft: 4
+        seen: { photo: amiatinus, at: [60, 200], scale: 5.4 }
+        strokes:
+          stem: { d: M-84 -670 L-84 10 }
+          top: { d: M-176 -671 L174 -644 }
+          middle: { d: M-86 -216 L143 -207 }
+        hand: { tool: Broad pen, order: [stem, top, middle] }
+
+  - id: textura
+    from: small
+    until: 1941
+    size: 0.5
+    stages:
+      - year: 1250
+        circa: true
+        name: Early Gothic
+        place: Italy?
+        at: [9.19, 45.46]
+        ground: vellum
+        pen: { width: 128, thin: 0.1, angle: 40 }
+        soft: 5
+        seen: { photo: herbal, at: [1080, 405], scale: 7.5 }
+        strokes:
+          stem: { d: M-114 -464 L-114 -6 }
+          top: { d: M-114 -464 L36 -550 L172 -456 }
+          middle: { d: M-286 -368 L148 -315 }
+        hand: { tool: Broad quill, order: [stem, top, middle], pace: 0.8 }
+
+      - year: 1457
+        name: Blackletter
+        place: Herne, near Brussels
+        at: [4.02, 50.72]
+        ground: vellum
+        pen: { width: 128, thin: 0.1, angle: 40 }
+        soft: 3
+        seen: { photo: malmesbury, at: [575, 590], scale: 6.5 }
+        strokes:
+          stem: { d: M-76 -490 L-76 -52 L-22 2 }
+          top: { d: M-76 -490 L-26 -598 L104 -540 }
+          middle: { d: M-146 -363 L194 -363 }
+        hand: { tool: Broad quill, order: [stem, top, middle], pace: 0.8 }

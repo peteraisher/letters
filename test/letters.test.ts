@@ -111,6 +111,17 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
     }
   });
 
+  it('gives a round end room to be round', () => {
+    for (const s of stages) {
+      for (const [key, stroke] of Object.entries(s.strokes)) {
+        const ends = [stroke.start ?? s.ends, stroke.end ?? s.ends];
+        if (s.hand || !ends.every((e) => e?.round)) continue;
+        const length = new svgPathProperties(stroke.d).getTotalLength();
+        expect(length, `${s.name}: ${key} is too short to end in half circles`).toBeGreaterThan(penFor(stroke, s).width * 0.95);
+      }
+    }
+  });
+
   it('carries each bar through the stroke it meets, not just up to it', () => {
     for (const s of stages.filter((x) => !x.hand && !x.ends?.round && x.strokes.bar)) {
       const { c } = inkStroke(s.strokes.bar, s);

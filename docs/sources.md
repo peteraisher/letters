@@ -48,6 +48,33 @@ Drawings and photographs that hold most of the alphabet. The cuts we show are in
 - Round r (ꝛ): traced from "colorem" in the herbal (Wellcome MS.573). When it went out of use is given roughly: 1700.
 - The papyrus of c. 350 is the letter of Vitalis to Achillius: "Cum in omnibus bonis benignitas tua sit praedita…". Knowing the text, we name each letter from it; its r is from "traduntur".
 
+## F
+
+- [F, Wikipedia](https://en.wikipedia.org/wiki/F) and [Digamma, Wikipedia](https://en.wikipedia.org/wiki/Digamma) (search summary).
+  From waw. Greek digamma was /w/; the Etruscans wrote /f/ as FH; Latin soon dropped the H.
+- The jump from the Phoenician fork to a stem with two bars on one side has no form in between here: we fade one arm out and the bar in.
+
+## H
+
+- The Sinai sign is usually read as a courtyard (ḥaṣir); the later name ḥēt may mean "fence" or "thread" (search summary, not settled).
+- No H in our cut of the Trajan inscription: the bare Roman H is shown from Pompeii instead.
+- The h of c. 350 is from "scholasticos" or "honeste" in the letter of Vitalis.
+
+## I
+
+- [Tittle, Wikipedia](https://en.wikipedia.org/wiki/Tittle) and [Dictionary.com](https://www.dictionary.com/articles/tittle) (search summary).
+  The mark began in Latin manuscripts of the 11th century, to tell i from the strokes beside it.
+- Seen for ourselves: hairline ticks over "ij" in the Herne manuscript of 1457; round dots in Jenson's roman of 1471.
+
+## L
+
+- The goad of c. 1850 BCE is drawn from the chart of Proto-Sinaitic signs by Hassani bin Park (Wikimedia Commons, CC BY-SA 4.0),
+  which shows it four ways round. Ours is the one whose curl turns the way the Phoenician letter does.
+
+## T
+
+- "Mark" for taw is the usual reading. As a signature mark: compare Job 31:35, where "my taw" is a signature (to check).
+
 ## A
 
 ### Half-uncial (c. 510)

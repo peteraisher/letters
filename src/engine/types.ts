@@ -24,6 +24,8 @@ export interface End {
   point?: number;
   /** Round the end off. */
   round?: boolean;
+  /** How far this end's serif curves back along the stroke, where it differs from the stage's. */
+  bracket?: number;
 }
 
 export interface Stroke extends Partial<Pen> {
@@ -68,6 +70,8 @@ export interface Seen {
   at: [number, number];
   /** Letter units to a pixel. */
   scale: number;
+  /** Placed by eye: too faint for `fit check` to judge. */
+  eye?: boolean;
 }
 
 export interface Photo {
