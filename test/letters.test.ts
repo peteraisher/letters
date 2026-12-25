@@ -39,6 +39,21 @@ describe.each(readdirSync('letters').filter((f) => /^[a-z]\.yaml$/.test(f)))('%s
     }
   });
 
+  it('pulls a broad nib, and hardly ever pushes it', () => {
+    for (const s of stages.filter((x) => x.hand)) {
+      for (const { key, pen, x, y } of new Ductus(s).passes.filter((p) => p.pen.thin < 0.5)) {
+        let [pushed, all] = [0, 0];
+        for (let i = 1; i < x.length; i++) {
+          const [dx, dy] = [x[i] - x[i - 1], y[i] - y[i - 1]];
+          all += Math.hypot(dx, dy);
+          if (dx < 0 && -dx > dy * 1.2) pushed += Math.hypot(dx, dy); // mostly leftward
+        }
+        // Room for the leftward start of a bowl, as in italic; not for a whole stroke.
+        expect(pushed / all, `${s.name}, ${key}, nib ${pen.thin}`).toBeLessThan(0.25);
+      }
+    }
+  });
+
   it('writes every stroke of a handwritten form', () => {
     for (const s of stages.filter((x) => x.hand)) {
       expect(s.hand!.order.map((k) => k.replace(/^-/, '')).sort(), s.name).toEqual(Object.keys(s.strokes).sort());
