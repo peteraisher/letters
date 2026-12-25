@@ -21,6 +21,15 @@ export interface Ribbon {
   nib?: Nib & { size: Float64Array };
   /** Whether a pen did write it, and its edges and ends are the nib's own. */
   written?: boolean;
+  /** Where the pen ran on from this stroke's start or end into another without lifting. */
+  runs?: [Run?, Run?];
+}
+
+export interface Run {
+  /** The stroke it ran on into. */
+  into: string;
+  /** From 1, one movement, to 0, apart. */
+  how: number;
 }
 
 export interface Nib {
@@ -259,7 +268,7 @@ export function inkStroke(stroke: Stroke, stage: Stage): Ribbon {
   const size = Float64Array.from([...Array(CAP).fill(sizes[0]), ...sizes, ...Array(CAP).fill(sizes.at(-1))]);
   return {
     nib: { width: pen.width, thin: pen.thin, angle: pen.angle, size },
-    a: Float64Array.from(ink.a), b: Float64Array.from(ink.b), fold: 0, c: Float64Array.from(ink.c), angle: Float64Array.from(ink.angle), soft: stage.soft ?? 0,
+    a: Float64Array.from(ink.a), b: Float64Array.from(ink.b), fold: pen.width * 3 + 60, c: Float64Array.from(ink.c), angle: Float64Array.from(ink.angle), soft: stage.soft ?? 0,
     serif: ends.some((e) => e.serif) ? { a: Float64Array.from(ink.fa), b: Float64Array.from(ink.fb) } : undefined,
   };
 }
@@ -358,7 +367,30 @@ function trim(a: Float64Array, b: Float64Array, tip: number, inside: number, ang
 }
 
 export function inkStage(stage: Stage): Shape {
-  return new Map(Object.entries(stage.strokes).map(([key, s]) => [key, inkStroke(s, stage)]));
+  const shape: Shape = new Map(Object.entries(stage.strokes).map(([key, s]) => [key, inkStroke(s, stage)]));
+  // Strokes written one after the other that meet, going the same way with the same nib, are one movement.
+  const order = stage.hand?.order ?? [];
+  order.slice(1).forEach((entry, i) => {
+    const [p, q] = [order[i], entry].map((e) => ({ key: e.replace(/^-/, ''), back: e.startsWith('-') }));
+    const [r, s] = [shape.get(p.key)!, shape.get(q.key)!];
+    const [out, into] = [p.back ? CAP : r.angle.length - 1 - CAP, q.back ? s.angle.length - 1 - CAP : CAP];
+    const gap = Math.hypot(r.c[2 * out] - s.c[2 * into], r.c[2 * out + 1] - s.c[2 * into + 1]);
+    const turn = Math.cos(r.angle[out] - s.angle[into]) * (p.back === q.back ? 1 : -1);
+    if (gap > 3 || turn < 0.995 || r.nib?.angle !== s.nib?.angle) return;
+    (r.runs ??= [])[p.back ? 0 : 1] = { into: q.key, how: 1 };
+    (s.runs ??= [])[q.back ? 1 : 0] = { into: p.key, how: 1 };
+  });
+  return shape;
+}
+
+/** The line on which a stroke's own ink begins or ends, before the nib's mark: from one edge to the other, and the way out of it. */
+export function brink({ c, angle, a, b }: Ribbon, end: 0 | 1) {
+  const i = end ? angle.length - 1 - CAP : CAP;
+  const [dx, dy] = [b[2 * i] - a[2 * i], b[2 * i + 1] - a[2 * i + 1]];
+  const width = Math.hypot(dx, dy) || 1;
+  const way = angle[i] + (end ? 0 : Math.PI);
+  const side = Math.cos(way) * dy - Math.sin(way) * dx < 0 ? -1 : 1;
+  return { x: c[2 * i], y: c[2 * i + 1], width, along: [dx / width, dy / width], out: [(side * dy) / width, (-side * dx) / width] };
 }
 
 /** SVG path data for a ribbon, or for the part of it between two sample positions. */

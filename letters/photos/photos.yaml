@@ -265,3 +265,20 @@ godescalc:
   credit: Bibliothèque nationale de France, NAL 1203, f. 126v
   licence: Public domain
   source: https://commons.wikimedia.org/wiki/File:Paris_BnF_nal_1206_fol_126va_detail.jpg
+kylver:
+  # Cut at (90, 330) and enlarged four times.
+  file: kylver.jpg
+  size: [2800, 1400]
+  what: The oldest full row of runes, Kylver, Gotland, c. 400
+  credit: Photograph by Gunnar Creutz
+  licence: CC BY-SA 3.0
+  source: https://commons.wikimedia.org/wiki/File:Kylverstenen_1383.jpg
+casket:
+  # Cut at (140, 740), turned over, and enlarged three times.
+  file: casket.jpg
+  size: [4380, 840]
+  light: true
+  what: The Franks Casket, Northumbria, early 8th century. Shown mirrored, as the line runs right to left
+  credit: Photograph by John W. Schulze, British Museum
+  licence: CC BY 2.0
+  source: https://commons.wikimedia.org/wiki/File:Franks_Casket_front.jpg

@@ -52,6 +52,8 @@ main { position: relative; }
   transition: opacity 0.2s;
 }
 .plain .ink { --ink: #1d1712 !important; }
+/* Where the pen ran on, one ink flows into the next: not in black, nor over a photograph. */
+.plain .flow, .is-real .flow { display: none; }
 .writable .glyph { cursor: pointer; }
 .is-writing .ghost { opacity: 0.13; }
 

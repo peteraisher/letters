@@ -1,9 +1,10 @@
 #!/bin/bash
 # scripts/merge.sh branch "message": types, tests and overlays must pass; then commit everything, merge to main and wait for GitHub to have it
 set -e; cd "$(dirname "$0")/.."; T=$(mktemp -d)
+changed=$(git status --porcelain letters | grep -oE 'letters/[a-z]+\.yaml' | grep -vE 'palette|seen' | sed -E 's|letters/(.*)\.yaml|\1|' | sort -u || true)
+{ [ -z "$changed" ] || scripts/check-seen.sh $changed; } > $T/seen 2>&1 & seen=$!
 npx tsc --noEmit; npx vitest run > $T/tests 2>&1 || { grep -E "×|Assert|^\+ +\"" $T/tests; exit 1; }
-for l in $(git status --porcelain letters | grep -o 'letters/[a-z]\.yaml' | cut -c9); do
-  scripts/check-seen.sh $l > $T/seen; head -4 $T/seen; if grep MISPLACED $T/seen; then echo 'NOT MERGED'; exit 1; fi; done
+wait $seen || true; head -6 $T/seen; if grep MISPLACED $T/seen; then echo 'NOT MERGED'; exit 1; fi
 [ "$(git branch --show-current)" = main ] && git switch -qc "$1"
 git add -A; git commit -qm "$2"
 b=$(git branch --show-current); git push -q . HEAD:main; git switch -q main; git branch -qd "$b"

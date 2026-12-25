@@ -24,7 +24,7 @@ lines:
           left: { d: M-28 -252 C-29 -418 -90 -470 -146 -476 C-201 -482 -252 -448 -290 -424 }
           right: { d: M-28 -252 C102 -378 212 -486 310 -498 }
           stem: { d: M-28 -252 C-28 -171 -52 -94 -79 -16 }
-        hand: { tool: Reed pen, order: [-left, -right, stem], pace: 2 }
+        hand: { tool: Reed pen, order: [-left, stem, -right], pace: 2 }
 
       - year: 1784
         name: Modern face
@@ -37,7 +37,7 @@ lines:
         strokes:
           left: { d: M11 -306 L-210 -700, start: { cut: 16 }, end: { cut: 0, serif: [110, 110] } }
           right: { d: M25 -273 L248 -700, width: 15, end: { cut: 0, serif: [110, 110] } }
-          stem: { d: M11 -320 L11 0, end: { cut: 0, serif: [110, 110] } }
+          stem: { d: M11 -325 L11 0, end: { cut: 0, serif: [110, 110] } }
 
       - year: 1898
         name: Grotesque
@@ -138,6 +138,50 @@ lines:
   - id: thorn
     size: 0.8
     stages:
+      - year: 200
+        circa: true
+        name: Rune
+        place: Thorsberg, Angeln
+        at: [9.76, 54.73]
+        ground: bronze
+        note: A rune. From Latin D? Nobody is sure.
+        pen: { width: 28 }
+        soft: 3
+        ends: { round: true }
+        strokes:
+          stem: { d: M-44 -700 L-44 0 }
+          bowl: { d: M-44 -455 L17 -307 L-44 -213 }
+
+      - year: 400
+        circa: true
+        name: Rune
+        place: Kylver, Gotland
+        at: [18.45, 57.28]
+        ground: limestone
+        note: Third in the oldest full row of runes.
+        pen: { width: 32 }
+        soft: 3
+        ends: { round: true }
+        seen: { photo: kylver, at: [732, 796], scale: 1.22, eye: true }
+        strokes:
+          stem: { d: M-10 -700 L-58 0 }
+          bowl: { d: M-28 -440 L78 -301 L-43 -213 }
+
+      - year: 720
+        circa: true
+        name: English rune
+        place: Franks Casket, Northumbria
+        at: [-1.8, 55.2]
+        ground: ivory
+        note: Whalebone. The end of “warþ”, became.
+        pen: { width: 78 }
+        soft: 3
+        ends: { round: true }
+        seen: { photo: casket, at: [534, 651], scale: 1.81, eye: true }
+        strokes:
+          stem: { d: M-29 -690 L-74 -10 }
+          bowl: { d: M-42 -492 L87 -340 L-58 -229 }
+
       - year: 1000
         circa: true
         name: Thorn

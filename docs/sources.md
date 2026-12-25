@@ -342,3 +342,19 @@ Wikimedia Commons limits downloads; go to the libraries first. Always look at th
   - Visigothic hands: Muñoz y Rivero, 1881 (see Cedilla): every letter, capital and small, on one plate. Later Spanish hands: [Muñoz y Rivero, 1880](https://archive.org/details/munoz-y-rivero-j.-manual-de-paleografia-diplomatica-espanola-de-los-siglos-xii-al-xvii-ocr-1880), marked public domain (not read yet): for the cedilla.
 - **Wellcome Collection:** [works](https://wellcomecollection.org/search/works), with the licence on each. Large scans, cut to any size through IIIF.
   - [MS.409](https://wellcomecollection.org/works/a6p5e6mk): English, c. 1400, public domain; has ȝ, þ and ſ.
+
+## Runes: thorn and wynn
+
+- **Thorsberg chape**, c. 200, from Thorsberg moor in Angeln: *owlþuþewaz*, one of the oldest runic inscriptions
+  ([Wikipedia](https://en.wikipedia.org/wiki/Thorsberg_chape), search summary; [photograph](https://commons.wikimedia.org/wiki/File:ThorsbergChape-NationalMuseamOfCopenhagen.jpg), looked at).
+  Our first þ and w are traced from it. The photograph is of 1933 and its uploader calls it his own, so we do not show it.
+- **Kylver stone** (G 88), c. 400, Gotland: the oldest full row of runes ([Wikipedia](https://en.wikipedia.org/wiki/Kylver_Stone), search summary;
+  [photograph](https://commons.wikimedia.org/wiki/File:Kylverstenen_1383.jpg), traced and shown). þ stands third and w eighth. The lines were painted in by a museum.
+- **Franks Casket**, Northumbria, first half of the 8th century ([a 2025 article in *Anglia*](https://www.degruyterbrill.com/document/doi/10.1515/ang-2025-0057/html), search summary; we show 720, a middle date;
+  [photograph](https://commons.wikimedia.org/wiki/File:Franks_Casket_front.jpg), traced and shown). The lower line of the front runs right to left with its letters turned round; read in a mirror it begins
+  *warþ gasric grorn* (seen by us, not found stated in a source). þ is from *warþ*, w from *giswom*.
+- Where the shapes came from is disputed: þ from Latin D or Raetic Θ, w from Latin P among others ([Elder Futhark, Wikipedia](https://en.wikipedia.org/wiki/Elder_Futhark), search summary). Hence "nobody is sure".
+
+## Pen joins
+
+- That the arm and shaft of the Y of 156 are one stroke was pointed out by a reader, and the ink bears it out. Where a stroke starts exactly where the one before it ended, in the same direction, we now draw them as one movement.

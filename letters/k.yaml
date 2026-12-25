@@ -83,8 +83,8 @@ lines:
         serif: { slab: 13, bracket: 14 }
         strokes:
           stem: { d: M-194 -700 L-194 0, start: { cut: 0, serif: [110, 110] }, end: { cut: 0, serif: [110, 110] } }
-          arm: { d: M-150 -272 L177 -700, width: 15, end: { cut: 0, serif: [110, 110] } }
-          leg: { d: M-88 -375 L224 0, width: 95, start: { cut: 52.6 }, end: { cut: 0, serif: [110, 110] } }
+          arm: { d: M-165 -252.4 L177 -700, width: 15, end: { cut: 0, serif: [110, 110] } }
+          leg: { d: M-81.3 -366.9 L224 0, width: 95, start: { cut: 52.6 }, end: { cut: 0, serif: [110, 110] } }
 
       - year: 1898
         name: Grotesque

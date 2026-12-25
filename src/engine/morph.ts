@@ -1,4 +1,4 @@
-import { bluntness, CAP, ROUND, write, type Nib, type Ribbon, type Shape } from './ribbon';
+import { bluntness, CAP, ROUND, write, type Nib, type Ribbon, type Run, type Shape } from './ribbon';
 
 type Points = Float64Array;
 /** A stroke being blended: spine, direction, and the two edges as seen by someone walking along it. */
@@ -124,6 +124,33 @@ function match(p: Walk, q: Walk): [number, number][] {
   const [i, j] = [ease(body.map((b) => b[0])), ease(body.map((b) => b[1]))];
   const cap = Array.from({ length: CAP }, (_, k) => [k, k] as [number, number]);
   return [...cap, ...i.map((v, k) => [v + CAP, j[k] + CAP] as [number, number]), ...cap.toReversed().map(([a, b]) => [n - a, m - b] as [number, number])];
+}
+
+/** Two strokes of one movement end on the same line: each edge comes half-way to the other's, over the last stretch before they meet. */
+function meet(shape: Shape) {
+  const done = new Set<string>();
+  for (const [key, r] of shape) for (const end of [0, 1] as const) {
+    const run = r.runs?.[end];
+    const s = run && shape.get(run.into);
+    if (!s || done.has(`${key}${end}`)) continue;
+    const back = s.runs?.findIndex((x) => x?.into === key) as 0 | 1;
+    if (back !== 0 && back !== 1) continue;
+    done.add(`${run.into}${back}`);
+    const tip = (x: Ribbon, e: 0 | 1) => (e ? x.angle.length - 1 - CAP : CAP);
+    const [i, j] = [tip(r, end), tip(s, back)];
+    // Walked the same way, left is left; met head on, the sides change over.
+    const same = end !== back;
+    for (const side of ['a', 'b', 'c'] as const) {
+      const other = side === 'c' || same ? side : side === 'a' ? 'b' : 'a';
+      const by = [0, 1].map((k) => ((s[other][2 * j + k] - r[side][2 * i + k]) / 2) * Math.min(1, 2 * run.how));
+      for (const [e, at, way, sign] of [[r[side], i, end ? -1 : 1, 1], [s[other], j, back ? -1 : 1, -1]] as const) {
+        for (let n = -CAP; n < 14; n++) {
+          const share = n <= 0 ? 1 : 1 - (n / 14) ** 2 * (3 - (2 * n) / 14);
+          for (const k of [0, 1]) e[2 * (at + n * way) + k] += sign * by[k] * share;
+        }
+      }
+    }
+  }
 }
 
 /**
@@ -258,9 +285,18 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
       : { key, p: carry(q!, goals, starts, 1), q: q!, ink: arriving };
   });
 
-  return (t) => {
-    if (t <= 0) return from;
-    if (t >= 1) return to;
+  /** Where the pen ran on in only one of the shapes, the two strokes come together, or part, on the way. */
+  const runs = (key: string, t: number): Ribbon['runs'] => {
+    const both = [0, 1].map((end): Run | undefined => {
+      const [p, q] = [from.get(key)?.runs?.[end], to.get(key)?.runs?.[end]];
+      if (p && q && p.into === q.into) return { into: p.into, how: p.how + (q.how - p.how) * t };
+      const [here, there] = [(p?.how ?? 0) * leaving(t), (q?.how ?? 0) * arriving(t)];
+      return here ? { into: p!.into, how: here } : there ? { into: q!.into, how: there } : undefined;
+    });
+    return both.some(Boolean) ? [both[0], both[1]] : undefined;
+  };
+
+  const shape = (t: number): Shape => {
     const centre = [c0[0] + (c1[0] - c0[0]) * t, c0[1] + (c1[1] - c0[1]) * t];
     return new Map(
       blends.flatMap(({ key, p, q, ink, print }) => {
@@ -306,5 +342,13 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
         return [[key, { c, angle, a: edge('a', fa), b: edge('b', fb), serif: fa && fb && { a: fa, b: fb }, soft, fold: Math.max(p.fold, q.fold), nib: nib && size && { ...nib, size } }] as const];
       }),
     );
+  };
+  return (t) => {
+    if (t <= 0) return from;
+    if (t >= 1) return to;
+    const now = shape(t);
+    for (const [key, ribbon] of now) ribbon.runs = runs(key, t);
+    meet(now);
+    return now;
   };
 }

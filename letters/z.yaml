@@ -77,9 +77,9 @@ lines:
         ends: { cut: 0 }
         serif: { slab: 13, bracket: 140 }
         strokes:
-          top: { d: M-212 -693 L249 -693, width: 14, start: { cut: 88, serif: [160, 0] } }
+          top: { d: M-212 -693 L245.2 -693, width: 14, end: { cut: 59.6 }, start: { cut: 88, serif: [160, 0] } }
           slope: { d: M196 -700 L-215 0 }
-          foot: { d: M-268 -7 L262 -7, width: 14, end: { cut: 88, serif: [0, 200] } }
+          foot: { d: M-264.2 -7 L262 -7, width: 14, start: { cut: 59.6 }, end: { cut: 88, serif: [0, 200] } }
 
       - year: 1898
         name: Grotesque
@@ -90,7 +90,7 @@ lines:
         ends: { cut: 0 }
         strokes:
           top: { d: M-241 -664 L255 -664 }
-          slope: { d: M209 -640 L-265 -60 }
+          slope: { d: M203.7 -625 L-263.7 -77 }
           foot: { d: M-315 -38 L225 -38 }
 
       - year: 1927
@@ -103,7 +103,7 @@ lines:
         strokes:
           top: { d: M-205 -650 L226 -650, end: { cut: 60.5 } }
           slope: { d: M197 -700 L-199 0 }
-          foot: { d: M-229 -50 L251 -50, start: { cut: 60.5 } }
+          foot: { d: M-228.1 -50 L251 -50, start: { cut: 60.5 } }
 
   - id: small
     from: capital
@@ -147,9 +147,9 @@ lines:
         ends: { cut: 0 }
         serif: { slab: 13, bracket: 80 }
         strokes:
-          top: { d: M-150 -413 L167 -413, width: 14, start: { cut: 88, serif: [100, 0] } }
+          top: { d: M-150 -413 L162.4 -413, width: 14, end: { cut: 59 }, start: { cut: 88, serif: [100, 0] } }
           slope: { d: M120 -420 L-132 0 }
-          foot: { d: M-178 -7 L170 -7, width: 14, end: { cut: 88, serif: [0, 120] } }
+          foot: { d: M-174.4 -7 L170 -7, width: 14, start: { cut: 59 }, end: { cut: 88, serif: [0, 120] } }
 
       - year: 1898
         name: Grotesque
@@ -160,7 +160,7 @@ lines:
         ends: { cut: 0 }
         strokes:
           top: { d: M-150 -424 L160 -424 }
-          slope: { d: M113 -404 L-143 -52 }
+          slope: { d: M114.8 -389 L-144.8 -71 }
           foot: { d: M-190 -36 L148 -36 }
 
       - year: 1927
@@ -171,9 +171,9 @@ lines:
         pen: { width: 94 }
         ends: { cut: 0 }
         strokes:
-          top: { d: M-180 -395 L202 -395, end: { cut: 50.8 } }
+          top: { d: M-180 -395 L202.3 -395, end: { cut: 50.8 } }
           slope: { d: M180 -442 L-180 0 }
-          foot: { d: M-202 -48 L220 -48, start: { cut: 50.8 } }
+          foot: { d: M-202.3 -47 L220 -47, start: { cut: 50.8 } }
 
   - id: textura
     from: small

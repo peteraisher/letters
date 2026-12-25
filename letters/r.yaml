@@ -92,8 +92,8 @@ lines:
         seen: { photo: trajan, at: [2408.9, 250.3], scale: 5.40 }
         strokes:
           stem: { d: M-130 -688 L-130 -4.8, width: 64, thin: 1, start: { cut: 0, serif: [40, 0] }, end: { cut: 0, serif: [40, 40] } }
-          bowl: { d: M-130 -675 C0 -680 190 -660 190 -500 C190 -370 100 -300 -20 -298 L-130 -298 }
-          leg: { d: M70 -300 C160 -200 240 -80 370 0, end: { cut: 45 } }
+          bowl: { d: M-130 -671.3 C0 -676 190 -660 190 -500 C190 -370 100 -300 -20 -298 L-130 -298 }
+          leg: { d: M66 -304.4 C160 -200 240 -80 370 0, end: { cut: 45 } }
 
       - year: 1784
         name: Modern face
@@ -117,7 +117,7 @@ lines:
         strokes:
           stem: { d: M-190 -700 L-190 0, start: { cut: 0 }, end: { cut: 0 } }
           bowl: { d: M-263 -640 L40 -640 C140 -640 180 -580 180 -490 C180 -400 140 -340 40 -340 L-190 -340, width: 120 }
-          leg: { d: M60 -340 C130 -300 130 -200 205 0, end: { cut: 0 } }
+          leg: { d: M52 -344.6 C130 -300 130 -200 205 0, end: { cut: 0 } }
 
       - year: 1898
         name: Grotesque
@@ -252,7 +252,7 @@ lines:
         pen: { width: 75, thin: 0.88, angle: 0 }
         strokes:
           stem: { d: M-92 -450 L-92 0, width: 78, thin: 1, start: { cut: 0 }, end: { cut: 0 } }
-          bowl: { d: M-92 -330 C-70 -390 -20 -415 30 -418 }
+          bowl: { d: M-92 -330 C-70 -390 -20 -416.8 30 -418 }
           leg: { d: M30 -418 L115 -420 }
 
       - year: 1927

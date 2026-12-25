@@ -10,7 +10,7 @@ import { CAP, inkStage, inkStroke, penFor, strandOf, type Ribbon } from '../src/
 import { MAP, Places } from '../src/engine/places';
 import { morph } from '../src/engine/morph';
 import { inkBox, SOFT, windowOn } from '../src/engine/window';
-import { loose, needle, steps } from './faults';
+import { loops, loose, misses, needle, parted, split, steps } from './faults';
 import type { LetterFile, Palette, Photo, Stage } from '../src/engine/types';
 
 const read = (f: string) => parse(readFileSync(`letters/${f}`, 'utf8'));
@@ -144,6 +144,32 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
       }
     });
     expect(faults).toEqual([]);
+  });
+
+  it('fits square corners exactly where printed strokes meet', () => {
+    const nib = (s: Stage) => s.hand || (s.ends?.cut !== undefined && s.ends.cut === s.pen.angle); // a pen's own slanted ends, also when cut in type
+    expect(stages.filter((s) => !nib(s)).flatMap(misses)).toEqual([]);
+  });
+
+  it('ends two strokes of one movement on the same line, also in between forms', () => {
+    const faults: string[] = [];
+    for (const { line, steps: forms, blends } of new History(file).tracks) blends.forEach((blend, i) => {
+      for (const t of [0, 0.1, 0.25, 0.35, 0.5, 0.65, 0.75, 0.9, 1]) {
+        const { gap, key } = parted(blend(t));
+        if (gap > 1) faults.push(`${line.id}, after ${forms[i].year}, ${key}: ${gap.toFixed(1)} at ${t}`);
+      }
+    });
+    expect(faults).toEqual([]);
+  });
+
+  it('draws clean outlines, with no loop left at an inside corner', () => {
+    const rings = ['detail.eye', 'bowl.tail']; // an ox's eye and a fish's tail
+    expect(stages.filter((s) => !s.hand).flatMap((s) => loops(inkStage(s)).filter((l) => !rings.some((r) => l.startsWith(r))).map((l) => `${s.name} ${s.year}: ${l}`))).toEqual([]);
+  });
+
+  it('does not lift the pen in the middle of a stroke', () => {
+    // The Gothic g closes its bowl first; that its tail then starts where the bowl's left side ended is a guess.
+    expect(stages.filter((s) => s.hand && !(file.letter === 'G' && s.year === 1250)).flatMap(split)).toEqual([]);
   });
 
   it('gives a round end room to be round', () => {

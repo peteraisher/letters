@@ -35,7 +35,7 @@ lines:
         strokes:
           back: { d: M-142.0 -657.3 A345 348 0 1 0 257.5 -97.6, end: { cut: 90 } }
           top: { d: M-142 -657.3 A345 348 0 0 1 232.4 -624.2, end: { cut: 82, serif: [30, 10] } }
-          tail: { d: M222 -292 L222 -49, start: { cut: 0, serif: [50, 46] }, end: { cut: 32 } }
+          tail: { d: M222 -292 L222 -49.8, start: { cut: 0, serif: [50, 46] }, end: { cut: 32 } }
 
       - year: 1470
         name: Humanist capital
@@ -46,11 +46,11 @@ lines:
         serif: { slab: 8, bracket: 60 }
         seen: { photo: quintilian, at: [2589.6, 657.3], scale: 6.86 }
         strokes:
-          back: { d: M-147 -588 C-231 -525 -273 -420 -273 -308 C-273 -133 -140 -23.8 42 -23.8 C154 -23.8 238 -42 322 -77, end: { cut: 90 } }
+          back: { d: M-147 -588 C-231 -525 -273 -420 -273 -308 C-273 -133 -140 -23.8 42 -23.8 C154 -23.8 238 -42 328 -79.5, end: { cut: 90 } }
           top: { d: M-147 -588 C-63 -651 0 -658 84 -658 C154 -658 210 -658 266 -646.8, end: { cut: 86, serif: [84, 14] } }
-          tail: { d: M286 -319 L286 -32, width: 84, thin: 1, start: { cut: 0, serif: [66, 60] }, end: { cut: 22 } }
+          tail: { d: M286 -319 L286 -38, width: 84, thin: 1, start: { cut: 0, serif: [66, 60] }, end: { cut: 18.9 } }
           # The flat top of the stem, which outlives it as the bar.
-          tail.bar: { d: M102 -309 L366 -309, width: 20, thin: 1 }
+          tail.bar: { d: M102 -309 L330 -309, width: 20, thin: 1 }
 
       - year: 1784
         name: Modern face
@@ -88,8 +88,8 @@ lines:
         strokes:
           back: { d: M-132.5 -621.1 A313 313 0 0 0 24 -37 C130 -37 284 -120 286 -300, start: { cut: 120 }, end: { cut: 0 } }
           top: { d: M-132.5 -621.1 A313 313 0 0 1 268 -546, start: { cut: 120 }, end: { cut: 39 } }
-          tail.bar: { d: M52 -315 L342 -315, width: 100 }
-          tail: { d: M286 -350 L286 -300, start: { cut: 0 }, end: { cut: 0 } }
+          tail.bar: { d: M52 -315 L338 -315, width: 100 }
+          tail: { d: M286 -365 L286 -300, start: { cut: 0 }, end: { cut: 0 } }
 
   - id: small
     from: capital
@@ -204,8 +204,8 @@ lines:
           back: { d: M-5 -428 A135 137 0 0 1 -5 -154 }
           top: { d: M117 -372 C138 -408 160 -428 222 -410, width: 22, thin: 1 }
           top.ball: { d: M222 -433 L222 -356, width: 67, thin: 1, start: { round: true }, end: { round: true } }
-          tail: { d: M-95 -185 C-150 -165 -200 -130 -194 -80 C-188 -25 -130 -13 -70 -13 L40 -13 C130 -13 176 20 176 90 C176 190 90 267 -5 267, width: 82, thin: 0.2, angle: 72, swell: [0.3, 0.6, 1, 1, 1, 0.8, 0.5, 0.22] }
-          tail.left: { d: M-90 20 C-140 55 -172 100 -172 158 C-172 228 -100 267 -5 267, width: 62, thin: 0.27 }
+          tail: { d: M-95 -185 C-150 -165 -200 -130 -194 -80 C-188 -25 -130 -13 -70 -13 L40 -13 C130 -13 176 20 176 90 C176 190 90 267 -5 267, width: 82, thin: 0.2, angle: 72, swell: [0.3, 0.6, 1, 1, 1, 0.8, 0.5, 0.22], end: { cut: 90 } }
+          tail.left: { d: M-90 20 C-140 55 -172 100 -172 158 C-172 228 -100 267 -5 267, width: 62, thin: 0.27, end: { cut: 90 } }
 
   - id: open
     from: small

@@ -272,9 +272,9 @@ lines:
         pen: { width: 104, thin: 0.88, angle: 0 }
         strokes:
           stem: { d: M-124 -347 C-149 -313 -160 -268 -160 -221 C-160 -170 -149 -127 -125 -96 }
-          top: { d: M-124 -347 C-93 -388 -48 -406 4 -406 C103 -406 165 -334 159 -196, end: { cut: 0 } }
+          top: { d: M-124 -347 C-94 -387.8 -48 -406 4 -406 C103 -406 165 -334 159 -196, end: { cut: 0 } }
           middle: { d: M-160 -238 L152 -238, width: 84, thin: 1, start: { cut: 90 }, end: { cut: 90 } }
-          bottom: { d: M-125 -96 C-91 -54 -47 -33 5 -33 C80 -33 128 -62 171 -140, end: { cut: 150 } }
+          bottom: { d: M-125 -96 C-92.4 -53.9 -47 -33 5 -33 C80 -33 128 -62 171 -140, end: { cut: 150 } }
 
   # Forms that did not make it.
   - id: two-strokes

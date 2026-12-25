@@ -131,6 +131,50 @@ lines:
     until: 1300
     size: 0.8
     stages:
+      - year: 200
+        circa: true
+        name: Rune
+        place: Thorsberg, Angeln
+        at: [9.76, 54.73]
+        ground: bronze
+        note: A rune. From Latin P? Nobody is sure.
+        pen: { width: 28 }
+        soft: 3
+        ends: { round: true }
+        strokes:
+          stem: { d: M-55 -700 L-55 0 }
+          bowl: { d: M-55 -697 L42 -556 L-17 -432 L-55 -390 }
+
+      - year: 400
+        circa: true
+        name: Rune
+        place: Kylver, Gotland
+        at: [18.45, 57.28]
+        ground: limestone
+        note: Eighth in the oldest full row of runes.
+        pen: { width: 32 }
+        soft: 3
+        ends: { round: true }
+        seen: { photo: kylver, at: [1592, 1020], scale: 1.45, eye: true }
+        strokes:
+          stem: { d: M0 -700 L-104 0 }
+          bowl: { d: M-8 -645 C40 -590 116 -560 116 -470 C116 -360 60 -260 -64 -243 }
+
+      - year: 720
+        circa: true
+        name: English rune
+        place: Franks Casket, Northumbria
+        at: [-1.8, 55.2]
+        ground: ivory
+        note: Whalebone. The w of “giswom”, swam.
+        pen: { width: 78 }
+        soft: 3
+        ends: { round: true }
+        seen: { photo: casket, at: [3906, 660], scale: 1.77, eye: true }
+        strokes:
+          stem: { d: M-34 -672 L-40 0 }
+          bowl: { d: M-34 -664 L84 -528 L-37 -430 }
+
       - year: 1000
         circa: true
         name: Wynn

@@ -89,3 +89,96 @@ export function needle(shape: Shape): { depth: number; key: string } {
   }
   return worst;
 }
+
+/** How far a point lies outside an outline; less than nothing inside it. */
+const beyond = (line: Point[], p: Point) => {
+  const far = Math.min(...line.map(([x1, y1], i) => {
+    const [x2, y2] = line[(i + 1) % line.length];
+    const long = (x2 - x1) ** 2 + (y2 - y1) ** 2;
+    const t = long ? Math.min(1, Math.max(0, ((p[0] - x1) * (x2 - x1) + (p[1] - y1) * (y2 - y1)) / long)) : 0;
+    return apart(p, [x1 + t * (x2 - x1), y1 + t * (y2 - y1)]);
+  }));
+  return within(line, p) ? -far : far;
+};
+
+/** Print is cut to a line: where a square end meets another stroke, its corners fit exactly, or are well away from fitting. */
+export function misses(stage: Stage): string[] {
+  const EXACT = 0.6;
+  const inks = Object.entries(stage.strokes).map(([key, stroke]) => {
+    const ink = inkStroke(stroke, stage);
+    const ends = tips(ink).flatMap((i, last) => {
+      const end = { ...stage.ends, ...(last ? stroke.end : stroke.start) };
+      return end.round || end.serif || end.point !== undefined ? [] : [{ which: last ? 'end' : 'start', a: at(ink.a, i), b: at(ink.b, i) }];
+    });
+    return { key, ends, line: outline(ink.a, ink.b) };
+  });
+  const found: string[] = [];
+  for (const me of inks) for (const { which, a, b } of me.ends) {
+    const say = (what: string) => found.push(`${stage.name} ${stage.year}: ${which} of ${me.key} ${what}`);
+    const others = inks.filter((o) => o !== me);
+    const off = (p: Point) => Math.abs((p[0] - a[0]) * (b[1] - a[1]) - (p[1] - a[1]) * (b[0] - a[0])) / apart(a, b);
+    // Two legs cut off along one line, like the flat top of a heavy A, or two ends laid edge to edge.
+    if (others.some((o) => o.ends.some((e) => Math.max(off(e.a), off(e.b)) < EXACT))) continue;
+    const middle: Point = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const gap = (p: Point) => Math.min(...others.map((o) => beyond(o.line, p)));
+    const out = Math.max(gap(a), gap(b));
+    if (gap(middle) < 0 && out > EXACT) say(`sticks out by ${out.toFixed(1)}`);
+    else for (const o of others) {
+      const gaps = [a, middle, b].map((p) => beyond(o.line, p));
+      const [low, high] = [Math.min(...gaps), Math.max(...gaps)];
+      if (high - low < 3 && low > EXACT && high < 10) say(`runs beside ${o.key}, ${high.toFixed(1)} away`);
+      for (const p of [a, b]) for (const e of o.ends) for (const q of [e.a, e.b]) {
+        if (gap(p) > EXACT && apart(p, q) > EXACT && apart(p, q) < 24 && beyond(me.line, q) > -5) say(`misses a corner of ${o.key} by ${apart(p, q).toFixed(1)}`);
+      }
+    }
+  }
+  return [...new Set(found)];
+}
+
+/** Where the pen ran on from one stroke into the next, both must end on one line: how far apart their edges are there, once the nib's marks are gone. */
+export function parted(shape: Shape): { gap: number; key: string } {
+  let worst = { gap: 0, key: '' };
+  for (const [key, r] of shape) for (const end of [0, 1] as const) {
+    const run = r.runs?.[end];
+    const other = run && shape.get(run.into);
+    const back = other?.runs?.findIndex((x) => x?.into === key);
+    if (!run || !other || back === undefined || back < 0) continue;
+    const [p, q] = [tips(r)[end], tips(other)[back]];
+    const sides = end !== back ? [other.a, other.b] : [other.b, other.a];
+    const gap = run.how < 0.5 ? 0 : Math.max(apart(at(r.a, p), at(sides[0], q)), apart(at(r.b, p), at(sides[1], q)));
+    if (gap > worst.gap) worst = { gap, key: `${key} to ${run.into}` };
+  }
+  return worst;
+}
+
+/** Strokes that carry straight on from an earlier one, with something else written in between: the pen would not have left. */
+export function split(stage: Stage): string[] {
+  const moves = stage.hand!.order.map((entry) => {
+    const [key, back] = [entry.replace(/^-/, ''), entry.startsWith('-')];
+    const path = new svgPathProperties(stage.strokes[key].d);
+    const [first, last] = [0, path.getTotalLength()].map((l) => path.getPropertiesAtLength(l));
+    return { key, from: back ? last : first, to: back ? first : last, way: back ? -1 : 1 };
+  });
+  return moves.flatMap((p, i) => moves.slice(i + 2).flatMap((q) => {
+    const near = apart([p.to.x, p.to.y], [q.from.x, q.from.y]) < 25;
+    const straight = p.way * q.way * (p.to.tangentX * q.from.tangentX + p.to.tangentY * q.from.tangentY) > 0.95;
+    return near && straight ? [`${stage.name} ${stage.year}: ${p.key} runs on into ${q.key}, but is cut short`] : [];
+  }));
+}
+
+/** Loops left in an edge that crosses itself: the fill hides them, but over a photograph the outline shows them. */
+export function loops(shape: Shape): string[] {
+  return [...shape].flatMap(([key, r]) => [r.a, r.b].flatMap((side) => {
+    const e = unfold(side, r.fold);
+    const p = Array.from({ length: e.length / 2 }, (_, i) => at(e, i)).filter((q, i, all) => !i || apart(q, all[i - 1]) > 0.01);
+    const turn = ([a, b]: Point, [c, d]: Point, [x, y]: Point) => Math.sign((c - a) * (y - b) - (d - b) * (x - a));
+    for (let i = 0; i < p.length - 3; i++) {
+      let run = 0;
+      for (let j = i + 2; j < p.length - 1 && run < 260; j++) {
+        run += apart(p[j - 1], p[j]);
+        if (run > 6 && turn(p[i], p[i + 1], p[j]) * turn(p[i], p[i + 1], p[j + 1]) < 0 && turn(p[j], p[j + 1], p[i]) * turn(p[j], p[j + 1], p[i + 1]) < 0) return [`${key}, a loop of ${run.toFixed(0)}`];
+      }
+    }
+    return [];
+  }));
+}
