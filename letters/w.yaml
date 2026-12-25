@@ -130,4 +130,4 @@ lines:
   - id: wynn
     until: 1300
     size: 0.8
-    visits: { letter: Ƿ, line: wynn, year: 1000 }
+    visits: { letter: Ƿ, line: small, year: 1000 }

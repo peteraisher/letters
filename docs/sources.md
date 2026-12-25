@@ -359,3 +359,13 @@ Wikimedia Commons limits downloads; go to the libraries first. Always look at th
 ## Pen joins
 
 - That the arm and shaft of the Y of 156 are one stroke was pointed out by a reader, and the ink bears it out. Where a stroke starts exactly where the one before it ended, in the same direction, we now draw them as one movement.
+
+## Capitals of the lost letters
+
+- **Exeter Book**, first line of *Juliana*: *HǷÆT ǷE ÐÆT HYRDON* ([Commons](https://commons.wikimedia.org/wiki/File:First_lines_of_Juliana.jpg), public domain, traced and shown): Ƿ, Æ and Ð as capitals in one line.
+  Date: E. M. Thompson says about 950; a [report on its digitisation](https://www.finebooksmagazine.com/fine-books-news/tenth-century-exeter-book-digitized) (search summary) about 970, which we use. Where it was written is not settled, so our dot is only "England".
+  [Widsith](https://commons.wikimedia.org/wiki/File:First_lines_of_Widsith.jpg) has two more: *ǷIDSIÐ MAÐOLADE*. Beowulf's first line has Ƿ and Æ, but no Ð.
+- **Þ, 1584:** the title page of the first complete Bible in Icelandic, Hólar: *Þad Er* ([Commons](https://commons.wikimedia.org/wiki/File:Gudbrand%27s_Bible_-_title_page.jpg), from baekur.is, public domain, traced and shown). An older capital Þ is still wanted.
+- **1874:** Cleasby and Vigfusson, pp. 93 (*it is also written Ð ð*), 729 (Þ) and 757 (Æ), all traced and shown. P. 729 also derives þ from "Δ or D with the vertical stroke prolonged both ways".
+- Eth never begins a word in Icelandic, so its capital is rare there: only in words set all in capitals (told to us by a reader; p. 93 agrees that ð "is only used as a final or medial", but adds that early manuscripts have it "now and then" at the start, "very rarely": *ðar, ðinn, ðegar*). In Old English it could begin one: *ðæt*.
+- **1927:** Futura, as supplied with macOS. It has no Ȝ or Ƿ. We have not looked for a capital yogh.

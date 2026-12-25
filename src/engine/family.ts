@@ -26,7 +26,7 @@ export function family(files: Map<string, LetterFile>): Map<string, LetterFile> 
       const { year } = first;
       strands.set(letter, { ...files.get(origin)!.strands, ...file.strands });
       strands.set(origin, { ...file.strands, ...strands.get(origin)! });
-      guests.set(origin, [...(guests.get(origin) ?? []), { id: `to-${letter}`, from: id, onward: letter, stages: [{ ...first, link: { letter, year } }] }]);
+      guests.set(origin, [...(guests.get(origin) ?? []), { id: `to-${letter}-${line.id}`, from: id, onward: letter, stages: [{ ...first, link: { letter, year } }] }]);
       return { ...line, stages: [...source.stages.filter((s) => s.year < year), { ...first, link: { letter: origin, year } }, ...rest] };
     });
     return [letter, { ...file, lines }] as const;

@@ -290,3 +290,43 @@ ash:
   credit: Cleasby and Vigfusson
   licence: Public domain
   source: https://commons.wikimedia.org/wiki/File:An_Icelandic-English_Dictionary_-_Cleasby_%26_Vigfusson_-_1874.djvu
+exeter:
+  # Cut at (380, 115), 620 × 175, enlarged three times.
+  file: exeter.jpg
+  size: [1860, 525]
+  what: The Exeter Book, first line of Juliana, England, c. 970
+  credit: Exeter Cathedral Library, MS 3501
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:First_lines_of_Juliana.jpg
+ashcap:
+  # Cut from page 757 at (520, 130), 200 × 160, enlarged six times.
+  file: ashcap.jpg
+  size: [1200, 960]
+  what: An Icelandic–English Dictionary, Oxford, 1874
+  credit: Cleasby and Vigfusson
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:An_Icelandic-English_Dictionary_-_Cleasby_%26_Vigfusson_-_1874.djvu
+ethcap:
+  # Cut from page 93 at (2270, 345), 170 × 80, enlarged eight times.
+  file: ethcap.jpg
+  size: [1360, 640]
+  what: An Icelandic–English Dictionary, Oxford, 1874
+  credit: Cleasby and Vigfusson
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:An_Icelandic-English_Dictionary_-_Cleasby_%26_Vigfusson_-_1874.djvu
+thorncap:
+  # Cut from page 729 at (560, 150), 180 × 140, enlarged six times.
+  file: thorncap.jpg
+  size: [1080, 840]
+  what: An Icelandic–English Dictionary, Oxford, 1874
+  credit: Cleasby and Vigfusson
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:An_Icelandic-English_Dictionary_-_Cleasby_%26_Vigfusson_-_1874.djvu
+holar:
+  # Cut from the title page at (940, 1200), 360 × 250, enlarged four times.
+  file: holar.jpg
+  size: [1440, 1000]
+  what: The first full Bible in Icelandic, Hólar, 1584
+  credit: Guðbrandur Þorláksson, baekur.is
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Gudbrand%27s_Bible_-_title_page.jpg

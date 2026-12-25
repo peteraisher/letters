@@ -82,7 +82,7 @@ export class StageView {
         ...parts,
         write: html('button', { type: 'button', class: 'write' }, choices, 'Write it'),
         real: html('button', { type: 'button', class: 'write', 'aria-pressed': 'false' }, choices, 'The real one'),
-        link: html('a', { class: 'link' }, caption),
+        link: html('a', { class: 'link' }, choices),
       },
     };
     actor.text.write.addEventListener('click', () => void this.write(id));

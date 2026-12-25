@@ -8,6 +8,59 @@ strands:
   detail: { ink: umber,   story: "the ox, forgotten" }
 
 lines:
+  - id: capital
+    begins: { letter: A, line: capital }
+    stages:
+      - year: 970
+        circa: true
+        name: Capital ash
+        place: Exeter Book, England
+        at: [-1.5, 52.2]
+        ground: vellum
+        note: From “Hwæt”, the call to listen.
+        pen: { width: 100, thin: 1 }
+        soft: 5
+        seen: { photo: exeter, at: [380, 384], scale: 2.75 }
+        serif: { slab: 10, bracket: 34 }
+        strokes:
+          right: { d: M15 4 L15 -694, start: { cut: 0, serif: [36, 0] }, end: { cut: 0 } }
+          left: { d: M-286 -8 L-121 -694, swell: [0.95, 0.75, 0.45], start: { cut: 0, serif: [40, 34] }, end: { cut: 0 } }
+          bar: { d: M-6 -424 C-68 -308 -100 -271 -133 -270 C-165 -269 -182 -324 -202 -374, width: 30 }
+          bar.top: { d: M-224 -680 L359 -680, width: 28, swell: [1, 1, 1, 2.2] }
+          bar.mid: { d: M18 -343 L361 -343, width: 28, swell: [1, 1.6, 1.2, 2.2] }
+          bar.foot: { d: M12 -14 L336 -14, width: 36, swell: [1, 1, 1.4, 1.8] }
+
+      - year: 1874
+        name: Capital in print
+        place: Oxford
+        at: [-1.26, 51.75]
+        ground: smooth
+        pen: { width: 80, thin: 1 }
+        soft: 8
+        serif: { slab: 45, bracket: 45 }
+        seen: { photo: ashcap, at: [498, 627], scale: 1.99 }
+        strokes:
+          right: { d: M40 4.6 L40 -694, start: { cut: 0 }, end: { cut: 0 } }
+          left: { d: M-394 -6 L-36 -694, width: 38, start: { cut: 0, serif: [110, 70] }, end: { cut: 0 } }
+          bar: { d: M20 -267 L-250 -267, width: 26 }
+          bar.top: { d: M-160 -670 L378 -670 C416 -672 434 -618 445 -561, width: 48 }
+          bar.mid: { d: M40 -351 L349 -351, width: 28, end: { cut: 90, serif: [82, 82] } }
+          bar.foot: { d: M-90 -8 L302 -14 C382 -14 444 -64 501 -107, width: 30, swell: [1, 1, 1.8, 1.6] }
+
+      - year: 1927
+        name: Geometric capital
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        pen: { width: 103 }
+        strokes:
+          right: { d: M142 0 L-163 -701, start: { cut: 0 }, end: { cut: 0, point: 64.4 } }
+          left: { d: M-418 0 L-82 -701, start: { cut: 0 }, end: { cut: 0 } }
+          bar: { d: M103.8 -217 L-371.1 -217, width: 99, start: { cut: 113.5 }, end: { cut: 64.4 } }
+          bar.top: { d: M-163 -651 L191 -651, width: 101, start: { cut: 64.4 }, end: { cut: 113.5 } }
+          bar.mid: { d: M-23 -380 L304 -380, width: 100, start: { cut: 90 }, end: { cut: 113.5 } }
+          bar.foot: { d: M120 -50 L454 -50, width: 100, start: { cut: 90 }, end: { cut: 113.5 } }
+
   - id: ash
     begins: { letter: A, line: small }
     stages:

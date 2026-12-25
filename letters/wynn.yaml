@@ -53,6 +53,26 @@ lines:
           stem: { d: M-34 -672 L-40 0 }
           bowl: { d: M-34 -664 L84 -528 L-37 -430 }
 
+      - year: 970
+        circa: true
+        name: Capital wynn
+        place: Exeter Book, England
+        at: [-1.5, 52.2]
+        ground: vellum
+        note: "“ƿe”, we: a poem begins."
+        pen: { width: 98, thin: 1 }
+        soft: 5
+        seen: { photo: exeter, at: [975, 397], scale: 2.71 }
+        serif: { slab: 10, bracket: 34 }
+        strokes:
+          stem: { d: M-103 -699.4 L-103 4, start: { cut: 0 }, end: { cut: 0, serif: [42, 42] } }
+          bowl: { d: M-210 -686 L76 -686 C156 -686 170 -647 158 -571 C140 -455 64 -340 -66 -215, width: 58, swell: [0.45, 0.5, 1, 0.8, 0.4] }
+
+  - id: small
+    from: wynn
+    until: 1300
+    size: 0.8
+    stages:
       - year: 1000
         circa: true
         name: Wynn

@@ -28,6 +28,12 @@ body {
 /* The letters English lost stand a little apart. */
 #alphabet .lost { margin-left: 1.2em; }
 #alphabet a[aria-current] { font-weight: 800; box-shadow: 0 2px 0 currentColor; }
+/* Thirty-one letters do not fit across a phone: two rows of them do. */
+@media (max-width: 700px) {
+  #alphabet { display: grid; grid-template-columns: repeat(16, 1fr); padding: 6px 8px; overflow: visible; }
+  #alphabet a { padding: 7px 0; text-align: center; }
+  #alphabet .lost { margin-left: 0; }
+}
 
 /* Stage */
 main { position: relative; }
@@ -103,7 +109,7 @@ button {
   font-size: 15px;
   cursor: pointer;
 }
-.link { display: inline-block; margin-top: 8px; padding: 6px 16px; border-radius: 99px; background: var(--ink); color: var(--ground); font-weight: 600; text-decoration: none; pointer-events: auto; }
+.link { display: inline-block; margin: 8px 3px 0; padding: 6px 14px; font-size: 14px; border-radius: 99px; background: var(--ink); color: var(--ground); font-weight: 600; text-decoration: none; pointer-events: auto; }
 .link[hidden] { display: none; }
 .onward { cursor: pointer; font-size: 15px; font-weight: 600; fill: var(--ink); }
 

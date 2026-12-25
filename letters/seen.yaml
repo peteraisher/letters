@@ -197,3 +197,6 @@ g capital 1816: {"file":"specimens/orig/mackellar.jpg","size":[1882,2400],"at":[
 thorn thorn 200: { file: specimens/orig/chape_thorn.png, size: [700, 700], at: [375, 550.9], scale: 1.74 }
 wynn wynn 200: { file: specimens/orig/chape_wynn.png, size: [700, 700], at: [375, 508.6], scale: 2.21 }
 ash ash 1927: { file: specimens/faces/futura_ue6.png, size: [802, 1400], at: [363, 910], scale: 1.33 }
+ash capital 1927: { file: specimens/faces/futura_cap_ae.png, size: [933, 1400], at: [427, 910], scale: 1.326 }
+eth capital 1927: { file: specimens/faces/futura_cap_eth.png, size: [708, 1400], at: [330, 910], scale: 1.326 }
+thorn capital 1927: { file: specimens/faces/futura_cap_thorn.png, size: [578, 1400], at: [270, 910], scale: 1.326 }

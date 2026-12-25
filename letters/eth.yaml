@@ -7,6 +7,49 @@ strands:
   bar: { ink: green, story: "bar" }
 
 lines:
+  - id: capital
+    begins: { letter: D, line: capital }
+    stages:
+      - year: 970
+        circa: true
+        name: Capital eth
+        place: Exeter Book, England
+        at: [-1.5, 52.2]
+        ground: vellum
+        note: In Old English a word could begin with it.
+        pen: { width: 85, thin: 0.32, angle: 0 }
+        soft: 5
+        seen: { photo: exeter, at: [1475, 398], scale: 2.71 }
+        strokes:
+          stem: { d: M-113 -695.6 L-132 21.6, width: 120, thin: 1, start: { cut: 0 }, end: { cut: 0 } }
+          bowl: { d: M-282 -682 L-54 -682 C188 -682 322 -539 323 -342 C324 -155 210 8 -2 8 L-338 8 }
+          bar: { d: M-379 -370 L151 -369, width: 34, thin: 1, swell: [2.4, 1, 1, 1, 2.4] }
+
+      - year: 1874
+        name: Capital in print
+        place: Oxford
+        at: [-1.26, 51.75]
+        ground: smooth
+        note: Icelandic only needs it for ALL CAPITALS.
+        pen: { width: 180, thin: 0.42, angle: 0 }
+        soft: 12
+        seen: { photo: ethcap, at: [635, 452], scale: 3.07 }
+        strokes:
+          stem: { d: M-146 -683.8 L-146 -26.2, width: 157, thin: 1, start: { cut: 0 }, end: { cut: 0 } }
+          bowl: { d: M-389 -646 L84 -646 C242 -650 314 -512 316 -352 C318 -194 242 -60 82 -64 L-391 -64 }
+          bar: { d: M-350 -361 L98 -361, width: 80, thin: 1 }
+
+      - year: 1927
+        name: Geometric capital
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        pen: { width: 98 }
+        strokes:
+          stem: { d: M-222 -700 L-222 0, width: 106, start: { cut: 0 }, end: { cut: 0 } }
+          bowl: { d: M-275 -651 L-110 -651 C100 -651 216 -520 216 -350 C216 -180 100 -49 -110 -49 L-275 -49 }
+          bar: { d: M-335 -363 L-16 -363, width: 89 }
+
   - id: eth
     begins: { letter: D, line: round }
     until: 1350
