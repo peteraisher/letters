@@ -150,3 +150,11 @@ ravenna:
   credit: E. M. Thompson, 1912, no. 113
   licence: Public domain
   source: https://archive.org/details/greeklatin00thomuoft
+venice:
+  # Cut from page image 40 at (260, 340), 1920 × 1300, enlarged twice.
+  file: venice.jpg
+  size: [3840, 2600]
+  what: Quintilian, printed by Nicolas Jenson, Venice, 1471
+  credit: Internet Archive
+  licence: Public domain
+  source: https://archive.org/details/quintilianumeloq00quin

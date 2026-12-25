@@ -25,6 +25,13 @@ Drawings and photographs that hold most of the alphabet. The cuts we show are in
 - The figure with raised arms (Gardiner's A28) as the source of hē is the usual reading ([Proto-Sinaitic script, Wikipedia](https://en.wikipedia.org/wiki/Proto-Sinaitic_script), search summary). Which arm became which bar of E is our reading of the shapes.
 - E as two upright strokes: Thompson's table of wax and plaster hands, 1st and 2nd centuries.
 
+## B
+
+- The house plan (Gardiner's O1) as the source of bēt is the usual reading (as for E). The Egyptian sign is drawn after its shape, not traced.
+- B with its bowl on the left: Thompson's tables, pp. 335–6, plaster at Pompeii and papyrus of 103. That the two bowls became the tall stroke
+  and the old stem the new bowl is our reading of the forms in his rows, which show the steps side by side.
+- Venice, 1471: the b of the Quintilian page (see Photographs).
+
 ## A
 
 ### Half-uncial (c. 510)

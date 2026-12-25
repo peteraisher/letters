@@ -336,8 +336,8 @@ lines:
           stem: { d: M-59 -417 L-136 -374 L-136 -144 }
           bottom: { d: M-136 -144 L34 -27 L151 -49 }
           top: { d: M-10 -446 L121 -335 }
-          middle: { d: M121 -335 L-58 -228, angle: 24 }
-        hand: { tool: Broad quill, order: [stem, bottom, top, middle], pace: 0.8 }
+          middle: { d: M-58 -228 L121 -335, angle: 24 }
+        hand: { tool: Broad quill, order: [stem, bottom, top, -middle], pace: 0.8 }
 
       - year: 1457
         name: Blackletter
@@ -352,5 +352,5 @@ lines:
           stem: { d: M3 -435 L-54 -398 L-54 -76 }
           bottom: { d: M-54 -76 L37 1 L143 -74 }
           top: { d: M3 -435 L147 -355 }
-          middle: { d: M147 -355 L-12 -213 }
-        hand: { tool: Broad quill, order: [stem, bottom, top, middle], pace: 0.8 }
+          middle: { d: M-12 -213 L147 -355 }
+        hand: { tool: Broad quill, order: [stem, bottom, top, -middle], pace: 0.8 }

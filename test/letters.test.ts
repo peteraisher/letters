@@ -170,10 +170,15 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
       for (const up of inks) for (const [i, j] of [[CAP, CAP + 6], [up.c.length / 2 - 1 - CAP, up.c.length / 2 - 7 - CAP]]) {
         const [x, y] = [up.c[2 * i], up.c[2 * i + 1]];
         if (up.ends.round || Math.abs(up.c[2 * j] - x) > 0.2 * Math.abs(up.c[2 * j + 1] - y)) continue;
-        for (const bar of inks.filter((o) => o.key !== up.key)) for (const edge of [bar.a, bar.b]) for (let k = 2 * CAP; k < edge.length - 2 * CAP - 2; k += 2) {
-          const [x1, y1, x2, y2] = edge.subarray(k, k + 4);
-          if ((x1 - x) * (x2 - x) > 0 || Math.abs(y2 - y1) > 0.05 * Math.abs(x2 - x1)) continue;
-          const step = Math.abs(y1 - y);
+        for (const bar of inks.filter((o) => o.key !== up.key)) {
+          const steps = [bar.a, bar.b].flatMap((edge) => {
+            for (let k = 2 * CAP; k < edge.length - 2 * CAP - 2; k += 2) {
+              const [x1, y1, x2, y2] = edge.subarray(k, k + 4);
+              if ((x1 - x) * (x2 - x) <= 0 && Math.abs(y2 - y1) <= 0.05 * Math.abs(x2 - x1)) return [Math.abs(y1 - y)];
+            }
+            return [];
+          });
+          const step = Math.min(...steps); // to the nearer edge: a hairline's far edge does not count
           if (step > 0.6 && step < 14) near.push(`${s.name} ${s.year}: ${up.key} ends ${step.toFixed(1)} off the edge of ${bar.key}`);
         }
       }
@@ -215,6 +220,36 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
         }
       });
     }
+  });
+
+  it('turns a stroke into the next one without shrivelling it on the way', () => {
+    // Two paths drawn in opposite directions pass through a point halfway.
+    const length = ({ a, b }: Ribbon) => {
+      let sum = 0;
+      for (let k = 2; k < a.length; k += 2) sum += Math.hypot(a[k] + b[k] - a[k - 2] - b[k - 2], a[k + 1] + b[k + 1] - a[k - 1] - b[k - 1]) / 2;
+      return sum;
+    };
+    const height = ({ a }: Ribbon) => {
+      const ys = a.filter((_, k) => k % 2);
+      return Math.max(...ys) - Math.min(...ys);
+    };
+    const faults: string[] = [];
+    for (const { line, steps, blends } of new History(file).tracks) blends.forEach((blend, i) => {
+      const [from, to] = [blend(0), blend(1)];
+      for (const [key, ink] of from) {
+        const end = to.get(key);
+        const least = Math.min(length(ink), end ? length(end) : 0);
+        if (least < 100) continue; // the stroke is on its way in or out
+        for (const t of [0.25, 0.5, 0.75]) {
+          const share = length(blend(t).get(key)!) / least;
+          // When early writing turned round, whole letters passed through their mirror line: they narrow, but keep their height.
+          const kept = height(blend(t).get(key)!) / Math.min(height(ink), height(end!));
+          const turning = steps[i].year < 0 && (kept > 0.6 || height(ink) < 60 || height(end!) < 60);
+          if (share < 0.6 && !turning) faults.push(`${line.id}, after ${steps[i].year}, ${key}: ${share.toFixed(2)} at ${t}`);
+        }
+      }
+    });
+    expect(faults).toEqual([]);
   });
 
   it('pulls a broad nib, and hardly ever pushes it', () => {
