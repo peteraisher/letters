@@ -60,12 +60,14 @@ const tiles = [...alphabet, ...lost].filter((l) => letters.has(l)).map((l) => ne
 tiles.find((t) => t.letter === lost[0])?.link.classList.add('lost');
 
 const line = document.getElementById('was')!;
+/** The letter that is in the past now, and the last one that was. */
 let shown: Tile | undefined;
+let last: Tile | undefined;
 /** One letter at a time is in the past, and the line above says what it was. */
 function turn(tile: Tile) {
   if (tile === shown) return;
   shown?.go(0);
-  shown = tile;
+  shown = last = tile;
   tile.go(1);
   line.replaceChildren();
   const words = html('div', {}, line);
@@ -73,28 +75,32 @@ function turn(tile: Tile) {
   html('span', {}, words, ` was ${letters.get(tile.letter)!.was.what}.`);
 }
 
-// Left alone, the alphabet goes back letter by letter. Point at one, and it is that one's turn.
-let pointed = false;
+// Left alone, the alphabet goes back letter by letter. Point at one, and it is that one's turn, for as long as you do.
+let pointed: Tile | undefined;
 let timer = 0;
 const wait = () => {
   clearTimeout(timer);
   if (!calm()) timer = window.setTimeout(() => {
-    if (!pointed) turn(tiles[(tiles.indexOf(shown!) + 1) % tiles.length]);
+    if (!pointed) turn(tiles[(tiles.indexOf(last!) + 1) % tiles.length]);
     wait();
   }, (BACK + LOOK) * 1000);
 };
-const point = (e: Event) => {
-  const tile = tiles.find((t) => t.link === (e.target as Element).closest?.('a'));
-  pointed = !!tile;
-  if (!tile || tile === shown) return;
-  turn(tile);
+const point = (at?: EventTarget | null) => {
+  const tile = tiles.find((t) => t.link === (at as Element | null)?.closest?.('a'));
+  if (tile === pointed) return;
+  pointed = tile;
+  if (tile) turn(tile);
+  else {
+    shown?.go(0);
+    shown = undefined;
+  }
   wait();
 };
 // Only a mouse that moves: one that happens to lie there must not choose what a newcomer sees first.
-grid.addEventListener('pointermove', (e) => (e as PointerEvent).pointerType === 'mouse' && point(e));
-grid.addEventListener('pointerleave', () => ((pointed = false), wait()));
-grid.addEventListener('focusin', point);
-grid.addEventListener('focusout', () => ((pointed = false), wait()));
+grid.addEventListener('pointermove', (e) => (e as PointerEvent).pointerType === 'mouse' && point(e.target));
+grid.addEventListener('pointerleave', () => point());
+grid.addEventListener('focusin', (e) => point(e.target));
+grid.addEventListener('focusout', () => point());
 
 // Letter by letter, so that the page itself is there at once.
 const left = [...tiles];
