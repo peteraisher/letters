@@ -70,14 +70,12 @@ lines:
         place: Caslon, London
         at: [-0.12, 51.51]
         ground: poster
-        pen: { width: 130, thin: 0.87, angle: 0 }
-        note: Not on his sheet. His type gave it a spur.
+        pen: { width: 122, thin: 0.95, angle: 0 }
+        note: No bar. A stem drops to the line.
         strokes:
-          back: { d: M-91 -611.7 A270 304.5 0 1 0 295.6 -237.6, end: { cut: 0 } }
-          top: { d: M-91 -611.7 A270 304.5 0 0 1 246 -550 }
-          tail.bar: { d: M74 -290 L363 -290, width: 113, thin: 1 }
-          # The spur, down to the baseline.
-          tail: { d: M307 -346.5 L307 0, width: 113, thin: 1, start: { cut: 0 }, end: { cut: 0 } }
+          back: { d: M-91 -643 A265 311 0 1 0 212 -154, end: { cut: 90 } }
+          top: { d: M-91 -643 A265 311 0 0 1 262 -450, end: { cut: 20 } }
+          tail: { d: M243 -316 L243 0, width: 108, thin: 1, start: { cut: 0 }, end: { cut: 0 } }
 
       - year: 1927
         name: Geometric

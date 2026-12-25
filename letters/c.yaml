@@ -87,12 +87,12 @@ lines:
         at: [12.48, 41.89]
         ground: pottery
         note: Bent into a crescent.
-        pen: { width: 46 }
+        pen: { width: 126 }
         soft: 4
         ends: { round: true }
         strokes:
-          back: { d: M60 -400 C150 -330 185 -200 130 -100 C90 -50 -60 -10 -162 0, start: { round: false } }
-          top: { d: M60 -400 C0 -450 -80 -490 -162 -522, start: { round: false } }
+          back: { d: M54 -400 C151 -319 207 -206 132 -126 C81 -71 -64 -18 -164 -2, start: { round: false } }
+          top: { d: M54 -400 C-8 -452 -88 -490 -176 -520, start: { round: false } }
 
       - year: -290
         circa: true

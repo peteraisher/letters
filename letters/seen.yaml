@@ -4,6 +4,8 @@
 #   ag48.jpg      Akzidenz proof, from typeoff.de/2023/04/notes-on-the-origin-of-akzidenz-grotesk
 #   sinai/        Commons, "Proto-Canaanite letter ….svg", drawn 500 wide on white; lamd_pair is cut from Proto-sinaitic_script.jpg (296,218,392,268), 8 times larger
 #   wallace/      figures 2.5 (scipio) and 2.6 (mont) of Wallace's chapter, cut from page images; link in docs/sources.md under C
+#   orig/duenos_c.png the C of “virco” in Wallace's figure 2.4, filled in and turned upside down, 8 times larger
+#   orig/mackellar.jpg abyme.net/revue/thefirstsanseriftype, the MacKellar specimen (A045_mackellar_1985)
 #   orig/visz.png Commons, "Visigothic Z-C cedille.png"
 #   orig/gamma.png the Chalcis gamma of Roberts's table (docs/sources.md), mirrored, 600 by 300
 # Letters measured from sources we do not show. Read by scripts/fit.ts.
@@ -189,3 +191,5 @@ g capital -230: { file: specimens/wallace/scipio.png, size: [2693, 1560], at: [9
 c cedilla 1050: { file: specimens/orig/visz.png, size: [420, 300], at: [80, 175], scale: 4.4 }
 d eth-again 1927: {"file":"specimens/faces/futura_uf0.png","size":[620,1400],"at":[270,910],"scale":1.33}
 y thorn 1927: {"file":"specimens/faces/futura_ufe.png","size":[619,1400],"at":[275,910],"scale":1.33}
+c capital -580: {"file":"specimens/orig/duenos_c.png","size":[560,640],"at":[244.5,536.9],"scale":1.14}
+g capital 1816: {"file":"specimens/orig/mackellar.jpg","size":[1882,2400],"at":[1169,1094.9],"scale":11.41}

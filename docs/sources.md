@@ -228,7 +228,7 @@ above; Marc Drogin, *Medieval Calligraphy*; Bischoff, *Latin Palaeography*.
   Their C already faces right, small and pointed at Formello, round at Caere, so our C turns round later than the first ones did.
 
 - Now all traced: the throwing stick is sign T14 (Noto Sans Egyptian Hieroglyphs); Chalcis from Roberts's table (image 418); Marsiliana and Mesha from
-  photographs; Duenos and Monteroni from Wallace's figures 2.4 and 2.6. Drawn from memory before, the hieroglyph and Duenos were wrong.
+  photographs; Duenos and Monteroni from Wallace's figures 2.4 and 2.6. The Duenos C is the one in “virco”, turned the right way up; it faces left because the text runs from right to left. Drawn from memory before, the hieroglyph and Duenos were wrong.
   Roberts's table has a pointed gamma for Chalcis and a round one for its colonies, so the curve is not purely an Italian change.
 
 ### Handwriting
@@ -304,10 +304,11 @@ specimen is one unbroken line; no source for that. Closed Carolingian tails exis
   The scan carries a ProQuest copyright notice, so we do not show it.
 - **Didot:** capital A and C are traced from the title page of the *Code civil*, 1804, printed by Firmin Didot; the page is
   twenty years younger than our date. Capital G and small a, c, g are measured from the Didot font that comes with macOS, a modern revival.
-- **Caslon, 1816:** A and C are traced from his specimen sheet, which shows only “W CASLON JUNR LETTERFOUNDER”: no G.
-  [Caslon Egyptian, Wikipedia](https://en.wikipedia.org/wiki/Caslon_Egyptian) (read), citing James Mosley: the original G
-  “had a spur at bottom right down to the baseline”, and two revivals changed it. We built it on his C, with a spur; the bar is a guess.
-  The type may be a few years older than 1816 (John A. Lane: about 1812–14).
+- **Caslon, 1816:** A and C are traced from his specimen sheet, which shows only “W CASLON JUNR LETTERFOUNDER”: no G. The G is traced from a later showing of the same type:
+  “Two-Line Small Pica Gothic” (“HAUGHTINESS”) in the MacKellar, Smiths & Jordan specimen, Philadelphia, 1895, reproduced in James Mosley,
+  [The first sanserif type](https://www.abyme.net/revue/thefirstsanseriftype/) (parts read; picture looked at; © St Bride Foundation, so we do not show it). Mosley says that this is Caslon’s type, and that
+  C, D and O had been cut again by 1838. He does not name G, so that it is Caslon’s first one is likely, not proven. It has **no crossbar**: the bowl runs into a stem that drops to the baseline.
+  We had drawn a bar, as a guess. The type may be a few years older than 1816 (John A. Lane: about 1812–14).
 - **Akzidenz, 1898:** a, c, g are traced from the foundry's own proof of the 48-point size, in Dan Reynolds,
   [Notes on the origin of Akzidenz-Grotesk](https://www.typeoff.de/2023/04/notes-on-the-origin-of-akzidenz-grotesk/) (read; sheet looked at).
   He says these are the letters of 1898. No licence is given, so we do not show the photograph. The design was registered at
