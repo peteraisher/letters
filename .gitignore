@@ -5,3 +5,4 @@ proofs/
 .DS_Store
 .playwright-mcp/
 specimens/
+__pycache__/
