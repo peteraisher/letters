@@ -11,7 +11,7 @@ const THUMB = 34;
 export class Timeline {
   private root: SVGSVGElement;
   private head!: SVGGElement;
-  private nodes: { el: SVGGElement; year: number }[] = [];
+  private nodes: { el: Element; year: number }[] = [];
   private width = MIN;
   private year = 0;
 
@@ -62,6 +62,9 @@ export class Timeline {
     const { row, rows } = this.lanes();
     const pitch = (height - 34) / rows;
     const y = (id: string) => pitch * (row(id) + 0.5) + 4;
+    // Small enough that a capital clears the small letter in the row below.
+    const thumb = Math.min(THUMB, (pitch - 3) / 0.78);
+    const ring = thumb * 0.62;
 
     const branches = svg('g', { class: 'branches' }, root);
     for (const { line, steps, parent } of history.tracks) {
@@ -85,26 +88,41 @@ export class Timeline {
       svg('text', { class: 'tick', x: last, y: height - 9 }, root).textContent = formatYear(year);
     }
 
+    // Behind every letter: a gap in the lines. Then the playhead, the rings, and the letters on top.
+    const forms = history.tracks.flatMap(({ line, steps }) => steps.flatMap(({ stage, year }) => (stage ? [{ line, stage, year, at: y(line.id) }] : [])));
+    for (const { year, at } of forms) svg('circle', { class: 'gap', r: ring, cx: this.x(year), cy: at }, root);
+
     this.head = svg('g', { class: 'head' }, root);
     svg('line', { y1: 0, y2: height - 26 }, this.head);
     svg('circle', { r: 5, cy: height - 26 }, this.head);
 
-    for (const { line, steps } of history.tracks) {
-      for (const { stage, year } of steps) {
-        if (!stage) continue;
-        const k = THUMB / 760;
-        const el = svg('g', { class: 'node', role: 'button', tabindex: 0, transform: `translate(${this.x(year)} ${y(line.id)})` }, root);
-        el.setAttribute('aria-label', `${stage.name}, ${stage.place}, ${formatDate(stage)}`);
-        svg('title', {}, el).textContent = `${stage.name}, ${formatDate(stage)}`;
-        svg('circle', { r: THUMB * 0.62 }, el);
-        const inner = svg('g', { transform: `scale(${k}) translate(0 ${line.stages.includes(stage) && stage.strokes ? this.middle(stage) : 0})` }, el);
-        new Glyph(history.file, inner).draw(inkStage(stage));
-        el.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') this.on.pick(year);
-        });
-        el.addEventListener('pointerup', () => !this.dragged && this.on.pick(year));
+    // Forms of one year whose rings would touch share a single ring.
+    for (const [year, same] of Map.groupBy(forms, (f) => f.year)) {
+      const spans: [number, number][] = [];
+      for (const { at } of same.toSorted((a, b) => a.at - b.at)) {
+        const last = spans.at(-1);
+        if (last && at - last[1] < 2 * ring + 4) last[1] = at;
+        else spans.push([at, at]);
+      }
+      for (const [a, b] of spans) {
+        const el = svg('rect', { class: 'ring', x: this.x(year) - ring, y: a - ring, width: 2 * ring, height: b - a + 2 * ring, rx: ring }, root);
         this.nodes.push({ el, year });
       }
+    }
+
+    for (const { line, stage, year, at } of forms) {
+      const k = thumb / 760;
+      const el = svg('g', { class: 'node', role: 'button', tabindex: 0, transform: `translate(${this.x(year)} ${at})` }, root);
+      el.setAttribute('aria-label', `${stage.name}, ${stage.place}, ${formatDate(stage)}`);
+      svg('title', {}, el).textContent = `${stage.name}, ${formatDate(stage)}`;
+      svg('circle', { r: Math.min(ring, pitch / 2) }, el);
+      const inner = svg('g', { transform: `scale(${k}) translate(0 ${line.stages.includes(stage) && stage.strokes ? this.middle(stage) : 0})` }, el);
+      new Glyph(history.file, inner).draw(inkStage(stage));
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') this.on.pick(year);
+      });
+      el.addEventListener('pointerup', () => !this.dragged && this.on.pick(year));
+      this.nodes.push({ el, year });
     }
     this.draw(this.year);
   }

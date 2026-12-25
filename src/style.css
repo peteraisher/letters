@@ -118,10 +118,12 @@ footer { padding: 0 0 6px; }
 .head line { stroke: var(--ink); stroke-width: 2; }
 .head circle { fill: var(--ink); }
 .node { cursor: pointer; }
-.node > circle { fill: var(--ground); }
+.gap { fill: var(--ground); }
+.ring { fill: none; pointer-events: none; }
+.ring.here { fill: var(--ground); stroke: var(--ink); stroke-width: 2; }
+.node > circle { fill: transparent; }
 .node > g { opacity: 0.45; transition: opacity 0.3s; }
 .node.past > g, .node:hover > g { opacity: 1; }
-.node.here > circle { stroke: var(--ink); stroke-width: 2; }
 
 #story {
   position: fixed;
