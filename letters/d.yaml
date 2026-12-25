@@ -4,7 +4,6 @@ letter: D
 strands:
   stem: { ink: crimson, story: "one side → stem → round bowl" }
   bowl: { ink: blue, story: "two sides → bowl → tall stroke" }
-  bar: { ink: green, story: "bar of eth" }
 
 lines:
   - id: capital
@@ -284,8 +283,8 @@ lines:
         soft: 5
         seen: { photo: herbal, at: [145, 198], scale: 7.5 }
         strokes:
-          stem: { d: M-52 -564 L-89 -462 L-89 -152 L30 -34 }
-          bowl: { d: M-30 -720 L200 -498 L254 -354 L230 -194 L30 -34, angle: 32 }
+          stem: { d: M-78 -564 C-79 -527 -89 -501 -91 -462 C-97 -351 -115 -260 -83 -154 C-65 -96 -7 -78 34 -32 }
+          bowl: { d: M-36 -720 C49 -640 127 -589 200 -498 C234 -456 247 -409 252 -354 C258 -296 259 -243 224 -198 C168 -125 102 -94 34 -32, angle: 32 }
         hand: { tool: Broad quill, order: [stem, bowl], pace: 0.8 }
 
       - year: 1457
@@ -300,69 +299,3 @@ lines:
           stem: { d: M-91 -472 L-117 -404 L-117 -70 L2 20 }
           bowl: { d: M-91 -472 L130 -364 L139 -48 L2 20 }
         hand: { tool: Broad quill, order: [stem, bowl], pace: 0.8 }
-
-  - id: eth
-    from: round
-    until: 1350
-    size: 0.8
-    stages:
-      - year: 1000
-        circa: true
-        name: Eth
-        place: England
-        at: [-1.5, 52.2]
-        ground: vellum
-        note: A line across d makes the sound th.
-        pen: { width: 84, thin: 0.3, angle: 30 }
-        soft: 4
-        seen: { photo: beowulf, at: [186, 1293], scale: 10 }
-        strokes:
-          stem: { d: M54 -284 C-46 -264 -132 -190 -138 -104 C-143 -23 -53 -16 8 -21 C62 -25 97 -33 122 -70 }
-          bowl: { d: M-158 -780 C-114 -678 -59 -589 -2 -500 C62 -400 144 -286 148 -184 C150 -131 142 -99 122 -70 }
-          bar: { d: M-228 -306 C-134 -336 -60 -394 50 -468 C134 -525 226 -554 338 -578 }
-        hand: { tool: Quill, order: [stem, bowl, bar], pace: 1.2 }
-
-      - year: 1270
-        circa: true
-        name: Icelandic eth
-        place: Iceland
-        at: [-20.5, 64.13]
-        ground: vellum
-        note: Icelanders call it the cut d.
-        pen: { width: 100, thin: 0.35, angle: 35 }
-        soft: 5
-        seen: { photo: regius, at: [200, 726], scale: 4.7 }
-        strokes:
-          stem: { d: M45 -328 C-60 -312 -137 -250 -141 -166 C-145 -74 -86 -23 -4 -23 C84 -23 158 -60 217 -127 }
-          bowl: { d: M-382 -826 C-306 -746 -238 -667 -174 -587 C-97 -492 -22 -425 55 -359 C138 -288 215 -222 217 -127 }
-          bar: { d: M-151 -655 C-112 -720 -58 -804 81 -837 L198 -733 }
-        hand: { tool: Quill, order: [stem, bowl, bar], pace: 1.2 }
-
-  # Gone from Iceland too by 1350; in print again from 1772.
-  - id: eth-again
-    from: eth
-    size: 0.8
-    stages:
-      - year: 1874
-        name: Eth in print
-        place: Oxford
-        at: [-1.26, 51.75]
-        ground: smooth
-        note: Revived in print after 400 years.
-        pen: { width: 112, thin: 0.45, angle: 0 }
-        seen: { photo: cleasby, at: [436, 204], scale: 6.5 }
-        strokes:
-          stem: { d: M151 -407 C100 -428 50 -436 8 -435 C-104 -432 -159 -328 -160 -215 C-161 -92 -111 0 4 0 }
-          bowl: { d: M-177 -695 C-80 -706 24 -631 88 -542 C168 -431 191 -336 186 -223 C180 -88 107 0 4 0 }
-          bar: { d: M-144 -522 L88 -742, width: 90, thin: 1 }
-
-      - year: 1927
-        name: Geometric eth
-        place: Futura, Frankfurt
-        at: [8.68, 50.11]
-        ground: modern
-        pen: { width: 104, thin: 0.88, angle: 0 }
-        strokes:
-          stem: { d: M145 -388 C100 -402 50 -407 0 -407 C-105 -407 -183 -325 -183 -220 C-183 -110 -105 -33 0 -33 }
-          bowl: { d: M-200 -742 C-130 -712 -70 -680 -14 -630 C110 -515 183 -370 183 -220 C183 -110 105 -33 0 -33 }
-          bar: { d: M-181 -580 L94 -726, width: 68, thin: 1 }

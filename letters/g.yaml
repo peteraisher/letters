@@ -262,22 +262,6 @@ lines:
           top: { d: M-232 -438 L258 -406 }
         hand: { tool: Broad pen, order: [back, tail, tail.left, top] }
 
-      - year: 1400
-        circa: true
-        name: Yogh
-        place: England
-        at: [-1.5, 52.6]
-        ground: vellum
-        note: English for y in “ȝere”, gh in “niȝt”.
-        pen: { width: 64, thin: 0.25, angle: 40 }
-        soft: 4
-        seen: { photo: yogh, at: [400.0, 240.0], scale: 2.9 }
-        strokes:
-          back: { d: M43.5 -440.8 C110.2 -440.8 165.3 -382.8 165.3 -319 C165.3 -255.2 87 -217.5 8.7 -153.7 }
-          tail: { d: M-113.1 -107.3 C-63.8 -136.3 -23.2 -142.1 5.8 -133.4 C69.6 -101.5 78.3 -43.5 78.3 0 C78.3 92.8 -14.5 145 -87 217.5 }
-          top: { d: M-81.2 -385.7 C-46.4 -423.4 -5.8 -440.8 43.5 -440.8 }
-        hand: { tool: Quill, order: [top, back, tail], pace: 1.1 }
-
   - id: textura
     from: small
     until: 1941
@@ -293,11 +277,11 @@ lines:
         soft: 5
         seen: { photo: herbal, at: [790.9, 199.7], scale: 6.37 }
         strokes:
-          top.curl: { d: M-127.3 -388.6 L-164.2 -366.5 L-170.8 -207.7 L-80.4 -107.2 }
-          back: { d: M-127.3 -388.6 L-26.8 -448.9 L53.6 -388.6 L60.3 -247.9 L-6.7 -167.5 }
-          tail: { d: M-80.4 -107.2 C-26.8 -46.9 107.2 -67 140.7 40.2 L80.4 147.4 L-20.1 194.3 }
-          tail.left: { d: M-154.1 87.1 L-93.8 226.5 L-20.1 194.3 }
-          top: { d: M73.7 -388.6 L254.6 -408.7 }
+          top.curl: { d: M-127 -391 C-143 -381 -164 -384 -164 -370 C-167 -312 -179 -260 -169 -206 C-160 -158 -121 -136 -88 -103 }
+          back: { d: M-127 -391 C-92 -412 -75 -452 -35 -447 C4 -442 38 -413 52 -379 C68 -338 66 -295 56 -246 C50 -211 27 -190 17 -151 }
+          tail: { d: M-88 -103 C-31 -45 103 -63 139 50 L82 143 L-10 190 }
+          tail.left: { d: M-138 59 C-110 113 -100 163 -58 201 C-33 222 -23 197 -10 190 }
+          top: { d: M110 -399 L303 -405 }
         hand: { tool: Broad quill, order: [top.curl, back, tail, tail.left, top], pace: 0.8 }
 
       - year: 1457
@@ -309,10 +293,10 @@ lines:
         soft: 3
         seen: { photo: malmesbury, at: [112, 582], scale: 5.6 }
         strokes:
-          top.curl: { d: M-17 -448 L-112 -381 L-112 -101 L-11 -45 }
+          top.curl: { d: M-17 -446 L-112 -395 L-112 -97 L-9 -41 }
           # One stem, from the top corner to the foot.
-          back: { d: M-17 -448 L84 -392 L90 -151 L134 34 L34 140 }
-          tail: { d: M-11 -45 L-95 73 }
-          tail.left: { d: M-95 73 L34 140 }
-          top: { d: M67 -403 L218 -398 }
+          back: { d: M-17 -446 L90 -392 L88 -151 C106 -82 145 -27 134 44 C126 98 74 114 38 146 }
+          tail: { d: M-9 -41 L-93 75 }
+          tail.left: { d: M-93 75 L38 146 }
+          top: { d: M121 -399 L288 -398 }
         hand: { tool: Broad quill, order: [top.curl, back, tail, tail.left, top], pace: 0.8 }

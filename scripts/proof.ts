@@ -7,10 +7,10 @@ import { formatYear, History } from '../src/engine/history';
 import { ribbonPath, strandOf, type Shape } from '../src/engine/ribbon';
 import type { LetterFile, Palette } from '../src/engine/types';
 
-const name = (process.argv.slice(2).find((a) => /^[a-z]$/i.test(a)) ?? 'a').toLowerCase();
+const name = (process.argv.slice(2).find((a) => /^[a-z]+$/i.test(a)) ?? 'a').toLowerCase();
 const read = (f: string) => parse(readFileSync(`letters/${f}.yaml`, 'utf8'));
-const files = readdirSync('letters').filter((f) => /^[a-z]\.yaml$/.test(f)).map((f): LetterFile => read(f.slice(0, -5)));
-const file = family(new Map(files.map((f) => [f.letter, f]))).get(name.toUpperCase())!;
+const files = readdirSync('letters').filter((f) => /^(?!palette|seen)[a-z]+\.yaml$/.test(f)).map((f): LetterFile => read(f.slice(0, -5)));
+const file = family(new Map(files.map((f) => [f.letter, f]))).get(read(name).letter)!;
 const { inks }: Palette = read('palette');
 const history = new History(file);
 

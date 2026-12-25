@@ -2,7 +2,7 @@
 // (J,small,1457,.5,tail,25,144,2 is j halfway from 1457 to its next form, twice as large, around 25,144)
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs'; import { parse } from 'yaml'; import { Resvg } from '@resvg/resvg-js';
 import { family } from '../src/engine/family'; import { History } from '../src/engine/history'; import { ribbonPath } from '../src/engine/ribbon';
-const files = readdirSync('letters').filter((f) => /^[a-z]\.yaml$/.test(f)).map((f) => parse(readFileSync('letters/' + f, 'utf8'))); const F = family(new Map(files.map((f: any) => [f.letter, f])));
+const files = readdirSync('letters').filter((f) => /^(?!palette|seen)[a-z]+\.yaml$/.test(f)).map((f) => parse(readFileSync('letters/' + f, 'utf8'))); const F = family(new Map(files.map((f: any) => [f.letter, f])));
 const C = ['#a33', '#36a', '#283', '#a60', '#728', '#088'];
 let s = ''; const A = process.argv.slice(2).filter((x) => x.includes(',')); const W = 6;
 A.forEach((a, n) => { const [L, line, y, t, key, x, yy, z] = a.split(','); const tr = new History(F.get(L)!).tracks.find((q) => q.line.id === line)!; const i = tr.steps.findIndex((q) => q.year === +y); const sh = tr.blends[i](+t); const k = +(z ?? 1);

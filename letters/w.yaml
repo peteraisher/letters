@@ -5,7 +5,6 @@ strands:
   left: { ink: crimson, story: "first v" }
   right: { ink: blue, story: "first v" }
   stem: { ink: green, story: "shaft of the hook" }
-  bowl: { ink: umber, story: "wynn, a rune" }
 
 lines:
   - id: capital
@@ -122,70 +121,13 @@ lines:
         ends: { cut: 45 }
         seen: { photo: caxton, at: [2700, 212], scale: 7.8 }
         strokes:
-          left: { d: M-14 24 L-98 -50 L-149 -250 L-235 -644 }
-          left.two: { d: M195 41 L80 -148 L89 -396 L-35 -725 }
-          right.loop: { d: M-286 -661 L-67 -747 L247 -732 L323 -640 L231 -507 }
-          right.two: { d: M195 41 L328 -123 L312 -308 L170 -369 }
+          left: { d: M0 24 C-36 -5 -76 -16 -98 -54 C-136 -120 -131 -182 -145 -256 C-173 -400 -204 -512 -243 -656 }
+          left.two: { d: M195 41 C154 -27 99 -71 80 -148 C59 -235 108 -310 89 -396 C62 -519 2 -605 -49 -723 }
+          right.loop: { d: M-272 -661 C-207 -692 -150 -729 -69 -739 C43 -753 134 -754 241 -724 C280 -713 313 -678 311 -638 C308 -581 258 -551 217 -509 }
+          right.two: { d: M195 41 C241 -22 300 -57 328 -127 C351 -185 344 -248 308 -304 C278 -350 219 -345 168 -367 }
 
+  # The rune that wrote this sound before w did.
   - id: wynn
     until: 1300
     size: 0.8
-    stages:
-      - year: 200
-        circa: true
-        name: Rune
-        place: Thorsberg, Angeln
-        at: [9.76, 54.73]
-        ground: bronze
-        note: A rune. From Latin P? Nobody is sure.
-        pen: { width: 28 }
-        soft: 3
-        ends: { round: true }
-        strokes:
-          stem: { d: M-55 -700 L-55 0 }
-          bowl: { d: M-55 -697 L42 -556 L-17 -432 L-55 -390 }
-
-      - year: 400
-        circa: true
-        name: Rune
-        place: Kylver, Gotland
-        at: [18.45, 57.28]
-        ground: limestone
-        note: Eighth in the oldest full row of runes.
-        pen: { width: 32 }
-        soft: 3
-        ends: { round: true }
-        seen: { photo: kylver, at: [1592, 1020], scale: 1.45, eye: true }
-        strokes:
-          stem: { d: M0 -700 L-104 0 }
-          bowl: { d: M-8 -645 C40 -590 116 -560 116 -470 C116 -360 60 -260 -64 -243 }
-
-      - year: 720
-        circa: true
-        name: English rune
-        place: Franks Casket, Northumbria
-        at: [-1.8, 55.2]
-        ground: ivory
-        note: Whalebone. The w of “giswom”, swam.
-        pen: { width: 78 }
-        soft: 3
-        ends: { round: true }
-        seen: { photo: casket, at: [3906, 660], scale: 1.77, eye: true }
-        strokes:
-          stem: { d: M-34 -672 L-40 0 }
-          bowl: { d: M-34 -664 L84 -528 L-37 -430 }
-
-      - year: 1000
-        circa: true
-        name: Wynn
-        place: England
-        at: [-1.5, 52.2]
-        ground: vellum
-        note: A rune wrote w, until w itself arrived.
-        pen: { width: 84, thin: 0.3, angle: 30 }
-        soft: 4
-        seen: { photo: beowulf, at: [985, 1155], scale: 10 }
-        strokes:
-          stem: { d: M-70 -338 L-70 -54 L-40 386 }
-          bowl: { d: M-42 -298 C20 -374 118 -370 108 -230 C99 -104 54 -18 -48 78 }
-        hand: { tool: Quill, order: [stem, bowl], pace: 1.4 }
+    visits: { letter: Ƿ, line: wynn, year: 1000 }

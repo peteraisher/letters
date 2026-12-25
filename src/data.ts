@@ -3,7 +3,7 @@ import { family } from './engine/family';
 import book from '../letters/photos/photos.yaml';
 import type { LetterFile, Palette, Photo } from './engine/types';
 
-const files = import.meta.glob<LetterFile>('../letters/?.yaml', { eager: true, import: 'default' });
+const files = import.meta.glob<LetterFile>(['../letters/*.yaml', '!../letters/palette.yaml', '!../letters/seen.yaml'], { eager: true, import: 'default' });
 
 /** Every letter with a file in letters/, keyed by its capital. */
 export const letters = family(new Map(Object.values(files).map((f) => [f.letter, f])));

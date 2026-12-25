@@ -276,7 +276,7 @@ lines:
         soft: 5
         seen: { photo: herbal, at: [1010, 195], scale: 7.5 }
         strokes:
-          left: { d: M-24 -578 L-24 -78 L38 -22 }
-          right: { d: M182 -406 L372 -282 L262 -100 }
-          bar: { d: M56 -368 L182 -406 }
+          left: { d: M-20 -582 C-24 -400 -38 -257 -10 -78 C-5 -46 24 -38 38 -20 }
+          right: { d: M172 -402 C240 -353 339 -349 364 -270 C386 -202 298 -164 258 -100 }
+          bar: { d: M48 -368 L172 -402 }
         hand: { tool: Broad quill, order: [left, bar, right], pace: 0.8 }

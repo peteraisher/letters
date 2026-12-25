@@ -282,3 +282,11 @@ casket:
   credit: Photograph by John W. Schulze, British Museum
   licence: CC BY 2.0
   source: https://commons.wikimedia.org/wiki/File:Franks_Casket_front.jpg
+ash:
+  # Cut from page 660 at (400, 1290), 180 × 50, enlarged eight times.
+  file: ash.jpg
+  size: [1440, 400]
+  what: An Icelandic–English Dictionary, Oxford, 1874
+  credit: Cleasby and Vigfusson
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:An_Icelandic-English_Dictionary_-_Cleasby_%26_Vigfusson_-_1874.djvu

@@ -1,0 +1,73 @@
+# a and e, written as one letter.
+letter: Æ
+
+strands:
+  right:  { ink: blue,    story: "horn → leg → stem" }
+  left:   { ink: crimson, story: "horn → leg → bowl" }
+  bar:    { ink: green,   story: "brow → crossbar → roof of the bowl" }
+  detail: { ink: umber,   story: "the ox, forgotten" }
+
+lines:
+  - id: ash
+    begins: { letter: A, line: small }
+    stages:
+      - year: 1000
+        circa: true
+        name: Ash
+        place: England
+        at: [-1.5, 52.2]
+        ground: vellum
+        note: a and e, written as one letter.
+        pen: { width: 84, thin: 0.3, angle: 30 }
+        soft: 4
+        seen: { photo: beowulf, at: [1096, 1006], scale: 11 }
+        strokes:
+          right: { d: M258 -19 C130 16 6 32 18 -102 L18 -354 }
+          left: { d: M-38 -43 C-120 -4 -250 36 -251 -92 C-252 -226 -110 -298 18 -354 }
+          bar.eye: { d: M18 -354 C98 -389 168 -438 230 -418 C270 -358 218 -272 154 -228 L28 -214 }
+        hand: { tool: Quill, order: [-left, -right, bar.eye], pace: 1.2 }
+
+      - year: 1270
+        circa: true
+        name: Icelandic ash
+        place: Iceland
+        at: [-20.5, 64.13]
+        ground: vellum
+        note: The Edda. English drops it, Iceland does not.
+        pen: { width: 100, thin: 0.35, angle: 35 }
+        soft: 5
+        seen: { photo: regius, at: [1035, 717], scale: 4.7 }
+        strokes:
+          right: { d: M435 2 C276 8 -22 -2 -41 -168 L-61 -377 }
+          left: { d: M-42 -40 C-170 0 -296 -22 -300 -134 C-305 -268 -190 -375 -61 -377 }
+          bar.eye: { d: M-61 -377 C29 -378 128 -440 228 -410 C298 -360 286 -224 204 -140 }
+          bar: { d: M-48 -112 L204 -140 }
+        hand: { tool: Quill, order: [-left, -right, bar.eye, bar], pace: 1.2 }
+
+      - year: 1874
+        name: Ash in print
+        place: Oxford
+        at: [-1.26, 51.75]
+        ground: smooth
+        pen: { width: 123, thin: 0.71, angle: 18 }
+        seen: { photo: ash, at: [737, 309], scale: 5 }
+        strokes:
+          right: { d: M285 -110 C281 -20 215 9 144 3 C67 -3 21 -42 15 -110 L15 -316 C18 -392 55 -429 132 -431 }
+          left: { d: M8 -76 C-42 -24 -92 -7 -162 5 C-245 19 -278 -6 -275 -37 C-268 -116 -113 -160 15 -210 }
+          bar.eye: { d: M132 -431 C222 -433 271 -406 271 -344 }
+          bar: { d: M15 -210 C148 -262 271 -298 271 -344 }
+          bar.roof: { d: M-261 -266 C-250 -372 -201 -416 -124 -420 C-36 -424 19 -392 15 -316 }
+
+      - year: 1927
+        name: Geometric ash
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        note: At home in Danish, Norwegian and Icelandic.
+        pen: { width: 98, thin: 0.96, angle: 0 }
+        strokes:
+          right: { d: M313 -142 C282 -75 215 -33 145 -33 C52 -33 -19 -115 -19 -223 C-19 -334 50 -410 141 -410, start: { cut: -28 } }
+          left: { d: M20 -95 C-40 -55 -118 -35 -181 -33 C-257 -30 -311 -77 -310 -136 C-309 -202 -255 -240 -184 -240 C-112 -240 -50 -230 -17 -215 }
+          bar.eye: { d: M141 -410 C240 -410 311 -355 311 -284 L311 -198, end: { cut: 0 } }
+          bar: { d: M-17 -241 L360 -241, width: 86, thin: 1, start: { cut: 90 }, end: { cut: 90 } }
+          bar.roof: { d: M-295 -395 C-253 -403 -208 -409 -166 -410 C-64 -412 -16 -344 -19 -223, start: { cut: 90 } }

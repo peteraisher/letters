@@ -296,9 +296,9 @@ lines:
         soft: 5
         seen: { photo: herbal, at: [687, 190], scale: 7.5 }
         strokes:
-          stem: { d: M-258 -389 L-150 -400 L-122 -56 L-48 -3 }
-          diag: { d: M-137 -344 L79 -434 }
-          right: { d: M79 -434 L129 -374 L140 -50 L216 19 }
+          stem: { d: M-266 -387 C-227 -381 -171 -415 -154 -378 C-104 -269 -149 -166 -114 -54 C-104 -23 -71 -22 -50 -3 }
+          diag: { d: M-149 -340 L65 -432 }
+          right: { d: M65 -432 C89 -410 125 -400 129 -372 C147 -257 115 -162 142 -48 C150 -12 195 -4 228 21 }
         hand: { tool: Broad quill, order: [stem, diag, right], pace: 0.8 }
 
       - year: 1457

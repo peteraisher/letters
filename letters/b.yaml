@@ -297,8 +297,8 @@ lines:
         soft: 5
         seen: { photo: herbal, at: [1185, 198], scale: 7.5 }
         strokes:
-          stem: { d: M-71 -600 L-82 -474 L-82 -136 L78 -18 }
-          bottom: { d: M72 -402 C165 -375 232 -330 232 -265 L232 -180 L78 -18 }
+          stem: { d: M-79 -600 C-79 -555 -85 -520 -82 -474 C-75 -352 -109 -249 -68 -132 C-44 -66 36 -62 102 -24 }
+          bottom: { d: M64 -414 C163 -385 234 -338 238 -271 L238 -182 L102 -24 }
         hand: { tool: Broad quill, order: [stem, bottom], pace: 0.8 }
 
       - year: 1457

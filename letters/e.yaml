@@ -333,10 +333,10 @@ lines:
         soft: 5
         seen: { photo: herbal, at: [72, 407], scale: 6.7 }
         strokes:
-          stem: { d: M-59 -417 L-136 -374 L-136 -144 }
-          bottom: { d: M-136 -144 L34 -27 L151 -49 }
-          top: { d: M-10 -446 L121 -335 }
-          middle: { d: M-58 -228 L121 -335, angle: 24 }
+          stem: { d: M-53 -401 C-87 -396 -132 -408 -136 -382 C-147 -298 -126 -229 -132 -144 }
+          bottom: { d: M-132 -144 C-69 -102 -29 -49 48 -31 C92 -21 137 -57 201 -61 }
+          top: { d: M-18 -452 L123 -335 }
+          middle: { d: M-54 -220 L123 -335, angle: 24 }
         hand: { tool: Broad quill, order: [stem, bottom, top, -middle], pace: 0.8 }
 
       - year: 1457

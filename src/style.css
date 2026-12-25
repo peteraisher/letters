@@ -25,6 +25,8 @@ body {
 }
 #alphabet a { padding: 6px; color: inherit; text-decoration: none; font-weight: 500; line-height: 1; opacity: 0.28; }
 #alphabet a[href] { opacity: 1; }
+/* The letters English lost stand a little apart. */
+#alphabet .lost { margin-left: 1.2em; }
 #alphabet a[aria-current] { font-weight: 800; box-shadow: 0 2px 0 currentColor; }
 
 /* Stage */

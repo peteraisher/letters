@@ -44,7 +44,7 @@ const outside = (line: Point[], [x, y]: Point) => {
 /** Where each form lies in an original we may trace but not show. */
 const traced = Object.keys(read('seen.yaml'));
 
-const files = readdirSync('letters').filter((f) => /^[a-z]\.yaml$/.test(f)).map((f): LetterFile => read(f));
+const files = readdirSync('letters').filter((f) => /^(?!palette|seen)[a-z]+\.yaml$/.test(f)).map((f): LetterFile & { file: string } => ({ ...read(f), file: f.slice(0, -5) }));
 describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, file) => {
   const stages = file.lines.flatMap((l) => l.stages);
 
@@ -54,6 +54,11 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
       for (const key of Object.keys(s.strokes)) expect(file.strands, s.name).toHaveProperty(strandOf(key));
     }
     for (const s of Object.values(file.strands)) expect(palette.inks).toHaveProperty(s.ink);
+  });
+
+  it('knows what it is written on from the first year', () => {
+    const history = new History(file);
+    expect(history.grounds()[0]?.year).toBe(history.stops[0]);
   });
 
   it('says little enough to read in passing', () => {
@@ -442,7 +447,7 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
 });
 
 it('has a real example behind every form', () => {
-  const forms = files.flatMap((f) => f.lines.flatMap((l) => l.stages.map((s) => ({ seen: s.seen, name: `${f.letter.toLowerCase()} ${l.id} ${s.year}` }))));
+  const forms = files.flatMap((f) => f.lines.filter((l) => !l.visits).flatMap((l) => l.stages.map((s) => ({ seen: s.seen, name: `${f.file} ${l.id} ${s.year}` }))));
   const names = new Set(forms.map((f) => f.name));
   expect(forms.filter((f) => !f.seen && !traced.includes(f.name)).map((f) => f.name), 'drawn from memory?').toEqual([]);
   expect(traced.filter((n) => !names.has(n)), 'no such form any more').toEqual([]);

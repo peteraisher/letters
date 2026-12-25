@@ -14,13 +14,16 @@ const $ = (id: string) => document.getElementById(id)!;
 const alphabet = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
 const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-const [wanted, start] = location.hash.slice(1).split('/');
+const [wanted, start] = decodeURIComponent(location.hash.slice(1)).split('/');
 const letter = letters.has(wanted?.toUpperCase()) ? wanted.toUpperCase() : [...letters.keys()].sort()[0];
 const history = new History(letters.get(letter)!);
 document.title = `${letter}: the life of a letter`;
 
-for (const l of alphabet) {
+// The twenty-six, then the letters English lost.
+const lost = [...letters.keys()].filter((l) => !alphabet.includes(l)).sort();
+for (const l of [...alphabet, ...lost]) {
   const link = html('a', letters.has(l) ? { href: `#${l}` } : { 'aria-disabled': 'true' }, $('alphabet'), l);
+  if (l === lost[0]) link.classList.add('lost');
   if (l === letter) link.setAttribute('aria-current', 'page');
 }
 addEventListener('hashchange', () => location.reload());

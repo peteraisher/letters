@@ -163,8 +163,8 @@ lines:
         soft: 5
         seen: { photo: herbal, at: [422, 293], scale: 7 }
         strokes:
-          left: { d: M58 -25 L-50 -102 L-50 -414 L-163 -396 }
-          right: { d: M269 -20 L199 -72 L199 -396 L115 -396 }
+          left: { d: M60 -27 C23 -55 -30 -60 -44 -106 C-75 -207 -8 -300 -56 -390 C-76 -428 -148 -388 -215 -404 }
+          right: { d: M275 -24 C250 -41 216 -47 209 -78 C186 -187 225 -277 187 -380 C174 -414 131 -392 101 -396 }
         hand: { tool: Broad quill, order: [-left, -right], pace: 0.8 }
 
       - year: 1457

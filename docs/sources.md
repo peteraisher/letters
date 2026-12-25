@@ -155,7 +155,8 @@ Drawings and photographs that hold most of the alphabet. The cuts we show are in
   [Saga ð-sins](https://www.mbl.is/greinasafn/grein/404680/) also gives 1772). We end it at 1350 and say "after 400 years".
 - Thorn never left Icelandic. Both letters are drawn from the Codex Regius of the Poetic Edda, c. 1270, f. 17r (*garða*, *þa*), then from the dictionary's own type, then from Futura.
   Where in Iceland the Codex Regius was written is not known: our dot is only "Iceland".
-- Ash (æ): a and e joined. We found no good source for its end; 1300 is our rough figure, to check.
+- Ash (æ): a and e joined. Later forms from the Codex Regius (*æða*, seen) and the dictionary, p. 660 (*úfæru*, seen). We say English dropped it by about 1270; we found no good source for the date.
+- The uncial a of the Codex Amiatinus has a loop, not a solid stroke, at its left foot (seen; pointed out by a reader). It was written anticlockwise, like later bowls.
 
 ## A
 

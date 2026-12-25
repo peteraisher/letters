@@ -105,6 +105,8 @@ export interface Line {
   from?: string;
   /** The other letter this one began as: its forms up to our first are ours too. */
   begins?: { letter: string; line: string };
+  /** A form of another letter that has a page of its own, but belongs in this story too. Stands in for `stages`. */
+  visits?: { letter: string; line: string; year: number };
   /** The letter this form goes on to become, on a page of its own. Worked out by family.ts. */
   onward?: string;
   /** Set when the form died out. */

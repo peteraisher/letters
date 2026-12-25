@@ -269,9 +269,9 @@ lines:
         soft: 5
         seen: { photo: herbal, at: [1215, 295], scale: 7.5 }
         strokes:
-          left: { d: M-124 -322 L-198 -238 L-195 -100 L-50 40 }
-          right.top: { d: M-124 -322 L22 -362 L115 -278 }
-          tail: { d: M123 -298 L109 212 }
+          left: { d: M-126 -314 C-159 -302 -188 -286 -194 -242 C-201 -191 -211 -141 -191 -100 C-159 -33 -98 -10 -40 40 }
+          right.top: { d: M-126 -314 C-76 -332 -28 -359 24 -352 C66 -346 84 -302 117 -274 }
+          tail: { d: M123 -302 L107 216 }
         hand: { tool: Broad quill, order: [left, right.top, tail], pace: 0.8 }
 
       - year: 1457

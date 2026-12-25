@@ -22,8 +22,8 @@ lines:
         soft: 5
         seen: { photo: herbal, at: [790, 297], scale: 7 }
         strokes:
-          stem: { d: M-48 -324 L29 -360 L29 6 }
-          tail: { d: M29 6 L29 174 L2 234 }
+          stem: { d: M-36 -296 C-20 -329 27 -388 29 -360 C39 -235 9 -132 31 2 }
+          tail: { d: M31 2 C42 67 58 122 53 190 C51 211 16 216 -20 222 }
         hand: { tool: Broad quill, order: [stem, tail], pace: 0.8 }
 
       - year: 1457

@@ -344,8 +344,8 @@ lines:
         soft: 5
         seen: { photo: herbal, at: [577.9, 290.6], scale: 6.70 }
         strokes:
-          back: { d: M-114 -389 L-140 -344 L-140 -137 L-11 -7 L103 -54 }
-          top: { d: M-114 -389 L166 -368 }
+          back: { d: M-116 -393 C-131 -381 -143 -371 -144 -348 C-146 -268 -162 -198 -122 -129 C-92 -78 -51 -32 5 -9 C35 3 62 -43 103 -56 }
+          top: { d: M-116 -393 L166 -366 }
         hand: { tool: Broad quill, order: [back, top], pace: 0.8 }
 
       - year: 1457
@@ -358,6 +358,6 @@ lines:
         soft: 3
         seen: { photo: malmesbury, at: [1035, 730], scale: 5.6 }
         strokes:
-          back: { d: M-28 -448 L-73 -392 L-73 -84 L11 -34 L95 -106 }
-          top: { d: M-28 -448 L95 -398 }
+          back: { d: M-40 -444 L-73 -398 L-73 -88 C-43 -66 -22 -29 15 -34 C52 -39 65 -76 97 -98 }
+          top: { d: M-40 -444 L85 -390 }
         hand: { tool: Broad quill, order: [back, top], pace: 0.8 }

@@ -247,9 +247,9 @@ lines:
         soft: 5
         seen: { photo: herbal, at: [432, 69], scale: 7.5 }
         strokes:
-          stem: { d: M-158 -448 L-107 162 }
-          bowl: { d: M-76 -420 L46 -448 L176 -338 L180 -132 L86 -26 }
-          bowl.foot: { d: M-84 -64 L86 -26 }
+          stem: { d: M-173 -454 L-99 170 }
+          bowl: { d: M-78 -420 C-36 -430 -5 -462 38 -446 C98 -424 145 -388 170 -330 C199 -263 195 -198 176 -130 C163 -80 120 -60 86 -24 }
+          bowl.foot: { d: M-88 -84 L86 -24 }
         hand: { tool: Broad quill, order: [stem, bowl.foot, bowl], pace: 0.8 }
 
       - year: 1457

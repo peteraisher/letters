@@ -2,16 +2,16 @@
 
 ## Letters that English lost
 
-Each is shown on the page of the letter whose history it belongs to.
+Each has a page of its own, after Z. The letter it grew from, or gave way to, links to it. Long s is a form of s, so it stays there.
 
 | Letter | Page | Status |
 | --- | --- | --- |
-| ȝ yogh | G, from insular g | done |
-| æ ash | A, with a link to E | done |
-| ð eth | D, a d with a bar | done |
+| ȝ yogh | Ȝ, from insular g; linked from G | done |
+| æ ash | Æ, linked from A | done |
+| ð eth | Ð, linked from D | done |
 | ſ long s | S | done |
-| þ thorn | Y, whose shape stood in for it in “ye”. A rune, not a Latin letter, so it joins from outside | done |
-| ƿ wynn | W, which replaced it. Also a rune | done |
+| þ thorn | Þ. A rune, unrelated to y | done |
+| ƿ wynn | Ƿ. A rune; linked from W, which replaced it | done |
 | œ ethel | O, with a link to E | to do |
 
 ## Specimens first

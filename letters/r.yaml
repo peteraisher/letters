@@ -301,8 +301,8 @@ lines:
         soft: 5
         seen: { photo: herbal, at: [1135, 197], scale: 7.5 }
         strokes:
-          stem: { d: M-146 -422 L-39 -414 L4 -8 }
-          leg: { d: M62 -396 L138 -424 L228 -354 }
+          stem: { d: M-190 -410 C-129 -403 -53 -438 -41 -400 C2 -268 -21 -148 8 -4 }
+          leg: { d: M64 -398 C85 -410 107 -427 144 -416 C199 -400 240 -373 296 -338 }
         hand: { tool: Broad quill, order: [stem, leg], pace: 0.8 }
 
       - year: 1457
@@ -335,6 +335,6 @@ lines:
         soft: 5
         seen: { photo: herbal, at: [1494, 405], scale: 7 }
         strokes:
-          bowl: { d: M-124 -344 L14 -400 L82 -330 L74 -224 L-38 -58 }
-          leg: { d: M-38 -58 L144 -14 }
+          bowl: { d: M-184 -334 C-102 -330 -55 -382 4 -390 C43 -395 67 -363 76 -330 C86 -293 82 -259 68 -224 C41 -158 -2 -118 -42 -58 }
+          leg: { d: M-42 -58 L156 -16 }
         hand: { tool: Broad quill, order: [bowl, leg], pace: 0.8 }

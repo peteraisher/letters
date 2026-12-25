@@ -1,0 +1,28 @@
+# The islands' g, after the rest of Europe had moved on.
+letter: Ȝ
+
+strands:
+  back: { ink: crimson, story: "handle → stem → bowl" }
+  top:  { ink: blue,    story: "crook → arm → cap" }
+  tail: { ink: green,   story: "bar → tail → loop" }
+
+lines:
+  - id: yogh
+    begins: { letter: G, line: insular }
+    until: 1500
+    stages:
+      - year: 1400
+        circa: true
+        name: Yogh
+        place: England
+        at: [-1.5, 52.6]
+        ground: vellum
+        note: English for y in “ȝere”, gh in “niȝt”.
+        pen: { width: 64, thin: 0.25, angle: 40 }
+        soft: 4
+        seen: { photo: yogh, at: [400.0, 240.0], scale: 2.9 }
+        strokes:
+          back: { d: M43.5 -440.8 C110.2 -440.8 165.3 -382.8 165.3 -319 C165.3 -255.2 87 -217.5 8.7 -153.7 }
+          tail: { d: M-113.1 -107.3 C-63.8 -136.3 -23.2 -142.1 5.8 -133.4 C69.6 -101.5 78.3 -43.5 78.3 0 C78.3 92.8 -14.5 145 -87 217.5 }
+          top: { d: M-81.2 -385.7 C-46.4 -423.4 -5.8 -440.8 43.5 -440.8 }
+        hand: { tool: Quill, order: [top, back, tail], pace: 1.1 }

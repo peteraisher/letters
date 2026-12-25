@@ -3,7 +3,10 @@
  * covers what the photograph shows. Start from a rough drawing; it moves points, it does not invent strokes.
  * Points that coincide stay together, smooth joins stay smooth (also from one stroke into the next), and upright or level lines stay so.
  * Options: `stiff=3` trusts the drawing more, `near=40` looks less far around it, `pen` also fits the nib, `raw` accepts light ink on dark, `keep=bar,top` leaves strokes alone,
- * `place` moves and sizes the photograph instead of the drawing, `check` measures how far off it is, and fails if the photograph would lie clearly better elsewhere.
+ * `place` moves and sizes the photograph instead of the drawing, `check` measures how far off it is, and fails if the photograph would lie clearly better elsewhere;
+ * it also names holes in the letter that we inked over, and strokes drawn in straight lines where the ink is round. `holes` does only that, quickly.
+ * `round` rounds the corners of a drawing in straight lines where the ink is round (`round dry` only says what that would gain;
+ * `round all` rounds every corner, for a fit to straighten where it should).
  * Letters we may measure but not show are listed in letters/seen.yaml: `e small 510: { file, size, at, scale }`.
  */
 import { existsSync, mkdirSync, readFileSync, rmdirSync, writeFileSync } from 'node:fs';
@@ -135,9 +138,73 @@ const worst = () => {
   return [Math.round(2 * top[0] * STEP), top[1], top[2]];
 };
 
+/** Holes in the letter that we inked over, and holes we drew where the scribe left none: [size, x, y] of each. */
+const holes = (mine: ArrayLike<number>, theirs: ArrayLike<number>) => {
+  const seenAt = new Uint8Array(COLS * ROWS);
+  const found: [number, number, number][] = [];
+  for (let s = 0; s < seenAt.length; s++) {
+    if (seenAt[s] || theirs[s] >= 0.5) continue;
+    const pool = [s];
+    let open = false;
+    seenAt[s] = 1;
+    for (let n = 0; n < pool.length; n++) {
+      const i = pool[n];
+      const x = i % COLS;
+      if (!x || x === COLS - 1 || i < COLS || i >= COLS * (ROWS - 1)) { open = true; continue; }
+      for (const j of [i - 1, i + 1, i - COLS, i + COLS]) if (!seenAt[j] && theirs[j] < 0.5) { seenAt[j] = 1; pool.push(j); }
+    }
+    const covered = pool.filter((i) => mine[i] > 0.5).length;
+    if (open || pool.length < 24 || covered < pool.length * 0.7) continue;
+    const mid = (f: (i: number) => number) => Math.round(pool.reduce((a, i) => a + f(i), 0) / pool.length) * STEP;
+    found.push([Math.round(Math.sqrt(pool.length) * STEP), X + mid((i) => i % COLS), Y + mid((i) => Math.floor(i / COLS))]);
+  }
+  return found;
+};
+const filled = () => holes(drawn(stage), ink).map(([size, x, y]) => `, FILLED a hole ${size} wide at ${x} ${y}`).join('');
+if (options.includes('holes')) { console.log(`${name} ${id} ${when}${filled()}`); process.exit(); }
+
+/** The same points as a path of straight lines, with a curve through those that are `bent`. */
+const curved = (d: string, bent: number[]) => {
+  const n = d.match(/-?[\d.]+/g)!.map(Number);
+  const p = Array.from({ length: n.length / 2 }, (_, i) => [n[2 * i], n[2 * i + 1]]);
+  const far = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  /** The handle at point i on the side of its neighbour j. */
+  const handle = (i: number, j: number) => {
+    const long = far(p[i], p[j]) * 0.36;
+    const [a, b] = bent[i - 1] ? [p[i - (j - i)], p[j]] : [p[i], p[j]];
+    return p[i].map((v, k) => Math.round(v + ((b[k] - a[k]) / far(a, b)) * long)).join(' ');
+  };
+  return p.slice(1).reduce((out, q, k) => out + (bent[k - 1] || bent[k] ? ` C${handle(k, k + 1)} ${handle(k + 1, k)} ` : ' L') + q.join(' '), `M${p[0].join(' ')}`);
+};
+/** The strokes in straight lines, bent where the ink is round. */
+const bend = (all = false) => {
+  let now = miss(stage);
+  const changed = new Map<string, string>();
+  for (const stroke of Object.values(stage.strokes)) {
+    if (!/^M[^A-Z]*(L[^A-Z]*){2,}$/.test(stroke.d)) continue;
+    const { d } = stroke;
+    const by: number[] = Array.from({ length: d.match(/L/g)!.length - 1 }, () => 0);
+    for (let turn = 0; turn < 2; turn++) by.forEach((_, i) => {
+      for (const cut of [0, 1]) {
+        const old = by[i];
+        const before = stroke.d;
+        by[i] = cut;
+        stroke.d = curved(d, by);
+        const m = miss(stage);
+        if (all ? cut : m < now - (cut ? 0.001 : 0)) now = m; else { by[i] = old; stroke.d = before; }
+      }
+    });
+    if (by.some(Boolean)) changed.set(d, stroke.d);
+  }
+  return { now, changed };
+};
 // `place` leaves the drawing alone and moves the photograph under it. `check` only says whether it should move.
 if (options.includes('place') || options.includes('check')) {
+  const place = options.includes('place');
   const was = miss(stage);
+  const straight = structuredClone(stage.strokes);
+  const bent = place ? 0 : was - bend().now;
+  stage.strokes = straight;
   let now = was;
   // One sharp exposure of the surroundings, then read off wherever the photograph is moved to.
   const [M, FINE] = [200, 2.5];
@@ -161,7 +228,6 @@ if (options.includes('place') || options.includes('check')) {
     [ax, ay, seen.scale, ink, area] = old;
     return false;
   };
-  const place = options.includes('place');
   const sure = [ax, ay, seen.scale];
   {
     for (const step of place ? [24, 12, 6, 3] : [18, 9]) for (let round = 0; round < (place ? 3 : 2); round++) {
@@ -186,8 +252,24 @@ if (options.includes('place') || options.includes('check')) {
   // Three points is more than noise: the photograph would lie better somewhere else.
   const astray = !place && !stage.seen?.eye && was - now > 0.03;
   if (!place) { [ax, ay, seen.scale] = sure; process.exitCode = astray ? 1 : 0; }
-  console.log(`${name} ${id} ${when}: off by ${(was * 100).toFixed(0)}%${astray ? ' MISPLACED' : ''}, ${bare} wide with no ink at ${bx} ${by}${place ? ` → ${(now * 100).toFixed(0)}%, at ${ax.toFixed(1)}, ${ay.toFixed(1)}, scale ${seen.scale.toFixed(2)}` : ''}`);
+  console.log(`${name} ${id} ${when}: off by ${(was * 100).toFixed(0)}%${astray ? ' MISPLACED' : ''}, ${bare} wide with no ink at ${bx} ${by}${place ? '' : filled()}${bent > 0.012 ? `, drawn STRAIGHT where the ink is round (${(bent * 100).toFixed(1)}%)` : ''}${place ? ` → ${(now * 100).toFixed(0)}%, at ${ax.toFixed(1)}, ${ay.toFixed(1)}, scale ${seen.scale.toFixed(2)}` : ''}`);
   draw();
+  process.exit();
+}
+
+// `round` rounds the corners where the ink does. A rough drawing in straight lines is quick to make, and easy to forget about.
+if (options.includes('round')) {
+  const was = miss(stage);
+  const { now, changed } = bend(options.includes('all'));
+  if (!options.includes('dry')) alone(() => {
+    let text = readFileSync(path, 'utf8');
+    const [a, b] = (parseDocument(text).getIn(['lines', line, 'stages', nth], true) as { range: [number, number] }).range;
+    let own = text.slice(a, b);
+    for (const [from, to] of changed) own = own.replace(from, to);
+    text = text.slice(0, a) + own + text.slice(b);
+    writeFileSync(path, text);
+  });
+  console.log(`${name} ${id} ${when}: ${(was * 100).toFixed(1)}% → ${(now * 100).toFixed(1)}% with ${changed.size} strokes rounded`);
   process.exit();
 }
 

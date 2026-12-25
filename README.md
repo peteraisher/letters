@@ -13,6 +13,7 @@ stroke to follow it everywhere it ever appeared. Click a handwritten form to wat
 
 A letter is one file: `letters/a.yaml`. Everything else (family tree, spacing of time, map frame, morphs,
 colours, pen movement) is worked out from it. Add `letters/b.yaml` and B lights up in the alphabet.
+Letters that English lost have files too (`thorn.yaml`, `eth.yaml` …) and stand after Z. A line may show one form of another letter with `visits`, and links to it.
 
 Forms are drawn as **strokes, not outlines**: a centre line, and the pen that moved along it.
 

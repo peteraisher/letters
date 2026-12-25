@@ -145,11 +145,12 @@ export class History {
     return { from: steps[i - 1].at, to: here.at, done: 1, fresh: 1 - this.between(here.year, after, year) };
   }
 
-  /** The ground each year is written on, following the forms that survived. */
+  /** The ground each year is written on, following the forms that survived, and until there are any, those that did not. */
   grounds(): { year: number; ground: string }[] {
-    return this.file.lines
-      .filter((l) => l.until === undefined)
-      .flatMap((l) => l.stages.map(({ year, ground }) => ({ year, ground })))
+    const on = (lines: Line[]) => lines.flatMap((l) => l.stages.map(({ year, ground }) => ({ year, ground })));
+    const lasting = on(this.file.lines.filter((l) => l.until === undefined));
+    const first = Math.min(...lasting.map((s) => s.year));
+    return [...lasting, ...on(this.file.lines).filter((s) => s.year < first)]
       .sort((a, b) => a.year - b.year);
   }
 }

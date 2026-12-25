@@ -190,9 +190,10 @@ c capital -2000: { file: specimens/faces/hi_T014.png, size: [366, 1000], at: [17
 b capital -2000: { file: specimens/faces/hi_O001.png, size: [888, 1000], at: [404, 582], scale: 1.35 }
 g capital -230: { file: specimens/wallace/scipio.png, size: [2693, 1560], at: [985, 1204], scale: 19 }
 c cedilla 1050: { file: specimens/orig/visz.png, size: [420, 300], at: [80, 175], scale: 4.4 }
-d eth-again 1927: {"file":"specimens/faces/futura_uf0.png","size":[620,1400],"at":[270,910],"scale":1.33}
-y thorn 1927: {"file":"specimens/faces/futura_ufe.png","size":[619,1400],"at":[275,910],"scale":1.33}
+eth eth-again 1927: {"file":"specimens/faces/futura_uf0.png","size":[620,1400],"at":[270,910],"scale":1.33}
+thorn thorn 1927: {"file":"specimens/faces/futura_ufe.png","size":[619,1400],"at":[275,910],"scale":1.33}
 c capital -580: {"file":"specimens/orig/duenos_c.png","size":[560,640],"at":[244.5,536.9],"scale":1.14}
 g capital 1816: {"file":"specimens/orig/mackellar.jpg","size":[1882,2400],"at":[1169,1094.9],"scale":11.41}
-y thorn 200: { file: specimens/orig/chape_thorn.png, size: [700, 700], at: [375, 550.9], scale: 1.74 }
-w wynn 200: { file: specimens/orig/chape_wynn.png, size: [700, 700], at: [375, 508.6], scale: 2.21 }
+thorn thorn 200: { file: specimens/orig/chape_thorn.png, size: [700, 700], at: [375, 550.9], scale: 1.74 }
+wynn wynn 200: { file: specimens/orig/chape_wynn.png, size: [700, 700], at: [375, 508.6], scale: 2.21 }
+ash ash 1927: { file: specimens/faces/futura_ue6.png, size: [802, 1400], at: [363, 910], scale: 1.33 }
