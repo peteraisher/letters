@@ -45,3 +45,45 @@ above; Marc Drogin, *Medieval Calligraphy*; Bischoff, *Latin Palaeography*.
   (first pages read). A marble stele from Jaffa, 217 BCE, has "Α with a broken crossbar": earlier than our 150 BCE example.
 - [Thomas Drew-Bear, *A Hellenistic Metrical Epitaph*, GRBS 16.3 (1975)](https://grbs.library.duke.edu/index.php/grbs/article/download/8481/4721/14567)
   (first pages searched). Uses the broken cross-bar, usual for alpha in this inscription, to rule out an alpha in a damaged spot.
+
+## C
+
+### Early forms
+
+- [Rex Wallace, *The Latin Alphabet and Orthography*, in Clackson (ed.), *A Companion to the Latin Language* (2011)](https://www.uvm.edu/~jbailly/courses/LundquistLatinHistoryPrehistory/Wallace%20Latin%20alphabet%20from%20Clackson%202013%20Companion%20to%20the%20Latin%20Language-2.pdf)
+  (read). **The best source here, and useful for every letter.** Drawings of the Marsiliana alphabet (fig. 2.1: gamma is a
+  stem with a hooked arm to the left), the Duenos vase (2.4) and the Monteroni di Palo alphabet (2.6, early 3rd century BCE:
+  C faces right, and there is no G). Table 2.4 compares archaic Etruscan (crescent facing left, or hooked stem) and archaic
+  Latin (facing right). Etruscan had no g, so C stood for k; early Latin spelled both k and g with C, K and Q.
+  G was made from C in the 3rd century BCE, perhaps by Spurius Carvilius Ruga's school (p. 15): for G.
+  Duenos is dated c. 600-550. We draw 580.
+- [Gimel, Wikipedia](https://en.wikipedia.org/wiki/Gimel) and [C, Wikipedia](https://en.wikipedia.org/wiki/C) (read in part).
+  The first picture is unsettled: a throwing stick, a staff sling or a camel; Barry Powell doubts the camel. Hence our "perhaps".
+- [C, *Encyclopædia Britannica*, 1911](https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/C) (read).
+  Greek gamma by region: legs of unequal length in Argolis and Euboea; pointed (<) at Corinth; rounded in Arcadia, on Chalcidian vases and elsewhere.
+
+**Open:** the Egyptian, Sinai, Byblos and Chalcis shapes are drawn from memory; no specimen was checked. The rounded C
+already existed in Greek, so the curve is not purely an Italian change.
+
+### Handwriting
+
+- [Vindolanda tablets, letter forms](https://romaninscriptionsofbritain.org/tabvindol/vol-I/introduction/ch4-d) (C entry read).
+  "Normally made in two strokes": the first stroke "is always made first", then "the cap", which can join to the right. We write every c this way.
+  Covers other letters too.
+- [The History of c, Medieval Writing](https://medievalwritings.atillo.com.au/scripts/letters/historyc.htm) and
+  [part 2](https://medievalwritings.atillo.com.au/scripts/letters/historyc2.htm) (read, specimens looked at). A picture of c in each script; the same
+  exists for every letter. New Roman cursive: small hook with a long straight cap. Gothic: the top "extended into a horizontal line,
+  making it look rather like a t". c "hardly varies" otherwise, which is why C has few branches.
+- [New Roman cursive](https://medievalwritings.atillo.com.au/scripts/examples/newroman.htm) (read): 4th-century letter on papyrus from Egypt.
+- [Merovingian chancery](https://medievalwritings.atillo.com.au/scripts/examples/merov2.htm) (read): Charlemagne's diploma for Fulda, 781; script
+  in use 7th to 10th centuries; c has a curl on top. Its place of writing is not given; we show Fulda.
+- [Gothic textura](https://medievalwritings.atillo.com.au/scripts/examples/textura7.htm) (read): Dutch book of hours, c. 1470. Our blackletter c.
+
+**Open:** stroke order after Vindolanda, and in the chancery c (drawn as loop, stem, then bowl).
+
+### Cedilla
+
+- [Cedilla, Wikipedia](https://en.wikipedia.org/wiki/Cedilla) (read). The lower half of a small Visigothic z; Spain, about the 11th century, though an
+  8th-century date is also quoted. Geoffroy Tory argued for ç in French in 1529; general from a book of 1533.
+
+**Open:** both cedillas are drawn from memory, as are the type forms (Venice, Didot, Caslon, Akzidenz, Futura).

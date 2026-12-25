@@ -13,6 +13,13 @@ const TALL = 740;
 const HEAD = 76;
 const FOOT = 150;
 
+/** How far a form hangs below the line, in stage units, beyond the usual dip of a round letter. */
+const drop = ({ shape, size }: Figure) => {
+  let low = 0;
+  for (const { a, b } of shape.values()) for (const e of [a, b]) for (let i = 1; i < e.length; i += 2) low = Math.max(low, e[i]);
+  return Math.max(0, low - 30) * size;
+};
+
 interface Actor {
   group: SVGGElement;
   glyph: Glyph;
@@ -68,8 +75,10 @@ export class StageView {
 
     const figures = this.history.figures(year);
     const total = figures.reduce((sum, f) => sum + f.weight, 0);
-    const k = Math.min(w / (total * WIDE), Math.max(80, h - HEAD - FOOT) / TALL);
-    const base = Math.min(h - FOOT, h / 2 + 330 * k);
+    const drops = new Map(figures.map((f) => [f, drop(f)]));
+    const deepest = Math.max(0, ...drops.values());
+    const k = Math.min(w / (total * WIDE), Math.max(80, h - HEAD - FOOT) / (TALL + deepest));
+    const base = Math.min(h - FOOT - deepest * k, h / 2 + 330 * k);
 
     // Each form has a slot; until it is fully apart it sits part-way back inside its parent.
     let left = w / 2 - (total * WIDE * k) / 2;
@@ -103,14 +112,14 @@ export class StageView {
       const lost = line.until !== undefined;
       name.textContent = stage.name;
       when.textContent = lost && width < 100 ? `until ${formatYear(line.until!)}` : lost ? `${formatDate(stage)}, gone by ${formatYear(line.until!)}` : `${stage.place}, ${formatDate(stage)}`;
-      note.textContent = lost || width < 190 ? '' : (stage.note ?? '');
+      note.textContent = width < 190 ? '' : (stage.note ?? '');
       const hand = stage.hand;
       const ready = !!hand && f.near > 0.97 && Math.abs(year - stage.year) < 1;
       write.hidden = !ready;
       write.textContent = width < 190 ? 'Write it' : `Write it: ${hand?.tool.toLowerCase()}`;
       const wide = Math.max(72, Math.min(width - 10, 300));
       const middle = Math.min(Math.max(x, wide / 2 + 6), w - wide / 2 - 6);
-      actor.caption.style.cssText = `left:${middle}px;top:${base + 18}px;width:${wide}px;opacity:${(f.opacity * f.apart ** 6 * Math.min(1, f.near * 5)).toFixed(3)}`;
+      actor.caption.style.cssText = `left:${middle}px;top:${base + 18 + drops.get(f)! * k}px;width:${wide}px;opacity:${(f.opacity * f.apart ** 6 * Math.min(1, f.near * 5)).toFixed(3)}`;
       actor.group.classList.toggle('writable', ready);
     }
     const names = figures.map((f) => f.stage.name).join(', ');

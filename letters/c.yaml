@@ -1,0 +1,337 @@
+letter: C
+
+# Two strokes for its whole life: down the back, and across the top.
+strands:
+  back: { ink: crimson, story: "handle → stem → bowl" }
+  top:  { ink: blue,    story: "crook → arm → cap" }
+  tail: { ink: green,   story: "a small z, hung below" }
+
+lines:
+  - id: capital
+    stages:
+      - year: -2000
+        circa: true
+        name: Throwing stick?
+        place: Egypt
+        at: [32.6, 25.7]
+        ground: papyrus
+        note: A hunter’s stick, perhaps. Or a sling, or a camel.
+        pen: { width: 74 }
+        soft: 8
+        ends: { round: true }
+        strokes:
+          back: { d: M92 -520 C120 -380 20 -190 -60 0, start: { round: false }, swell: [1, 1.05, 0.9, 0.75] }
+          top: { d: M92 -520 C78 -590 -20 -680 -190 -690, start: { round: false }, swell: [1, 1.1, 1, 0.7] }
+
+      - year: -1850
+        circa: true
+        name: gaml
+        place: Serabit el-Khadim, Sinai
+        at: [33.46, 29.04]
+        ground: sandstone
+        note: Only its first sound is wanted, a hard g.
+        pen: { width: 40 }
+        soft: 10
+        ends: { round: true }
+        strokes:
+          back: { d: M119 -660 L120 -640 C128 -430 112 -210 122 0 }
+          top: { d: M140 -643 L120 -640 C30 -625 -90 -590 -190 -520 }
+
+      - year: -1000
+        circa: true
+        name: gīml
+        place: Byblos, Phoenicia
+        at: [35.65, 34.12]
+        ground: limestone
+        pen: { width: 50, swell: [0.9, 1.1, 1, 0.9] }
+        soft: 8
+        ends: { round: true }
+        strokes:
+          back: { d: M4 -721 L10 -700 C70 -480 130 -240 200 0 }
+          top: { d: M19 -720 L10 -700 C-50 -560 -120 -400 -200 -270 }
+
+      - year: -700
+        circa: true
+        name: Gamma
+        place: Chalcis, Euboea
+        at: [23.6, 38.46]
+        ground: pottery
+        note: Still a hard g. It leans the way the writing runs, to the left.
+        pen: { width: 42, swell: [0.9, 1, 1.05, 0.9] }
+        soft: 6
+        ends: { round: true }
+        strokes:
+          back: { d: M89 -709 L90 -690 C100 -460 104 -230 112 0 }
+          top: { d: M105 -701 L90 -690 C20 -640 -70 -560 -160 -470 }
+
+      - year: -650
+        circa: true
+        name: Etruscan C
+        place: Marsiliana, Etruria
+        at: [11.35, 42.53]
+        ground: ivory
+        note: Etruscans had no g. They used it for k.
+        pen: { width: 44 }
+        soft: 6
+        ends: { round: true }
+        strokes:
+          back: { d: M92 -590 C122 -420 128 -200 132 0, start: { round: false } }
+          top: { d: M92 -590 C72 -703 -30 -720 -150 -650, start: { round: false } }
+
+      - year: -580
+        circa: true
+        name: Early Latin
+        place: Duenos vase, Rome
+        at: [12.48, 41.89]
+        ground: pottery
+        note: Bent into a crescent, and still facing left.
+        pen: { width: 46 }
+        soft: 4
+        ends: { round: true }
+        strokes:
+          back: { d: M60 -640 C250 -500 240 -90 -150 -20, start: { round: false } }
+          top: { d: M60 -640 C10 -677 -70 -690 -165 -680, start: { round: false } }
+
+      - year: -290
+        circa: true
+        name: Latin C
+        place: Monteroni di Palo, Latium
+        at: [12.09, 41.93]
+        ground: tufa
+        note: The writing turns round, and C turns with it. It spells both k and g, until G is made from it.
+        pen: { width: 50 }
+        soft: 4
+        ends: { round: true }
+        strokes:
+          back: { d: M-60 -640 C-250 -500 -240 -90 150 -20, start: { round: false } }
+          top: { d: M-60 -640 C-10 -677 70 -690 165 -680, start: { round: false } }
+
+      - year: 113
+        name: Roman capital
+        place: Trajan’s Column, Rome
+        at: [12.48, 41.89]
+        ground: marble
+        note: Almost a perfect circle, with a piece missing.
+        pen: { width: 74, thin: 0.4, angle: 18 }
+        serif: { slab: 3, bracket: 70 }
+        strokes:
+          back: { d: M-142 -657.3 A345 348 0 1 0 250.9 -91.4, swell: [1, 1, 1, 1, 0.9, 0.5] }
+          top: { d: M-142 -657.3 A345 348 0 0 1 232.4 -624.2, end: { cut: 82, serif: [30, 10] } }
+
+      - year: 1470
+        name: Humanist capital
+        place: Venice
+        at: [12.33, 45.44]
+        ground: paper
+        pen: { width: 80, thin: 0.42, angle: 20 }
+        serif: { slab: 8, bracket: 60 }
+        strokes:
+          back: { d: M-131.2 -655.5 A322 346 0 1 0 251.6 -109.6, swell: [1, 1, 1, 1, 0.9, 0.5] }
+          top: { d: M-131.2 -655.5 A322 346 0 0 1 227 -615.1, end: { cut: 86, serif: [52, 14] } }
+
+      - year: 1784
+        name: Modern face
+        place: Didot, Paris
+        at: [2.35, 48.86]
+        ground: smooth
+        note: All the weight in the back, none in the turns.
+        pen: { width: 92, thin: 0.17, angle: 0 }
+        serif: { slab: 13, bracket: 60 }
+        strokes:
+          back: { d: M-69.6 -684.8 A290 352 0 1 0 260.4 -153.2, swell: [1, 1, 1, 1, 0.8, 0.2] }
+          top: { d: M-69.6 -684.8 A290 352 0 0 1 242.2 -576.3, swell: [1, 1, 0.55], end: { cut: 90, serif: [120, 18] } }
+
+      - year: 1816
+        name: First sans serif
+        place: Caslon, London
+        at: [-0.12, 51.51]
+        ground: poster
+        pen: { width: 122, thin: 0.86, angle: 0 }
+        ends: { cut: 0 }
+        strokes:
+          back: { d: M-105 -621.9 A272 300 0 1 0 262.2 -237.6, start: { cut: 115 } }
+          top: { d: M-105 -621.9 A272 300 0 0 1 262.2 -462.4, start: { cut: 115 } }
+
+      - year: 1927
+        name: Geometric
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        note: The circle again, drawn with a compass.
+        pen: { width: 78 }
+        ends: { cut: 90 }
+        strokes:
+          back: { d: M-113 -632.3 A326 326 0 1 0 259.5 -100.3, start: { cut: 120 } }
+          top: { d: M-113 -632.3 A326 326 0 0 1 259.5 -599.7, start: { cut: 120 } }
+
+  - id: small
+    from: capital
+    stages:
+      - year: 100
+        circa: true
+        name: Roman handwriting
+        place: Vindolanda, Britain
+        at: [-2.36, 54.99]
+        ground: wood
+        note: Two strokes. First the back, then a cap.
+        pen: { width: 40, thin: 0.6, angle: 35 }
+        soft: 6
+        strokes:
+          back: { d: M-60 -500 C-150 -380 -190 -130 -90 -40 C-50 -5 10 -10 70 -40, swell: [0.8, 1.1, 1.1, 0.8] }
+          top: { d: M-60 -500 C10 -520 80 -540 170 -600, swell: [0.8, 1.1, 0.9] }
+        hand: { tool: Ink pen on wood, order: [back, top], pace: 2 }
+
+      - year: 350
+        circa: true
+        name: Later Roman cursive
+        place: Egypt
+        at: [30.66, 28.53]
+        ground: papyrus
+        note: Mostly cap, reaching for the next letter.
+        pen: { width: 40, thin: 0.55, angle: 35 }
+        soft: 6
+        strokes:
+          back: { d: M-150 -300 C-150 -190 -160 -30 -70 -14 C-20 -8 30 -40 50 -90 }
+          top: { d: M-150 -300 C-40 -380 120 -490 260 -580 }
+        hand: { tool: Reed pen, order: [back, top], pace: 1.8 }
+
+      - year: 510
+        circa: true
+        name: Half-uncial
+        place: Cagliari, Sardinia
+        at: [9.12, 39.22]
+        ground: vellum
+        pen: { width: 78, thin: 0.3, angle: 12 }
+        soft: 5
+        strokes:
+          back: { d: M-60 -440 C-270 -380 -270 -20 10 -14 C90 -14 160 -30 215 -66 }
+          top: { d: M-60 -440 C20 -464 120 -466 190 -380 }
+        hand: { tool: Broad pen, order: [back, top] }
+
+      - year: 800
+        circa: true
+        name: Carolingian
+        place: Corbie, Francia
+        at: [2.51, 49.91]
+        ground: vellum
+        note: Round, plain and small. It has hardly changed since.
+        pen: { width: 66, thin: 0.32, angle: 30 }
+        soft: 5
+        strokes:
+          back: { d: M-40 -440 C-210 -370 -210 -20 0 -16 C70 -16 130 -40 175 -80 }
+          top: { d: M-40 -440 C20 -464 90 -462 150 -400 }
+        hand: { tool: Quill, order: [back, top], pace: 1.1 }
+
+      - year: 1470
+        name: Humanist small letter
+        place: Venice
+        at: [12.33, 45.44]
+        ground: paper
+        pen: { width: 74, thin: 0.42, angle: 22 }
+        ends: { round: true }
+        strokes:
+          back: { d: M-83.9 -423.7 A196 226 0 1 0 165.7 -80.8, swell: [0.95, 1.1, 1, 0.7], start: { round: false } }
+          top: { d: M-83.9 -423.7 A196 226 0 0 1 165.7 -383.2, swell: [0.95, 0.9, 1.25], start: { round: false } }
+
+      - year: 1784
+        name: Modern face
+        place: Didot, Paris
+        at: [2.35, 48.86]
+        ground: smooth
+        pen: { width: 84, thin: 0.16, angle: 0 }
+        strokes:
+          back: { d: M-48.6 -453.8 A186 236 0 1 0 172.7 -106.9, swell: [1, 1, 1, 0.8, 0.3] }
+          top: { d: M-48.6 -453.8 A186 236 0 0 1 176.1 -350, swell: [1, 1, 0.5] }
+          top.ball: { d: M146 -394 L146 -290, width: 104, thin: 1, start: { round: true }, end: { round: true } }
+
+      - year: 1898
+        name: Grotesque
+        place: Akzidenz, Berlin
+        at: [13.40, 52.52]
+        ground: handbill
+        pen: { width: 86, thin: 0.86, angle: 0 }
+        strokes:
+          back: { d: M-72.8 -427.1 A196 212 0 1 0 186.2 -142.1 }
+          top: { d: M-72.8 -427.1 A196 212 0 0 1 183.1 -334.5 }
+
+      - year: 1927
+        name: Geometric
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        note: The capital, written small.
+        pen: { width: 74 }
+        ends: { cut: 90 }
+        strokes:
+          back: { d: M-68.5 -414.3 A207 207 0 1 0 162.4 -71.9, start: { cut: 120 } }
+          top: { d: M-68.5 -414.3 A207 207 0 0 1 162.4 -398.1, start: { cut: 120 } }
+
+  - id: cedilla
+    from: small
+    size: 0.5
+    stages:
+      - year: 1050
+        circa: true
+        name: Cedilla
+        place: Spain
+        at: [-4.03, 39.86]
+        ground: vellum
+        note: "Zedilla: little z. For a softer c."
+        pen: { width: 62, thin: 0.32, angle: 30 }
+        soft: 5
+        strokes:
+          back: { d: M-40 -440 C-210 -370 -210 -20 0 -16 C70 -16 130 -40 175 -80 }
+          top: { d: M-40 -440 C20 -464 90 -462 150 -400 }
+          tail: { d: M30 -16 L-40 58 C60 52 104 92 72 134 C58 156 22 166 -20 164 }
+        hand: { tool: Quill, order: [back, top, tail], pace: 1.1 }
+
+      - year: 1533
+        name: C cedilla
+        place: Paris
+        at: [2.35, 48.86]
+        ground: paper
+        note: Printers bring it to French.
+        pen: { width: 74, thin: 0.42, angle: 22 }
+        ends: { round: true }
+        strokes:
+          back: { d: M-83.9 -423.7 A196 226 0 1 0 165.7 -80.8, swell: [0.95, 1.1, 1, 0.7], start: { round: false } }
+          top: { d: M-83.9 -423.7 A196 226 0 0 1 165.7 -383.2, swell: [0.95, 0.9, 1.25], start: { round: false } }
+          tail: { d: M22 -14 L4 46 C64 44 92 74 74 108 C58 138 4 144 -40 126, width: 48 }
+
+  # Forms that did not make it.
+  - id: chancery
+    from: small
+    until: 1000
+    size: 0.5
+    stages:
+      - year: 781
+        name: Royal chancery
+        place: Charlemagne’s diploma, Fulda
+        at: [9.68, 50.55]
+        ground: vellum
+        note: Stretched and curled, for the king’s own charters.
+        pen: { width: 38, thin: 0.55, angle: 35 }
+        soft: 5
+        strokes:
+          back: { d: M-20 -330 C-90 -270 -100 -30 -10 -14 C20 -10 50 -30 70 -60 }
+          top: { d: M-20 -330 C38 -380 -45 -480 -40 -610 C-36 -720 20 -790 78 -760 C130 -730 100 -640 40 -650 C-4 -658 -20 -700 0 -730 }
+        hand: { tool: Quill, order: [-top, back], pace: 1.4 }
+
+  - id: textura
+    from: small
+    until: 1941
+    size: 0.5
+    stages:
+      - year: 1470
+        circa: true
+        name: Blackletter
+        place: Netherlands
+        at: [4.9, 52.1]
+        ground: vellum
+        note: The cap goes flat. It is now almost a t.
+        pen: { width: 118, thin: 0.12, angle: 42 }
+        soft: 3
+        strokes:
+          back: { d: M-60 -430 L-110 -380 L-110 -100 L-10 -30 L110 -90 }
+          top: { d: M-60 -430 C0 -410 80 -400 170 -440 }
+        hand: { tool: Broad quill, order: [back, top], pace: 0.8 }
