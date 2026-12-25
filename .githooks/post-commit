@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# A merge that stopped on conflicts ends in a commit, not in post-merge.
+[ "$(git symbolic-ref -q --short HEAD)" = main ] || exit 0
+git rev-parse -q --verify HEAD^2 > /dev/null || exit 0
+exec "$(dirname "$0")/mirror"

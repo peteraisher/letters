@@ -1,0 +1,6 @@
+node_modules/
+dist/
+proofs/
+.envrc
+.DS_Store
+.playwright-mcp/

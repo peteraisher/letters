@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# `git push . HEAD:main` from a worktree, the other way to merge locally.
+while read -r _old _new ref; do
+  [ "$ref" = refs/heads/main ] && exec "$(dirname "$0")/mirror"
+done
+exit 0

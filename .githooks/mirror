@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Pushes local main to origin in the background, so a merge never waits on GitHub.
+# The result goes to <git common dir>/mirror.log. A failed mirror loses nothing:
+# local main is the source of truth; scripts/mirror.sh pushes again and says why.
+set -u
+git remote get-url origin > /dev/null 2>&1 || exit 0
+log="$(git rev-parse --git-common-dir)/mirror.log"
+(
+  echo "$(date '+%F %T') main -> origin at $(git rev-parse --short main)"
+  git push -q origin main 2>&1 || echo "$(date '+%F %T') mirror FAILED; run scripts/mirror.sh"
+) >> "$log" 2>&1 &
+exit 0
