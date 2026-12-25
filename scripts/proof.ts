@@ -29,11 +29,15 @@ const tracks = history.tracks.filter((t) => !only || t.line.id === only);
 const S = 210;
 const forms = tracks.map((t, row) =>
   t.steps.filter((s) => s.stage).map((s, i) => draw(s.shape, S * (i + 0.5), S * (row + 0.8), S / 900, `${s.stage!.name} ${formatYear(s.year)}`)));
-const between = tracks.map((t, row) =>
-  t.blends.flatMap((b, i) => [0.33, 0.66].map((v, j) => draw(b(v), S * 0.5 * (i * 2 + j + 0.5), S * 0.5 * (row + 0.8), S / 1800, ''))));
+// The in-betweens, a quarter, half and three quarters of the way, wrapped into a grid.
+const COLUMNS = 9;
+const tweens = tracks.flatMap((t) =>
+  t.blends.flatMap((b, i) => [0.25, 0.5, 0.75].map((v) => ({ shape: b(v), label: `${t.line.id} ${t.steps[i + 1].year} ${v * 100}%` }))));
+const between = Array.from({ length: Math.ceil(tweens.length / COLUMNS) }, (_, row) =>
+  tweens.slice(row * COLUMNS, (row + 1) * COLUMNS).map(({ shape, label }, i) => draw(shape, S * (i + 0.5), S * (row + 0.85), S / 960, label)));
 
 mkdirSync('proofs', { recursive: true });
-for (const [suffix, sheet] of [['', cells(forms, S)], ['-morphs', cells(between, S / 2)]] as const) {
+for (const [suffix, sheet] of [['', cells(forms, S)], ['-morphs', cells(between, S)]] as const) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${sheet.w} ${sheet.h}"><rect width="100%" height="100%" fill="#fff"/>${sheet.svg}</svg>`;
   writeFileSync(`proofs/${name}${suffix}.png`, new Resvg(svg, { fitTo: { mode: 'width', value: 2000 } }).render().asPng());
   console.log(`proofs/${name}${suffix}.png`);

@@ -25,10 +25,11 @@ Forms are drawn as **strokes, not outlines**: a centre line, and the pen that mo
 | `ends`, `start`, `end` | `round`, `cut` (angle of the end), `serif` (reach to left and right), `point` (trim to a point along this angle). |
 | `hand` | The tool, stroke `order` (a leading `-` means drawn from end to start) and `pace`. |
 
-To keep a morph clean, draw a strand in the same direction in every stage.
+To keep a morph clean, draw a strand in the same direction in every stage, and let strokes that touch share a point.
+Each form holds until the last step before the next one, so every year marked on the timeline shows documented forms.
 Grounds and inks are in `letters/palette.yaml`.
 
-`npm run proof -- a` draws contact sheets into `proofs/`; `npm run proof -- a small` draws one line, larger.
+`npm run proof -- a` draws contact sheets of every form and every in-between into `proofs/`; `npm run proof -- a small` draws one line, larger.
 `npm test` checks every letter file.
 
 ## Pen movement

@@ -1,15 +1,18 @@
 import { svgPathProperties } from 'svg-path-properties';
 import type { End, Pen, Stage, Stroke } from './types';
 
-/**
- * A stroke as ink: matching points down its two edges. Every stroke of every
- * stage has the same number of points, which is what lets any form morph into any other.
- */
+/** A stroke as ink: matching points down its spine and its two edges. */
 export interface Ribbon {
+  /** x,y pairs down the path the pen took. */
+  c: Float64Array;
+  /** Direction of travel at each point, in radians, without jumps. */
+  angle: Float64Array;
   /** x,y pairs down one edge. */
   a: Float64Array;
   /** x,y pairs down the other edge. */
   b: Float64Array;
+  /** How much of each edge is serif, as x,y offsets; absent if the stroke has none. */
+  serif?: { a: Float64Array; b: Float64Array };
   /** Corner softness, in units. */
   soft: number;
 }
@@ -53,15 +56,21 @@ export function inkStroke(stroke: Stroke, stage: Stage): Ribbon {
   const length = path.getTotalLength();
 
   // An ellipse nib swept along the path: its reach along normal n is Mn / sqrt(n·Mn).
-  const [c, s] = [Math.cos(rad(pen.angle)), -Math.sin(rad(pen.angle))];
+  const [cos, sin] = [Math.cos(rad(pen.angle)), -Math.sin(rad(pen.angle))];
   const [p, q] = [(pen.width / 2) ** 2, ((pen.width * pen.thin) / 2) ** 2];
-  const [mxx, mxy, myy] = [p * c * c + q * s * s, (p - q) * c * s, p * s * s + q * c * c];
+  const [mxx, mxy, myy] = [p * cos * cos + q * sin * sin, (p - q) * cos * sin, p * sin * sin + q * cos * cos];
 
   const a = new Float64Array(SAMPLES * 2);
   const b = new Float64Array(SAMPLES * 2);
+  const c = new Float64Array(SAMPLES * 2);
+  const angle = new Float64Array(SAMPLES);
+  const feet = { a: new Float64Array(SAMPLES * 2), b: new Float64Array(SAMPLES * 2) };
   for (let i = 0; i < SAMPLES; i++) {
     const t = sampleAt(i);
     const at = path.getPropertiesAtLength(t * length);
+    [c[2 * i], c[2 * i + 1]] = [at.x, at.y];
+    const heading = Math.atan2(at.tangentY, at.tangentX);
+    angle[i] = i ? heading + Math.round((angle[i - 1] - heading) / (2 * Math.PI)) * 2 * Math.PI : heading;
     const [nx, ny] = [-at.tangentY, at.tangentX];
     const reach = Math.sqrt(nx * nx * mxx + 2 * nx * ny * mxy + ny * ny * myy) || 1e-6;
     const k = swellAt(pen.swell, t);
@@ -105,6 +114,8 @@ export function inkStroke(stroke: Stroke, stage: Stage): Ribbon {
       }
     });
 
+    feet.a.set([ux * growA, uy * growA], 2 * i);
+    feet.b.set([ux * growB, uy * growB], 2 * i);
     a[2 * i] = at.x + vx + ux * growA;
     a[2 * i + 1] = at.y + vy + uy * growA;
     b[2 * i] = at.x - vx + ux * growB;
@@ -113,7 +124,7 @@ export function inkStroke(stroke: Stroke, stage: Stage): Ribbon {
   ends.forEach((end, which) => {
     if (end.point !== undefined) trim(a, b, which === 0 ? 0 : SAMPLES - 1, which === 0 ? 1 : SAMPLES - 2, end.point);
   });
-  return { a, b, soft: stage.soft ?? 0 };
+  return { a, b, c, angle, soft: stage.soft ?? 0, serif: ends.some((e) => e.serif) ? feet : undefined };
 }
 
 /** Slides ink that lies beyond a line through one corner of the end back onto that line. */
@@ -147,13 +158,13 @@ export function inkStage(stage: Stage): Shape {
 }
 
 /** SVG path data for a ribbon, or for the part of it between two sample positions. */
-export function ribbonPath({ a, b }: Ribbon, from = 0, to = SAMPLES - 1): string {
+export function ribbonPath({ a, b }: Ribbon, from = 0, to = a.length / 2 - 1): string {
   if (to <= from) return '';
   const marks = [from];
   for (let i = Math.floor(from) + 1; i < to; i++) marks.push(i);
   marks.push(to);
   const at = (e: Float64Array, x: number) => {
-    const i = Math.min(Math.floor(x), SAMPLES - 2);
+    const i = Math.min(Math.floor(x), a.length / 2 - 2);
     const f = x - i;
     return `${(e[2 * i] * (1 - f) + e[2 * i + 2] * f).toFixed(1)} ${(e[2 * i + 1] * (1 - f) + e[2 * i + 3] * f).toFixed(1)}`;
   };

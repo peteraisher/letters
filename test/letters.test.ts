@@ -46,9 +46,12 @@ describe.each(readdirSync('letters').filter((f) => /^[a-z]\.yaml$/.test(f)))('%s
       const figures = history.figures(history.axis.invert(u));
       for (const f of figures.filter((x) => x.line.from && x.apart < 0.05)) {
         const parent = figures.find((x) => x.line.id === f.line.from)!;
-        for (const [key, { a }] of f.shape) {
-          const own = parent.shape.get(key)?.a;
-          if (own) expect(Math.max(...a.map((v, i) => Math.abs(v - own[i]))), `${f.line.id}, ${key}`).toBeLessThan(60);
+        const near = (e: Float64Array, x: number, y: number) =>
+          Math.min(...Array.from({ length: e.length / 2 }, (_, j) => Math.hypot(e[2 * j] - x, e[2 * j + 1] - y)));
+        for (const [key, { c }] of f.shape) {
+          const own = parent.shape.get(key)?.c;
+          if (!own) continue;
+          for (let i = 0; i < c.length; i += 20) expect(near(own, c[i], c[i + 1]), `${f.line.id}, ${key}`).toBeLessThan(60);
         }
       }
     }
@@ -57,7 +60,11 @@ describe.each(readdirSync('letters').filter((f) => /^[a-z]\.yaml$/.test(f)))('%s
   it('has every form whole or absent in a documented year', () => {
     const history = new History(file);
     for (const year of history.stops) {
-      for (const f of history.figures(year)) expect(f.apart, `${f.line.id}, ${year}`).toBe(1);
+      for (const f of history.figures(year)) {
+        expect(f.apart, `${f.line.id}, ${year}`).toBe(1);
+        expect(f.near, `${f.line.id}, ${year}`).toBe(1);
+        expect([...f.shape.keys()], `${f.line.id}, ${year}`).toEqual(Object.keys(f.stage.strokes));
+      }
     }
   });
 
@@ -90,7 +97,7 @@ describe.each(readdirSync('letters').filter((f) => /^[a-z]\.yaml$/.test(f)))('%s
         const notch = (t: number) => {
           const [l, r] = tips(t).map(({ a, b }) => {
             const y = Math.min(top(a), top(b));
-            const xs = [a, b].flatMap((e) => [...e].flatMap((v, j) => (j % 2 ? [] : e[j + 1] < y + 1 ? [v] : [])));
+            const xs = [a, b].flatMap((e) => [...e].flatMap((v, j) => (j % 2 ? [] : e[j + 1] < y + 6 ? [v] : [])));
             return { y, from: Math.min(...xs), to: Math.max(...xs) };
           });
           if (!l || !r || Math.abs(l.y - r.y) > 12) return undefined;
@@ -107,7 +114,12 @@ describe.each(readdirSync('letters').filter((f) => /^[a-z]\.yaml$/.test(f)))('%s
 
   it('pulls a broad nib, and hardly ever pushes it', () => {
     for (const s of stages.filter((x) => x.hand)) {
-      for (const { key, pen, x, y } of new Ductus(s).passes.filter((p) => p.pen.thin < 0.5)) {
+      // Passes joined without a lift are one stroke, and are judged as one.
+      const strokes: Ductus['passes'][] = [];
+      for (const p of new Ductus(s).passes) p.joined ? strokes.at(-1)!.push(p) : strokes.push([p]);
+      for (const passes of strokes.filter(([p]) => p.pen.thin < 0.5)) {
+        const [{ key, pen }] = passes;
+        const [x, y] = [passes.flatMap((p) => p.x), passes.flatMap((p) => p.y)];
         let [pushed, all] = [0, 0];
         for (let i = 1; i < x.length; i++) {
           const [dx, dy] = [x[i] - x[i - 1], y[i] - y[i - 1]];

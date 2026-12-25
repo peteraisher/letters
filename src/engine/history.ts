@@ -87,7 +87,10 @@ export class History {
     if (i < 0) return { ...steps[0], stage: steps[0].stage!, near: 1 };
     const [here, next] = [steps[i], steps[i + 1]];
     if (!next) return { ...here, stage: here.stage!, near: 1 };
-    const t = this.between(here.year, next.year, year);
+    // Each form holds until the last step before the next one, so every documented year shows documented forms.
+    const leaves = Math.max(here.year, this.stops.findLast((y) => y < next.year) ?? here.year);
+    if (year <= leaves && here.stage) return { ...here, stage: here.stage, near: 1 };
+    const t = this.between(leaves, next.year, year);
     // A branch leaves its parent as the parent is now, which may itself be on the move.
     const live = i === 0 && parent ? this.pose(parent, year) : undefined;
     const at = geoInterpolate(live?.at ?? here.at, next.at)(smooth(t));

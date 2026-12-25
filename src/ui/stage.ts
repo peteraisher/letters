@@ -142,7 +142,8 @@ export class StageView {
     if (stage.pen.thin && stage.pen.thin < 0.8) svg('line', { class: 'edge', x1: -190, x2: 190 }, holder);
     const nib = svg('ellipse', { class: 'nib' }, holder);
     const spots: [number, number][] = [];
-    const marks = ductus.passes.map((p, i) => {
+    const strokes = ductus.passes.filter((p) => !p.joined);
+    const marks = strokes.map((p, i) => {
       // At the start of the stroke, or as far along it as it takes to clear the other numbers.
       const clear = p.x.findIndex((px, j) => spots.every(([sx, sy]) => Math.hypot(px - sx, p.y[j] - sy) > 66));
       const [x, y] = [p.x[Math.max(clear, 0)], p.y[Math.max(clear, 0)]];
@@ -182,7 +183,7 @@ export class StageView {
           nib.setAttribute('rx', n.rx.toFixed(1));
           nib.setAttribute('ry', n.ry.toFixed(1));
           holder.classList.toggle('lifted', n.lifted > 0.01);
-          marks.forEach((m, i) => m.classList.toggle('on', t >= ductus.passes[i].start));
+          marks.forEach((m, i) => m.classList.toggle('on', t >= strokes[i].start));
         },
         onComplete: () => {
           holder.remove();

@@ -11,6 +11,8 @@ interface Pass {
   key: string;
   strand: string;
   backwards: boolean;
+  /** Carries straight on from the pass before, without lifting: together they are one stroke. */
+  joined: boolean;
   start: number;
   end: number;
   /** Seconds since the pass began at which the pen reaches each point it crosses. */
@@ -62,12 +64,14 @@ export class Ductus {
         clock.push(clock[i - 1] + step / (SPEED * pace * law * edge));
       }
       const last = this.passes.at(-1);
+      let joined = false;
       if (last) {
         const gap = Math.hypot(at[0].x - last.x[SAMPLES - 1], at[0].y - last.y[SAMPLES - 1]);
-        if (gap > JOINED) time += (0.18 + gap / 1400) / Math.sqrt(pace);
+        joined = gap <= JOINED;
+        if (!joined) time += (0.18 + gap / 1400) / Math.sqrt(pace);
       }
       this.passes.push({
-        key, strand: strandOf(key), backwards, pen, clock,
+        key, strand: strandOf(key), backwards, joined, pen, clock,
         start: time, end: time + clock[SAMPLES - 1],
         x: at.map((p) => p.x), y: at.map((p) => p.y), size: ts.map((t) => swellAt(pen.swell, t)),
       });

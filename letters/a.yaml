@@ -4,7 +4,7 @@ letter: A
 strands:
   right:  { ink: blue,    story: "horn → leg → stem" }
   left:   { ink: crimson, story: "horn → leg → bowl" }
-  bar:    { ink: green,   story: "brow → crossbar" }
+  bar:    { ink: green,   story: "brow → crossbar → roof of the bowl" }
   detail: { ink: umber,   story: "the ox, forgotten" }
 
 lines:
@@ -222,8 +222,8 @@ lines:
         strokes:
           right: { d: M258 -48 C200 -34 118 24 118 -150 C118 -290 122 -390 140 -470 }
           left: { d: M118 -137 C67 10 -210 50 -210 -215 C-210 -301 -180 -362 -134 -400 }
-          left.top: { d: M128 -420 C39 -462 -65 -457 -134 -400 }
-        hand: { tool: Broad pen, order: [-left, -right, -left.top] }
+          bar: { d: M128 -420 C39 -462 -65 -457 -134 -400 }
+        hand: { tool: Broad pen, order: [-left, -right, -bar] }
 
       - year: 800
         circa: true
@@ -289,8 +289,9 @@ lines:
         soft: 5
         strokes:
           right: { d: M236 -122 C190 -86 56 60 78 -70 C95 -180 150 -330 182 -424 }
-          left: { d: M92 -150 C20 -20 -180 70 -190 -75 C-195 -230 -20 -455 154 -398 }
-        hand: { tool: Quill, order: [-left, -right], pace: 1.5 }
+          left: { d: M92 -150 C20 -20 -180 70 -190 -75 C-192 -152 -150 -248 -85 -316 }
+          bar: { d: M154 -398 C67 -426 -20 -384 -85 -316 }
+        hand: { tool: Quill, order: [bar, -left, -right], pace: 1.5 }
 
       - year: 1927
         name: One-storey a
@@ -302,7 +303,8 @@ lines:
         ends: { cut: 0 }
         strokes:
           right: { d: M185 0 L185 -470 }
-          left: { d: M185 -235 A207 207 0 1 1 185 -236, start: { cut: 0 }, end: { cut: 0 } }
+          left: { d: M185 -235 A207 207 0 1 1 -168.4 -381.4, end: { cut: 135 } }
+          bar: { d: M185 -235 A207 207 0 0 0 -168.4 -381.4, end: { cut: 135 } }
 
   # Forms that did not make it.
   - id: broken-bar

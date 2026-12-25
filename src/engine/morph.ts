@@ -1,101 +1,225 @@
-import { SAMPLES, strandOf, type Ribbon, type Shape } from './ribbon';
+import type { Ribbon, Shape } from './ribbon';
+
+type Points = Float64Array;
+/** A stroke being blended: spine, direction, and the two edges as seen by someone walking along it. */
+interface Walk {
+  c: Points;
+  angle: Points;
+  a: Points;
+  b: Points;
+  /** Serifs, kept apart from the edges so that they can grow and retract on their own. */
+  feet?: { a: Points; b: Points };
+  soft: number;
+}
+
+/** How near an end must be to another stroke to count as touching it. */
+const TOUCH = 45;
+/** How strongly matching keeps to equal distance along the stroke, against equal direction. */
+const STAY = 2;
+
+const less = (x: Points, y?: Points) => (y ? x.map((v, i) => v - y[i]) : x);
+const mix = (x: Points, y: Points, t: number) => x.map((v, i) => v + (y[i] - v) * t);
+const around = (points: Points, angle: number, [cx, cy]: readonly number[] = [0, 0], [ox, oy]: readonly number[] = [0, 0]) => {
+  const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+  const out = new Float64Array(points.length);
+  for (let i = 0; i < points.length; i += 2) {
+    const [x, y] = [points[i] - cx, points[i + 1] - cy];
+    out[i] = x * cos - y * sin + ox;
+    out[i + 1] = x * sin + y * cos + oy;
+  }
+  return out;
+};
+/** Edges turned by each point's own direction, into or out of the walker's view. */
+const turnEach = (e: Points, angle: Points, way: 1 | -1) => {
+  const out = new Float64Array(e.length);
+  for (let i = 0; i < angle.length; i++) {
+    const [cos, sin] = [Math.cos(angle[i] * way), Math.sin(angle[i] * way)];
+    out[2 * i] = e[2 * i] * cos - e[2 * i + 1] * sin;
+    out[2 * i + 1] = e[2 * i] * sin + e[2 * i + 1] * cos;
+  }
+  return out;
+};
+/** Values at fractional positions, `size` numbers each. */
+const pick = (points: Points, at: number[], size = 2) => {
+  const out = new Float64Array(at.length * size);
+  at.forEach((x, n) => {
+    const i = Math.min(Math.floor(x), points.length / size - 2);
+    for (let k = 0; k < size; k++) out[n * size + k] = points[i * size + k] * (1 - x + i) + points[(i + 1) * size + k] * (x - i);
+  });
+  return out;
+};
+/** Eases sudden jumps in a matching; its two ends stay where they are. */
+const ease = (at: number[]) => {
+  for (let pass = 0; pass < 3; pass++) {
+    at = at.map((_, i) => {
+      const reach = Math.min(8, i, at.length - 1 - i);
+      let sum = 0;
+      for (let j = i - reach; j <= i + reach; j++) sum += at[j];
+      return sum / (2 * reach + 1);
+    });
+  }
+  return at;
+};
 
 /**
- * Prepares a morph between two shapes. The best overall rotation between them is
- * found first and turned through, so a letter that history tipped over tips over,
- * instead of collapsing through its own middle. The rest is blended point by point.
+ * Pairs up points of two strokes, in order, so that bends meet bends. Distance along the
+ * stroke alone would pair the bend of a long tail with the straight stem above a short one.
+ */
+function pair(p: Points, q: Points): [number, number][] {
+  const [n, m] = [p.length, q.length];
+  // The same direction can be written a full turn apart: bring the middles together.
+  const lap = Math.round((q[m >> 1] - p[n >> 1]) / (2 * Math.PI)) * 2 * Math.PI;
+  const cost = new Float64Array(n * m);
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < m; j++) {
+      const before =
+        i && j ? Math.min(cost[(i - 1) * m + j - 1], cost[(i - 1) * m + j], cost[i * m + j - 1])
+        : i ? cost[(i - 1) * m] : j ? cost[j - 1] : 0;
+      cost[i * m + j] = before + (q[j] - lap - p[i]) ** 2 + STAY * (i / (n - 1) - j / (m - 1)) ** 2 + 1e-4;
+    }
+  }
+  const pairs: [number, number][] = [];
+  for (let i = n - 1, j = m - 1; ; ) {
+    pairs.push([i, j]);
+    if (!i && !j) break;
+    if (!i) j--;
+    else if (!j) i--;
+    else {
+      const [both, up, left] = [cost[(i - 1) * m + j - 1], cost[(i - 1) * m + j], cost[i * m + j - 1]];
+      if (both <= up && both <= left) (i--, j--);
+      else if (up <= left) i--;
+      else j--;
+    }
+  }
+  return pairs.reverse();
+}
+
+/**
+ * Prepares a morph between two shapes.
+ *
+ * The best overall rotation is found first and turned through, so a letter that history tipped
+ * over tips over. Then each stroke's spine, direction and nib are blended separately, so ink
+ * keeps its width as it swings. A stroke found in only one of the shapes stays attached to
+ * whatever it touches, and has its ink only in the half of the morph nearest its own shape.
  */
 export function morph(from: Shape, to: Shape): (t: number) => Shape {
   const shared = [...from.keys()].filter((k) => to.has(k));
-  const mid = (s: Shape, keys: string[]) => {
+
+  // Compare spines at equal shares of their points, to find centres and rotation.
+  const probe = 48;
+  const spine = (r: Ribbon, i: number) => {
+    const at = Math.round((i / (probe - 1)) * (r.angle.length - 1));
+    return [r.c[2 * at], r.c[2 * at + 1]];
+  };
+  const middle = (s: Shape) => {
     let [x, y] = [0, 0];
-    for (const k of keys) {
-      const { a, b } = s.get(k)!;
-      for (let i = 0; i < SAMPLES; i++) {
-        x += a[2 * i] + b[2 * i];
-        y += a[2 * i + 1] + b[2 * i + 1];
-      }
+    for (const k of shared) for (let i = 0; i < probe; i++) {
+      const [px, py] = spine(s.get(k)!, i);
+      x += px;
+      y += py;
     }
-    const n = Math.max(1, keys.length * SAMPLES * 2);
+    const n = Math.max(1, shared.length * probe);
     return [x / n, y / n] as const;
   };
-  const c0 = mid(from, shared);
-  const c1 = mid(to, shared);
-
+  const [c0, c1] = [middle(from), middle(to)];
   let [dot, cross] = [0, 0];
-  for (const k of shared) {
-    const [p, q] = [from.get(k)!, to.get(k)!];
-    for (let i = 0; i < SAMPLES; i++) {
-      const px = (p.a[2 * i] + p.b[2 * i]) / 2 - c0[0];
-      const py = (p.a[2 * i + 1] + p.b[2 * i + 1]) / 2 - c0[1];
-      const qx = (q.a[2 * i] + q.b[2 * i]) / 2 - c1[0];
-      const qy = (q.a[2 * i + 1] + q.b[2 * i + 1]) / 2 - c1[1];
-      dot += px * qx + py * qy;
-      cross += px * qy - py * qx;
-    }
+  for (const k of shared) for (let i = 0; i < probe; i++) {
+    const [px, py] = spine(from.get(k)!, i);
+    const [qx, qy] = spine(to.get(k)!, i);
+    dot += (px - c0[0]) * (qx - c1[0]) + (py - c0[1]) * (qy - c1[1]);
+    cross += (px - c0[0]) * (qy - c1[1]) - (py - c0[1]) * (qx - c1[0]);
   }
   const turn = Math.atan2(cross, dot);
 
-  const move = (e: Float64Array, angle: number, c: readonly [number, number], o: readonly [number, number]) => {
-    const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
-    const out = new Float64Array(e.length);
-    for (let i = 0; i < e.length; i += 2) {
-      const [x, y] = [e[i] - c[0], e[i + 1] - c[1]];
-      out[i] = x * cos - y * sin + o[0];
-      out[i + 1] = x * sin + y * cos + o[1];
-    }
-    return out;
-  };
-  const spin = (r: Ribbon, angle: number, c: readonly [number, number], o: readonly [number, number]): Ribbon => ({
-    a: move(r.a, angle, c, o),
-    b: move(r.b, angle, c, o),
+  // Everything below happens in the first shape's orientation, about the shared centre.
+  const walk = (r: Ribbon, spin: number, centre: readonly [number, number]): Walk => ({
+    c: around(r.c, spin, centre),
+    angle: r.angle.map((v) => v + spin),
+    a: turnEach(less(less(r.a, r.c), r.serif?.a), r.angle, -1),
+    b: turnEach(less(less(r.b, r.c), r.serif?.b), r.angle, -1),
+    feet: r.serif && { a: turnEach(r.serif.a, r.angle, -1), b: turnEach(r.serif.b, r.angle, -1) },
     soft: r.soft,
   });
-  /** The stroke's centre line, with no ink on it. */
-  const dry = (r: Ribbon): Ribbon => {
-    const m = r.a.map((v, i) => (v + r.b[i]) / 2);
-    return { a: m, b: m, soft: 0 };
-  };
+  const starts = new Map([...from].map(([k, r]) => [k, walk(r, 0, c0)]));
+  const goals = new Map([...to].map(([k, r]) => [k, walk(r, -turn, c1)]));
+  const matches = new Map(shared.map((k) => [k, pair(starts.get(k)!.angle, goals.get(k)!.angle)]));
+
+  const along = (w: Walk, at: number[], lap = 0): Walk => ({
+    c: pick(w.c, at), a: pick(w.a, at), b: pick(w.b, at), soft: w.soft,
+    feet: w.feet && { a: pick(w.feet.a, at), b: pick(w.feet.b, at) },
+    angle: pick(w.angle, at, 1).map((v) => v + lap),
+  });
 
   /**
-   * Where a stroke is before it exists. An extra stroke of a strand (a ball, a foot)
-   * buds from the point it touches on the strand's main stroke; a main stroke thins to nothing.
+   * Where a stroke's spine would lie in the shape that lacks it. One that spans two places keeps its
+   * ends on both; one that touches a single place (a ball, a foot) or none is a bud, and `bud` is where it sits.
    */
-  const bud = (key: string, r: Ribbon, own: Shape, other: Shape): Ribbon => {
-    const [mine, theirs] = [own.get(strandOf(key)), other.get(strandOf(key))];
-    if (!mine || !theirs) return dry(r);
-    const [here, main, away] = [dry(r).a, dry(mine).a, dry(theirs).a];
-    let [best, near] = [0, Infinity];
-    for (let i = 0; i < SAMPLES; i++) {
-      for (let j = 0; j < SAMPLES; j += 5) {
-        const gap = Math.hypot(main[2 * i] - here[2 * j], main[2 * i + 1] - here[2 * j + 1]);
-        if (gap < near) [best, near] = [i, gap];
+  const carry = (w: Walk, own: Map<string, Walk>, other: Map<string, Walk>, side: 0 | 1): Walk & { bud?: number[] } => {
+    const n = w.angle.length;
+    /** The nearest point on a stroke both shapes have, and where that point is in the other shape. */
+    const touching = (at: number, reach: number) => {
+      const [x, y] = [w.c[2 * at], w.c[2 * at + 1]];
+      let best: { gap: number; here: number[]; there: number[] } | undefined;
+      for (const k of shared) {
+        const [c, d] = [own.get(k)!.c, other.get(k)!.c];
+        for (const match of matches.get(k)!) {
+          const [i, j] = [match[side], match[1 - side]];
+          const gap = Math.hypot(c[2 * i] - x, c[2 * i + 1] - y);
+          if (gap < (best?.gap ?? reach)) best = { gap, here: [c[2 * i], c[2 * i + 1]], there: [d[2 * j], d[2 * j + 1]] };
+        }
       }
+      return best && { ...best, by: [best.there[0] - x, best.there[1] - y] };
+    };
+    const [start, end] = [touching(0, TOUCH), touching(n - 1, TOUCH)];
+    if (!start || !end || Math.hypot(start.here[0] - end.here[0], start.here[1] - end.here[1]) < TOUCH) {
+      const middle = [w.c[2 * (n >> 1)], w.c[2 * (n >> 1) + 1]];
+      const held = touching(n >> 1, 2 * TOUCH);
+      const there = held?.there ?? middle;
+      return { ...w, c: w.c.map((_, i) => there[i % 2]), bud: held?.here ?? middle };
     }
-    const point = here.map((_, i) => away[2 * best + (i % 2)]);
-    return { a: point, b: point, soft: 0 };
+    const [first, last] = [start.by, end.by];
+    const share = Float64Array.from(w.angle, (_, i) => i / (n - 1));
+    const c = w.c.map((v, i) => v + first[i % 2] * (1 - share[i >> 1]) + last[i % 2] * share[i >> 1]);
+    return { ...w, c };
   };
 
-  const origin = [0, 0] as const;
-  // Both ends expressed in the first shape's orientation, about its centre.
-  const pairs = [...new Set([...from.keys(), ...to.keys()])].map((key) => {
-    const [p, q] = [from.get(key), to.get(key)];
-    const extra = key !== strandOf(key) && from.has(strandOf(key)) && to.has(strandOf(key));
-    const p0 = p ? spin(p, 0, c0, origin) : extra ? spin(bud(key, q!, to, from), 0, c0, origin) : dry(spin(q!, -turn, c1, origin));
-    const q0 = q ? spin(q, -turn, c1, origin) : extra ? spin(bud(key, p!, from, to), -turn, c1, origin) : dry(spin(p!, 0, c0, origin));
-    return [key, p0, q0] as const;
+  const leaving = (t: number) => Math.max(0, 1 - 2 * t);
+  const arriving = (t: number) => Math.max(0, 2 * t - 1);
+  const blends: { key: string; p: Walk & { bud?: number[] }; q: Walk & { bud?: number[] }; ink: (t: number) => number }[] = [...new Set([...from.keys(), ...to.keys()])].map((key) => {
+    const [p, q] = [starts.get(key), goals.get(key)];
+    if (p && q) {
+      const match = matches.get(key)!;
+      const lap = Math.round((p.angle[p.angle.length >> 1] - q.angle[q.angle.length >> 1]) / (2 * Math.PI)) * 2 * Math.PI;
+      return { key, p: along(p, ease(match.map((m) => m[0]))), q: along(q, ease(match.map((m) => m[1])), lap), ink: () => 1 };
+    }
+    return p
+      ? { key, p, q: carry(p, starts, goals, 0), ink: leaving }
+      : { key, p: carry(q!, goals, starts, 1), q: q!, ink: arriving };
   });
 
   return (t) => {
     if (t <= 0) return from;
     if (t >= 1) return to;
-    const c = [c0[0] + (c1[0] - c0[0]) * t, c0[1] + (c1[1] - c0[1]) * t] as const;
-    const mix = (x: Float64Array, y: Float64Array) => move(x.map((v, i) => v + (y[i] - v) * t), turn * t, origin, c);
+    const centre = [c0[0] + (c1[0] - c0[0]) * t, c0[1] + (c1[1] - c0[1]) * t];
     return new Map(
-      pairs.map(([key, p, q]) => [
-        key,
-        { a: mix(p.a, q.a), b: mix(p.b, q.b), soft: p.soft + (q.soft - p.soft) * t },
-      ]),
+      blends.flatMap(({ key, p, q, ink }) => {
+        const wet = ink(t);
+        if (!wet) return [];
+        // A bud stays on its spot and shrinks into it, spine and all.
+        const budding = (bud: number[], whole: Points, spot: Points, gone: number) =>
+          whole.map((v, i) => bud[i % 2] + (spot[i] - bud[i % 2]) * gone + (v - bud[i % 2]) * wet);
+        const place = p.bud ? budding(p.bud, q.c, p.c, 1 - t) : q.bud ? budding(q.bud, p.c, q.c, t) : mix(p.c, q.c, t);
+        const c = around(place, turn * t, [0, 0], centre);
+        const angle = mix(p.angle, q.angle, t).map((v) => v + turn * t);
+        const feet = (side: 'a' | 'b') =>
+          p.feet && q.feet ? mix(p.feet[side], q.feet[side], t)
+          : p.feet ? p.feet[side].map((v) => v * leaving(t))
+          : q.feet?.[side].map((v) => v * arriving(t));
+        const out = (local?: Points) => local && turnEach(local, angle, 1).map((v) => v * wet);
+        const edge = (side: 'a' | 'b', serif?: Points) => out(mix(p[side], q[side], t))!.map((v, i) => c[i] + v + (serif?.[i] ?? 0));
+        const [fa, fb] = [out(feet('a')), out(feet('b'))];
+        return [[key, { c, angle, a: edge('a', fa), b: edge('b', fb), serif: fa && fb && { a: fa, b: fb }, soft: (p.soft + (q.soft - p.soft) * t) * wet }] as const];
+      }),
     );
   };
 }
