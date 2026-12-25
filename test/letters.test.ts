@@ -4,7 +4,7 @@ import { svgPathProperties } from 'svg-path-properties';
 import { parse } from 'yaml';
 import { Ductus } from '../src/engine/ductus';
 import { History } from '../src/engine/history';
-import { strandOf } from '../src/engine/ribbon';
+import { penFor, strandOf } from '../src/engine/ribbon';
 import type { LetterFile, Palette } from '../src/engine/types';
 
 const read = (f: string) => parse(readFileSync(`letters/${f}`, 'utf8'));
@@ -129,6 +129,13 @@ describe.each(readdirSync('letters').filter((f) => /^[a-z]\.yaml$/.test(f)))('%s
         // Room for the leftward start of a bowl, as in italic; not for a whole stroke.
         expect(pushed / all, `${s.name}, ${key}, nib ${pen.thin}`).toBeLessThan(0.25);
       }
+    }
+  });
+
+  it('writes each form with one pen, which may turn but not change size', () => {
+    for (const s of stages.filter((x) => x.hand)) {
+      const pens = Object.values(s.strokes).map((k) => penFor(k, s));
+      expect(new Set(pens.map((p) => `${p.width} by ${p.thin}`)).size, s.name).toBe(1);
     }
   });
 

@@ -2,6 +2,7 @@ import { animate } from 'motion';
 import { inks } from '../data';
 import { Ductus } from '../engine/ductus';
 import { formatDate, formatYear, type Figure, type History } from '../engine/history';
+import { nibPath } from '../engine/ribbon';
 import { html, svg } from './dom';
 import { Glyph } from './glyph';
 
@@ -140,7 +141,7 @@ export class StageView {
     // The edge of the nib, carried on as a line: strokes along it come out thin, strokes across it thick.
     const holder = svg('g', {}, pen);
     if (stage.pen.thin && stage.pen.thin < 0.8) svg('line', { class: 'edge', x1: -190, x2: 190 }, holder);
-    const nib = svg('ellipse', { class: 'nib' }, holder);
+    const nib = svg('path', { class: 'nib' }, holder);
     const spots: [number, number][] = [];
     const strokes = ductus.passes.filter((p) => !p.joined);
     const marks = strokes.map((p, i) => {
@@ -154,7 +155,12 @@ export class StageView {
       return mark;
     });
     const label = svg('text', { class: 'tool', x: 0, y: -780 }, pen);
-    label.textContent = ductus.angle ? `${stage.hand.tool}, held at ${ductus.angle}°` : stage.hand.tool;
+    const { tool } = stage.hand;
+    const name = (angle: number) => {
+      const text = angle ? `${tool}, held at ${angle}°` : tool;
+      if (label.textContent !== text) label.textContent = text;
+    };
+    name(ductus.angle);
     group.classList.add('is-writing');
 
     return new Promise((resolve) => {
@@ -180,8 +186,8 @@ export class StageView {
           actor.glyph.draw(shape, inked);
           const rise = 1 + n.lifted * 0.25;
           holder.setAttribute('transform', `translate(${n.x.toFixed(1)} ${(n.y - n.lifted * 26).toFixed(1)}) rotate(${-n.angle}) scale(${rise.toFixed(3)})`);
-          nib.setAttribute('rx', n.rx.toFixed(1));
-          nib.setAttribute('ry', n.ry.toFixed(1));
+          nib.setAttribute('d', nibPath(n.rx, n.ry));
+          name(n.angle);
           holder.classList.toggle('lifted', n.lifted > 0.01);
           marks.forEach((m, i) => m.classList.toggle('on', t >= strokes[i].start));
         },

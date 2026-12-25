@@ -3,7 +3,7 @@ import type { End, Pen, Stage, Stroke } from './types';
 
 /** A stroke as ink: matching points down its spine and its two edges. */
 export interface Ribbon {
-  /** x,y pairs down the path the pen took. */
+  /** x,y pairs down the path the pen took. Here and below, the first and last CAP points draw the stroke's end. */
   c: Float64Array;
   /** Direction of travel at each point, in radians, without jumps. */
   angle: Float64Array;
@@ -13,6 +13,8 @@ export interface Ribbon {
   b: Float64Array;
   /** How much of each edge is serif, as x,y offsets; absent if the stroke has none. */
   serif?: { a: Float64Array; b: Float64Array };
+  /** Longest loop to cut out of an edge where it folds over itself in a bend, in units. */
+  fold: number;
   /** Corner softness, in units. */
   soft: number;
 }
@@ -36,14 +38,48 @@ export const penFor = (stroke: Stroke, stage: Stage): Required<Omit<Pen, 'swell'
   thin: 1, angle: 0, ...stage.pen, ...stroke,
 });
 
+/** Points that draw each end of a stroke, whether flat, round, or the nib's own mark: ends of any kind can then blend. */
+export const CAP = 16;
+
+/**
+ * The point of a nib furthest along a direction, from its centre. `x` runs along the nib's edge.
+ * An edged nib is straight, with slightly eased corners; any other is an ellipse.
+ */
+function nibReach(half: number, thick: number, nx: number, ny: number, edged: boolean): [number, number] {
+  const q = edged ? 1.15 : 2;
+  const [u, v] = [Math.abs(half * nx), Math.abs(thick * ny)];
+  const h = Math.pow(u ** q + v ** q, 1 / q) || 1e-6;
+  return [Math.sign(nx) * half * (u / h) ** (q - 1), Math.sign(ny) * thick * (v / h) ** (q - 1)];
+}
+
+/** The nib's outline as SVG path data, lying flat. */
+export function nibPath(half: number, thick: number): string {
+  const points = Array.from({ length: 72 }, (_, i) => nibReach(half, thick, Math.cos(rad(i * 5 + 0.1)), Math.sin(rad(i * 5 + 0.1)), thick < half / 2));
+  return `M${points.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}Z`;
+}
+
 /** Serif reach (1 at the tip, 0 up the stem) at a distance from the end. */
 function serifAt(dist: number, { slab, bracket }: { slab: number; bracket: number }): number {
   if (dist <= slab) return 1;
   return Math.pow(1 - clamp01((dist - slab) / Math.max(bracket, 0.01)), 3);
 }
 
-/** Share of the stroke's length at sample i: denser towards the ends, where caps and serifs need it. */
-export const sampleAt = (i: number) => (1 - Math.cos((Math.PI * i) / (SAMPLES - 1))) / 2;
+/** Shares of a stroke's length to sample: denser towards the ends, and with one either side of every sharp corner. */
+export function samples(path: InstanceType<typeof svgPathProperties>): number[] {
+  const ts = Array.from({ length: SAMPLES }, (_, i) => (1 - Math.cos((Math.PI * i) / (SAMPLES - 1))) / 2);
+  const length = path.getTotalLength();
+  const parts = path.getParts();
+  let done = 0;
+  parts.slice(0, -1).forEach((part, n) => {
+    done += part.length;
+    const [p, q] = [part.getTangentAtLength(part.length), parts[n + 1].getTangentAtLength(0)];
+    if (p.x * q.x + p.y * q.y > 0.95) return;
+    const i = ts.findLastIndex((t) => t * length < done);
+    if (i < 1 || i > SAMPLES - 3) return;
+    [ts[i], ts[i + 1]] = [(done - 0.01) / length, (done + 0.01) / length];
+  });
+  return ts;
+}
 
 export function inkStroke(stroke: Stroke, stage: Stage): Ribbon {
   const pen = penFor(stroke, stage);
@@ -55,27 +91,34 @@ export function inkStroke(stroke: Stroke, stage: Stage): Ribbon {
   const path = new svgPathProperties(stroke.d);
   const length = path.getTotalLength();
 
-  // An ellipse nib swept along the path: its reach along normal n is Mn / sqrt(n·Mn).
+  // The nib swept along the path: the ink's edges are the nib's furthest points to either side.
   const [cos, sin] = [Math.cos(rad(pen.angle)), -Math.sin(rad(pen.angle))];
-  const [p, q] = [(pen.width / 2) ** 2, ((pen.width * pen.thin) / 2) ** 2];
-  const [mxx, mxy, myy] = [p * cos * cos + q * sin * sin, (p - q) * cos * sin, p * sin * sin + q * cos * cos];
+  const reach = (nx: number, ny: number, size: number) => {
+    const half = (pen.width / 2) * size;
+    const [x, y] = nibReach(half, half * pen.thin, nx * cos + ny * sin, ny * cos - nx * sin, !!stage.hand && pen.thin < 0.5);
+    return [x * cos - y * sin, x * sin + y * cos] as [number, number];
+  };
 
   const a = new Float64Array(SAMPLES * 2);
   const b = new Float64Array(SAMPLES * 2);
   const c = new Float64Array(SAMPLES * 2);
   const angle = new Float64Array(SAMPLES);
+  // A round end is drawn past the last sample, so the samples stop short of it.
+  const inset = ends.map((end, which) => {
+    if (!end.round) return 0;
+    const { tangentX, tangentY } = path.getPropertiesAtLength(which * length);
+    return Math.min(Math.hypot(...reach(-tangentY, tangentX, swellAt(pen.swell, which))), length * 0.49);
+  });
+  const ts = samples(path).map((t) => (inset[0] + t * (length - inset[0] - inset[1])) / length);
   const feet = { a: new Float64Array(SAMPLES * 2), b: new Float64Array(SAMPLES * 2) };
   for (let i = 0; i < SAMPLES; i++) {
-    const t = sampleAt(i);
+    const t = ts[i];
     const at = path.getPropertiesAtLength(t * length);
     [c[2 * i], c[2 * i + 1]] = [at.x, at.y];
     const heading = Math.atan2(at.tangentY, at.tangentX);
     angle[i] = i ? heading + Math.round((angle[i - 1] - heading) / (2 * Math.PI)) * 2 * Math.PI : heading;
     const [nx, ny] = [-at.tangentY, at.tangentX];
-    const reach = Math.sqrt(nx * nx * mxx + 2 * nx * ny * mxy + ny * ny * myy) || 1e-6;
-    const k = swellAt(pen.swell, t);
-    let vx = ((mxx * nx + mxy * ny) / reach) * k;
-    let vy = ((mxy * nx + myy * ny) / reach) * k;
+    let [vx, vy] = reach(nx, ny, swellAt(pen.swell, t));
     let growA = 0;
     let growB = 0;
     let [ux, uy] = [0, 0];
@@ -105,13 +148,6 @@ export function inkStroke(stroke: Stroke, stage: Stage): Ribbon {
           }
         }
       }
-      if (end.round) {
-        const r = Math.max(Math.hypot(vx, vy), 0.01);
-        if (dist < r) {
-          const cap = Math.sqrt(1 - (1 - dist / r) ** 2);
-          [vx, vy] = [vx * cap, vy * cap];
-        }
-      }
     });
 
     feet.a.set([ux * growA, uy * growA], 2 * i);
@@ -124,7 +160,82 @@ export function inkStroke(stroke: Stroke, stage: Stage): Ribbon {
   ends.forEach((end, which) => {
     if (end.point !== undefined) trim(a, b, which === 0 ? 0 : SAMPLES - 1, which === 0 ? 1 : SAMPLES - 2, end.point);
   });
-  return { a, b, c, angle, soft: stage.soft ?? 0, serif: ends.some((e) => e.serif) ? feet : undefined };
+
+  const ink = { a: [...a], b: [...b], c: [...c], angle: [...angle], fa: [...feet.a], fb: [...feet.b] };
+  ends.forEach((end, which) => {
+    const i = which === 0 ? 0 : SAMPLES - 1;
+    const at = (e: Float64Array) => [e[2 * i], e[2 * i + 1]];
+    const out = which === 0 ? -1 : 1;
+    const [tx, ty] = [Math.cos(angle[i]) * out, Math.sin(angle[i]) * out];
+    const [nx, ny] = [-Math.sin(angle[i]), Math.cos(angle[i])];
+    const size = swellAt(pen.swell, which);
+    const [o, l, r, fl, fr] = [at(c), at(a), at(b), at(feet.a), at(feet.b)];
+    // Once round the end, from one edge to the other.
+    const rim = [l, ...Array.from({ length: 59 }, (_, j) => {
+      const [f, g] = [Math.sin(((j + 1) * Math.PI) / 60), Math.cos(((j + 1) * Math.PI) / 60)];
+      if (stage.hand) {
+        // The whole nib rests on the page where a stroke begins and ends.
+        const [x, y] = reach(nx * g + tx * f, ny * g + ty * f, size);
+        return [o[0] + x, o[1] + y];
+      }
+      if (end.round) return [o[0] + (l[0] - o[0]) * g + tx * inset[which] * f, o[1] + (l[1] - o[1]) * g + ty * inset[which] * f];
+      return l;
+    }), r];
+    const round = evenly(rim, 2 * CAP + 1);
+    const cap = Array.from({ length: CAP }, (_, j) => {
+      const share = (j + 1) / CAP;
+      return { a: round[j + 1], b: round[2 * CAP - 1 - j], c: o, angle: [angle[i]], fa: halfway(fl, fr, fl, share), fb: halfway(fl, fr, fr, share) };
+    });
+    if (which === 0) cap.reverse();
+    for (const side of ['a', 'b', 'c', 'angle', 'fa', 'fb'] as const) {
+      const extra = cap.flatMap((p) => p[side]);
+      ink[side] = which === 0 ? [...extra, ...ink[side]] : [...ink[side], ...extra];
+    }
+  });
+  return {
+    a: Float64Array.from(ink.a), b: Float64Array.from(ink.b), fold: stage.hand ? pen.width * 2 : 0, c: Float64Array.from(ink.c), angle: Float64Array.from(ink.angle), soft: stage.soft ?? 0,
+    serif: ends.some((e) => e.serif) ? { a: Float64Array.from(ink.fa), b: Float64Array.from(ink.fb) } : undefined,
+  };
+}
+
+/** Points at equal distances along a line of points, its two ends included. */
+function evenly(line: number[][], count: number): number[][] {
+  const run = [0];
+  for (let i = 1; i < line.length; i++) run.push(run[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]));
+  let i = 1;
+  return Array.from({ length: count }, (_, n) => {
+    const at = (n / (count - 1)) * run[run.length - 1];
+    while (i < line.length - 1 && run[i] < at) i++;
+    const f = Math.min(1, (at - run[i - 1]) / (run[i] - run[i - 1] || 1));
+    return line[i].map((v, k) => line[i - 1][k] + (v - line[i - 1][k]) * f);
+  });
+}
+
+/** From a point towards the middle of a flat end. */
+const halfway = (l: number[], r: number[], from: number[], share: number) =>
+  from.map((v, k) => v + ((l[k] + r[k]) / 2 - v) * share);
+
+/** Inside a tight bend an edge crosses itself and doubles back. Cuts loops up to a given length off where they cross. */
+function unfold(raw: Float64Array, longest: number) {
+  if (!longest) return raw;
+  const e = raw.slice();
+  const n = e.length / 2;
+  for (let i = 0; i < n - 3; i++) {
+    let far = i + 1;
+    for (let run = 0; far < n - 2 && run < longest; far++) run += Math.hypot(e[2 * far + 2] - e[2 * far], e[2 * far + 3] - e[2 * far + 1]);
+    for (let j = far; j > i + 1; j--) {
+      const [x, y, dx, dy] = [e[2 * i], e[2 * i + 1], e[2 * i + 2] - e[2 * i], e[2 * i + 3] - e[2 * i + 1]];
+      const [u, v, du, dv] = [e[2 * j], e[2 * j + 1], e[2 * j + 2] - e[2 * j], e[2 * j + 3] - e[2 * j + 1]];
+      const cross = dx * dv - dy * du;
+      if (Math.abs(cross) < 1e-9) continue;
+      const s = ((u - x) * dv - (v - y) * du) / cross;
+      const t = ((u - x) * dy - (v - y) * dx) / cross;
+      if (s < 0 || s > 1 || t < 0 || t > 1) continue;
+      for (let k = i + 1; k <= j; k++) [e[2 * k], e[2 * k + 1]] = [x + dx * s, y + dy * s];
+      break;
+    }
+  }
+  return e;
 }
 
 /** Slides ink that lies beyond a line through one corner of the end back onto that line. */
@@ -158,8 +269,9 @@ export function inkStage(stage: Stage): Shape {
 }
 
 /** SVG path data for a ribbon, or for the part of it between two sample positions. */
-export function ribbonPath({ a, b }: Ribbon, from = 0, to = a.length / 2 - 1): string {
+export function ribbonPath(ink: Ribbon, from = 0, to = ink.a.length / 2 - 1): string {
   if (to <= from) return '';
+  const [a, b] = [unfold(ink.a, ink.fold), unfold(ink.b, ink.fold)];
   const marks = [from];
   for (let i = Math.floor(from) + 1; i < to; i++) marks.push(i);
   marks.push(to);

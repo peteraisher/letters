@@ -1,4 +1,4 @@
-import type { Ribbon, Shape } from './ribbon';
+import { CAP, type Ribbon, type Shape } from './ribbon';
 
 type Points = Float64Array;
 /** A stroke being blended: spine, direction, and the two edges as seen by someone walking along it. */
@@ -10,6 +10,7 @@ interface Walk {
   /** Serifs, kept apart from the edges so that they can grow and retract on their own. */
   feet?: { a: Points; b: Points };
   soft: number;
+  fold: number;
 }
 
 /** How near an end must be to another stroke to count as touching it. */
@@ -94,6 +95,15 @@ function pair(p: Points, q: Points): [number, number][] {
   return pairs.reverse();
 }
 
+/** Matches two strokes: ends with ends, point for point, and the rest by bend. */
+function match(p: Walk, q: Walk): [number, number][] {
+  const [n, m] = [p.angle.length - 1, q.angle.length - 1];
+  const body = pair(p.angle.slice(CAP, n + 1 - CAP), q.angle.slice(CAP, m + 1 - CAP));
+  const [i, j] = [ease(body.map((b) => b[0])), ease(body.map((b) => b[1]))];
+  const cap = Array.from({ length: CAP }, (_, k) => [k, k] as [number, number]);
+  return [...cap, ...i.map((v, k) => [v + CAP, j[k] + CAP] as [number, number]), ...cap.toReversed().map(([a, b]) => [n - a, m - b] as [number, number])];
+}
+
 /**
  * Prepares a morph between two shapes.
  *
@@ -139,13 +149,14 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
     b: turnEach(less(less(r.b, r.c), r.serif?.b), r.angle, -1),
     feet: r.serif && { a: turnEach(r.serif.a, r.angle, -1), b: turnEach(r.serif.b, r.angle, -1) },
     soft: r.soft,
+    fold: r.fold,
   });
   const starts = new Map([...from].map(([k, r]) => [k, walk(r, 0, c0)]));
   const goals = new Map([...to].map(([k, r]) => [k, walk(r, -turn, c1)]));
-  const matches = new Map(shared.map((k) => [k, pair(starts.get(k)!.angle, goals.get(k)!.angle)]));
+  const matches = new Map(shared.map((k) => [k, match(starts.get(k)!, goals.get(k)!)]));
 
   const along = (w: Walk, at: number[], lap = 0): Walk => ({
-    c: pick(w.c, at), a: pick(w.a, at), b: pick(w.b, at), soft: w.soft,
+    c: pick(w.c, at), a: pick(w.a, at), b: pick(w.b, at), soft: w.soft, fold: w.fold,
     feet: w.feet && { a: pick(w.feet.a, at), b: pick(w.feet.b, at) },
     angle: pick(w.angle, at, 1).map((v) => v + lap),
   });
@@ -162,8 +173,8 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
       let best: { gap: number; here: number[]; there: number[] } | undefined;
       for (const k of shared) {
         const [c, d] = [own.get(k)!.c, other.get(k)!.c];
-        for (const match of matches.get(k)!) {
-          const [i, j] = [match[side], match[1 - side]];
+        for (const both of matches.get(k)!) {
+          const [i, j] = [Math.round(both[side]), Math.round(both[1 - side])];
           const gap = Math.hypot(c[2 * i] - x, c[2 * i + 1] - y);
           if (gap < (best?.gap ?? reach)) best = { gap, here: [c[2 * i], c[2 * i + 1]], there: [d[2 * j], d[2 * j + 1]] };
         }
@@ -188,9 +199,9 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
   const blends: { key: string; p: Walk & { bud?: number[] }; q: Walk & { bud?: number[] }; ink: (t: number) => number }[] = [...new Set([...from.keys(), ...to.keys()])].map((key) => {
     const [p, q] = [starts.get(key), goals.get(key)];
     if (p && q) {
-      const match = matches.get(key)!;
+      const pairs = matches.get(key)!;
       const lap = Math.round((p.angle[p.angle.length >> 1] - q.angle[q.angle.length >> 1]) / (2 * Math.PI)) * 2 * Math.PI;
-      return { key, p: along(p, ease(match.map((m) => m[0]))), q: along(q, ease(match.map((m) => m[1])), lap), ink: () => 1 };
+      return { key, p: along(p, pairs.map((m) => m[0])), q: along(q, pairs.map((m) => m[1]), lap), ink: () => 1 };
     }
     return p
       ? { key, p, q: carry(p, starts, goals, 0), ink: leaving }
@@ -213,12 +224,12 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
         const angle = mix(p.angle, q.angle, t).map((v) => v + turn * t);
         const feet = (side: 'a' | 'b') =>
           p.feet && q.feet ? mix(p.feet[side], q.feet[side], t)
-          : p.feet ? p.feet[side].map((v) => v * leaving(t))
-          : q.feet?.[side].map((v) => v * arriving(t));
+          : p.feet ? p.feet[side].map((v) => v * leaving(1.6 * t))
+          : q.feet?.[side].map((v) => v * leaving(1.6 * (1 - t)));
         const out = (local?: Points) => local && turnEach(local, angle, 1).map((v) => v * wet);
         const edge = (side: 'a' | 'b', serif?: Points) => out(mix(p[side], q[side], t))!.map((v, i) => c[i] + v + (serif?.[i] ?? 0));
         const [fa, fb] = [out(feet('a')), out(feet('b'))];
-        return [[key, { c, angle, a: edge('a', fa), b: edge('b', fb), serif: fa && fb && { a: fa, b: fb }, soft: (p.soft + (q.soft - p.soft) * t) * wet }] as const];
+        return [[key, { c, angle, a: edge('a', fa), b: edge('b', fb), serif: fa && fb && { a: fa, b: fb }, soft: (p.soft + (q.soft - p.soft) * t) * wet, fold: Math.max(p.fold, q.fold) }] as const];
       }),
     );
   };

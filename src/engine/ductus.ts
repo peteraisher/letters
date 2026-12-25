@@ -1,5 +1,5 @@
 import { svgPathProperties } from 'svg-path-properties';
-import { penFor, sampleAt, SAMPLES, strandOf, swellAt } from './ribbon';
+import { CAP, penFor, samples, SAMPLES, strandOf, swellAt } from './ribbon';
 import type { Stage } from './types';
 
 /** Units per second for a careful book hand on a gentle curve. Real scribes were faster; this is for looking. */
@@ -24,7 +24,7 @@ interface Pass {
 }
 
 export interface Moment {
-  /** How much of each stroke is on the page, as sample positions. */
+  /** How much of each stroke is on the page, as positions along its ribbon. */
   inked: Map<string, [number, number]>;
   nib: { x: number; y: number; rx: number; ry: number; angle: number; lifted: number; strand: string };
 }
@@ -48,7 +48,7 @@ export class Ductus {
       const pen = penFor(stroke, stage);
       const path = new svgPathProperties(stroke.d);
       const length = path.getTotalLength();
-      const ts = Array.from({ length: SAMPLES }, (_, i) => sampleAt(i));
+      const ts = samples(path);
       if (backwards) ts.reverse();
       const at = ts.map((t) => path.getPropertiesAtLength(t * length));
 
@@ -87,7 +87,7 @@ export class Ductus {
       const j = Math.min(i + 1, SAMPLES - 1);
       const mix = (v: number[]) => v[i] + (v[j] - v[i]) * f;
       const w = (p.pen.width / 2) * mix(p.size);
-      nib = { x: mix(p.x), y: mix(p.y), rx: w, ry: Math.max(w * p.pen.thin, 5), angle: p.pen.angle, lifted, strand: p.strand };
+      nib = { x: mix(p.x), y: mix(p.y), rx: w, ry: w * p.pen.thin, angle: p.pen.angle, lifted, strand: p.strand };
     };
     this.passes.forEach((p, n) => {
       if (time < p.start) {
@@ -109,7 +109,10 @@ export class Ductus {
       if (i >= SAMPLES - 1) i = SAMPLES - 1;
       else f = (t - p.clock[i]) / (p.clock[i + 1] - p.clock[i] || 1);
       const done = i + f;
-      inked.set(p.key, p.backwards ? [SAMPLES - 1 - done, SAMPLES - 1] : [0, done]);
+      // The ribbon has the nib's own mark before and after the stroke itself.
+      const end = SAMPLES - 1 + 2 * CAP;
+      const reached = done >= SAMPLES - 1 ? end : CAP + done;
+      inked.set(p.key, p.backwards ? [end - reached, end] : [0, reached]);
       place(p, i, f);
     });
     return { inked, nib };

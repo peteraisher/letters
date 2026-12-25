@@ -4,7 +4,7 @@
 export interface Pen {
   /** Nib width in units (cap height is 700). */
   width: number;
-  /** Nib thickness as a share of width: 1 = round point, 0.15 = broad nib. */
+  /** Nib thickness as a share of width: 1 = round point. In handwriting, below 0.5 the nib has a straight edge. */
   thin?: number;
   /** Angle at which the nib is held, degrees anticlockwise from horizontal. */
   angle?: number;
@@ -52,7 +52,7 @@ export interface Stage {
   serif?: { slab: number; bracket: number };
   /** Keyed by strand; `strand.anything` adds a further stroke to the same strand. */
   strokes: Record<string, Stroke>;
-  /** How the letter was written, for forms made by a moving pen. */
+  /** How the letter was written, for forms made by a moving pen. Its strokes end in the nib's own mark, not in `ends`. */
   hand?: Hand;
 }
 

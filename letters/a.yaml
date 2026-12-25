@@ -190,7 +190,6 @@ lines:
         note: Written fast, the crossbar is dropped. The small letter begins.
         pen: { width: 40, thin: 0.6, angle: 35 }
         soft: 6
-        ends: { round: true }
         strokes:
           right: { d: M215 -10 C120 -110 10 -330 -75 -530, swell: [0.6, 1.1, 1.1, 1] }
           left: { d: M-185 -20 C-130 -110 -70 -215 -12 -350, swell: [0.8, 1.1, 0.8] }
@@ -205,7 +204,6 @@ lines:
         note: Joined up. The left leg curls into a bowl.
         pen: { width: 44, thin: 0.55, angle: 35 }
         soft: 6
-        ends: { round: true }
         strokes:
           right: { d: M235 -35 C165 10 110 -20 105 -140 C102 -250 100 -340 92 -430 }
           left: { d: M108 -130 C70 -10 -160 50 -170 -150 C-175 -280 -120 -390 -40 -440 }
@@ -342,7 +340,7 @@ lines:
         soft: 4
         strokes:
           right: { d: M205 -12 C130 -170 20 -480 -62 -690 }
-          left: { d: M-165 -15 C-120 -190 -70 -370 -12 -560, width: 34 }
+          left: { d: M-165 -15 C-120 -190 -70 -370 -12 -560, angle: 74 }
           left.foot: { d: M-250 -28 C-210 -52 -160 12 -105 -26 }
         hand: { tool: Flat brush, order: [-left, left.foot, -right] }
 
@@ -360,7 +358,7 @@ lines:
         pen: { width: 84, thin: 0.25, angle: 18 }
         soft: 4
         strokes:
-          right: { d: M235 -20 C150 10 95 -90 45 -220 C5 -330 -50 -450 -130 -530 }
+          right: { d: M228 -6 C150 2 95 -90 45 -220 C5 -330 -50 -450 -130 -530 }
           left: { d: M78 -165 C30 -60 -60 -10 -130 -25 C-220 -60 -120 -250 15 -290 }
         hand: { tool: Broad pen, order: [-right, -left] }
 
@@ -378,7 +376,7 @@ lines:
         pen: { width: 118, thin: 0.12, angle: 42 }
         soft: 3
         strokes:
-          right: { d: M205 -72 L120 -40 L112 -120 L112 -400 L-5 -480 L-120 -400 }
+          right: { d: M205 -74 L112 -38 L112 -400 L-5 -480 L-120 -400 }
           left: { d: M112 -110 L-10 -30 L-125 -100 L-125 -225 }
-          bar: { d: M112 -300 L-125 -205, width: 90 }
+          bar: { d: M112 -300 L-125 -225 }
         hand: { tool: Broad quill, order: [-right, -left, -bar], pace: 0.8 }
