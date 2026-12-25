@@ -62,7 +62,12 @@ above; Marc Drogin, *Medieval Calligraphy*; Bischoff, *Latin Palaeography*.
 - [C, *Encyclopædia Britannica*, 1911](https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/C) (read).
   Greek gamma by region: legs of unequal length in Argolis and Euboea; pointed (<) at Corinth; rounded in Arcadia, on Chalcidian vases and elsewhere.
 
-**Open:** the Egyptian, Sinai, Byblos and Chalcis shapes are drawn from memory; no specimen was checked. The rounded C
+- [Roberts, *An Introduction to Greek Epigraphy*, 1887](https://archive.org/details/roberts-an-introduction-to-greek-epigraphy-1887) (public domain; pages 5 and 17 read).
+  Page 5 (image 34) draws the Phoenician letters of the stele of Mesha: our gīml, and our ʾālep on A's page, are traced from it. He dates it to about 890 BCE;
+  we show 840, the usual date now (from memory). Page 17 (image 46) draws the alphabets on the Formello and Caere vases, A to X in one row: early E, F and the rest.
+  Their C already faces right, small and pointed at Formello, round at Caere, so our C turns round later than the first ones did.
+
+**Open:** the Egyptian, Sinai, Chalcis, Marsiliana and Duenos shapes are drawn from memory; no specimen was checked. The rounded C
 already existed in Greek, so the curve is not purely an Italian change.
 
 ### Handwriting
@@ -78,6 +83,8 @@ already existed in Greek, so the curve is not purely an Italian change.
 - [Merovingian chancery](https://medievalwritings.atillo.com.au/scripts/examples/merov2.htm) (read): Charlemagne's diploma for Fulda, 781; script
   in use 7th to 10th centuries; c has a curl on top. Its place of writing is not given; we show Fulda.
 - Our blackletter c is traced from the Malmesbury Bible; see Photographs.
+- The early gothic a, c and g (c. 1250) are traced from a [herbal](https://wellcomecollection.org/works/dbdy7m9q) (Wellcome MS.573, page image 21: “cicatrices nigras”, “acceto”).
+  The catalogue says mid 13th century, “a rounded gothic hand”, and names a 17th-century owner in Milan, but not where it was written. “Italy?” is our guess from those two.
 
 **Open:** stroke order after Vindolanda, and in the chancery c (drawn as loop, stem, then bowl).
 

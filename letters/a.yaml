@@ -51,20 +51,20 @@ lines:
           detail.eye: { d: M-70 -300 L-66 -268, width: 30 }
           detail.nose: { d: M72 -302 L68 -270, width: 30 }
 
-      - year: -1000
+      - year: -840
         circa: true
         name: ʾālep
-        place: Byblos, Phoenicia
-        at: [35.65, 34.12]
-        ground: limestone
+        place: Stele of Mesha, Moab
+        at: [35.78, 31.5]
+        ground: basalt
         note: The ox falls on its side.
-        pen: { width: 50, swell: [0.8, 1, 1.1, 1, 0.95] }
+        pen: { width: 60 }
         soft: 8
         ends: { round: true }
         strokes:
-          right: { d: M225 -640 C60 -540 -120 -400 -292 -262 L-311 -247 }
-          left: { d: M365 -285 C130 -262 -90 -255 -292 -262 L-316 -263 }
-          bar: { d: M-105 -715 C-40 -500 40 -250 95 0 }
+          right: { d: M243 -612 L-261 -306 }
+          left: { d: M261 -207 L-261 -306 }
+          bar: { d: M36 -666 L9 -27 }
 
       - year: -740
         circa: true
@@ -375,6 +375,21 @@ lines:
     until: 1941
     size: 0.5
     stages:
+      - year: 1250
+        circa: true
+        name: Early Gothic
+        place: Italy?
+        at: [9.19, 45.46]
+        ground: vellum
+        pen: { width: 128, thin: 0.1, angle: 40 }
+        soft: 5
+        seen: { photo: herbal, at: [879.5, 199.3], scale: 6.7 }
+        strokes:
+          right: { d: M201 -67 L107.2 -46.9 L100.5 -348.4 L60.3 -408.7 L-46.9 -375.2 L-140.7 -388.6 }
+          left: { d: M46.9 -107.2 L-60.3 -53.6 L-134 -93.8 L-134 -127.3 L-73.7 -160.8 }
+          bar: { d: M60.3 -234.5 L-73.7 -160.8 }
+        hand: { tool: Broad quill, order: [-right, -left, -bar], pace: 0.8 }
+
       - year: 1457
         name: Blackletter
         place: Herne, near Brussels

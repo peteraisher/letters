@@ -37,18 +37,18 @@ lines:
           back: { d: M119 -660 L120 -640 C128 -430 112 -210 122 0 }
           top: { d: M140 -643 L120 -640 C30 -625 -90 -590 -190 -520 }
 
-      - year: -1000
+      - year: -840
         circa: true
         name: gīml
-        place: Byblos, Phoenicia
-        at: [35.65, 34.12]
-        ground: limestone
-        pen: { width: 50, swell: [0.9, 1.1, 1, 0.9] }
+        place: Stele of Mesha, Moab
+        at: [35.78, 31.5]
+        ground: basalt
+        pen: { width: 60 }
         soft: 8
         ends: { round: true }
         strokes:
-          back: { d: M4 -721 L10 -700 C70 -480 130 -240 200 0 }
-          top: { d: M19 -720 L10 -700 C-50 -560 -120 -400 -200 -270 }
+          back: { d: M196 -655 L165 -30 }
+          top: { d: M196 -655 L-194 -543 }
 
       - year: -700
         circa: true
@@ -327,6 +327,20 @@ lines:
     until: 1941
     size: 0.5
     stages:
+      - year: 1250
+        circa: true
+        name: Early Gothic
+        place: Italy?
+        at: [9.19, 45.46]
+        ground: vellum
+        pen: { width: 128, thin: 0.1, angle: 40 }
+        soft: 5
+        seen: { photo: herbal, at: [578.3, 294.2], scale: 6.7 }
+        strokes:
+          back: { d: M-100.5 -375.2 L-144.1 -328.3 L-144.1 -127.3 L-33.5 -33.5 L87.1 -80.4 }
+          top: { d: M-100.5 -375.2 L174.2 -391.9 }
+        hand: { tool: Broad quill, order: [back, top], pace: 0.8 }
+
       - year: 1457
         name: Blackletter
         place: Herne, near Brussels

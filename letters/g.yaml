@@ -281,6 +281,23 @@ lines:
     until: 1941
     size: 0.5
     stages:
+      - year: 1250
+        circa: true
+        name: Early Gothic
+        place: Italy?
+        at: [9.19, 45.46]
+        ground: vellum
+        pen: { width: 128, thin: 0.1, angle: 40 }
+        soft: 5
+        seen: { photo: herbal, at: [790, 197], scale: 6.7 }
+        strokes:
+          top.curl: { d: M-127.3 -388.6 L-164.2 -366.5 L-170.8 -207.7 L-80.4 -107.2 }
+          back: { d: M-127.3 -388.6 L-26.8 -448.9 L53.6 -388.6 L60.3 -247.9 L-6.7 -167.5 }
+          tail: { d: M-80.4 -107.2 C-26.8 -46.9 107.2 -67 140.7 40.2 L80.4 147.4 L-20.1 194.3 }
+          tail.left: { d: M-154.1 87.1 L-93.8 226.5 L-20.1 194.3 }
+          top: { d: M73.7 -388.6 L254.6 -408.7 }
+        hand: { tool: Broad quill, order: [top.curl, back, tail, tail.left, top], pace: 0.8 }
+
       - year: 1457
         name: Blackletter
         place: Herne, near Brussels

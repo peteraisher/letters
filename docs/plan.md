@@ -19,7 +19,8 @@ Each is shown on the page of the letter whose history it belongs to.
 A letter is drawn only once there is a real example of each form to trace. Nearly every printed form drawn from memory was wrong.
 Collect for several letters at once: one good page serves most of the alphabet.
 
-Wanted: a blackletter page of the 13th century (ours is of 1457, so the branch starts too late); a Visigothic z and an early ç; the earliest C shapes.
+Wanted: a Visigothic z and an early ç; the Sinai letters; the Marsiliana tablet and the Duenos vase.
+Ready to trace: E, F and the other early Greek and Phoenician letters (Roberts); ȝ, þ and ſ (Wellcome MS.409); gothic small letters (Wellcome MS.573).
 
 ## Ligatures
 

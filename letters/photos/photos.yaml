@@ -62,3 +62,11 @@ yogh:
   credit: Wellcome Collection, MS.409
   licence: Public domain
   source: https://wellcomecollection.org/works/a6p5e6mk
+herbal:
+  # Cut from page image 21 at (500, 4280).
+  file: herbal.jpg
+  size: [1900, 480]
+  what: Herbal, mid 13th century
+  credit: Wellcome Collection, MS.573
+  licence: Public domain
+  source: https://wellcomecollection.org/works/dbdy7m9q
