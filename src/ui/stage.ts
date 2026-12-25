@@ -141,8 +141,12 @@ export class StageView {
     const holder = svg('g', {}, pen);
     if (stage.pen.thin && stage.pen.thin < 0.8) svg('line', { class: 'edge', x1: -190, x2: 190 }, holder);
     const nib = svg('ellipse', { class: 'nib' }, holder);
+    const spots: [number, number][] = [];
     const marks = ductus.passes.map((p, i) => {
-      const [x, y] = [p.x[0], p.y[0]];
+      // At the start of the stroke, or as far along it as it takes to clear the other numbers.
+      const clear = p.x.findIndex((px, j) => spots.every(([sx, sy]) => Math.hypot(px - sx, p.y[j] - sy) > 66));
+      const [x, y] = [p.x[Math.max(clear, 0)], p.y[Math.max(clear, 0)]];
+      spots.push([x, y]);
       const mark = svg('g', { class: 'mark', transform: `translate(${x} ${y})` }, pen);
       svg('circle', { r: 27 }, mark).style.fill = inks[strands[p.strand].ink];
       svg('text', { y: 13 }, mark).textContent = String(i + 1);

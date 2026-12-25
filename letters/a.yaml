@@ -223,7 +223,7 @@ lines:
           right: { d: M258 -48 C200 -34 118 24 118 -150 C118 -290 122 -390 140 -470 }
           left: { d: M118 -137 C67 10 -210 50 -210 -215 C-210 -301 -180 -362 -134 -400 }
           left.top: { d: M128 -420 C39 -462 -65 -457 -134 -400 }
-        hand: { tool: Broad pen, order: [-left, -left.top, -right] }
+        hand: { tool: Broad pen, order: [-left, -right, -left.top] }
 
       - year: 800
         circa: true

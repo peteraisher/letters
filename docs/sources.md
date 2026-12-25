@@ -19,7 +19,10 @@ of it was, so check the page before relying on it.
 - David Harris, *The Art of Calligraphy* (search summary). Insular majuscule: pen between horizontal and 15°;
   half-uncial, in another passage, 30-40°. A practical manual with stroke diagrams: worth checking in print.
 
-**Open:** stroke order of the a, whether its top is closed, and pen angle (drawn at 12°). To check: Harris,
+- Peter, from memory (2026-12-25): the top stroke comes last, so that it has a clean starting point (the bowl)
+  and a clear target (the stem). We draw it this way: bowl, stem, top.
+
+**Open:** a written source for that order, whether the top is closed, and pen angle (drawn at 12°). To check: Harris,
 above; Marc Drogin, *Medieval Calligraphy*; Bischoff, *Latin Palaeography*.
 
 ### Carolingian (c. 800)
