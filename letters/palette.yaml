@@ -1,6 +1,6 @@
 # What letters were written on, and the inks that trace each strand.
 # Keep grounds light: the inks are printed over them. They are one warm family, paling from clay and stone to
-# white paper, so that time passes without a change of mood. The poster is the one exception, and means to shout.
+# white paper, so that time passes without a change of mood.
 grounds:
   papyrus:   "#ead8ac"
   sandstone: "#ead2ab"
@@ -13,7 +13,7 @@ grounds:
   vellum:    "#f2e7cd"
   paper:     "#f6f1e6"
   smooth:    "#ffffff"
-  poster:    "#ffd84d"
+  poster:    "#f5e9c6"
   handbill:  "#efe9dc"
   modern:    "#f4f4f2"
 
