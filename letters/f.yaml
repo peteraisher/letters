@@ -163,7 +163,7 @@ lines:
         note: The stem hangs below the line.
         pen: { width: 104, thin: 0.36, angle: 12 }
         soft: 5
-        seen: { photo: hilary, at: [799, 175], scale: 9 }
+        seen: { photo: hilary, at: [798.7, 174.0], scale: 9.36 }
         strokes:
           stem: { d: M-201 -288 L-192 484 }
           top: { d: M-162 -254 C-86 -350 20 -380 177 -376 }

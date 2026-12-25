@@ -58,13 +58,13 @@ lines:
         place: Formello, near Veii
         at: [12.4, 42.08]
         ground: pottery
-        pen: { width: 74 }
+        pen: { width: 39 }
         soft: 6
         ends: { round: true }
         seen: { photo: formello, at: [2050, 255], scale: 3.9 }
         strokes:
-          stem: { d: M-38 -585 L23 0 }
-          bar: { d: M-275 -700 L119 -550 }
+          stem: { d: M-50 -593 L-1 -12 }
+          bar: { d: M-281 -706 L113 -538 }
 
       - year: 113
         name: Roman capital

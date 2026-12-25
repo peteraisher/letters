@@ -33,7 +33,7 @@ lines:
         pen: { width: 173 }
         soft: 8
         ends: { round: true }
-        seen: { photo: mesha, at: [862, 530], scale: 18 }
+        seen: { photo: mesha, at: [862.5, 532.0], scale: 16.59 }
         strokes:
           stem: { d: M-2 -632 L292 -98 }
           bowl: { d: M-2 -632 L-137 -221 L292 -98 }

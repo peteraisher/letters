@@ -209,8 +209,8 @@ lines:
         ends: { round: true }
         seen: { photo: venice, at: [1035, 150], scale: 7.2 }
         strokes:
-          stem: { d: M0 -670 L0 -20 }
-          foot: { d: M-70 -10 L110 -10 }
+          stem: { d: M4 -728 L4 -36 }
+          foot: { d: M-84 -16 L128 -16 }
 
       - year: 1784
         name: Modern face
