@@ -127,17 +127,19 @@ amiatinus:
   licence: Public domain
   source: https://archive.org/details/greeklatin00thomuoft
 wax:
-  # Cut from page 335 at (20, 300).
+  # Cut from page 355 at (20, 300).
   file: wax.jpg
-  size: [1722, 2200]
+  size: [1722, 2560]
+  dates: [[568, 1, 79], [1148, 15, 61], [1722, 131, 167]] # columns: right edge, from, to
   what: Letters scratched in walls and wax, 1st and 2nd centuries, redrawn
   credit: E. M. Thompson, 1912, table 1
   licence: Public domain
   source: https://archive.org/details/greeklatin00thomuoft
 ink:
-  # Cut from page 336 at (100, 150).
+  # Cut from page 356 at (100, 150).
   file: ink.jpg
-  size: [1640, 2500]
+  size: [1640, 2710]
+  dates: [[398, 1, 1], [655, 27, 61], [900, 41, 54], [1150, 103, 103], [1400, 156, 156], [1640, 166, 166]]
   what: Letters written in ink, 1st and 2nd centuries, redrawn
   credit: E. M. Thompson, 1912, table 2
   licence: Public domain
@@ -158,3 +160,27 @@ venice:
   credit: Internet Archive
   licence: Public domain
   source: https://archive.org/details/quintilianumeloq00quin
+beowulf:
+  # The top of the page, made smaller, from (0, 130) of the cropped scan.
+  file: beowulf.jpg
+  size: [1800, 1340]
+  what: The first page of Beowulf, England, c. 1000
+  credit: British Library, Cotton MS Vitellius A XV, f. 132r
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Beowulf_Cotton_MS_Vitellius_A_XV_f._132r_(cropped).jpg
+caxton:
+  # Cut at (265, 860) and enlarged four times. A facsimile of 1877.
+  file: caxton.jpg
+  size: [3080, 1000]
+  what: Dictes and Sayings of the Philosophers, Caxton, Westminster, 1477 (facsimile, 1877)
+  credit: Internet Archive
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Caxton_dictes_and_sayings_1477.jpg
+hengwrt:
+  # Cut at (60, 370) and enlarged three times.
+  file: hengwrt.jpg
+  size: [1140, 1050]
+  what: The first letter of the Canterbury Tales, London, c. 1400
+  credit: National Library of Wales, Peniarth MS 392D, f. 2r
+  licence: CC0
+  source: https://commons.wikimedia.org/wiki/File:Hengwrt_Chaucer_(f.2.r)_title_page.jpg

@@ -261,7 +261,7 @@ lines:
         soft: 3
         seen: { photo: malmesbury, at: [1162, 198], scale: 6.5 }
         strokes:
-          stem: { d: M-125 -436 L-125 92 }
-          bowl: { d: M6 -432 L119 -334 L119 -40 L30 18 }
-          bowl.foot: { d: M-111 -54 L30 18 }
+          stem: { d: M-188 -404 L-123 -356 L-123 100 }
+          bowl: { d: M8 -432 L117 -340 L117 -34 L34 12 }
+          bowl.foot: { d: M-113 -52 L34 12 }
         hand: { tool: Broad quill, order: [stem, bowl.foot, bowl], pace: 0.8 }

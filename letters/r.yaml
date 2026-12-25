@@ -314,9 +314,9 @@ lines:
         soft: 3
         seen: { photo: malmesbury, at: [866, 328], scale: 6.5 }
         strokes:
-          stem: { d: M-106 -478 L-88 -94 L16 -22 }
-          bowl: { d: M-76 -366 L6 -482 }
-          leg: { d: M6 -482 L112 -374 }
+          stem: { d: M-194 -486 L-104 -422 L-88 -94 L16 -22 }
+          bowl: { d: M-78 -356 L-6 -482 }
+          leg: { d: M-6 -482 L116 -376 }
         hand: { tool: Broad quill, order: [stem, bowl, leg], pace: 0.8 }
 
   - id: rotunda

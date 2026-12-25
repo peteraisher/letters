@@ -78,6 +78,8 @@ export interface Photo {
   file: string;
   /** Width and height in pixels. */
   size: [number, number];
+  /** A table with dated columns: the right edge of each in pixels, and its first and last year. */
+  dates?: [number, number, number][];
   /** What it shows, in a few words. */
   what: string;
   /** Who to thank, and under which licence it may be shown. */

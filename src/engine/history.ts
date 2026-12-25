@@ -105,8 +105,10 @@ export class History {
   figures(year: number): Figure[] {
     return this.tracks.flatMap((track) => {
       const { line, steps, parent } = track;
-      if (parent && year <= steps[0].year) return [];
-      const apart = parent ? smooth(this.between(steps[0].year, steps[1].year, year)) : 1;
+      // A branch leaves its parent; a letter from elsewhere, like thorn, comes in on its own. Only the first line was always there.
+      const born = parent ? steps[0].year : this.stops.findLast((y) => y < steps[0].year);
+      if (born !== undefined && year <= born) return [];
+      const apart = born === undefined ? 1 : smooth(this.between(born, steps[parent ? 1 : 0].year, year));
       const gone = line.until === undefined ? 0 : clamp01((this.axis(year) - this.axis(line.until)) / FADE);
       if (gone >= 1) return [];
       const settled = smooth(clamp01((this.axis(year) - this.axis(steps.at(-1)!.year)) / FADE));

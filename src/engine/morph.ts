@@ -16,7 +16,7 @@ interface Walk {
 }
 
 /** How near an end must be to another stroke to count as touching it. */
-const TOUCH = 45;
+const TOUCH = 90;
 /** How strongly matching keeps to equal distance along the stroke, against equal direction. */
 const STAY = 2;
 

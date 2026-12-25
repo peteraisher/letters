@@ -152,10 +152,10 @@ lines:
           right: { d: M334 -436 C212 -426 256 -216 245 0 }
         hand: { tool: Iron stylus, order: [stem, diag, -right], pace: 2 }
 
-      - year: 103
+      - year: 166
         name: Roman handwriting
-        place: Oxyrhynchus, Egypt
-        at: [30.66, 28.53]
+        place: Seleucia Pieria, Syria
+        at: [35.92, 36.12]
         ground: papyrus
         pen: { width: 62, thin: 0.72, angle: 40 }
         soft: 6
@@ -310,7 +310,7 @@ lines:
         soft: 3
         seen: { photo: malmesbury, at: [452, 190], scale: 6.2 }
         strokes:
-          stem: { d: M-112 -460 L-112 -98 L-62 -40 }
-          diag: { d: M-100 -344 L56 -432 }
-          right: { d: M56 -432 L109 -372 L109 -80 L161 -36 }
+          stem: { d: M-156 -451 L-110 -397 L-110 -100 L-62 -40 }
+          diag: { d: M-96 -338 L54 -432 }
+          right: { d: M54 -432 L109 -370 L109 -80 L163 -38 }
         hand: { tool: Broad quill, order: [stem, diag, right], pace: 0.8 }

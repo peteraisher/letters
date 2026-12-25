@@ -119,6 +119,21 @@ const weigh = () => (area = ink.reduce((s, v, i) => s + (near[i] ? v : 0), 0));
 weigh();
 const miss = (s: Stage) => { const d = drawn(s); let sum = 0; for (let i = 0; i < d.length; i++) if (near[i]) sum += Math.abs(d[i] - ink[i]); return sum / area; };
 
+/** The widest spot where we drew and the scribe did not: a side that leans or a stroke that overshoots hides well in an average. */
+const worst = () => {
+  const d = drawn(stage);
+  const deep: number[] = Array.from(d, (v, i) => (v > 0.5 && ink[i] < 0.5 ? 1 : 0));
+  let top = [0, 0, 0];
+  // Distance to the nearest spot that agrees, by two sweeps.
+  const pass = (from: number, to: number, by: number, around: [number, number][]) => { for (let i = from; i !== to; i += by) if (deep[i]) deep[i] = Math.min(...around.map(([j, far]) => (deep[i + j * by] ?? 0) + far)); };
+  const around: [number, number][] = [[-1, 1], [-COLS, 1], [-COLS - 1, Math.SQRT2], [-COLS + 1, Math.SQRT2]];
+  deep.forEach((v, i) => { if (v) deep[i] = 1e6; });
+  pass(0, deep.length, 1, around);
+  pass(deep.length - 1, -1, -1, [...around, [0, 0]]);
+  deep.forEach((v, i) => { if (v > top[0]) top = [v, X + (i % COLS) * STEP, Y + Math.floor(i / COLS) * STEP]; });
+  return [Math.round(2 * top[0] * STEP), top[1], top[2]];
+};
+
 // `place` leaves the drawing alone and moves the photograph under it. `check` only says whether it should move.
 if (options.includes('place') || options.includes('check')) {
   const was = miss(stage);
@@ -153,6 +168,7 @@ if (options.includes('place') || options.includes('check')) {
       if (!moves.some(Boolean)) break;
     }
   }
+  const [bare, bx, by] = worst();
   if (place) alone(() => {
   if (!stage.seen) {
     const list = readFileSync('specimens/seen.yaml', 'utf8').split('\n');
@@ -169,7 +185,7 @@ if (options.includes('place') || options.includes('check')) {
   // Three points is more than noise: the photograph would lie better somewhere else.
   const astray = !place && !stage.seen?.eye && was - now > 0.03;
   if (!place) { [ax, ay, seen.scale] = sure; process.exitCode = astray ? 1 : 0; }
-  console.log(`${name} ${id} ${when}: off by ${(was * 100).toFixed(0)}%${astray ? ' MISPLACED' : ''}${place ? ` → ${(now * 100).toFixed(0)}%, at ${ax.toFixed(1)}, ${ay.toFixed(1)}, scale ${seen.scale.toFixed(2)}` : ''}`);
+  console.log(`${name} ${id} ${when}: off by ${(was * 100).toFixed(0)}%${astray ? ' MISPLACED' : ''}, ${bare} wide with no ink at ${bx} ${by}${place ? ` → ${(now * 100).toFixed(0)}%, at ${ax.toFixed(1)}, ${ay.toFixed(1)}, scale ${seen.scale.toFixed(2)}` : ''}`);
   draw();
   process.exit();
 }

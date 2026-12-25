@@ -1,0 +1,155 @@
+# The hook came back, with its shaft.
+letter: Y
+
+strands:
+  left: { ink: crimson, story: "left arm" }
+  right: { ink: blue, story: "right arm" }
+  stem: { ink: green, story: "shaft → tail" }
+  bowl: { ink: umber, story: "thorn, a rune" }
+
+lines:
+  - id: capital
+    begins: {"letter":"V","line":"capital"}
+    stages:
+      - year: 156
+        name: Roman handwriting
+        place: Contrapollonopolis, Egypt
+        at: [32.87, 24.98]
+        ground: papyrus
+        note: Rome borrows it again, for Greek words.
+        pen: { width: 62, thin: 0.72, angle: 40 }
+        soft: 6
+        seen: { photo: ink, at: [1198, 2500], scale: 10 }
+        strokes:
+          left: { d: M-28 -252 C-29 -418 -90 -470 -146 -476 C-201 -482 -252 -448 -290 -424 }
+          right: { d: M-28 -252 C102 -378 212 -486 310 -498 }
+          stem: { d: M-28 -252 C-28 -171 -52 -94 -79 -16 }
+        hand: { tool: Reed pen, order: [-left, -right, stem], pace: 2 }
+
+      - year: 1784
+        name: Modern face
+        place: Didot, Paris
+        at: [2.35, 48.86]
+        ground: smooth
+        pen: { width: 98 }
+        ends: { cut: 0 }
+        serif: { slab: 13, bracket: 14 }
+        strokes:
+          left: { d: M11 -306 L-210 -700, start: { cut: 16 }, end: { cut: 0, serif: [110, 110] } }
+          right: { d: M25 -273 L248 -700, width: 15, end: { cut: 0, serif: [110, 110] } }
+          stem: { d: M11 -320 L11 0, end: { cut: 0, serif: [110, 110] } }
+
+      - year: 1898
+        name: Grotesque
+        place: Akzidenz, Berlin
+        at: [13.4, 52.52]
+        ground: handbill
+        pen: { width: 78 }
+        ends: { cut: 0 }
+        strokes:
+          left: { d: M12 -355 L-225 -700 }
+          right: { d: M-5 -355 L215 -700 }
+          stem: { d: M3 -385 L3 0 }
+
+      - year: 1927
+        name: Geometric
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        pen: { width: 104 }
+        ends: { cut: 0 }
+        strokes:
+          left: { d: M5 -305 L-221 -700 }
+          right: { d: M-5 -305 L221 -700 }
+          stem: { d: M0 -360 L0 0, width: 106 }
+
+  - id: small
+    from: capital
+    stages:
+      - year: 1000
+        circa: true
+        name: Old English script
+        place: England
+        at: [-1.5, 52.2]
+        ground: vellum
+        note: A dot, before i had one.
+        pen: { width: 84, thin: 0.3, angle: 30 }
+        soft: 4
+        seen: { photo: beowulf, at: [915, 585], scale: 10 }
+        strokes:
+          left: { d: M-4 2 L-156 -336 }
+          right: { d: M-4 2 C48 -74 180 -170 190 -324 }
+          stem: { d: M-4 2 L-156 228 L-269 378 }
+          stem.dot: { d: M-5 -468 L25 -448 }
+        hand: { tool: Quill, order: [-left, -right, stem, stem.dot], pace: 1.4 }
+
+      - year: 1400
+        circa: true
+        name: Middle English script
+        place: England
+        at: [-1.1, 52.6]
+        ground: vellum
+        pen: { width: 112, thin: 0.15, angle: 40 }
+        soft: 4
+        seen: { photo: yogh, at: [505, 215], scale: 6 }
+        strokes:
+          left: { d: M40 56 C8 -106 -42 -325 -102 -334 C-153 -342 -202 -246 -235 -168 }
+          right: { d: M40 56 C126 -23 232 -100 245 -196 C236 -246 174 -248 132 -228 }
+          stem: { d: M40 56 C-44 134 -292 284 -276 412 }
+          stem.curl: { d: M-276 412 C-263 512 -104 512 130 309 }
+        hand: { tool: Quill, order: [-left, -right, stem, stem.curl], pace: 1.1 }
+
+      - year: 1784
+        name: Modern face
+        place: Didot, Paris
+        at: [2.35, 48.86]
+        ground: smooth
+        pen: { width: 85 }
+        serif: { slab: 14, bracket: 14 }
+        strokes:
+          left: { d: M27 -32 L-112 -420, start: { cut: 66 }, end: { cut: 0, serif: [70, 70] } }
+          right: { d: M2 26 L192 -420, width: 15, end: { cut: 0, serif: [60, 70] } }
+          stem: { d: M2 26 L-60 172 C-100 255 -120 274 -158 274 C-176 274 -187 263 -203 239, width: 15 }
+          stem.ball: { d: M-203 149 L-203 239, width: 90, start: { round: true }, end: { round: true } }
+
+      - year: 1898
+        name: Grotesque
+        place: Akzidenz, Berlin
+        at: [13.4, 52.52]
+        ground: handbill
+        pen: { width: 75 }
+        strokes:
+          left: { d: M15 -10 L-143 -455, start: { cut: 0 }, end: { cut: 0 } }
+          right: { d: M12 -10 L157 -455, start: { cut: 0 }, end: { cut: 0 } }
+          stem: { d: M12 -10 L-20 90 C-45 165 -65 192 -110 192 L-160 190, start: { cut: 0 }, end: {} }
+
+      - year: 1927
+        name: Geometric
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        pen: { width: 99 }
+        ends: { cut: 0 }
+        strokes:
+          left: { d: M5 -90 L-190 -442, start: { cut: 63 } }
+          right: { d: M5 -90 L182 -442 }
+          stem: { d: M5 -90 L-163 240 }
+
+  - id: thorn
+    until: 1500
+    size: 0.8
+    stages:
+      - year: 1000
+        circa: true
+        name: Thorn
+        place: England
+        at: [-1.5, 52.2]
+        ground: vellum
+        note: The sound th. Later scribes wrote it like y.
+        pen: { width: 84, thin: 0.3, angle: 30 }
+        soft: 4
+        seen: { photo: beowulf, at: [1180, 320], scale: 10 }
+        strokes:
+          stem: { d: M-76 -700 L-64 -308 L-88 346 }
+          bowl: { d: M-24 -270 C32 -330 122 -314 115 -200 C106 -57 34 38 -54 99 }
+        hand: { tool: Quill, order: [stem, bowl], pace: 1.4 }

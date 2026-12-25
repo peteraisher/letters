@@ -18,12 +18,15 @@ export function family(files: Map<string, LetterFile>): Map<string, LetterFile> 
       const { year } = first;
       strands.set(letter, { ...files.get(origin)!.strands, ...file.strands });
       strands.set(origin, { ...file.strands, ...strands.get(origin)! });
-      // It is seen off at the next thing that happens in the letter it leaves.
-      const until = Math.min(...files.get(origin)!.lines.flatMap((l) => l.stages.map((s) => s.year)).filter((y) => y > year));
-      guests.set(origin, [...(guests.get(origin) ?? []), { id: `to-${letter}`, from: id, onward: letter, until, stages: [{ ...first, link: { letter, year } }] }]);
+      guests.set(origin, [...(guests.get(origin) ?? []), { id: `to-${letter}`, from: id, onward: letter, stages: [{ ...first, link: { letter, year } }] }]);
       return { ...line, stages: [...source.stages.filter((s) => s.year < year), { ...first, link: { letter: origin, year } }, ...rest] };
     });
     return [letter, { ...file, lines }] as const;
   }));
+  // A newcomer is seen off at the next thing that happens in the letter it leaves, be it another departure.
+  for (const [origin, leaving] of guests) {
+    const events = [...files.get(origin)!.lines, ...leaving].flatMap((l) => l.stages.map((s) => s.year));
+    for (const l of leaving) l.until = Math.min(...events.filter((y) => y > l.stages[0].year));
+  }
   return new Map([...joined].map(([k, f]) => [k, { ...f, strands: strands.get(k)!, lines: [...f.lines, ...(guests.get(k) ?? [])] }]));
 }

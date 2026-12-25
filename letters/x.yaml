@@ -1,0 +1,234 @@
+# Two strokes that have hardly changed.
+letter: X
+
+strands:
+  fall: { ink: crimson, story: "falling stroke" }
+  rise: { ink: blue, story: "rising stroke" }
+
+lines:
+  - id: capital
+    stages:
+      - year: -650
+        circa: true
+        name: X
+        place: Marsiliana, Etruria
+        at: [11.35, 42.53]
+        ground: ivory
+        note: Added by the Greeks. Here it spells ks.
+        pen: { width: 57 }
+        soft: 6
+        ends: { round: true }
+        seen: { photo: marsiliana, at: [225, 150], scale: 7.5 }
+        strokes:
+          fall: { d: M-100 -692 L-70 -386 L17 6 }
+          rise: { d: M149 -654 L-70 -386 L-262 -156 }
+
+      - year: -620
+        circa: true
+        name: X
+        place: Formello, near Veii
+        at: [12.4, 42.08]
+        ground: pottery
+        pen: { width: 53 }
+        soft: 6
+        ends: { round: true }
+        seen: { photo: formello, at: [2215, 190], scale: 5 }
+        strokes:
+          fall: { d: M-341 -383 C-144 -376 -44 -304 1 -254 L286 -125 }
+          rise: { d: M33 -589 C53 -454 15 -323 1 -254 C-18 -159 -43 -58 -41 26 }
+
+      - year: 113
+        name: Roman capital
+        place: Trajan’s Column, Rome
+        at: [12.48, 41.89]
+        ground: marble
+        pen: { width: 64 }
+        soft: 1
+        serif: { slab: 4, bracket: 70 }
+        seen: { photo: trajan, at: [1865.4, 888.7], scale: 5.66, eye: true }
+        strokes:
+          fall: { d: M-225 -688 L240 -12, width: 66, start: { cut: 0, serif: [44, 44] }, end: { cut: 0, serif: [44, 44] } }
+          rise: { d: M215 -688 L-240 -12, width: 40, start: { cut: 0, serif: [44, 44] }, end: { cut: 0, serif: [44, 44] } }
+
+      - year: 1784
+        name: Modern face
+        place: Didot, Paris
+        at: [2.35, 48.86]
+        ground: smooth
+        pen: { width: 98 }
+        ends: { cut: 0 }
+        serif: { slab: 13, bracket: 14 }
+        strokes:
+          fall: { d: M-217 -700 L211 0, start: { cut: 0, serif: [110, 110] }, end: { cut: 0, serif: [110, 110] } }
+          rise: { d: M179 -700 L-247 0, width: 15, start: { cut: 0, serif: [110, 110] }, end: { cut: 0, serif: [110, 110] } }
+
+      - year: 1898
+        name: Grotesque
+        place: Akzidenz, Berlin
+        at: [13.4, 52.52]
+        ground: handbill
+        pen: { width: 78 }
+        ends: { cut: 0 }
+        strokes:
+          fall: { d: M-219 -700 L240 0 }
+          rise: { d: M190 -700 L-243 0 }
+
+      - year: 1927
+        name: Geometric
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        pen: { width: 101 }
+        ends: { cut: 0 }
+        strokes:
+          fall: { d: M-189 -700 L216 0 }
+          rise: { d: M189 -700 L-216 0 }
+
+  - id: small
+    from: capital
+    stages:
+      - year: 79
+        name: Scratched in plaster
+        place: Pompeii
+        at: [14.49, 40.75]
+        ground: marble
+        pen: { width: 44 }
+        soft: 5
+        seen: { photo: wax, at: [75, 2204], scale: 11 }
+        strokes:
+          fall: { d: M-281 -304 C-174 -304 -95 -193 -21 -136 C56 -77 128 -44 176 -10 }
+          rise: { d: M232 -327 C136 -304 23 -181 -43 -115 C-95 -64 -156 6 -228 48 }
+        hand: { tool: Iron stylus, order: [fall, rise], pace: 2 }
+
+      - year: 103
+        name: Roman handwriting
+        place: Oxyrhynchus, Egypt
+        at: [30.66, 28.53]
+        ground: papyrus
+        pen: { width: 62, thin: 0.72, angle: 40 }
+        soft: 6
+        seen: { photo: ink, at: [925, 2374], scale: 13 }
+        strokes:
+          fall: { d: M-142 -375 C-46 -370 22 -294 44 -227 L191 13 }
+          rise: { d: M197 -380 C120 -368 70 -262 44 -227 C-52 -99 -140 42 -249 73 }
+        hand: { tool: Reed pen, order: [fall, rise], pace: 2 }
+
+      - year: 350
+        circa: true
+        name: Later Roman cursive
+        place: Hermopolis, Egypt
+        at: [30.8, 27.78]
+        ground: papyrus
+        pen: { width: 40, thin: 0.55, angle: 35 }
+        soft: 6
+        seen: { photo: hermopolis, at: [1150, 329], scale: 5.5 }
+        strokes:
+          fall: { d: M-213 -497 C-235 -413 -238 -336 -182 -316 C-60 -273 182 -8 346 133 }
+          rise: { d: M110 -439 L-24 -222 L-186 91 }
+        hand: { tool: Reed pen, order: [fall, rise], pace: 1.6 }
+
+      - year: 510
+        circa: true
+        name: Half-uncial
+        place: Cagliari, Sardinia
+        at: [9.12, 39.22]
+        ground: vellum
+        pen: { width: 104, thin: 0.36, angle: 12 }
+        soft: 5
+        seen: { photo: hilary, at: [1977, 731], scale: 9 }
+        strokes:
+          fall: { d: M-132 -296 C-76 -292 -59 -216 -45 -164 C-14 -54 72 48 198 71 }
+          rise: { d: M169 -330 C88 -392 -11 -294 -50 -138 C-89 21 -252 348 -300 470, angle: 65 }
+        hand: { tool: Broad pen, order: [fall, rise], pace: 0.9 }
+
+      - year: 1000
+        circa: true
+        name: Old English script
+        place: England
+        at: [-1.5, 52.2]
+        ground: vellum
+        pen: { width: 84, thin: 0.3, angle: 30 }
+        soft: 4
+        seen: { photo: beowulf, at: [280, 1135], scale: 10 }
+        strokes:
+          fall: { d: M-229 -300 C-154 -330 -123 -224 -110 -126 C-96 -22 -33 19 34 8 C87 -1 138 -46 189 -76 }
+          rise: { d: M116 -306 C6 -360 -77 -287 -110 -126 C-128 -37 -282 96 -426 224 }
+        hand: { tool: Quill, order: [fall, rise], pace: 1.4 }
+
+      - year: 1471
+        name: Humanist small letter
+        place: Venice
+        at: [12.33, 45.44]
+        ground: paper
+        pen: { width: 84, thin: 1, angle: 8 }
+        soft: 4
+        ends: { round: true }
+        seen: { photo: venice, at: [361, 460], scale: 7.5 }
+        strokes:
+          fall: { d: M-67 -381 L187 53 }
+          rise: { d: M264 -380 L-122 49, width: 44 }
+
+      - year: 1784
+        name: Modern face
+        place: Didot, Paris
+        at: [2.35, 48.86]
+        ground: smooth
+        pen: { width: 82 }
+        serif: { slab: 14, bracket: 14 }
+        strokes:
+          fall: { d: M-143 -420 L143 0, start: { cut: 0, serif: [70, 70] }, end: { cut: 0, serif: [70, 70] } }
+          rise: { d: M133 -420 L-172 0, width: 15, start: { cut: 0, serif: [70, 70] }, end: { cut: 0, serif: [70, 70] } }
+
+      - year: 1898
+        name: Grotesque
+        place: Akzidenz, Berlin
+        at: [13.4, 52.52]
+        ground: handbill
+        pen: { width: 74 }
+        ends: { cut: 0 }
+        strokes:
+          fall: { d: M-160 -455 L165 0 }
+          rise: { d: M150 -455 L-170 0 }
+
+      - year: 1927
+        name: Geometric
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        pen: { width: 95 }
+        ends: { cut: 0 }
+        strokes:
+          fall: { d: M-158 -442 L191 0 }
+          rise: { d: M158 -442 L-191 0 }
+
+  - id: textura
+    from: small
+    until: 1941
+    size: 0.5
+    stages:
+      - year: 1250
+        circa: true
+        name: Early Gothic
+        place: Italy?
+        at: [9.19, 45.46]
+        ground: vellum
+        pen: { width: 128, thin: 0.1, angle: 40 }
+        soft: 5
+        seen: { photo: herbal, at: [215, 297], scale: 7 }
+        strokes:
+          fall: { d: M-158 -410 L-54 -426 L-16 -148 L66 4 }
+          rise: { d: M110 -380 L198 -332 L78 -178 L-40 -74 L-140 14 }
+        hand: { tool: Broad quill, order: [fall, rise], pace: 0.8 }
+
+      - year: 1457
+        name: Blackletter
+        place: Herne, near Brussels
+        at: [4.02, 50.72]
+        ground: vellum
+        pen: { width: 128, thin: 0.1, angle: 40 }
+        soft: 3
+        seen: { photo: malmesbury, at: [829, 460], scale: 6.2 }
+        strokes:
+          fall: { d: M-132 -368 L-20 -386 L-20 -70 L86 26 }
+          rise: { d: M196 -338 L98 -414 L34 -316 L-16 -72 L-226 112 }
+        hand: { tool: Broad quill, order: [fall, rise], pace: 0.8 }

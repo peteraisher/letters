@@ -332,9 +332,9 @@ lines:
         soft: 3
         seen: { photo: malmesbury, at: [487, 455], scale: 6.2 }
         strokes:
-          stem: { d: M-223 -434 L-223 -68 L-178 -10 }
-          down: { d: M-223 -340 L-62 -428 }
-          up: { d: M-62 -428 L1 -374 L1 -74 L47 -30 }
-          last: { d: M158 -426 L236 -360 L236 -64 L292 -10 }
-          last.arch: { d: M-1 -342 L158 -426 }
+          stem: { d: M-280 -429 L-223 -379 L-223 -68 L-176 -12 }
+          down: { d: M-219 -336 L-62 -428 }
+          up: { d: M-62 -428 L1 -370 L1 -74 L45 -32 }
+          last: { d: M158 -424 L236 -356 L236 -64 L292 -10 }
+          last.arch: { d: M1 -338 L158 -424 }
         hand: { tool: Broad quill, order: [stem, down, up, last.arch, last], pace: 0.8 }

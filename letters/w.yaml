@@ -1,0 +1,147 @@
+# Two Vs, side by side.
+letter: W
+
+strands:
+  left: { ink: crimson, story: "first v" }
+  right: { ink: blue, story: "first v" }
+  stem: { ink: green, story: "shaft of the hook" }
+  bowl: { ink: umber, story: "wynn, a rune" }
+
+lines:
+  - id: capital
+    begins: {"letter":"V","line":"capital"}
+    stages:
+      - year: 1400
+        circa: true
+        name: Chaucer’s W
+        place: London
+        at: [-0.12, 51.51]
+        ground: vellum
+        note: Two Vs, woven through each other.
+        pen: { width: 100 }
+        soft: 2
+        ends: { cut: 0 }
+        seen: { photo: hengwrt, at: [540, 950], scale: 0.92, eye: true }
+        strokes:
+          left: { d: M-122 14 L-276 -709, width: 86 }
+          right: { d: M-122 14 L122 -689, width: 48 }
+          left.two: { d: M59 38 L-70 -669, width: 70 }
+          right.two: { d: M59 38 L350 -657, width: 52 }
+
+      - year: 1784
+        name: Modern face
+        place: Didot, Paris
+        at: [2.35, 48.86]
+        ground: smooth
+        pen: { width: 98 }
+        ends: { cut: 0 }
+        serif: { slab: 13, bracket: 14 }
+        strokes:
+          left: { d: M-143 26 L-399 -700, start: { cut: 0, point: 70.5 }, end: { cut: 0, serif: [110, 110] } }
+          right: { d: M-182.5 26 L20 -540, width: 15, start: { cut: 0, point: -70.5 } }
+          left.two: { d: M222 26 L-35 -700, start: { cut: 0, point: 70.5 }, end: { cut: 0, serif: [110, 110] } }
+          right.two: { d: M182.6 26 L440 -700, width: 15, start: { cut: 0, point: -70.5 }, end: { cut: 0, serif: [110, 110] } }
+
+      - year: 1898
+        name: Grotesque
+        place: Akzidenz, Berlin
+        at: [13.4, 52.52]
+        ground: handbill
+        pen: { width: 78 }
+        ends: { cut: 0 }
+        strokes:
+          left: { d: M-247 0 L-467 -700 }
+          right: { d: M-234 0 L-5 -700 }
+          left.two: { d: M244 0 L-4 -700 }
+          right.two: { d: M238 0 L466 -700 }
+
+      - year: 1927
+        name: Geometric
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        pen: { width: 102 }
+        strokes:
+          left: { d: M-137 47 L-433 -700, start: { cut: 0, point: 68.4 }, end: { cut: 0 } }
+          right: { d: M-246 47 L50 -735, start: { cut: 0, point: -68.4 }, end: { cut: 0, point: -69 } }
+          left.two: { d: M246 47 L-50 -735, start: { cut: 0, point: 68.4 }, end: { cut: 0, point: 69 } }
+          right.two: { d: M137 47 L433 -700, start: { cut: 0, point: -68.4 }, end: { cut: 0 } }
+
+  - id: small
+    from: capital
+    stages:
+      - year: 1784
+        name: Modern face
+        place: Didot, Paris
+        at: [2.35, 48.86]
+        ground: smooth
+        pen: { width: 82 }
+        serif: { slab: 14, bracket: 14 }
+        strokes:
+          left: { d: M-103 22 L-262 -420, start: { cut: 0, point: 68 }, end: { cut: 0, serif: [70, 70] } }
+          right: { d: M-148 22 L33 -410, width: 15, start: { cut: 0, point: -68 } }
+          left.two: { d: M180 22 L10 -420, start: { cut: 0, point: 68 }, end: { cut: 0, serif: [70, 70] } }
+          right.two: { d: M134.5 22 L308 -420, width: 15, start: { cut: 0, point: -68 }, end: { cut: 0, serif: [60, 70] } }
+
+      - year: 1898
+        name: Grotesque
+        place: Akzidenz, Berlin
+        at: [13.4, 52.52]
+        ground: handbill
+        pen: { width: 74 }
+        strokes:
+          left: { d: M-148 0 L-301 -455, start: { cut: 0 }, end: { cut: 0 } }
+          right: { d: M-142 0 L3 -455, start: { cut: 0 }, end: { cut: 0 } }
+          left.two: { d: M154 0 L10 -455, start: { cut: 0 }, end: { cut: 0 } }
+          right.two: { d: M160 0 L300 -455, start: { cut: 0 }, end: { cut: 0 } }
+
+      - year: 1927
+        name: Geometric
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        pen: { width: 98 }
+        strokes:
+          left: { d: M-76 26 L-296 -442, start: { cut: 0, point: 65 }, end: { cut: 0 } }
+          right: { d: M-168 26 L49 -477, start: { cut: 0, point: -65 }, end: { cut: 0, point: -66.7 } }
+          left.two: { d: M168 26 L-49 -477, start: { cut: 0, point: 65 }, end: { cut: 0, point: 66.7 } }
+          right.two: { d: M76 26 L296 -442, start: { cut: 0, point: -65 }, end: { cut: 0 } }
+
+  - id: textura
+    from: capital
+    until: 1941
+    size: 0.5
+    stages:
+      - year: 1477
+        name: First English print
+        place: Caxton, Westminster
+        at: [-0.13, 51.5]
+        ground: paper
+        pen: { width: 152, thin: 0.58, angle: 45 }
+        soft: 5
+        ends: { cut: 45 }
+        seen: { photo: caxton, at: [2700, 212], scale: 7.8 }
+        strokes:
+          left: { d: M-14 24 L-98 -50 L-149 -250 L-235 -644 }
+          left.two: { d: M195 41 L80 -148 L89 -396 L-35 -725 }
+          right.loop: { d: M-286 -661 L-67 -747 L247 -732 L323 -640 L231 -507 }
+          right.two: { d: M195 41 L328 -123 L312 -308 L170 -369 }
+
+  - id: wynn
+    until: 1300
+    size: 0.8
+    stages:
+      - year: 1000
+        circa: true
+        name: Wynn
+        place: England
+        at: [-1.5, 52.2]
+        ground: vellum
+        note: A rune wrote w, until w itself arrived.
+        pen: { width: 84, thin: 0.3, angle: 30 }
+        soft: 4
+        seen: { photo: beowulf, at: [985, 1155], scale: 10 }
+        strokes:
+          stem: { d: M-70 -338 L-70 -54 L-40 386 }
+          bowl: { d: M-42 -298 C20 -374 118 -370 108 -230 C99 -104 54 -18 -48 78 }
+        hand: { tool: Quill, order: [stem, bowl], pace: 1.4 }

@@ -6,8 +6,9 @@ import { Ductus } from '../src/engine/ductus';
 import { family } from '../src/engine/family';
 import { History } from '../src/engine/history';
 import { CAP, inkStage, inkStroke, penFor, strandOf, type Ribbon } from '../src/engine/ribbon';
+import { morph } from '../src/engine/morph';
 import { inkBox, SOFT, windowOn } from '../src/engine/window';
-import type { LetterFile, Palette, Photo } from '../src/engine/types';
+import type { LetterFile, Palette, Photo, Stage } from '../src/engine/types';
 
 const read = (f: string) => parse(readFileSync(`letters/${f}`, 'utf8'));
 const palette: Palette = read('palette.yaml');
@@ -19,6 +20,11 @@ type Point = [number, number];
 const outline = ({ a, b }: Ribbon): Point[] => {
   const points = (e: Float64Array) => Array.from({ length: e.length / 2 }, (_, i): Point => [e[2 * i], e[2 * i + 1]]);
   return [...points(a), ...points(b).reverse()];
+};
+/** The first and last point of a stroke, as written in the letter's file. */
+const strokeEnds = (s: Stage, key: string) => {
+  const n = s.strokes[key].d.match(/-?[\d.]+/g)!.map(Number);
+  return [n.slice(0, 2), n.slice(-2)];
 };
 /** How far a point lies outside an outline; 0 if it is within. */
 const outside = (line: Point[], [x, y]: Point) => {
@@ -148,7 +154,8 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
   it('ends each stroke flush with the stroke it meets, with no corner left over', () => {
     // An end that runs into another stroke must be buried in it, or lie along its edge.
     const stray: string[] = [];
-    for (const s of stages.filter((x) => !x.hand)) {
+    const nib = (s: Stage) => s.hand || (s.ends?.cut !== undefined && s.ends.cut === s.pen.angle); // a pen's own slanted ends, also when cut in type
+    for (const s of stages.filter((x) => !nib(x))) {
       const inks = Object.entries(s.strokes).map(([key, stroke]) => ({ key, stroke, ink: inkStroke(stroke, s) }));
       for (const { key, stroke, ink } of inks) {
         for (const which of ['start', 'end'] as const) {
@@ -207,6 +214,54 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
       const spare = Math.min(ink.left - view.left, ink.top - view.top, view.right - ink.right, view.bottom - ink.bottom);
       expect(spare, `${s.name} ${s.year}: ink runs into the edge of the photograph`).toBeGreaterThan(SOFT);
     }
+  });
+
+  it('brings two mitred legs to one sharp point', () => {
+    const open: string[] = [];
+    for (const s of stages) {
+      const tips = Object.entries(s.strokes).flatMap(([key, stroke]) => (['start', 'end'] as const).filter((w) => Math.abs(stroke[w]?.point ?? 90) !== 90).map((w) => {
+        const ink = inkStroke(stroke, s);
+        const [i, j] = w === 'start' ? [CAP, ink.a.length / 2 - 1 - CAP] : [ink.a.length / 2 - 1 - CAP, CAP];
+        const away = Math.sign(ink.c[2 * i + 1] - ink.c[2 * j + 1]);
+        const [x, y] = [ink.a, ink.b].map((e): Point => [e[2 * i], e[2 * i + 1]]).sort((p, q) => away * (q[1] - p[1]))[0];
+        const rests = Object.entries(s.strokes).some(([k, o]) => k !== key && outside(outline(inkStroke(o, s)), [x, y]) < 3);
+        return { key, w, x, y, away, rests };
+      }));
+      for (const p of tips) if (!p.rests && !tips.some((q) => q.key !== p.key && q.away === p.away && Math.hypot(q.x - p.x, q.y - p.y) < 40)) open.push(`${s.name} ${s.year}: ${p.w} of ${p.key} ends at ${Math.round(p.x)} ${Math.round(p.y)}, with no other leg's point there`);
+    }
+    expect(open).toEqual([]);
+  });
+
+  it('dates each form by the column of the table it was taken from', () => {
+    for (const s of stages.filter((x) => x.seen)) {
+      const column = photos[s.seen!.photo].dates?.find(([edge]) => s.seen!.at[0] < edge);
+      if (!column) continue;
+      expect(s.year, `${s.name} ${s.year}: from the column ${column[1]}–${column[2]}`).toBeGreaterThanOrEqual(column[1]);
+      expect(s.year, `${s.name} ${s.year}: from the column ${column[1]}–${column[2]}`).toBeLessThanOrEqual(column[2]);
+    }
+  });
+
+  it('keeps hold of a stroke that fades away', () => {
+    // A stroke that hangs on another goes back into it: it must not come loose and shrink on its own.
+    const tip = (r: Ribbon, end: 0 | 1): Point => { const i = end ? r.c.length - 2 : 0; return [r.c[i], r.c[i + 1]]; };
+    const loose: string[] = [];
+    for (const line of file.lines) line.stages.slice(1).forEach((next, i) => {
+      const prev = line.stages[i];
+      const [a, b] = [inkStage(prev), inkStage(next)];
+      for (const [near, far, back] of [[a, b, false], [b, a, true]] as const) {
+        const blend = morph(a, b);
+        const written = (key: string) => strokeEnds(back ? next : prev, key).map(String);
+        const now = blend(back ? 0.75 : 0.25);
+        for (const [key, stroke] of near) if (!far.has(key) && now.has(key) && written(key)[0] !== written(key)[1]) {
+          // Where it hung on two strokes that part, it can only go with one.
+          const drift = [...near].filter(([k]) => far.has(k)).flatMap(([other, rest]) => ([0, 1] as const).flatMap((p) => ([0, 1] as const)
+            .filter((q) => written(key)[p] === written(other)[q])
+            .map((q) => Math.hypot(...[0, 1].map((x) => tip(now.get(key)!, p)[x] - tip(now.get(other)!, q)[x])) - Math.hypot(...[0, 1].map((x) => tip(stroke, p)[x] - tip(rest, q)[x])))));
+          if (drift.length && Math.min(...drift) > 40) loose.push(`${line.id} ${prev.year} to ${next.year}: ${key} comes ${Math.round(Math.min(...drift))} loose`);
+        }
+      }
+    });
+    expect(loose).toEqual([]);
   });
 
   it('keeps a meeting point whole while it changes shape', () => {

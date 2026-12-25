@@ -270,6 +270,6 @@ lines:
         soft: 3
         seen: { photo: malmesbury, at: [661, 590], scale: 6.5 }
         strokes:
-          stem: { d: M-8 -410 L-8 -28 L40 24 }
-          dot: { d: M36 -600 L30 -530, angle: 86 }
+          stem: { d: M-50 -378 L-4 -338 L-4 -24 L40 24 }
+          dot: { d: M34 -596 L30 -538, angle: 86 }
         hand: { tool: Broad quill, order: [stem, dot], pace: 0.8 }

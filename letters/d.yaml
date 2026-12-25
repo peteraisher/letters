@@ -4,6 +4,7 @@ letter: D
 strands:
   stem: { ink: crimson, story: "one side → stem → round bowl" }
   bowl: { ink: blue, story: "two sides → bowl → tall stroke" }
+  bar: { ink: green, story: "bar of eth" }
 
 lines:
   - id: capital
@@ -299,3 +300,24 @@ lines:
           stem: { d: M-91 -472 L-117 -404 L-117 -70 L2 20 }
           bowl: { d: M-91 -472 L130 -364 L139 -48 L2 20 }
         hand: { tool: Broad quill, order: [stem, bowl], pace: 0.8 }
+
+  - id: eth
+    from: round
+    until: 1300
+    size: 0.8
+    stages:
+      - year: 1000
+        circa: true
+        name: Eth
+        place: England
+        at: [-1.5, 52.2]
+        ground: vellum
+        note: A bar turns d into the sound th.
+        pen: { width: 84, thin: 0.3, angle: 30 }
+        soft: 4
+        seen: { photo: beowulf, at: [965, 455], scale: 10 }
+        strokes:
+          stem: { d: M20 -304 C-82 -264 -159 -186 -162 -112 C-166 -5 -52 16 124 -40 }
+          bowl: { d: M-196 -792 C-118 -652 -66 -530 0 -434 C76 -324 136 -202 142 -62 }
+          bar: { d: M-22 -534 C60 -522 120 -614 196 -612 L250 -500 }
+        hand: { tool: Quill, order: [stem, bowl, bar], pace: 1.2 }

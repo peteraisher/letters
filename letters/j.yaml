@@ -1,0 +1,123 @@
+# An i with a tail.
+letter: J
+
+strands:
+  stem: { ink: crimson, story: "stem" }
+  tail: { ink: green, story: "tail" }
+  dot: { ink: blue, story: "dot" }
+
+lines:
+  - id: small
+    from: capital
+    begins: {"letter":"I","line":"small"}
+    stages:
+      - year: 1250
+        circa: true
+        name: Long i
+        place: Italy?
+        at: [9.19, 45.46]
+        ground: vellum
+        note: A tail marks the i that starts a word.
+        pen: { width: 128, thin: 0.1, angle: 40 }
+        soft: 5
+        seen: { photo: herbal, at: [790, 297], scale: 7 }
+        strokes:
+          stem: { d: M-48 -324 L29 -360 L29 6 }
+          tail: { d: M29 6 L29 174 L2 234 }
+        hand: { tool: Broad quill, order: [stem, tail], pace: 0.8 }
+
+      - year: 1457
+        name: Long i
+        place: Herne, near Brussels
+        at: [4.02, 50.72]
+        ground: vellum
+        pen: { width: 128, thin: 0.1, angle: 40 }
+        soft: 3
+        seen: { photo: malmesbury, at: [680, 590], scale: 6.2 }
+        strokes:
+          stem: { d: M27 -362 L81 -321 L81 -2 }
+          tail: { d: M81 -2 L81 62 L-18 100 }
+        hand: { tool: Broad quill, order: [stem, tail], pace: 0.8 }
+
+      - year: 1784
+        name: Modern face
+        place: Didot, Paris
+        at: [2.35, 48.86]
+        ground: smooth
+        note: Now a letter of its own.
+        pen: { width: 86 }
+        serif: { slab: 14, bracket: 14 }
+        strokes:
+          stem: { d: M82 -420 L82 100, start: { cut: 0, serif: [70, 0] }, end: { cut: 0 } }
+          tail: { d: M82 100 C82 210 45 256 -10 256 C-45 256 -66 238 -86 212, start: { cut: 0 }, swell: [1, 0.7, 0.3, 0.16, 0.16] }
+          tail.ball: { d: M-86 143 L-86 212, width: 69, start: { round: true }, end: { round: true } }
+          dot: { d: M82 -702 L82 -598, width: 104, start: { round: true }, end: { round: true } }
+
+      - year: 1898
+        name: Grotesque
+        place: Akzidenz, Berlin
+        at: [13.4, 52.52]
+        ground: handbill
+        pen: { width: 77 }
+        strokes:
+          stem: { d: M19 -460 L19 90, start: { cut: 0 }, end: { cut: 0 } }
+          tail: { d: M19 90 C19 150 -10 178 -60 178 L-100 178, width: 74, start: {}, end: {} }
+          dot: { d: M19 -700 L19 -620, start: { cut: 0 }, end: { cut: 0 } }
+
+      - year: 1927
+        name: Geometric
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        note: And the tail goes.
+        pen: { width: 103 }
+        strokes:
+          stem: { d: M0 -442 L0 240, start: { cut: 0 }, end: { cut: 0 } }
+          dot: { d: M0 -692 L0 -558, width: 134, start: { round: true }, end: { round: true } }
+
+  - id: capital
+    begins: {"letter":"I","line":"capital"}
+    stages:
+      - year: 1784
+        name: Modern face
+        place: Didot, Paris
+        at: [2.35, 48.86]
+        ground: smooth
+        pen: { width: 98 }
+        ends: { cut: 0 }
+        serif: { slab: 13, bracket: 14 }
+        strokes:
+          stem: { d: M49 -700 L49 -200, start: { cut: 0, serif: [110, 110] } }
+          tail: { d: M49 -200 C49 -50 10 2 -55 2 C-100 2 -126 -4 -150 -36, swell: [1, 0.75, 0.35, 0.14, 0.14, 0.3] }
+          tail.ball: { d: M-150 -154 L-150 -36, width: 118, start: { round: true }, end: { round: true } }
+
+      - year: 1816
+        name: First sans serif
+        place: Caslon, London
+        at: [-0.12, 51.51]
+        ground: poster
+        pen: { width: 134 }
+        seen: { photo: caslon, at: [1310.7, 259.3], scale: 4.28 }
+        strokes:
+          stem: { d: M113 -700 L113 -240, start: { cut: 0 }, end: { cut: 0 } }
+          tail: { d: M113 -240 C113 -110 60 -65 -20 -65 C-95 -65 -145 -120 -155 -270, start: {}, end: { cut: 0 } }
+
+      - year: 1898
+        name: Grotesque
+        place: Akzidenz, Berlin
+        at: [13.4, 52.52]
+        ground: handbill
+        pen: { width: 78 }
+        strokes:
+          stem: { d: M166 -700 L166 -200, start: { cut: 0 }, end: { cut: 0 } }
+          tail: { d: M166 -200 C166 -95 95 -40 -5 -40 C-95 -40 -165 -90 -175 -200, start: {}, end: { cut: 0 } }
+
+      - year: 1927
+        name: Geometric
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        pen: { width: 106 }
+        strokes:
+          stem: { d: M103 -700 L103 -230, start: { cut: 0 }, end: { cut: 0 } }
+          tail: { d: M103 -230 C103 -110 40 -45 -40 -45 L-102 -45, width: 98, start: {}, end: { cut: 63 } }

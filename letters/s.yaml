@@ -323,7 +323,7 @@ lines:
         soft: 3
         seen: { photo: malmesbury, at: [740, 595], scale: 6.2 }
         strokes:
-          spine: { d: M-136 -374 L-136 -254 L81 -186 L81 -48 }
-          top: { d: M-136 -374 L-54 -432 L64 -352 }
-          foot: { d: M-146 -80 L-18 8 L81 -48 }
+          spine: { d: M-147 -345 L-126 -201 L23 -263 L83 -152 L83 -63 L16 12 }
+          top: { d: M-147 -345 L-73 -428 L64 -350 }
+          foot: { d: M-110 -184 L-130 -61 L16 12 }
         hand: { tool: Broad quill, order: [spine, foot, top], pace: 0.8 }

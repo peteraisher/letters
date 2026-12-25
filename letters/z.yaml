@@ -1,0 +1,195 @@
+# Two bars and a link between them.
+letter: Z
+
+strands:
+  top: { ink: blue, story: "upper bar" }
+  slope: { ink: crimson, story: "link → slope" }
+  foot: { ink: green, story: "lower bar" }
+
+lines:
+  - id: capital
+    stages:
+      - year: -1850
+        circa: true
+        name: ḏayp, “eyebrow”
+        place: Serabit el-Khadim, Sinai
+        at: [33.46, 29.04]
+        ground: sandstone
+        pen: { width: 116 }
+        soft: 10
+        ends: { round: true }
+        strokes:
+          top: { d: M-417 -306 L370 -344, swell: [0.35, 0.9, 1, 1, 0.6] }
+          foot: { d: M-401 -47 L424 -65, swell: [0.4, 0.9, 1, 1, 0.6] }
+
+      - year: -840
+        circa: true
+        name: zayin
+        place: Stele of Mesha, Moab
+        at: [35.78, 31.5]
+        ground: basalt
+        note: A link joins the bars.
+        pen: { width: 84 }
+        soft: 8
+        ends: { round: true }
+        seen: { photo: mesha, at: [890, 942], scale: 10 }
+        strokes:
+          top: { d: M-288 -349 L46 -418 L310 -504 }
+          slope: { d: M46 -418 L46 -88 }
+          foot: { d: M-302 2 L46 -88 L318 -146 }
+
+      - year: -650
+        circa: true
+        name: Zeta
+        place: Marsiliana, Etruria
+        at: [11.35, 42.53]
+        ground: ivory
+        pen: { width: 57 }
+        soft: 6
+        ends: { round: true }
+        seen: { photo: marsiliana, at: [1440, 150], scale: 7.5 }
+        strokes:
+          top: { d: M-170 -643 L118 -648 }
+          slope: { d: M17 -637 L-30 -17 }
+          foot: { d: M-165 -12 L118 -12 }
+
+      - year: -620
+        circa: true
+        name: Zeta
+        place: Formello, near Veii
+        at: [12.4, 42.08]
+        ground: pottery
+        pen: { width: 50 }
+        soft: 6
+        ends: { round: true }
+        seen: { photo: formello, at: [525, 210], scale: 5 }
+        strokes:
+          top: { d: M-117 -671 L52 -540 }
+          slope: { d: M-24 -710 L23 41 }
+          foot: { d: M-92 -141 L115 -47 }
+
+      - year: 1784
+        name: Modern face
+        place: Didot, Paris
+        at: [2.35, 48.86]
+        ground: smooth
+        pen: { width: 92 }
+        ends: { cut: 0 }
+        serif: { slab: 13, bracket: 140 }
+        strokes:
+          top: { d: M-212 -693 L249 -693, width: 14, start: { cut: 88, serif: [160, 0] } }
+          slope: { d: M196 -700 L-215 0 }
+          foot: { d: M-268 -7 L262 -7, width: 14, end: { cut: 88, serif: [0, 200] } }
+
+      - year: 1898
+        name: Grotesque
+        place: Akzidenz, Berlin
+        at: [13.4, 52.52]
+        ground: handbill
+        pen: { width: 78 }
+        ends: { cut: 0 }
+        strokes:
+          top: { d: M-241 -664 L255 -664 }
+          slope: { d: M209 -640 L-265 -60 }
+          foot: { d: M-315 -38 L225 -38 }
+
+      - year: 1927
+        name: Geometric
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        pen: { width: 100 }
+        ends: { cut: 0 }
+        strokes:
+          top: { d: M-205 -650 L226 -650, end: { cut: 60.5 } }
+          slope: { d: M197 -700 L-199 0 }
+          foot: { d: M-229 -50 L251 -50, start: { cut: 60.5 } }
+
+  - id: small
+    from: capital
+    stages:
+      - year: 61
+        name: Roman handwriting
+        place: Pompeii
+        at: [14.49, 40.75]
+        ground: papyrus
+        note: Rome borrows it again, for Greek words.
+        pen: { width: 62, thin: 0.72, angle: 40 }
+        soft: 6
+        seen: { photo: ink, at: [445, 2590], scale: 10 }
+        strokes:
+          top: { d: M-110 -444 C-147 -314 -92 -216 10 -210 }
+          slope: { d: M148 -270 L-158 -20 }
+          foot: { d: M-158 -20 C-90 -40 -6 -72 34 -50 L114 10 }
+        hand: { tool: Reed pen, order: [top, slope, foot], pace: 2 }
+
+      - year: 510
+        circa: true
+        name: Half-uncial
+        place: Cagliari, Sardinia
+        at: [9.12, 39.22]
+        ground: vellum
+        pen: { width: 56, thin: 0.6, angle: 12 }
+        soft: 5
+        seen: { photo: hilary, at: [2010, 1175], scale: 9 }
+        strokes:
+          top: { d: M-255 -384 C-194 -348 -92 -286 -17 -276 }
+          slope: { d: M161 -408 L-225 -16 }
+          foot: { d: M-225 -16 C-90 -36 46 -75 163 -28 C220 -5 192 76 142 125 }
+        hand: { tool: Broad pen, order: [top, slope, foot] }
+
+      - year: 1784
+        name: Modern face
+        place: Didot, Paris
+        at: [2.35, 48.86]
+        ground: smooth
+        pen: { width: 80 }
+        ends: { cut: 0 }
+        serif: { slab: 13, bracket: 80 }
+        strokes:
+          top: { d: M-150 -413 L167 -413, width: 14, start: { cut: 88, serif: [100, 0] } }
+          slope: { d: M120 -420 L-132 0 }
+          foot: { d: M-178 -7 L170 -7, width: 14, end: { cut: 88, serif: [0, 120] } }
+
+      - year: 1898
+        name: Grotesque
+        place: Akzidenz, Berlin
+        at: [13.4, 52.52]
+        ground: handbill
+        pen: { width: 70 }
+        ends: { cut: 0 }
+        strokes:
+          top: { d: M-150 -424 L160 -424 }
+          slope: { d: M113 -404 L-143 -52 }
+          foot: { d: M-190 -36 L148 -36 }
+
+      - year: 1927
+        name: Geometric
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        pen: { width: 94 }
+        ends: { cut: 0 }
+        strokes:
+          top: { d: M-180 -395 L202 -395, end: { cut: 50.8 } }
+          slope: { d: M180 -442 L-180 0 }
+          foot: { d: M-202 -48 L220 -48, start: { cut: 50.8 } }
+
+  - id: textura
+    from: small
+    until: 1941
+    size: 0.5
+    stages:
+      - year: 1477
+        name: First English print
+        place: Caxton, Westminster
+        at: [-0.13, 51.5]
+        ground: paper
+        pen: { width: 179, thin: 0.46, angle: 46 }
+        soft: 5
+        ends: { cut: 46 }
+        seen: { photo: caxton, at: [345, 850], scale: 7.8 }
+        strokes:
+          top: { d: M-162 -304 L-54 -368 L92 -368 }
+          slope: { d: M155 -420 L30 -204 L-106 -38 }
+          foot: { d: M30 -204 L44 -124 L84 68 L54 238 L-154 354 }

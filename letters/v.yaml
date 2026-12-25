@@ -1,0 +1,200 @@
+# A hook that lost its shaft.
+letter: V
+
+strands:
+  left: { ink: crimson, story: "left arm of the hook → left stroke" }
+  right: { ink: blue, story: "right arm of the hook → right stroke" }
+  stem: { ink: green, story: "shaft of the hook" }
+
+lines:
+  - id: capital
+    stages:
+      - year: -1850
+        circa: true
+        name: wāw, “hook”
+        place: Serabit el-Khadim, Sinai
+        at: [33.46, 29.04]
+        ground: sandstone
+        note: The same hook that became F.
+        pen: { width: 59 }
+        soft: 10
+        ends: { round: true }
+        strokes:
+          stem: { d: M-4 -308 L-4 -12 }
+          left: { d: M-4 -308 C-118 -380 -157 -454 -138 -529 C-117 -611 -34 -674 40 -667 }
+          right: { d: M-4 -308 C56 -362 139 -434 143 -513 C148 -608 97 -662 40 -667 }
+
+      - year: -840
+        circa: true
+        name: wāw
+        place: Stele of Mesha, Moab
+        at: [35.78, 31.5]
+        ground: basalt
+        pen: { width: 96 }
+        soft: 8
+        ends: { round: true }
+        seen: { photo: mesha, at: [894, 814], scale: 12 }
+        strokes:
+          stem: { d: M-28 -386 L-30 36 }
+          left: { d: M-28 -386 C-132 -456 -198 -578 -208 -708 }
+          right: { d: M-28 -386 C94 -438 188 -536 188 -710 }
+
+      - year: -650
+        circa: true
+        name: Upsilon
+        place: Marsiliana, Etruria
+        at: [11.35, 42.53]
+        ground: ivory
+        pen: { width: 57 }
+        soft: 6
+        ends: { round: true }
+        seen: { photo: marsiliana, at: [300, 150], scale: 7.5 }
+        strokes:
+          stem: { d: M-1 -335 L5 -8 }
+          left: { d: M-1 -335 L-260 -563 }
+          right: { d: M-1 -335 L-7 -669 }
+
+      - year: -620
+        circa: true
+        name: Upsilon
+        place: Formello, near Veii
+        at: [12.4, 42.08]
+        ground: pottery
+        note: The shaft is on its way out.
+        pen: { width: 52 }
+        soft: 6
+        ends: { round: true }
+        seen: { photo: formello, at: [2123, 205], scale: 5 }
+        strokes:
+          stem: { d: M-71 -512 C-51 -375 -17 -184 -3 20 }
+          left: { d: M-71 -512 L-92 -655 }
+          right: { d: M-71 -512 L107 -686 }
+
+      - year: 113
+        name: Roman capital
+        place: Trajan’s Column, Rome
+        at: [12.48, 41.89]
+        ground: marble
+        note: One letter for both u and v.
+        pen: { width: 64 }
+        soft: 1
+        serif: { slab: 4, bracket: 70 }
+        seen: { photo: trajan, at: [1670.9, 461.3], scale: 5.34 }
+        strokes:
+          left: { d: M28 6 L-294 -688, width: 66, start: { cut: 0, point: 64.4 }, end: { cut: 0, serif: [44, 44] } }
+          right: { d: M-30 6 L302 -688, width: 40, start: { cut: 0, point: -65.1 }, end: { cut: 0, serif: [44, 44] } }
+
+      - year: 1784
+        name: Modern face
+        place: Didot, Paris
+        at: [2.35, 48.86]
+        ground: smooth
+        pen: { width: 98 }
+        ends: { cut: 0 }
+        serif: { slab: 13, bracket: 14 }
+        strokes:
+          left: { d: M43 30 L-229 -700, start: { cut: 0, point: 69.6 }, end: { cut: 0, serif: [110, 110] } }
+          right: { d: M-2 30 L270 -700, width: 15, start: { cut: 0, point: -69.6 }, end: { cut: 0, serif: [110, 110] } }
+
+      - year: 1898
+        name: Grotesque
+        place: Akzidenz, Berlin
+        at: [13.4, 52.52]
+        ground: handbill
+        pen: { width: 78 }
+        ends: { cut: 0 }
+        strokes:
+          left: { d: M-1 0 L-263 -700 }
+          right: { d: M-19 0 L238 -700 }
+
+      - year: 1927
+        name: Geometric
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        pen: { width: 104 }
+        strokes:
+          left: { d: M49 47 L-253 -700, start: { cut: 0, point: 68 }, end: { cut: 0 } }
+          right: { d: M-52 47 L250 -700, start: { cut: 0, point: -68 }, end: { cut: 0 } }
+
+  - id: small
+    from: capital
+    stages:
+      - year: 79
+        name: Scratched in plaster
+        place: Pompeii
+        at: [14.49, 40.75]
+        ground: marble
+        pen: { width: 44 }
+        soft: 5
+        seen: { photo: wax, at: [63, 2098], scale: 12 }
+        strokes:
+          left: { d: M36 64 L-182 -340 }
+          right: { d: M36 64 L206 -348 }
+        hand: { tool: Iron stylus, order: [-left, right], pace: 2 }
+
+      - year: 103
+        name: Roman handwriting
+        place: Oxyrhynchus, Egypt
+        at: [30.66, 28.53]
+        ground: papyrus
+        note: Speed rounds off the point.
+        pen: { width: 62, thin: 0.72, angle: 40 }
+        soft: 6
+        seen: { photo: ink, at: [925, 2276], scale: 14 }
+        strokes:
+          left: { d: M-46 4 C-156 5 -205 -48 -172 -133 C-146 -199 -124 -240 -146 -285 }
+          right: { d: M-46 4 C28 4 104 -140 166 -259 }
+        hand: { tool: Reed pen, order: [-left, right], pace: 2 }
+
+      - year: 1784
+        name: Modern face
+        place: Didot, Paris
+        at: [2.35, 48.86]
+        ground: smooth
+        pen: { width: 84 }
+        serif: { slab: 14, bracket: 14 }
+        strokes:
+          left: { d: M42 22 L-131 -420, start: { cut: 0, point: 67 }, end: { cut: 0, serif: [70, 70] } }
+          right: { d: M-4 22 L182 -420, width: 15, start: { cut: 0, point: -67 }, end: { cut: 0, serif: [60, 70] } }
+
+      - year: 1898
+        name: Grotesque
+        place: Akzidenz, Berlin
+        at: [13.4, 52.52]
+        ground: handbill
+        pen: { width: 75 }
+        strokes:
+          left: { d: M2 0 L-166 -455, start: { cut: 0 }, end: { cut: 0 } }
+          right: { d: M-10 0 L151 -455, start: { cut: 0 }, end: { cut: 0 } }
+
+      - year: 1927
+        name: Geometric
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        pen: { width: 98 }
+        strokes:
+          left: { d: M50 26 L-172 -442, start: { cut: 0, point: 64.6 }, end: { cut: 0 } }
+          right: { d: M-50 26 L172 -442, start: { cut: 0, point: -64.6 }, end: { cut: 0 } }
+
+  - id: textura
+    from: small
+    until: 1941
+    size: 0.5
+    stages:
+      - year: 1477
+        name: First English print
+        place: Caxton, Westminster
+        at: [-0.13, 51.5]
+        ground: paper
+        note: “Understand” began with a v.
+        pen: { width: 160, thin: 0.72, angle: 40 }
+        soft: 5
+        ends: { cut: 40 }
+        seen: { photo: caxton, at: [1345, 540], scale: 7.8 }
+        strokes:
+          left: { d: M-25 70 L-97 -102 L-140 -408 L-354 -593 }
+          right: { d: M-25 70 L167 -100 L177 -320 L45 -482 }
+          right.loop: { d: M-354 -593 L-222 -703 L-27 -752 L148 -664 L141 -578 }
+          left.foot: { d: M-273 -77 L14 -64 }

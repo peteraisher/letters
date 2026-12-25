@@ -11,8 +11,8 @@ Drawings and photographs that hold most of the alphabet. The cuts we show are in
 - [Roberts, *An Introduction to Greek Epigraphy*, 1887](https://archive.org/details/roberts-an-introduction-to-greek-epigraphy-1887) (pages 5 and 17 read). The Phoenician letters of Mesha's stele, and
   the alphabets on the vases of Formello and Caere, A to X. On the Formello vase the first alphabet swaps E and F, so our E is its sixth sign.
 - [Marsiliana tablet, drawing on Commons](https://commons.wikimedia.org/wiki/File:Abecedarium_von_Marsiliana_d%27Albegna.jpg) (seen). A to X, written from right to left.
-- [Edward Maunde Thompson, *An Introduction to Greek and Latin Palaeography*, 1912](https://archive.org/details/greeklatin00thomuoft) (public domain; plates read). Tables of Roman handwriting, pp. 335–6: letters
-  scratched in plaster and wax at Pompeii and in Dacia, and dated papyri. No. 93 Codex Amiatinus (uncial, c. 700), no. 98 Hilary (half-uncial, before 510),
+- [Edward Maunde Thompson, *An Introduction to Greek and Latin Palaeography*, 1912](https://archive.org/details/greeklatin00thomuoft) (public domain; plates read). Tables of Roman handwriting, scans 355–6: letters
+  scratched in plaster and wax at Pompeii and in Dacia, and dated papyri. **Each column has its own date** (1, 27–61, 41–54, 103, 156, 166): `dates` in `photos.yaml` holds them, and a test compares. No. 93 Codex Amiatinus (uncial, c. 700), no. 98 Hilary (half-uncial, before 510),
   no. 110 a letter of the 4th century, no. 113 a deed of Ravenna, 572. No. 110 concerns a man of Hermopolis; that it was written there is our inference.
 - Franz Steffens, *Lateinische Paläographie*, 1903 (public domain). Plates from the 1st century BCE to the 18th.
 - [Trajan's Column, by MumblerJamie](https://commons.wikimedia.org/wiki/File:Inscription,_Trajan%27s_Column.jpg) (CC BY-SA 2.0). Nineteen capitals; none of H, J, K, U, W, Y or Z. We squared the photograph up,
@@ -28,7 +28,7 @@ Drawings and photographs that hold most of the alphabet. The cuts we show are in
 ## B
 
 - The house plan (Gardiner's O1) as the source of bēt is the usual reading (as for E). The Egyptian sign is drawn after its shape, not traced.
-- B with its bowl on the left: Thompson's tables, pp. 335–6, plaster at Pompeii and papyrus of 103. That the two bowls became the tall stroke
+- B with its bowl on the left: Thompson's tables, scans 355–6, plaster at Pompeii and papyrus of 103. That the two bowls became the tall stroke
   and the old stem the new bowl is our reading of the forms in his rows, which show the steps side by side.
 - Venice, 1471: the b of the Quintilian page. A cut of it stands behind B, D, P and R.
 
@@ -94,6 +94,7 @@ Drawings and photographs that hold most of the alphabet. The cuts we show are in
 
 - Water (*mem*) and snake (*naḥš*), after Hassani bin Park's chart, as for the other early signs.
 - The wax tablets of Pompeii also write M as four upright strokes and N as three. Not shown yet.
+- Our handwritten n is from the deed for the boy Abbas, sold at Seleucia Pieria on 24 May 166 ([British Library](https://searcharchives.bl.uk/catalog/040-002104601), search summary).
 - Hilary (c. 510) still writes a capital N among small letters: a mark of half-uncial.
 
 ## Q
@@ -104,6 +105,48 @@ Drawings and photographs that hold most of the alphabet. The cuts we show are in
 - Greek had two letters for one sound before o and u, and let qoppa go, except as the number 90. Etruscan kept it, and Latin took it from there.
   [Koppa](https://en.wikipedia.org/wiki/Koppa_(letter)), [Q](https://en.wikipedia.org/wiki/Q).
 - No Q in the letter from Hermopolis (c. 320) stands clear enough of its neighbours to trace.
+
+## V, U, W, Y
+
+- Four letters from one: *waw*, the hook, which also gave F. Rome wrote V for both the vowel and the consonant.
+- v opened a word and u stood inside it, whatever the sound: Caxton's "Vnderstande" of 1477 (seen). Continental printers of the 16th century began to
+  part them by sound, English ones by the mid 17th ([Encyclopedia.com, U](https://www.encyclopedia.com/humanities/dictionaries-thesauruses-pictures-and-press-releases/u), search summary).
+  Capital U followed during the 17th century; one account names the printer Lazare Zetzner, 1629 ([Dictionary.com](https://www.dictionary.com/e/theletteru/), search summary).
+  Our first U is Didot's of 1784, because that is the one we measured, not because it is the first.
+- W: two Vs. The first letter of the Hengwrt Chaucer weaves them. Early English *uu* gave way to wynn and came back
+  ([Wynn](https://en.wikipedia.org/wiki/Wynn), search summary). Wynn (ƿ) is a rune and no relation of V; gone by about 1300.
+- Y: borrowed from Greek a second time, in the 1st century BCE, with Z ([Latin alphabet](https://en.wikipedia.org/wiki/Latin_alphabet), search summary).
+  Our Roman y is from the register of a cohort in winter quarters at Contrapollonopolis, 156 ([BGU 696](https://www.attalus.org/docs/select2/p401.html), search summary).
+  That Thompson's column of 156 is this papyrus is our inference from the date and his reference, *Pal. Soc.* ii 165.
+- The dotted y of Beowulf is seen in the manuscript. We found no source on when the dot began.
+- Thorn (þ) is also a rune. As its upright shrank it came to look like y, hence "ye olde"
+  ([Thorn](https://en.wikipedia.org/wiki/Thorn_(letter)), search summary). Its end is given roughly, 1500: accounts differ, from the late 14th century on.
+
+## X
+
+- Added by the Greeks; where the shape came from is unknown. In the west it spelled *ks*, in the east *kh*. The page claims only the first.
+
+## Z
+
+- *Dayp*, "eyebrow", after Hassani bin Park's chart; the later name *zayin* is usually read as "weapon". Neither is certain.
+- Rome dropped it in the 3rd century BCE, when G took its place, and took it back for Greek words, at the end of the row
+  ([Encyclopaedia Romana](https://penelope.uchicago.edu/encyclopaedia_romana/miscellanea/zed.html), search summary).
+- Caxton's z of 1477 has a tail like yogh's (seen).
+
+## K
+
+- The open hand. Latin kept K for a few words such as *Kalendae* (search summary, as for Z).
+- Handwritten k: Pompeii, ink, 27–61, Thompson's second table.
+
+## J
+
+- A long i: at the start of a word in the herbal ("jn"), at the end of a run in the Bible of Herne ("ij"). Both seen.
+- Trissino proposed in 1524 to tell j from i and v from u ([Trissino](https://en.wikipedia.org/wiki/Gian_Giorgio_Trissino), search summary).
+
+## Eth and ash
+
+- Eth (ð): the round-backed d with a stroke across it ([Eth](https://en.wikipedia.org/wiki/Eth), search summary). Used like thorn, and gone before it, early in Middle English: our 1300 is rough.
+- Ash (æ): a and e joined. We found no good source for its end; 1300 is our rough figure, to check.
 
 ## A
 

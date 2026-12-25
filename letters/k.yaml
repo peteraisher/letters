@@ -1,0 +1,200 @@
+# An open hand, counted down to two fingers.
+letter: K
+
+strands:
+  stem: { ink: crimson, story: "little finger and palm → stem" }
+  arm: { ink: blue, story: "finger → upper arm" }
+  leg: { ink: green, story: "thumb → lower arm" }
+
+lines:
+  - id: capital
+    stages:
+      - year: -1850
+        circa: true
+        name: kapp, “palm”
+        place: Serabit el-Khadim, Sinai
+        at: [33.46, 29.04]
+        ground: sandstone
+        note: An open hand.
+        pen: { width: 80 }
+        soft: 10
+        ends: { round: true }
+        strokes:
+          stem: { d: M306 -605 C308 -390 298 -211 193 -189 C123 -96 66 -44 -89 -46 }
+          arm: { d: M193 -189 C137 -230 132 -322 136 -396 L139 -660 }
+          leg: { d: M-89 -46 C-192 -47 -310 -118 -310 -299 L-310 -612 }
+          arm.finger: { d: M-18 -204 L1 -642 }
+          leg.finger: { d: M-142 -256 L-142 -625, width: 58 }
+
+      - year: -840
+        circa: true
+        name: kāf
+        place: Stele of Mesha, Moab
+        at: [35.78, 31.5]
+        ground: basalt
+        note: Three fingers and a wrist.
+        pen: { width: 68 }
+        soft: 8
+        ends: { round: true }
+        seen: { photo: mesha, at: [900, 1467], scale: 9 }
+        strokes:
+          stem: { d: M205 -645 L44 -412 L-220 8 }
+          arm: { d: M44 -412 L-36 -670 }
+          leg: { d: M44 -412 L-187 -536 }
+
+      - year: -650
+        circa: true
+        name: Kappa
+        place: Marsiliana, Etruria
+        at: [11.35, 42.53]
+        ground: ivory
+        pen: { width: 59 }
+        soft: 6
+        ends: { round: true }
+        seen: { photo: marsiliana, at: [1180, 150], scale: 7.5 }
+        strokes:
+          stem: { d: M165 -602 L138 -284 L158 -64 }
+          arm: { d: M138 -284 L-147 -529 }
+          leg: { d: M138 -284 L-96 -89 }
+
+      - year: -620
+        circa: true
+        name: Kappa
+        place: Formello, near Veii
+        at: [12.4, 42.08]
+        ground: pottery
+        pen: { width: 39 }
+        soft: 6
+        ends: { round: true }
+        seen: { photo: formello, at: [830, 245], scale: 4.06 }
+        strokes:
+          stem: { d: M-66 -710 C-86 -562 -80 -394 -92 -316 L-114 20 }
+          arm: { d: M-75 -332 L71 -446 }
+          leg: { d: M-96 -300 L91 -234 }
+          leg.foot: { d: M54 -230 L-97 -65 }
+
+      - year: 1784
+        name: Modern face
+        place: Didot, Paris
+        at: [2.35, 48.86]
+        ground: smooth
+        pen: { width: 98 }
+        ends: { cut: 0 }
+        serif: { slab: 13, bracket: 14 }
+        strokes:
+          stem: { d: M-194 -700 L-194 0, start: { cut: 0, serif: [110, 110] }, end: { cut: 0, serif: [110, 110] } }
+          arm: { d: M-150 -272 L177 -700, width: 15, end: { cut: 0, serif: [110, 110] } }
+          leg: { d: M-88 -375 L224 0, width: 95, start: { cut: 52.6 }, end: { cut: 0, serif: [110, 110] } }
+
+      - year: 1898
+        name: Grotesque
+        place: Akzidenz, Berlin
+        at: [13.4, 52.52]
+        ground: handbill
+        pen: { width: 78 }
+        ends: { cut: 0 }
+        strokes:
+          stem: { d: M-236 -700 L-236 0 }
+          arm: { d: M-236 -183 L203 -700, start: { cut: 90 } }
+          leg: { d: M-60 -355 L230 0, start: { cut: 50 } }
+
+      - year: 1927
+        name: Geometric
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        pen: { width: 106 }
+        ends: { cut: 0 }
+        strokes:
+          stem: { d: M-209 -700 L-209 0 }
+          arm: { d: M-209 -297 L192 -700, width: 97, start: { cut: 90 } }
+          leg: { d: M-110 -362 L192 0, start: { cut: 45 } }
+
+  - id: small
+    from: capital
+    stages:
+      - year: 50
+        name: Scratched in plaster
+        place: Pompeii
+        at: [14.49, 40.75]
+        ground: marble
+        pen: { width: 44 }
+        soft: 5
+        seen: { photo: wax, at: [70, 1040], scale: 11 }
+        strokes:
+          stem: { d: M-90 -594 L-119 59 }
+          arm: { d: M-127 -93 L-25 -95 L207 -232 }
+          leg: { d: M-25 -95 L201 40 }
+        hand: { tool: Iron stylus, order: [stem, arm, leg], pace: 2 }
+
+      - year: 61
+        name: Roman handwriting
+        place: Pompeii
+        at: [14.49, 40.75]
+        ground: papyrus
+        note: Latin hardly used it. C did its work.
+        pen: { width: 62, thin: 0.72, angle: 40 }
+        soft: 6
+        seen: { photo: ink, at: [440, 1205], scale: 12 }
+        strokes:
+          stem: { d: M-91 -458 C-8 -438 -45 -342 -92 -206 L-134 -36 C-171 96 -196 204 -182 232 C-165 265 -136 276 -104 270 }
+          arm: { d: M-92 -206 L231 -326 }
+          leg: { d: M-106 -136 L-32 -133 L218 -110 }
+        hand: { tool: Reed pen, order: [stem, arm, leg], pace: 2 }
+
+      - year: 1784
+        name: Modern face
+        place: Didot, Paris
+        at: [2.35, 48.86]
+        ground: smooth
+        pen: { width: 82 }
+        serif: { slab: 14, bracket: 14 }
+        strokes:
+          stem: { d: M-130 -700 L-130 0, width: 86, start: { cut: 0, serif: [70, 0] }, end: { cut: 0, serif: [70, 70] } }
+          arm: { d: M-110 -185 L129 -420, width: 15, end: { cut: 0, serif: [70, 70] } }
+          leg: { d: M-45 -250 L155 0, start: { cut: 44.5 }, end: { cut: 0, serif: [70, 70] } }
+
+      - year: 1898
+        name: Grotesque
+        place: Akzidenz, Berlin
+        at: [13.4, 52.52]
+        ground: handbill
+        pen: { width: 73 }
+        ends: { cut: 0 }
+        strokes:
+          stem: { d: M-172 -700 L-172 0 }
+          arm: { d: M-172 -160 L108 -460, start: { cut: 90 } }
+          leg: { d: M-80 -250 L118 0, start: { cut: 47 } }
+
+      - year: 1927
+        name: Geometric
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        pen: { width: 97 }
+        ends: { cut: 0 }
+        strokes:
+          stem: { d: M-147 -765 L-147 0, width: 103 }
+          arm: { d: M-147 -145 L110 -442, start: { cut: 90 } }
+          leg: { d: M-80 -270 L131 0, start: { cut: 49 } }
+
+  - id: textura
+    from: small
+    until: 1941
+    size: 0.5
+    stages:
+      - year: 1477
+        name: First English print
+        place: Caxton, Westminster
+        at: [-0.13, 51.5]
+        ground: paper
+        note: English needs it again.
+        pen: { width: 190, thin: 0.2, angle: 40 }
+        soft: 5
+        ends: { cut: 40 }
+        seen: { photo: caxton, at: [925, 212], scale: 7.8 }
+        strokes:
+          stem: { d: M-131 -710 L-131 -139 L-47 12 }
+          arm: { d: M5 -369 L173 -568 L138 -698 L-18 -723 L-135 -678 }
+          leg: { d: M-138 -25 L12 -36 L86 -36 L205 52 }
+          leg.ear: { d: M66 -354 L256 -278 }
