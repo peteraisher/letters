@@ -4,7 +4,7 @@ import { formatYear, History, type Figure } from '../engine/history';
 import { pair } from '../engine/pair';
 import { calm, html, svg } from './dom';
 import { Glyph } from './glyph';
-import { reach } from './stage';
+import { reach } from '../engine/row';
 
 /** A finger must travel this far, in pixels, before a swipe counts. */
 const FAR = 64;

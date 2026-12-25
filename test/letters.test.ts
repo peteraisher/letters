@@ -9,6 +9,7 @@ import { History } from '../src/engine/history';
 import { CAP, inkStage, inkStroke, penFor, strandOf, type Ribbon } from '../src/engine/ribbon';
 import { MAP, Places } from '../src/engine/places';
 import { morph } from '../src/engine/morph';
+import { reach, slot } from '../src/engine/row';
 import { inkBox, SOFT, windowOn } from '../src/engine/window';
 import { loops, loose, misses, needle, parted, split, steps } from './faults';
 import type { LetterFile, Palette, Photo, Stage } from '../src/engine/types';
@@ -376,6 +377,15 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
       }
     });
     expect(faults).toEqual([]);
+  });
+
+  it('keeps neighbours in the row apart', () => {
+    const history = new History(file);
+    const tight = [...history.stops, history.now].flatMap((year) => {
+      const row = history.figures(year).filter((f) => f.apart === 1 && f.opacity > 0);
+      return row.slice(1).flatMap((f, i) => (slot(row[i]).right - reach(row[i]).right + slot(f).left - reach(f).left < 59 ? [`${year}: ${row[i].line.id} and ${f.line.id}`] : []));
+    });
+    expect(tight).toEqual([]);
   });
 
   it('shows nothing today that has died out', () => {

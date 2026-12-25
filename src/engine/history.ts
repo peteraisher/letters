@@ -132,8 +132,9 @@ export class History {
       const size = 1 + ((line.size ?? 1) - 1) * settled;
       return [{
         line, apart, size,
-        weight: apart * (1 - smooth(gone)) * size,
-        opacity: Math.min(1, apart * 12) * (1 - gone),
+        // First it fades, then the row closes up: neighbours never move into a form that can still be seen.
+        weight: apart * (1 - smooth(clamp01(2 * gone - 1))) * size,
+        opacity: Math.min(1, apart * 12) * clamp01(1 - 2 * gone),
         ...this.pose(track, year),
       }];
     });

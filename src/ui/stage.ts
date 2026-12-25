@@ -6,9 +6,8 @@ import { formatDate, formatYear, type Figure, type History } from '../engine/his
 import { nibPath } from '../engine/ribbon';
 import { html, svg } from './dom';
 import { Glyph } from './glyph';
+import { reach, slot, WIDE } from '../engine/row';
 
-/** Room a full-size letter claims, in letter units. */
-const WIDE = 830;
 const TALL = 740;
 /** Pixels kept clear above for the year, and below for captions. */
 const HEAD = 76;
@@ -38,17 +37,6 @@ const drop = ({ shape, size, weight }: Figure) => {
     low[side] = Math.max(low[side], y * over);
   }
   return low;
-};
-
-/** How far the ink of a form reaches to the left, to the right and up, in stage units. */
-export const reach = ({ shape, size }: Figure) => {
-  const far = { left: 0, right: 0, up: 0 };
-  for (const { a, b } of shape.values()) for (const e of [a, b]) for (let i = 1; i < e.length; i += 2) {
-    far.left = Math.max(far.left, -e[i - 1] * size);
-    far.right = Math.max(far.right, e[i - 1] * size);
-    far.up = Math.max(far.up, -e[i] * size);
-  }
-  return far;
 };
 
 interface Actor {
@@ -173,7 +161,8 @@ export class StageView {
     this.root.setAttribute('viewBox', `0 0 ${w} ${h}`);
 
     const figures = this.inRow(this.history.figures(year));
-    const total = figures.reduce((sum, f) => sum + f.weight, 0);
+    const rooms = figures.map(slot);
+    const total = rooms.reduce((sum, r) => sum + r.left + r.right, 0);
     const low = figures.map(drop);
     const drops = new Map(figures.map((f, i) => [f, Math.max(low[i].own, low[i - 1]?.right ?? 0, low[i + 1]?.left ?? 0)]));
     const deepest = Math.max(0, ...drops.values());
@@ -182,7 +171,7 @@ export class StageView {
     const [left, right, head, under] = lying ? [ASIDE.left, ASIDE.right, 8, 16] : [0, 0, HEAD, FOOT];
     const reaches = new Map(single ? figures.map((f) => [f, reach(f)]) : []);
     const tallest = Math.max(TALL, ...[...reaches.values()].map((r) => r.up));
-    let k = Math.min((w - left - right) / (total * WIDE), Math.max(80, h - head - under) / (tallest + deepest));
+    let k = Math.min((w - left - right) / total, Math.max(80, h - head - under) / (tallest + deepest));
     let middle = (left + w - right) / 2;
     const foot = () => Math.min(h - under - deepest * k, Math.max(h / 2 + 330 * k, single ? head + tallest * k : 0));
 
@@ -194,20 +183,20 @@ export class StageView {
       return parent && slots.has(parent) && f.apart < 1 ? x * f.apart + place(parent) * (1 - f.apart) : x;
     };
     const settle = () => {
-      let left = middle - (total * WIDE * k) / 2;
-      for (const f of figures) {
-        const width = f.weight * WIDE * k;
-        left += width;
-        slots.set(f.line.id, { f, x: left - width / 2, width });
-      }
+      let left = middle - (total * k) / 2;
+      figures.forEach((f, i) => {
+        const room = rooms[i];
+        slots.set(f.line.id, { f, x: left + room.left * k, width: 2 * Math.min(room.left, room.right) * k });
+        left += (room.left + room.right) * k;
+      });
     };
     settle();
     // Tall forms make way for the map: the row moves left as far as it can, and shrinks by the rest.
     const crowd = Math.max(0, ...figures.map((f) => this.intrusion(f, place(f.line.id), foot(), k)));
     if (crowd > 0) {
-      const start = middle - (total * WIDE * k) / 2;
+      const start = middle - (total * k) / 2;
       const shift = Math.min(crowd, Math.max(0, start - 8));
-      const room = total * WIDE * k;
+      const room = total * k;
       const less = Math.min(room * 0.4, crowd - shift);
       k *= 1 - less / room;
       middle -= shift + less / 2;
