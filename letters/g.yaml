@@ -41,41 +41,41 @@ lines:
         place: Venice
         at: [12.33, 45.44]
         ground: paper
-        pen: { width: 80, thin: 0.42, angle: 20 }
+        pen: { width: 98, thin: 0.38, angle: 20 }
         serif: { slab: 8, bracket: 60 }
         strokes:
-          back: { d: M-131.2 -655.5 A322 346 0 1 0 246.0 -103.6, end: { cut: 90 } }
-          top: { d: M-131.2 -655.5 A322 346 0 0 1 227 -615.1, end: { cut: 86, serif: [52, 4] } }
-          tail: { d: M208 -300 L208 -48, start: { cut: 0, serif: [72, 66] }, end: { cut: 33 } }
+          back: { d: M-147 -588 C-231 -504 -252 -399 -252 -315 C-252 -126 -126 -10.5 42 -10.5 C147 -10.5 210 -42 270.9 -84, end: { cut: 90 } }
+          top: { d: M-147 -588 C-84 -651 0 -651 63 -651 C147 -651 210 -640.5 273 -609, end: { cut: 86, serif: [95, 14] } }
+          tail: { d: M226 -290 L226 -42, start: { cut: 0, serif: [66, 60] }, end: { cut: 22 } }
           # The flat top of the stem, which outlives it as the bar.
-          tail.bar: { d: M100 -296 L310 -296, width: 8, thin: 1 }
+          tail.bar: { d: M116 -286 L336 -286, width: 8, thin: 1 }
 
       - year: 1784
         name: Modern face
         place: Didot, Paris
         at: [2.35, 48.86]
         ground: smooth
-        pen: { width: 92, thin: 0.17, angle: 0 }
+        pen: { width: 148, thin: 0.13, angle: 0 }
         serif: { slab: 13, bracket: 60 }
         strokes:
-          back: { d: M-69.6 -684.8 A290 352 0 1 0 246.0 -129.4, swell: [1, 1, 1, 1, 0.8, 0.45], end: { cut: 90 } }
-          top: { d: M-69.6 -684.8 A290 352 0 0 1 242.2 -576.3, swell: [1, 1, 0.55], end: { cut: 90, serif: [120, 0] } }
-          tail: { d: M200 -290 L200 -57, start: { cut: 0 }, end: { cut: 38 } }
-          tail.bar: { d: M66 -284 L306 -284, width: 13, thin: 1 }
+          back: { d: M-45.6 -669.2 C-148.2 -644.1 -205.2 -507.3 -205.2 -342 C-205.2 -165.3 -136.8 -4.6 45.6 -4.6 C185 -4.6 222 -50 222 -262, swell: [1, 1, 1, 1, 0.9, 0.6, 0.5], end: { cut: 0 } }
+          top: { d: M-45.6 -669.2 C-11.4 -677.5 11.4 -686.3 45.6 -686.3 C148.2 -686.3 216.6 -666.9 267.9 -627, swell: [1, 1, 0.45], end: { cut: 90, serif: [120, 62] } }
+          tail: { d: M222 -262 L222 -46, width: 104, thin: 1, start: { cut: 0 }, end: { cut: 0, serif: [6, 6] } }
+          tail.bar: { d: M70 -256 L362 -256, width: 15, thin: 1 }
 
       - year: 1816
         name: First sans serif
         place: Caslon, London
         at: [-0.12, 51.51]
         ground: poster
-        pen: { width: 122, thin: 0.86, angle: 0 }
-        ends: { cut: 0 }
+        pen: { width: 130, thin: 0.87, angle: 0 }
+        note: Not on his sheet. His type gave it a spur.
         strokes:
-          back: { d: M-105 -621.9 A272 300 0 1 0 262.2 -237.6, start: { cut: 115 } }
-          top: { d: M-105 -621.9 A272 300 0 0 1 262.2 -462.4, start: { cut: 115 } }
-          tail.bar: { d: M60 -290 L323 -290, width: 104, thin: 1 }
-          # What is left of the stem, inside the bar.
-          tail: { d: M262 -342 L262 -286, width: 92, thin: 1, end: { cut: 38 } }
+          back: { d: M-91 -611.7 A270 304.5 0 1 0 295.6 -237.6, end: { cut: 0 } }
+          top: { d: M-91 -611.7 A270 304.5 0 0 1 246 -550 }
+          tail.bar: { d: M74 -290 L363 -290, width: 113, thin: 1 }
+          # The spur, down to the baseline.
+          tail: { d: M307 -342 L307 0, width: 113, thin: 1, start: { cut: 0 }, end: { cut: 0 } }
 
       - year: 1927
         name: Geometric
@@ -83,13 +83,13 @@ lines:
         at: [8.68, 50.11]
         ground: modern
         note: A circle, and C’s old bar.
-        pen: { width: 78 }
+        pen: { width: 104 }
         ends: { cut: 90 }
         strokes:
-          back: { d: M-143 -632.3 A326 326 0 1 0 337.6 -276.7, start: { cut: 120 }, end: { cut: 0 } }
-          top: { d: M-143 -632.3 A326 326 0 0 1 246.5 -584.5, start: { cut: 120 } }
-          tail.bar: { d: M60 -312 L380 -312, width: 76 }
-          tail: { d: M341 -350 L341 -325, start: { cut: 0 }, end: { cut: 0 } }
+          back: { d: M-132.5 -621.1 A313 313 0 0 0 24 -37 C130 -37 284 -120 286 -300, start: { cut: 120 }, end: { cut: 0 } }
+          top: { d: M-132.5 -621.1 A313 313 0 0 1 268 -546, start: { cut: 120 }, end: { cut: 39 } }
+          tail.bar: { d: M52 -315 L342 -315, width: 100 }
+          tail: { d: M286 -350 L286 -300, start: { cut: 0 }, end: { cut: 0 } }
 
   - id: small
     from: capital
@@ -180,29 +180,30 @@ lines:
         at: [12.33, 45.44]
         ground: paper
         note: The tail closes too. Two loops and an ear.
-        pen: { width: 70, thin: 0.42, angle: 22 }
+        pen: { width: 76, thin: 0.46, angle: 22 }
         soft: 5
+        seen: { photo: jenson, at: [576.0, 304.0], scale: 5.25 }
         strokes:
-          top.curl: { d: M-40.5 -451.1 A118 128 0 0 0 -36.4 -198.2 }
-          back: { d: M-40.5 -451.1 A118 128 0 1 1 -36.4 -198.2 }
-          top: { d: M66 -408 C100 -414 140 -424 180 -440, end: { round: true } }
-          tail: { d: M-80 -222 C-150 -170 -130 -92 -40 -85 C60 -76 190 -80 190 34 C190 120 100 166 10 166 }
-          tail.left: { d: M-70 -92 C-160 -40 -196 20 -176 74 C-152 140 -80 166 10 166 }
+          top.curl: { d: M0 -399 C-105 -399 -147 -315 -147 -231 C-147 -126 -84 -67.2 0 -67.2 }
+          back: { d: M0 -399 C105 -399 147 -315 147 -231 C147 -126 84 -67.2 0 -67.2 }
+          top: { d: M84 -371.7 L252 -378, width: 52, thin: 1, end: { cut: 90 } }
+          tail: { d: M-63 -84 C-147 0 -126 52.5 -21 54.6 C105 58.8 231 63 231 147 C231 252 105 315 -21 315 }
+          tail.left: { d: M-105 52.5 C-157.5 105 -168 168 -157.5 220.5 C-147 294 -84 315 -21 315 }
 
       - year: 1784
         name: Modern face
         place: Didot, Paris
         at: [2.35, 48.86]
         ground: smooth
-        pen: { width: 74, thin: 0.17, angle: 0 }
+        pen: { width: 78, thin: 0.2, angle: 0 }
         soft: 2
         strokes:
-          top.curl: { d: M-29.8 -462.5 A112 138 0 0 0 -29.8 -187.5 }
-          back: { d: M-29.8 -462.5 A112 138 0 1 1 -29.8 -187.5 }
-          top: { d: M60 -416 C90 -462 130 -474 166 -452, width: 16, thin: 1 }
-          top.ball: { d: M176 -462 L176 -386, width: 76, thin: 1, start: { round: true }, end: { round: true } }
-          tail: { d: M-80 -236 C-156 -176 -140 -76 -30 -76 C80 -76 196 -90 196 30 C196 130 100 172 0 172, width: 76, thin: 0.2, angle: 80, swell: [0.3, 0.7, 1, 1, 0.8, 0.4, 0.2] }
-          tail.left: { d: M-96 -84 C-160 -40 -200 20 -186 74 C-168 144 -90 172 0 172, width: 16, thin: 1 }
+          top.curl: { d: M-5 -428 A135 137 0 0 0 -5 -154 }
+          back: { d: M-5 -428 A135 137 0 0 1 -5 -154 }
+          top: { d: M105 -372 C128 -408 150 -424 212 -404, width: 22, thin: 1 }
+          top.ball: { d: M222 -427 L222 -360, width: 67, thin: 1, start: { round: true }, end: { round: true } }
+          tail: { d: M-95 -185 C-150 -165 -196 -130 -190 -80 C-184 -25 -130 -11 -70 -11 L40 -11 C130 -11 172 20 172 90 C172 190 90 270 -5 270, width: 82, thin: 0.2, angle: 72, swell: [0.3, 0.6, 1, 1, 1, 0.8, 0.5, 0.22] }
+          tail.left: { d: M-90 20 C-140 55 -171 100 -171 160 C-171 230 -100 270 -5 270, width: 62, thin: 0.27 }
 
   - id: open
     from: small
@@ -213,14 +214,14 @@ lines:
         at: [13.40, 52.52]
         ground: handbill
         note: The ear drops to a stem. The loop opens.
-        pen: { width: 86, thin: 0.86, angle: 0 }
+        pen: { width: 77, thin: 0.9, angle: 0 }
         strokes:
-          top.curl: { d: M-25.3 -445.2 A176 206 0 0 0 -25.3 -34.8 }
-          back: { d: M-25.3 -445.2 A176 206 0 1 1 -25.3 -34.8 }
-          top: { d: M170 -120 L170 -424 }
+          top.curl: { d: M0 -441 A144 213.5 0 0 0 0 -14 }
+          back: { d: M0 -441 A144 213.5 0 0 1 0 -14 }
+          top: { d: M146 -120 L146 -416 }
           # The ear’s ball, squared off, inside the top of the stem.
-          top.ball: { d: M170 -470 L170 -378, start: { cut: 0 }, end: { cut: 0 } }
-          tail: { d: M170 -120 L170 40 C170 196 -120 204 -168 84 }
+          top.ball: { d: M146 -462 L146 -370, start: { cut: 0 }, end: { cut: 0 } }
+          tail: { d: M146 -120 L146 100 C146 175 80 208 0 208 C-80 208 -128 170 -128 76, end: { cut: 0 } }
 
       - year: 1927
         name: Geometric
@@ -228,13 +229,13 @@ lines:
         at: [8.68, 50.11]
         ground: modern
         note: A circle and a hook.
-        pen: { width: 74 }
+        pen: { width: 104, thin: 0.87, angle: 0 }
         strokes:
-          top.curl: { d: M-38 -441.2 A207 207 0 0 0 -38 -28.8 }
-          back: { d: M-38 -441.2 A207 207 0 1 1 -38 -28.8 }
-          top: { d: M187 -120 L187 -423 }
-          top.ball: { d: M187 -470 L187 -376, start: { cut: 0 }, end: { cut: 0 } }
-          tail: { d: M187 -120 L187 20 C187 196 -60 212 -146 118 }
+          top.curl: { d: M-10 -409 A171 188 0 0 0 -10 -33 }
+          back: { d: M-10 -409 A171 188 0 0 1 -10 -33 }
+          top: { d: M162 -120 L162 -395 }
+          top.ball: { d: M162 -442 L162 -348, start: { cut: 0 }, end: { cut: 0 } }
+          tail: { d: M162 -120 L162 40 C162 140 90 196 0 196 C-95 196 -163 145 -163 58, end: { cut: 0 } }
 
   # Forms that did not make it.
   - id: insular

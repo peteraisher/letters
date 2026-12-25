@@ -169,6 +169,8 @@ export class StageView {
     this.credit.hidden = !on || !seen;
     if (!on || !seen) return;
     actor.writing?.stop();
+    // Behind the other letters, so that the page never covers them.
+    this.root.prepend(group);
     const photo = photos[seen.photo];
     const [[x, y], [w, h], k] = [seen.at, photo.size, seen.scale];
     real.replaceChildren();

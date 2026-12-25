@@ -22,3 +22,27 @@ malmesbury:
   credit: Photograph by Adrian Pingstone
   licence: Public domain
   source: https://commons.wikimedia.org/wiki/File:Calligraphy.malmesbury.bible.arp.jpg
+jenson:
+  # Cut from the page at (1060, 580), 260 × 300, enlarged four times.
+  file: jenson.jpg
+  size: [1040, 1200]
+  what: Eusebius, printed by Nicolas Jenson, Venice, 1470
+  credit: f. 1r
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Eusebius_evangelica_praeparatione_-_Jenson_1470_1r.jpg
+didot:
+  # Enlarged twice.
+  file: didot.jpg
+  size: [1500, 2500]
+  what: Code civil des Français, printed by Firmin Didot, Paris, 1804
+  credit: Title page
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Code_civil_des_Fran%C3%A7ais_(Firmin-Didot).jpg
+caslon:
+  # Cut from the photograph at (440, 2480).
+  file: caslon.jpg
+  size: [740, 320]
+  what: Two Lines English Egyptian, William Caslon IV, London, 1816
+  credit: Specimen sheet
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Caslon_Two_Lines_English_Egyptian.jpg

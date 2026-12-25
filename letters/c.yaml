@@ -123,11 +123,12 @@ lines:
         place: Venice
         at: [12.33, 45.44]
         ground: paper
-        pen: { width: 80, thin: 0.42, angle: 20 }
+        pen: { width: 98, thin: 0.38, angle: 20 }
         serif: { slab: 8, bracket: 60 }
+        seen: { photo: jenson, at: [232.0, 952.0], scale: 5.25 }
         strokes:
-          back: { d: M-131.2 -655.5 A322 346 0 1 0 251.6 -109.6, swell: [1, 1, 1, 1, 0.9, 0.5] }
-          top: { d: M-131.2 -655.5 A322 346 0 0 1 227 -615.1, end: { cut: 86, serif: [52, 4] } }
+          back: { d: M-147 -588 C-231 -504 -252 -399 -252 -315 C-252 -126 -126 -10.5 42 -10.5 C147 -10.5 231 -42 273 -126, swell: [1, 1, 1, 1, 1, 0.8] }
+          top: { d: M-147 -588 C-84 -651 0 -651 63 -651 C147 -651 210 -640.5 273 -609, end: { cut: 86, serif: [95, 14] } }
 
       - year: 1784
         name: Modern face
@@ -135,22 +136,23 @@ lines:
         at: [2.35, 48.86]
         ground: smooth
         note: All the weight is in its back.
-        pen: { width: 92, thin: 0.17, angle: 0 }
+        pen: { width: 148, thin: 0.13, angle: 0 }
         serif: { slab: 13, bracket: 60 }
+        seen: { photo: didot, at: [206.0, 271.0], scale: 5.7 }
         strokes:
-          back: { d: M-69.6 -684.8 A290 352 0 1 0 260.4 -153.2, swell: [1, 1, 1, 1, 0.8, 0.2] }
-          top: { d: M-69.6 -684.8 A290 352 0 0 1 242.2 -576.3, swell: [1, 1, 0.55], end: { cut: 90, serif: [120, 0] } }
+          back: { d: M-45.6 -669.2 C-148.2 -644.1 -205.2 -507.3 -205.2 -342 C-205.2 -165.3 -136.8 -4.6 45.6 -4.6 C148.2 -4.6 228 -34.2 280.4 -91.2, swell: [1, 1, 1, 1, 0.8, 0.4], end: { cut: 90, serif: [78, 135] } }
+          top: { d: M-45.6 -669.2 C-11.4 -677.5 11.4 -686.3 45.6 -686.3 C148.2 -686.3 216.6 -666.9 267.9 -627, swell: [1, 1, 0.45], end: { cut: 90, serif: [120, 62] } }
 
       - year: 1816
         name: First sans serif
         place: Caslon, London
         at: [-0.12, 51.51]
         ground: poster
-        pen: { width: 122, thin: 0.86, angle: 0 }
-        ends: { cut: 0 }
+        pen: { width: 130, thin: 0.87, angle: 0 }
+        seen: { photo: caslon, at: [237.0, 247.0], scale: 4.35 }
         strokes:
-          back: { d: M-105 -621.9 A272 300 0 1 0 262.2 -237.6, start: { cut: 115 } }
-          top: { d: M-105 -621.9 A272 300 0 0 1 262.2 -462.4, start: { cut: 115 } }
+          back: { d: M-91 -611.7 A270 304.5 0 1 0 246 -146 }
+          top: { d: M-91 -611.7 A270 304.5 0 0 1 246 -550 }
 
       - year: 1927
         name: Geometric
@@ -158,11 +160,11 @@ lines:
         at: [8.68, 50.11]
         ground: modern
         note: Drawn with a compass.
-        pen: { width: 78 }
+        pen: { width: 104 }
         ends: { cut: 90 }
         strokes:
-          back: { d: M-113 -632.3 A326 326 0 1 0 259.5 -100.3, start: { cut: 120 } }
-          top: { d: M-113 -632.3 A326 326 0 0 1 259.5 -599.7, start: { cut: 120 } }
+          back: { d: M-66.5 -621.1 A313 313 0 1 0 276 -98.3, start: { cut: 120 } }
+          top: { d: M-66.5 -621.1 A313 313 0 0 1 276 -601.7, start: { cut: 120 } }
 
   - id: small
     from: capital
@@ -229,32 +231,33 @@ lines:
         place: Venice
         at: [12.33, 45.44]
         ground: paper
-        pen: { width: 74, thin: 0.42, angle: 22 }
+        pen: { width: 82, thin: 0.42, angle: 22 }
         ends: { round: true }
+        seen: { photo: jenson, at: [848.0, 302.0], scale: 5.25 }
         strokes:
-          back: { d: M-83.9 -423.7 A196 226 0 1 0 165.7 -80.8, swell: [0.95, 1.1, 1, 0.7], start: { round: false } }
-          top: { d: M-83.9 -423.7 A196 226 0 0 1 165.7 -383.2, swell: [0.95, 0.9, 1.25], start: { round: false } }
+          back: { d: M-42 -348.6 C-94.5 -325.5 -115.5 -262.5 -115.5 -189 C-115.5 -94.5 -63 -16.8 21 -16.8 C84 -16.8 136.5 -42 168 -84, swell: [1, 1, 1, 1, 0.9, 0.7], start: { round: false } }
+          top: { d: M-42 -348.6 C0 -367.1 42 -367.5 136.5 -352.8, swell: [1, 1.1, 1.4], start: { round: false } }
 
       - year: 1784
         name: Modern face
         place: Didot, Paris
         at: [2.35, 48.86]
         ground: smooth
-        pen: { width: 84, thin: 0.16, angle: 0 }
+        pen: { width: 100, thin: 0.17, angle: 0 }
         strokes:
-          back: { d: M-48.6 -453.8 A186 236 0 1 0 172.7 -106.9, swell: [1, 1, 1, 0.8, 0.3] }
-          top: { d: M-48.6 -453.8 A186 236 0 0 1 176.1 -350, swell: [1, 1, 0.5] }
-          top.ball: { d: M146 -394 L146 -290, width: 104, thin: 1, start: { round: true }, end: { round: true } }
+          back: { d: M-60 -396 C-115 -365 -143 -300 -143 -215 C-143 -90 -60 5 50 5 C125 5 165 -35 191 -100, swell: [1, 1, 1, 1, 0.8, 0.2] }
+          top: { d: M-60 -396 C-25 -415.7 10 -426 45 -426 C110 -426 150 -400 172 -350, swell: [1, 0.9, 0.35] }
+          top.ball: { d: M147 -372 L147 -278, width: 94, thin: 1, start: { round: true }, end: { round: true } }
 
       - year: 1898
         name: Grotesque
         place: Akzidenz, Berlin
         at: [13.40, 52.52]
         ground: handbill
-        pen: { width: 86, thin: 0.86, angle: 0 }
+        pen: { width: 77, thin: 0.88, angle: 0 }
         strokes:
-          back: { d: M-72.8 -427.1 A196 212 0 1 0 186.2 -142.1 }
-          top: { d: M-72.8 -427.1 A196 212 0 0 1 183.1 -334.5 }
+          back: { d: M-100.8 -430.9 C-156.4 -399.6 -177.2 -323.2 -177.2 -239.8 C-177.2 -107.7 -107.7 -24.3 3.5 -24.3 C107.7 -24.3 173.8 -86.9 180.7 -198.1, end: { cut: 10 } }
+          top: { d: M-100.8 -430.9 C-69.5 -448.3 -38.2 -455.2 3.5 -455.2 C100.8 -455.2 163.3 -406.6 172.4 -304.4, end: { cut: 0 } }
 
       - year: 1927
         name: Geometric
@@ -262,11 +265,11 @@ lines:
         at: [8.68, 50.11]
         ground: modern
         note: The capital, written small.
-        pen: { width: 74 }
+        pen: { width: 104, thin: 0.87, angle: 0 }
         ends: { cut: 90 }
         strokes:
-          back: { d: M-68.5 -414.3 A207 207 0 1 0 162.4 -71.9, start: { cut: 120 } }
-          top: { d: M-68.5 -414.3 A207 207 0 0 1 162.4 -398.1, start: { cut: 120 } }
+          back: { d: M-31.5 -383.8 A187 188 0 1 0 187 -81.2, start: { cut: 120 } }
+          top: { d: M-31.5 -383.8 A187 188 0 0 1 187 -360.8, start: { cut: 120 } }
 
   - id: cedilla
     from: small
@@ -293,11 +296,11 @@ lines:
         at: [2.35, 48.86]
         ground: paper
         note: Printers bring it to French.
-        pen: { width: 74, thin: 0.42, angle: 22 }
+        pen: { width: 82, thin: 0.42, angle: 22 }
         ends: { round: true }
         strokes:
-          back: { d: M-83.9 -423.7 A196 226 0 1 0 165.7 -80.8, swell: [0.95, 1.1, 1, 0.7], start: { round: false } }
-          top: { d: M-83.9 -423.7 A196 226 0 0 1 165.7 -383.2, swell: [0.95, 0.9, 1.25], start: { round: false } }
+          back: { d: M-42 -348.6 C-94.5 -325.5 -115.5 -262.5 -115.5 -189 C-115.5 -94.5 -63 -16.8 21 -16.8 C84 -16.8 136.5 -42 168 -84, swell: [1, 1, 1, 1, 0.9, 0.7], start: { round: false } }
+          top: { d: M-42 -348.6 C0 -367.1 42 -367.5 136.5 -352.8, swell: [1, 1.1, 1.4], start: { round: false } }
           hook: { d: M22 -14 L4 46 C64 44 92 74 74 108 C58 138 4 144 -40 126, width: 48 }
 
   # Forms that did not make it.

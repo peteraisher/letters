@@ -146,13 +146,14 @@ lines:
         at: [2.35, 48.86]
         ground: smooth
         note: Sharpened by smoother paper.
-        pen: { width: 88 }
+        pen: { width: 110 }
         ends: { cut: 0 }
-        serif: { slab: 15, bracket: 2 }
+        serif: { slab: 24, bracket: 2 }
+        seen: { photo: didot, at: [732.0, 2057.0], scale: 9.7 }
         strokes:
-          right: { d: M233 0 L-37 -712, start: { serif: [108, 78] }, end: { point: 68.8 } }
-          left: { d: M-257 0 L19 -712, width: 17, start: { serif: [82, 102] }, end: { point: -69.2 } }
-          bar: { d: M200 -212 L-184 -212, width: 17, start: { cut: 111 }, end: { cut: 69 } }
+          right: { d: M204 0 L-23 -698, start: { serif: [72, 72] }, end: { point: 73.9 } }
+          left: { d: M-190 0 L12 -698, width: 27, start: { serif: [92, 92] }, end: { point: -72 } }
+          bar: { d: M176 -262 L-128 -262, width: 23, start: { cut: 108 }, end: { cut: 73.9 } }
 
       - year: 1816
         name: First sans serif
@@ -162,10 +163,11 @@ lines:
         note: The feet come off.
         pen: { width: 122 }
         ends: { cut: 0 }
+        seen: { photo: caslon, at: [398.5, 247.0], scale: 4.35 }
         strokes:
-          right: { d: M250 0 L30 -700 }
-          left: { d: M-250 0 L-30 -700, width: 112 }
-          bar: { d: M251 -200 L-246 -200, width: 104, start: { cut: 107 }, end: { cut: 73 } }
+          right: { d: M265 0 L0 -700 }
+          left: { d: M-265 0 L0 -700 }
+          bar: { d: M234 -254 L-234 -254, width: 118, start: { cut: 110.7 }, end: { cut: 69.3 } }
 
       - year: 1927
         name: Geometric
@@ -173,12 +175,12 @@ lines:
         at: [8.68, 50.11]
         ground: modern
         note: Upside down, still an ox.
-        pen: { width: 80 }
+        pen: { width: 104 }
         ends: { cut: 0 }
         strokes:
-          right: { d: M280 0 L-44 -700, end: { point: 65.2 } }
-          left: { d: M-280 0 L44 -700, end: { point: -65.2 } }
-          bar: { d: M217 -232 L-217 -232, width: 76, start: { cut: 115 }, end: { cut: 65 } }
+          right: { d: M283 0 L-53 -744, end: { point: 65.7 } }
+          left: { d: M-283 0 L53 -744, end: { point: -65.7 } }
+          bar: { d: M241 -220 L-241 -220, width: 100, start: { cut: 114.3 }, end: { cut: 65.7 } }
 
   - id: small
     from: capital
@@ -248,35 +250,36 @@ lines:
         at: [12.33, 45.44]
         ground: paper
         note: Carolingian, mistaken for Roman.
-        pen: { width: 70, thin: 0.42, angle: 22 }
+        pen: { width: 88, thin: 0.42, angle: 22 }
         soft: 7
+        seen: { photo: jenson, at: [676.0, 952.0], scale: 5.25 }
         strokes:
-          right: { d: M212 -64 C172 -46 76 32 72 -110 C72 -190 76 -260 74 -325 C70 -430 -60 -450 -128 -335, swell: [0.5, 0.8, 1.1, 1.1, 1.1, 1, 0.9, 1.3], end: { round: true } }
-          left: { d: M72 -100 C30 -15 -150 40 -160 -88 C-162 -135 -130 -160 -90 -178, swell: [0.7, 1, 1.1, 1] }
-          bar: { d: M109 -250 C45 -227 -41 -200 -90 -178, swell: [0.8, 1, 1], start: { cut: 90 } }
+          right: { d: M189 -29.4 C126 0 50.4 21 50.4 -84 C50.4 -147 50.4 -231 50.4 -262.5 C50.4 -399 -84 -399 -147 -304.5, swell: [0.6, 0.8, 1, 1, 1, 1, 0.9, 0.9], end: { round: true } }
+          left: { d: M42 -84 C0 -10.5 -168 42 -172.2 -63 C-174.3 -105 -147 -127 -105 -140.7, swell: [0.8, 0.8, 1, 0.8] }
+          bar: { d: M90.3 -210 C21 -178.5 -42 -161.3 -105 -140.7, swell: [0.7, 0.8, 0.8], start: { cut: 90 } }
 
       - year: 1784
         name: Modern face
         place: Didot, Paris
         at: [2.35, 48.86]
         ground: smooth
-        pen: { width: 82, thin: 0.16, angle: 0 }
+        pen: { width: 86, thin: 0.17, angle: 0 }
         strokes:
-          right: { d: M212 -62 C196 -8 84 34 80 -80 L80 -285 C80 -455 -169 -440 -169 -340, swell: [0.35, 0.6, 1, 1, 1, 0.9, 0.7, 0.55] }
-          right.ball: { d: M-140 -392 L-140 -288, width: 104, thin: 1, start: { round: true }, end: { round: true } }
-          left: { d: M80 -130 C50 5 -192 45 -192 -110 C-192 -190 -140 -228 -60 -238, swell: [0.8, 1, 1.05, 1] }
-          bar: { d: M121 -239 C60 -243 -20 -243 -60 -238, start: { cut: 90 } }
+          right: { d: M225 -30 C215 -5 195 5 175 4 C135 4 104 -20 104 -75 L104 -290 C104 -385 70 -428 0 -428 C-60 -428 -112 -410 -146 -340, swell: [0.2, 0.6, 1, 1, 1, 1, 0.8, 0.3] }
+          right.ball: { d: M-124 -357 L-124 -275, width: 82, thin: 1, start: { round: true }, end: { round: true } }
+          left: { d: M104 -100 C85 -40 20 2 -55 2 C-115 2 -153 -30 -153 -85 C-153 -150 -110 -180 -40 -203, swell: [0.6, 0.9, 1, 0.8] }
+          bar: { d: M104 -290 C85 -240 30 -226 -40 -203, swell: [0.4, 0.5, 0.8] }
 
       - year: 1898
         name: Grotesque
         place: Akzidenz, Berlin
         at: [13.40, 52.52]
         ground: handbill
-        pen: { width: 86, thin: 0.86, angle: 0 }
+        pen: { width: 74, thin: 0.76, angle: 0 }
         strokes:
-          right: { d: M232 -42 C172 -42 148 -58 148 -120 L148 -345 C148 -500 -110 -530 -156 -350 }
-          left: { d: M148 -170 C120 -10 -186 30 -186 -135 C-186 -200 -150 -226 -96 -238 }
-          bar: { d: M191 -296 C80 -267 -42 -250 -96 -238, start: { cut: 90 } }
+          right: { d: M205 -1.4 L170.3 -1.4 C140.4 -1.4 116.1 -25.7 116.1 -55.6 L116.1 -309.3 C116.1 -399.6 66 -435.8 -10.4 -435.8 C-93.8 -435.8 -141.1 -385.7 -141.1 -302.3, start: { cut: 90 }, end: { cut: 0 } }
+          left: { d: M116.1 -149.4 C107.7 -59.1 38.2 0 -52.1 0 C-121.6 0 -170.3 -38.2 -170.3 -104.2 C-170.3 -170.3 -128.6 -201.6 -66 -212 }
+          bar: { d: M149.4 -246.7 C79.9 -235.6 3.5 -223.8 -66 -212, start: { cut: 90 } }
 
   - id: italic
     from: small
@@ -301,12 +304,12 @@ lines:
         at: [8.68, 50.11]
         ground: modern
         note: A circle and a line.
-        pen: { width: 74 }
+        pen: { width: 104, thin: 0.87, angle: 0 }
         ends: { cut: 0 }
         strokes:
-          right: { d: M185 0 L185 -470 }
-          left: { d: M185 -235 A207 207 0 1 1 -168.4 -381.4, end: { cut: 135 } }
-          bar: { d: M185 -235 A207 207 0 0 0 -168.4 -381.4, end: { cut: 135 } }
+          right: { d: M162 0 L162 -442 }
+          left: { d: M161 -221 A171 188 0 1 1 -130.9 -353.9, end: { cut: 138 } }
+          bar: { d: M161 -221 A171 188 0 0 0 -130.9 -353.9, end: { cut: 138 } }
 
   # Forms that did not make it.
   - id: broken-bar

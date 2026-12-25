@@ -11,7 +11,7 @@ const draw = cells.map(({ file, line, stage }, i) => {
   const data = readFileSync(`letters/photos/${photo.file}`).toString('base64');
   const image = `<image transform="scale(${scale}) translate(${-x} ${-y})" width="${photo.size[0]}" height="${photo.size[1]}" href="data:image/jpeg;base64,${data}"/>`;
   const ink = [...inkStage(stage)].map(([key, r]) => `<path d="${ribbonPath(r)}" fill="${inks[file.strands[strandOf(key)].ink]}" fill-opacity=".35" stroke="${inks[file.strands[strandOf(key)].ink]}" stroke-width="8"/>`).join('');
-  return [image, image + ink].map((body, j) => `<svg x="${j * 1000}" y="${i * 900}" width="990" height="890" viewBox="-500 -560 990 890">${body}<text x="-480" y="-520" font-size="34">${file.letter} ${line.id} ${stage.year}</text></svg>`).join('');
+  return [image, image + ink].map((body, j) => `<svg x="${j * 1000}" y="${i * 1100}" width="990" height="1090" viewBox="-500 -760 990 1090">${body}<text x="-480" y="-715" font-size="34">${file.letter} ${line.id} ${stage.year}</text></svg>`).join('');
 }).join('');
 mkdirSync('proofs', { recursive: true });
-writeFileSync('proofs/seen.png', new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="${cells.length * 900}">${draw}</svg>`, { fitTo: { mode: 'width', value: 1400 } }).render().asPng());
+writeFileSync('proofs/seen.png', new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="${cells.length * 1100}">${draw}</svg>`, { fitTo: { mode: 'width', value: 1400 } }).render().asPng());

@@ -86,7 +86,7 @@ already existed in Greek, so the curve is not purely an Italian change.
 - [Cedilla, Wikipedia](https://en.wikipedia.org/wiki/Cedilla) (read). The lower half of a small Visigothic z; Spain, about the 11th century, though an
   8th-century date is also quoted. Geoffroy Tory argued for ç in French in 1529; general from a book of 1533.
 
-**Open:** both cedillas are drawn from memory, as are the type forms (Venice, Didot, Caslon, Akzidenz, Futura).
+**Open:** both cedillas are drawn from memory.
 
 ## G
 
@@ -111,9 +111,26 @@ already existed in Greek, so the curve is not purely an Italian change.
   [Gothic textura](https://medievalwritings.atillo.com.au/scripts/examples/textura7.htm) (Dutch, c. 1470, specimen looked at) has it too.
   The stroke order is a reconstruction.
 
-**Open:** that the ear became the top of the open g's stem is our way to join the two shapes, not a sourced descent. Yogh and all the type forms are drawn from memory; its dates (c. 1200, gone by 1500) are round figures without a source. Stroke orders
+**Open:** that the ear became the top of the open g's stem is our way to join the two shapes, not a sourced descent. Yogh is drawn from memory; its dates (c. 1200, gone by 1500) are round figures without a source. Stroke orders
 after Vindolanda are reconstructions. The later Roman cursive g (350) is drawn as one pull from the top, because its
 specimen is one unbroken line; no source for that. Our Carolingian g has an open tail; closed ones existed too.
+
+## Printed letters
+
+- **Venice, 1470:** capital C and small a, c, g are traced from Jenson's Eusebius (see Photographs).
+- **Didot:** capital A and C are traced from the title page of the *Code civil*, 1804, printed by Firmin Didot; the page is
+  twenty years younger than our date. Capital G and small a, c, g are measured from the Didot font that comes with macOS, a modern revival.
+- **Caslon, 1816:** A and C are traced from his specimen sheet, which shows only “W CASLON JUNR LETTERFOUNDER”: no G.
+  [Caslon Egyptian, Wikipedia](https://en.wikipedia.org/wiki/Caslon_Egyptian) (read), citing James Mosley: the original G
+  “had a spur at bottom right down to the baseline”, and two revivals changed it. We built it on his C, with a spur; the bar is a guess.
+  The type may be a few years older than 1816 (John A. Lane: about 1812–14).
+- **Akzidenz, 1898:** a, c, g are traced from the foundry's own proof of the 48-point size, in Dan Reynolds,
+  [Notes on the origin of Akzidenz-Grotesk](https://www.typeoff.de/2023/04/notes-on-the-origin-of-akzidenz-grotesk/) (read; sheet looked at).
+  He says these are the letters of 1898. No licence is given, so we do not show the photograph. The design was registered at
+  Stuttgart (Bauer & Co.) two weeks before Berlin (Berthold, its owner), and probably began there; we still say Berlin.
+- **Futura, 1927:** all letters are measured from the Futura font that comes with macOS (medium weight).
+
+**Open:** Jenson's capital A and G, and the italic a of Aldus, 1501, are not yet checked against a page.
 
 ## Photographs
 
