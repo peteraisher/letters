@@ -1,0 +1,162 @@
+import { formatDate, formatYear, type History } from '../engine/history';
+import { inkStage } from '../engine/ribbon';
+import { html, svg } from './dom';
+import { Glyph } from './glyph';
+
+const PAD = 44;
+const MIN = 1040;
+const THUMB = 34;
+
+/** The family tree, laid along time. Drag anywhere on it, or pick a form. */
+export class Timeline {
+  private root: SVGSVGElement;
+  private head!: SVGGElement;
+  private nodes: { el: SVGGElement; year: number }[] = [];
+  private width = MIN;
+  private year = 0;
+
+  constructor(
+    private host: HTMLElement,
+    private history: History,
+    private on: { scrub(year: number): void; release(year: number): void; pick(year: number): void },
+  ) {
+    this.root = svg('svg', { role: 'group', 'aria-label': 'Timeline' }, html('div', { class: 'scroller' }, host));
+    this.listen();
+    new ResizeObserver(() => this.layout()).observe(host);
+  }
+
+  private x = (year: number) => PAD + this.history.axis(year) * (this.width - 2 * PAD);
+
+  /** Rows: the first line runs straight; lost forms rise above it, living ones drop below. */
+  private lanes() {
+    const { tracks, now } = this.history;
+    const taken = new Map<number, [number, number][]>();
+    const lane = new Map<string, number>();
+    const room = (THUMB * 1.3) / (this.width - 2 * PAD);
+    // Latest branches first, so they sit closest in and older ones arch over them.
+    const waiting = tracks.toSorted((a, b) => (b.line.from?.year ?? Infinity) - (a.line.from?.year ?? Infinity));
+    while (waiting.length) {
+      const t = waiting.splice(waiting.findIndex((w) => !w.parent || lane.has(w.parent.line.id)), 1)[0];
+      const home = t.parent ? lane.get(t.parent.line.id)! : 0;
+      const way = t.line.until !== undefined && home <= 0 ? -1 : 1;
+      const span: [number, number] = [this.history.axis(t.steps[0].year), this.history.axis(t.line.until ?? now)];
+      let row = t.parent ? home + way : 0;
+      while (taken.get(row)?.some(([a, b]) => span[0] < b + room && a < span[1] + room)) row += way;
+      taken.set(row, [...(taken.get(row) ?? []), span]);
+      lane.set(t.line.id, row);
+    }
+    const top = Math.min(...lane.values());
+    return { row: (id: string) => lane.get(id)! - top, rows: Math.max(...lane.values()) - top + 1 };
+  }
+
+  private layout() {
+    const { history, root, host } = this;
+    if (!host.clientWidth) return;
+    this.width = Math.max(MIN, host.clientWidth);
+    const height = host.clientHeight;
+    root.setAttribute('width', String(this.width));
+    root.setAttribute('height', String(height));
+    root.replaceChildren();
+    this.nodes = [];
+
+    const { row, rows } = this.lanes();
+    const pitch = (height - 34) / rows;
+    const y = (id: string) => pitch * (row(id) + 0.5) + 4;
+
+    const branches = svg('g', { class: 'branches' }, root);
+    for (const { line, steps, parent } of history.tracks) {
+      const end = this.x(line.until ?? history.now);
+      const at = y(line.id);
+      let d = `M${this.x(steps[0].year)} ${at}`;
+      if (parent) {
+        const [x0, y0] = [this.x(steps[0].year), y(parent.line.id)];
+        const bend = Math.min(60, this.x(steps[1].year) - x0);
+        d = `M${x0} ${y0}C${x0 + bend / 2} ${y0} ${x0 + bend / 2} ${at} ${x0 + bend} ${at}`;
+      }
+      svg('path', { d: `${d}H${end}`, class: line.until === undefined ? '' : 'lost' }, branches);
+      if (line.until !== undefined) svg('path', { d: `M${end - 4} ${at - 4}l8 8m0-8l-8 8`, class: 'cross' }, branches);
+    }
+
+    // Year labels, wherever there is room for one.
+    let last = -Infinity;
+    for (const year of history.stops) {
+      if (this.x(year) - last < 62) continue;
+      last = this.x(year);
+      svg('text', { class: 'tick', x: last, y: height - 9 }, root).textContent = formatYear(year);
+    }
+
+    this.head = svg('g', { class: 'head' }, root);
+    svg('line', { y1: 0, y2: height - 26 }, this.head);
+    svg('circle', { r: 5, cy: height - 26 }, this.head);
+
+    for (const { line, steps } of history.tracks) {
+      for (const { stage, year } of steps) {
+        if (!stage) continue;
+        const k = THUMB / 760;
+        const el = svg('g', { class: 'node', role: 'button', tabindex: 0, transform: `translate(${this.x(year)} ${y(line.id)})` }, root);
+        el.setAttribute('aria-label', `${stage.name}, ${stage.place}, ${formatDate(stage)}`);
+        svg('title', {}, el).textContent = `${stage.name}, ${formatDate(stage)}`;
+        svg('circle', { r: THUMB * 0.62 }, el);
+        const inner = svg('g', { transform: `scale(${k}) translate(0 ${line.stages.includes(stage) && stage.strokes ? this.middle(stage) : 0})` }, el);
+        new Glyph(history.file, inner).draw(inkStage(stage));
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') this.on.pick(year);
+        });
+        el.addEventListener('pointerup', () => !this.dragged && this.on.pick(year));
+        this.nodes.push({ el, year });
+      }
+    }
+    this.draw(this.year);
+  }
+
+  /** Offset that centres a form on its node whatever its height. */
+  private middle(stage: Parameters<typeof inkStage>[0]) {
+    const ys = [...inkStage(stage).values()].flatMap(({ a, b }) => [...a, ...b].filter((_, i) => i % 2));
+    return -(Math.min(...ys) + Math.max(...ys)) / 2;
+  }
+
+  private dragged = false;
+  private listen() {
+    let from: number | undefined;
+    const year = (e: PointerEvent) =>
+      this.history.axis.invert((e.clientX - this.root.getBoundingClientRect().left - PAD) / (this.width - 2 * PAD));
+    this.root.addEventListener('pointerdown', (e) => {
+      if (e.button) return;
+      from = e.clientX;
+      this.dragged = false;
+    });
+    addEventListener('pointermove', (e) => {
+      if (from === undefined) return;
+      if (!this.dragged && Math.abs(e.clientX - from) < 5) return;
+      this.dragged = true;
+      this.on.scrub(year(e));
+    });
+    addEventListener('pointerup', (e) => {
+      if (from === undefined) return;
+      from = undefined;
+      const onNode = (e.target as Element).closest?.('.node');
+      if (this.dragged || !onNode) this.on.release(year(e));
+    });
+    addEventListener('pointercancel', () => (from = undefined));
+  }
+
+  draw(year: number) {
+    this.year = year;
+    if (!this.head) return;
+    const x = this.x(year);
+    this.head.setAttribute('transform', `translate(${x} 0)`);
+    for (const n of this.nodes) {
+      n.el.classList.toggle('here', Math.abs(this.x(n.year) - x) < 3);
+      n.el.classList.toggle('past', n.year <= year);
+    }
+    const scroller = this.root.parentElement!;
+    if (this.width > scroller.clientWidth) scroller.scrollLeft = x - scroller.clientWidth / 2;
+  }
+
+  /** Nearest documented year, if it is within a few pixels. */
+  snap(year: number) {
+    const near = this.history.stops.reduce((a, b) => (Math.abs(this.x(b) - this.x(year)) < Math.abs(this.x(a) - this.x(year)) ? b : a));
+    return Math.abs(this.x(near) - this.x(year)) < 14 ? near : year;
+  }
+}
+

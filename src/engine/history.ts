@@ -1,0 +1,131 @@
+import { geoInterpolate } from 'd3-geo';
+import { scaleLinear } from 'd3-scale';
+import { morph } from './morph';
+import { inkStage, type Shape } from './ribbon';
+import type { LetterFile, Line, Stage } from './types';
+
+/** One living form at a moment in time. */
+export interface Figure {
+  line: Line;
+  shape: Shape;
+  /** 0 → still part of its parent, 1 → a letter in its own right. */
+  apart: number;
+  /** Share of the stage this form claims, 0–1. */
+  weight: number;
+  opacity: number;
+  /** Drawn size: a form arrives full size, then settles to its line's own. */
+  size: number;
+  /** Nearest documented form, and how close we are to it (0–1). */
+  stage: Stage;
+  near: number;
+  at: [number, number];
+}
+
+interface Step {
+  year: number;
+  shape: Shape;
+  at: [number, number];
+  stage?: Stage;
+}
+interface Track {
+  line: Line;
+  steps: Step[];
+  blends: ((t: number) => Shape)[];
+  parent?: Track;
+}
+
+const smooth = (t: number) => t * t * t * (t * (6 * t - 15) + 10);
+const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
+/** How much of the axis (0–1) a lost form takes to fade. */
+const FADE = 0.035;
+
+/** Everything about a letter that can be worked out from its file. */
+export class History {
+  readonly now = new Date().getFullYear();
+  /** Every year at which something is documented, in order. */
+  readonly stops: number[];
+  /** Year → 0–1. Long silences are compressed, busy decades opened up. */
+  readonly axis;
+  readonly tracks: Track[] = [];
+
+  constructor(readonly file: LetterFile) {
+    this.stops = [...new Set(file.lines.flatMap((l) => l.stages.map((s) => s.year)))].sort((a, b) => a - b);
+    const marks = [...this.stops, this.now];
+    let sum = 0;
+    const places = marks.map((y, i) => (sum += i ? Math.sqrt(y - marks[i - 1]) + 6 : 0));
+    this.axis = scaleLinear().domain(marks).range(places.map((p) => p / sum)).clamp(true);
+
+    const waiting = [...file.lines];
+    while (waiting.length) {
+      const i = waiting.findIndex((l) => !l.from || this.tracks.some((t) => t.line.id === l.from!.line));
+      if (i < 0) throw new Error(`${file.letter}: "${waiting[0].id}" grows from an unknown line`);
+      this.tracks.push(this.track(waiting.splice(i, 1)[0]));
+    }
+    this.tracks.sort((a, b) => file.lines.indexOf(a.line) - file.lines.indexOf(b.line));
+  }
+
+  private track(line: Line): Track {
+    const steps: Step[] = line.stages.map((stage) => ({ year: stage.year, shape: inkStage(stage), at: stage.at, stage }));
+    const parent = line.from && this.tracks.find((t) => t.line.id === line.from!.line);
+    if (parent) {
+      const { shape, at } = this.pose(parent, line.from!.year);
+      steps.unshift({ year: line.from!.year, shape, at });
+    }
+    return { line, steps, parent, blends: steps.slice(1).map((s, i) => morph(steps[i].shape, s.shape)) };
+  }
+
+  /** How far a year lies between two others, as seen on the axis. */
+  private between(from: number, to: number, year: number) {
+    const [a, b] = [this.axis(from), this.axis(to)];
+    return b > a ? clamp01((this.axis(year) - a) / (b - a)) : 1;
+  }
+
+  private pose({ steps, blends }: Track, year: number) {
+    const i = steps.findLastIndex((s) => s.year <= year);
+    if (i < 0) return { ...steps[0], stage: steps[0].stage!, near: 1 };
+    const [here, next] = [steps[i], steps[i + 1]];
+    if (!next) return { ...here, stage: here.stage!, near: 1 };
+    const t = this.between(here.year, next.year, year);
+    const at = geoInterpolate(here.at, next.at)(smooth(t));
+    // A form stands until the next has nearly arrived: the past is known, the future is not.
+    const turn = here.stage ? 0.8 : 0;
+    const [stage, near] = t < turn ? [here.stage!, 1 - t / turn] : [next.stage!, (t - turn) / (1 - turn)];
+    return { shape: blends[i](smooth(t)), at, stage, near };
+  }
+
+  /** All the forms alive in a given year, in file order. */
+  figures(year: number): Figure[] {
+    return this.tracks.flatMap((track) => {
+      const { line, steps, parent } = track;
+      if (parent && year <= steps[0].year) return [];
+      const apart = parent ? smooth(this.between(steps[0].year, steps[1].year, year)) : 1;
+      const gone = line.until === undefined ? 0 : clamp01((this.axis(year) - this.axis(line.until)) / FADE);
+      if (gone >= 1) return [];
+      const settled = smooth(clamp01((this.axis(year) - this.axis(steps.at(-1)!.year)) / FADE));
+      const size = 1 + ((line.size ?? 1) - 1) * settled;
+      return [{
+        line, apart, size,
+        weight: apart * (1 - smooth(gone)) * size,
+        opacity: Math.min(1, apart * 5) * (1 - gone),
+        ...this.pose(track, year),
+      }];
+    });
+  }
+
+  /** Where a line has been, up to a year. */
+  trail(track: Track, year: number): [number, number][] {
+    if (track.parent && year < track.steps[0].year) return [];
+    return [...track.steps.filter((s) => s.year <= year).map((s) => s.at), this.pose(track, year).at];
+  }
+
+  /** The ground each year is written on, following the forms that survived. */
+  grounds(): { year: number; ground: string }[] {
+    return this.file.lines
+      .filter((l) => l.until === undefined)
+      .flatMap((l) => l.stages.map(({ year, ground }) => ({ year, ground })))
+      .sort((a, b) => a.year - b.year);
+  }
+}
+
+export const formatYear = (year: number) => (year < 0 ? `${Math.round(-year)} BCE` : `${Math.max(1, Math.round(year))} CE`);
+export const formatDate = (s: Stage) => (s.circa ? 'c. ' : '') + formatYear(s.year);

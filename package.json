@@ -1,0 +1,36 @@
+{
+  "name": "letters",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --open",
+    "build": "tsc && vite build",
+    "preview": "vite preview --open",
+    "test": "vitest run",
+    "proof": "vite-node scripts/proof.ts",
+    "prepare": "git config core.hooksPath .githooks && git config receive.denyCurrentBranch updateInstead"
+  },
+  "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "d3-geo": "^3.1.2",
+    "d3-interpolate": "^3.0.2",
+    "d3-scale": "^4.0.3",
+    "motion": "^15.0.3",
+    "svg-path-properties": "^2.2.1",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/d3-geo": "^3.1.1",
+    "@types/d3-interpolate": "^3.0.4",
+    "@types/d3-scale": "^4.0.9",
+    "@types/node": "^26.6.12",
+    "@types/topojson-client": "^3.1.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-node": "^6.0.0",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  }
+}

@@ -1,0 +1,143 @@
+:root {
+  --ground: #ecd48a;
+  --ink: #1d1712;
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--ground);
+  color: var(--ink);
+  font: 16px/1.4 'Hanken Grotesk Variable', system-ui, sans-serif;
+  overflow: hidden;
+}
+
+/* Alphabet */
+#alphabet {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px clamp(12px, 2vw, 28px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#alphabet a { padding: 6px; color: inherit; text-decoration: none; font-weight: 500; line-height: 1; opacity: 0.28; }
+#alphabet a[href] { opacity: 1; }
+#alphabet a[aria-current] { font-weight: 800; box-shadow: 0 2px 0 currentColor; }
+
+/* Stage */
+main { position: relative; }
+#stage { position: absolute; inset: 0; touch-action: pan-x; }
+.letters { position: absolute; inset: 0; width: 100%; height: 100%; }
+#year {
+  position: absolute;
+  left: clamp(16px, 2.4vw, 34px);
+  top: 4px;
+  font-size: clamp(30px, 4.6vw, 68px);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+/* Overprinted like inks on a press: where strokes cross, they darken. */
+.ink {
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-linejoin: round;
+  mix-blend-mode: multiply;
+  transition: opacity 0.2s;
+}
+.plain .ink { --ink: #1d1712 !important; }
+.writable .glyph { cursor: pointer; }
+.is-writing .ghost { opacity: 0.13; }
+
+.nib { fill: var(--ink); }
+.edge { stroke: var(--ink); stroke-width: 4; stroke-dasharray: 14 10; opacity: 0.55; }
+.lifted .nib { fill-opacity: 0.15; stroke: var(--ink); stroke-width: 5; }
+.lifted .edge { opacity: 0.25; }
+.mark { opacity: 0; transition: opacity 0.2s; }
+.mark.on { opacity: 1; }
+.mark text { fill: #fff; font-size: 38px; font-weight: 700; text-anchor: middle; }
+.mark circle { stroke: var(--ground); stroke-width: 6; }
+.tool { font-size: 44px; font-weight: 500; text-anchor: middle; fill: var(--ink); }
+
+.caption { position: absolute; translate: -50% 0; text-align: center; font-size: 15px; line-height: 1.35; text-wrap: balance; }
+.caption strong { display: block; font-size: 17px; }
+.caption p { margin: 6px 0 0; }
+.write { margin-top: 8px; }
+
+button {
+  min-height: 36px;
+  padding: 6px 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+button:hover, #play, #ink[aria-pressed='true'] { background: var(--ink); color: var(--ground); }
+button[hidden] { display: none; }
+:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 3px; }
+.node, .node:focus-visible { outline: none; }
+.node:focus-visible circle { stroke: var(--ink); stroke-width: 2.5; }
+
+/* Map */
+#map { position: absolute; right: clamp(8px, 1.6vw, 24px); top: 0; width: clamp(140px, 24vw, 340px); pointer-events: none; transition: opacity 0.4s; }
+#map svg {
+  display: block;
+  width: 100%;
+  mask: linear-gradient(90deg, #0000, #000 14%, #000 88%, #0000), linear-gradient(#0000, #000 8%, #000 84%, #0000);
+  mask-composite: intersect;
+}
+.land { fill: var(--ink); opacity: 0.11; }
+.graticule { fill: none; stroke: var(--ink); stroke-width: 0.4; opacity: 0.1; }
+.trail { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+.trail.old { opacity: 0.22; }
+.trail.lost { stroke-dasharray: 2 3; }
+.traveller circle { fill: var(--ink); }
+
+main:has(.is-writing) #map { opacity: 0.12; }
+
+/* Timeline */
+footer { padding: 0 0 6px; }
+#controls { display: flex; gap: 8px; padding: 0 clamp(16px, 2.4vw, 34px) 8px; }
+#timeline { height: clamp(190px, 29vh, 270px); }
+.scroller { height: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.scroller svg { display: block; cursor: ew-resize; touch-action: none; user-select: none; }
+.branches path { fill: none; stroke: var(--ink); stroke-width: 1.5; opacity: 0.35; }
+.branches .lost { stroke-dasharray: 3 4; }
+.branches .cross { opacity: 0.7; }
+.tick { font-size: 13px; text-anchor: middle; fill: var(--ink); }
+.head line { stroke: var(--ink); stroke-width: 2; }
+.head circle { fill: var(--ink); }
+.node { cursor: pointer; }
+.node > circle { fill: var(--ground); }
+.node > g { opacity: 0.45; transition: opacity 0.3s; }
+.node.past > g, .node:hover > g { opacity: 1; }
+.node.here > circle { stroke: var(--ink); stroke-width: 2; }
+
+#story {
+  position: fixed;
+  left: 0;
+  top: 0;
+  padding: 4px 12px;
+  border-radius: 99px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .caption { font-size: 13px; }
+  .caption strong { font-size: 14px; }
+  #timeline { height: 200px; }
+}

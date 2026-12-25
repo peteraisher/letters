@@ -1,0 +1,23 @@
+# What letters were written on, and the inks that trace each strand.
+# Keep grounds light: the inks are printed over them.
+grounds:
+  papyrus:   "#ecd48a"
+  sandstone: "#f2ae86"
+  limestone: "#cdbfe6"
+  pottery:   "#f29a6b"
+  ivory:     "#ece4cf"
+  tufa:      "#c3cfa4"
+  marble:    "#dde4ea"
+  wood:      "#dfbd93"
+  vellum:    "#f3e2b3"
+  paper:     "#f6f1e6"
+  smooth:    "#ffffff"
+  poster:    "#ffd84d"
+  handbill:  "#a9d8d0"
+  modern:    "#f4f4f2"
+
+inks:
+  blue:    "#17349c"
+  crimson: "#b00f38"
+  green:   "#08705a"
+  umber:   "#4a3426"

@@ -1,0 +1,43 @@
+# Letters
+
+The life of each letter of the Latin alphabet, drawn as living strokes. Scrub through time and an
+ox's horns become the legs of an A; then the A divides, and one half becomes a.
+
+    npm install
+    npm run dev
+
+Drag the timeline, pick a form, use the arrow keys, or scroll. Space plays the whole history. Point at a
+stroke to follow it everywhere it ever appeared. Click a handwritten form to watch the pen write it.
+
+## How it works
+
+A letter is one file: `letters/a.yaml`. Everything else (family tree, spacing of time, map frame, morphs,
+colours, pen movement) is worked out from it. Add `letters/b.yaml` and B lights up in the alphabet.
+
+Forms are drawn as **strokes, not outlines**: a centre line, and the pen that moved along it.
+
+| Field | Meaning |
+| --- | --- |
+| `strands` | A stroke followed through its whole life. The same strand is the same ink everywhere. |
+| `lines` | A lineage. `from` says which line it leaves, and when. `until` marks it as lost. |
+| `d` | Centre line, as SVG path data. Baseline `y=0`, x-height about `-470`, cap height `-700`, centred on `x=0`. |
+| `pen` | `width`; `thin` (1 round point, 0.2 broad nib); `angle` in degrees; `swell` for pressure along the stroke. |
+| `ends`, `start`, `end` | `round`, `cut` (angle of the end), `serif` (reach to left and right). |
+| `hand` | The tool, stroke `order` (a leading `-` means drawn from end to start) and `pace`. |
+
+To keep a morph clean, draw a strand in the same direction in every stage.
+Grounds and inks are in `letters/palette.yaml`.
+
+`npm run proof -- a` draws contact sheets into `proofs/`; `npm run proof -- a small` draws one line, larger.
+`npm test` checks every letter file.
+
+## Pen movement
+
+Thick and thin are not drawn: an elliptical nib is swept along the path at its angle, and the ink is what it
+covers. Speed follows the two-thirds power law of handwriting (slower where the path bends), times `pace`,
+slowed down for looking. Stroke orders are reconstructions from the letter shapes, not records.
+
+## Git
+
+`npm install` points git at `.githooks/`. Merging into local `main` pushes it to `origin` in the background
+(log: `.git/mirror.log`). `scripts/mirror.sh` pushes again; `--check` compares.

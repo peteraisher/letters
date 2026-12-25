@@ -1,0 +1,83 @@
+/** What a letter file (letters/*.yaml) may say. See README for the drawing guide. */
+
+/** The writing tool. Stages set a default; any stroke can override any field. */
+export interface Pen {
+  /** Nib width in units (cap height is 700). */
+  width: number;
+  /** Nib thickness as a share of width: 1 = round point, 0.15 = broad nib. */
+  thin?: number;
+  /** Angle at which the nib is held, degrees anticlockwise from horizontal. */
+  angle?: number;
+  /** Thickness multipliers spread evenly along the stroke. */
+  swell?: number[];
+}
+
+export interface End {
+  /** Angle of the end edge, degrees anticlockwise from horizontal. Default: square to the stroke. */
+  cut?: number;
+  /** How far the serif reaches past the stem: [left, right]. */
+  serif?: [number, number];
+  /** Round the end off. */
+  round?: boolean;
+}
+
+export interface Stroke extends Partial<Pen> {
+  /** Centre line as SVG path data. Baseline is y=0, cap height y=-700, x is centred on 0. */
+  d: string;
+  start?: End;
+  end?: End;
+}
+
+export interface Stage {
+  year: number;
+  circa?: boolean;
+  name: string;
+  place: string;
+  /** [longitude, latitude] */
+  at: [number, number];
+  /** Key into palette.yaml grounds. */
+  ground: string;
+  note?: string;
+  pen: Pen;
+  /** Corner softness, in units. */
+  soft?: number;
+  /** Default end treatment for all strokes. */
+  ends?: End;
+  /** Serif slab thickness and the length of the curve joining it to the stem. */
+  serif?: { slab: number; bracket: number };
+  /** Keyed by strand; `strand.anything` adds a further stroke to the same strand. */
+  strokes: Record<string, Stroke>;
+  /** How the letter was written, for forms made by a moving pen. */
+  hand?: Hand;
+}
+
+export interface Hand {
+  /** What the scribe held. */
+  tool: string;
+  /** Strokes in the order they were made. A leading minus means drawn from end to start. */
+  order: string[];
+  /** 1 = a careful book hand; higher is quicker. */
+  pace?: number;
+}
+
+export interface Line {
+  id: string;
+  /** Which line this one grows out of, and the year it starts to pull away. */
+  from?: { line: string; year: number };
+  /** Set when the form died out. */
+  until?: number;
+  /** Size it settles to after its last documented form (default 1). */
+  size?: number;
+  stages: Stage[];
+}
+
+export interface LetterFile {
+  letter: string;
+  strands: Record<string, { ink: string; story: string }>;
+  lines: Line[];
+}
+
+export interface Palette {
+  grounds: Record<string, string>;
+  inks: Record<string, string>;
+}
