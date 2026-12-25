@@ -57,6 +57,29 @@ export interface Stage {
   strokes: Record<string, Stroke>;
   /** How the letter was written, for forms made by a moving pen. Its strokes end in the nib's own mark, not in `ends`. */
   hand?: Hand;
+  /** The real thing: where this very form stands in a photograph. */
+  seen?: Seen;
+}
+
+export interface Seen {
+  /** Key into photos/photos.yaml. */
+  photo: string;
+  /** The pixel under the drawing's origin: middle of the letter, on the baseline. */
+  at: [number, number];
+  /** Letter units to a pixel. */
+  scale: number;
+}
+
+export interface Photo {
+  file: string;
+  /** Width and height in pixels. */
+  size: [number, number];
+  /** What it shows, in a few words. */
+  what: string;
+  /** Who to thank, and under which licence it may be shown. */
+  credit: string;
+  licence: string;
+  source: string;
 }
 
 export interface Hand {

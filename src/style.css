@@ -55,6 +55,13 @@ main { position: relative; }
 .writable .glyph { cursor: pointer; }
 .is-writing .ghost { opacity: 0.13; }
 
+/* The real letter shows through, ringed by ours. */
+.real { opacity: 0; transition: opacity 0.35s; pointer-events: none; }
+.is-real .real { opacity: 1; }
+.is-real .ink { fill-opacity: 0.12; stroke-width: 9; }
+.credit { position: absolute; left: clamp(16px, 2.4vw, 34px); top: calc(8px + 1.15 * clamp(30px, 4.6vw, 68px)); width: min(210px, 44vw); font-size: 13px; line-height: 1.35; color: inherit; }
+.credit[hidden] { display: none; }
+
 .nib { fill: var(--ink); }
 .edge { stroke: var(--ink); stroke-width: 4; stroke-dasharray: 14 10; opacity: 0.55; }
 .lifted .nib { fill-opacity: 0.15; stroke: var(--ink); stroke-width: 5; }
@@ -67,8 +74,11 @@ main { position: relative; }
 
 .caption { position: absolute; translate: -50% 0; text-align: center; font-size: 15px; line-height: 1.35; text-wrap: balance; }
 .caption strong { display: block; font-size: 17px; }
+.caption span { display: block; }
 .caption p { margin: 6px 0 0; }
-.write { margin-top: 8px; }
+/* On one line, even where that is wider than the letter's own place. */
+.choices { margin: 0 -60px; white-space: nowrap; }
+.write { margin: 8px 3px 0; min-height: 32px; padding: 4px 13px; font-size: 14px; }
 
 button {
   min-height: 36px;
@@ -86,7 +96,7 @@ button {
 .link[hidden] { display: none; }
 .onward { cursor: pointer; font-size: 15px; font-weight: 600; fill: var(--ink); }
 
-button:hover, #play, #ink[aria-pressed='true'] { background: var(--ink); color: var(--ground); }
+button:hover, #play, button[aria-pressed='true'] { background: var(--ink); color: var(--ground); }
 button[hidden] { display: none; }
 :focus-visible { outline: 2.5px solid var(--ink); outline-offset: 3px; }
 .node, .node:focus-visible { outline: none; }

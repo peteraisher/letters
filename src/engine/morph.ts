@@ -12,6 +12,7 @@ interface Walk {
   soft: number;
   fold: number;
   nib?: Nib & { size: Points };
+  written?: boolean;
 }
 
 /** How near an end must be to another stroke to count as touching it. */
@@ -152,13 +153,14 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
     soft: r.soft,
     fold: r.fold,
     nib: r.nib,
+    written: r.written,
   });
   const starts = new Map([...from].map(([k, r]) => [k, walk(r, 0, c0)]));
   const goals = new Map([...to].map(([k, r]) => [k, walk(r, -turn, c1)]));
   const matches = new Map(shared.map((k) => [k, match(starts.get(k)!, goals.get(k)!)]));
 
   const along = (w: Walk, at: number[], lap = 0): Walk => ({
-    c: pick(w.c, at), a: pick(w.a, at), b: pick(w.b, at), soft: w.soft, fold: w.fold,
+    c: pick(w.c, at), a: pick(w.a, at), b: pick(w.b, at), soft: w.soft, fold: w.fold, written: w.written,
     nib: w.nib && { ...w.nib, size: pick(w.nib.size, at, 1) },
     feet: w.feet && { a: pick(w.feet.a, at), b: pick(w.feet.b, at) },
     angle: pick(w.angle, at, 1).map((v) => v + lap),
@@ -239,12 +241,12 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
         const place = p.bud ? budding(p.bud, q.c, p.c, 1 - t) : q.bud ? budding(q.bud, p.c, q.c, t) : mix(p.c, q.c, t);
         const c = around(place, turn * t, [0, 0], centre);
         const soft = (p.soft + (q.soft - p.soft) * t) * wet;
-        if (p.nib && q.nib) {
-          // Between two written forms, the pen writes too: it keeps its own angle whichever way the stroke turns.
-          const [m, n] = [p.nib, q.nib];
-          const at = (x: number, y: number) => x + (y - x) * t;
-          const size = mix(m.size, n.size, t).map((v) => v * wet);
-          const nib = { width: at(m.width, n.width), thin: at(m.thin, n.thin), angle: at(m.angle, n.angle) };
+        const [m, n] = [p.nib, q.nib];
+        const at = (x: number, y: number) => x + (y - x) * t;
+        const nib = m && n && { width: at(m.width, n.width), thin: at(m.thin, n.thin), angle: at(m.angle, n.angle) };
+        const size = m && n && mix(m.size, n.size, t).map((v) => v * wet);
+        if (nib && size && q.written) {
+          // On the way to a written form, the pen writes: it keeps its own angle whichever way the stroke turns.
           return [[key, write(c.slice(2 * CAP, -2 * CAP), nib, size.slice(CAP, -CAP), soft)] as const];
         }
         const angle = mix(p.angle, q.angle, t).map((v) => v + turn * t);
@@ -255,7 +257,7 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
         const out = (local?: Points) => local && turnEach(local, angle, 1).map((v) => v * wet);
         const edge = (side: 'a' | 'b', serif?: Points) => out(mix(p[side], q[side], t))!.map((v, i) => c[i] + v + (serif?.[i] ?? 0));
         const [fa, fb] = [out(feet('a')), out(feet('b'))];
-        return [[key, { c, angle, a: edge('a', fa), b: edge('b', fb), serif: fa && fb && { a: fa, b: fb }, soft, fold: Math.max(p.fold, q.fold) }] as const];
+        return [[key, { c, angle, a: edge('a', fa), b: edge('b', fb), serif: fa && fb && { a: fa, b: fb }, soft, fold: Math.max(p.fold, q.fold), nib: nib && size && { ...nib, size } }] as const];
       }),
     );
   };

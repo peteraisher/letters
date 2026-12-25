@@ -1,5 +1,5 @@
 import { animate } from 'motion';
-import { inks } from '../data';
+import { inks, photos, picture } from '../data';
 import { Ductus } from '../engine/ductus';
 import { formatDate, formatYear, type Figure, type History } from '../engine/history';
 import { nibPath } from '../engine/ribbon';
@@ -24,8 +24,10 @@ interface Actor {
   group: SVGGElement;
   glyph: Glyph;
   pen: SVGGElement;
+  /** The photograph behind the letter, once asked for. */
+  real: SVGGElement;
   caption: HTMLElement;
-  text: { name: HTMLElement; when: HTMLElement; note: HTMLElement; write: HTMLButtonElement; link: HTMLAnchorElement };
+  text: { name: HTMLElement; when: HTMLElement; note: HTMLElement; write: HTMLButtonElement; real: HTMLButtonElement; link: HTMLAnchorElement };
   figure?: Figure;
   writing?: { stop(): void };
 }
@@ -34,12 +36,15 @@ interface Actor {
 export class StageView {
   private root: SVGSVGElement;
   private captions: HTMLElement;
+  /** Where the photograph on show comes from. Kept clear of the captions, so that nothing moves under the pointer. */
+  private credit: HTMLAnchorElement;
   private actors = new Map<string, Actor>();
   private year = 0;
 
   constructor(private host: HTMLElement, private history: History) {
     this.root = svg('svg', { class: 'letters', role: 'img' }, host);
     this.captions = html('div', { class: 'captions' }, host);
+    this.credit = html('a', { class: 'credit', target: '_blank', rel: 'noreferrer', hidden: '' }, host);
     new ResizeObserver(() => this.draw(this.year)).observe(host);
   }
 
@@ -48,23 +53,42 @@ export class StageView {
     const known = this.actors.get(id);
     if (known) return known;
     const group = svg('g', {}, this.root);
+    const real = svg('g', { class: 'real' }, group);
     const caption = html('div', { class: 'caption' }, this.captions);
+    const parts = { name: html('strong', {}, caption), when: html('span', {}, caption), note: html('p', {}, caption) };
+    const choices = html('div', { class: 'choices' }, caption);
     const actor: Actor = {
-      group, caption,
+      group, caption, real,
       glyph: new Glyph(this.history.file, group),
       pen: svg('g', { class: 'pen' }, group),
       text: {
-        name: html('strong', {}, caption),
-        when: html('span', {}, caption),
-        note: html('p', {}, caption),
-        write: html('button', { type: 'button', class: 'write' }, caption),
+        ...parts,
+        write: html('button', { type: 'button', class: 'write' }, choices, 'Write it'),
+        real: html('button', { type: 'button', class: 'write', 'aria-pressed': 'false' }, choices, 'The real one'),
         link: html('a', { class: 'link' }, caption),
       },
     };
     actor.text.write.addEventListener('click', () => void this.write(id));
+    // Pointing at the button is a glance; pressing it keeps the photograph there.
+    const { real: button } = actor.text;
+    button.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && this.reveal(actor, true));
+    button.addEventListener('pointerleave', () => button.ariaPressed !== 'true' && this.reveal(actor, false));
+    button.addEventListener('click', () => {
+      button.ariaPressed = String(button.ariaPressed !== 'true');
+      this.reveal(actor, button.ariaPressed === 'true');
+    });
     actor.glyph.el.addEventListener('click', () => void this.write(id));
     this.actors.set(id, actor);
     return actor;
+  }
+
+  /** Side by side as they branched: the newest nearest its parent, so that nothing crosses another form on its way out. */
+  private inRow(figures: Figure[]): Figure[] {
+    const alive = new Set(figures.map((f) => f.line.id));
+    const under = (id?: string): Figure[] =>
+      figures.filter((f) => (alive.has(f.line.from ?? '') ? f.line.from : undefined) === id).sort((a, b) => b.line.stages[0].year - a.line.stages[0].year)
+        .flatMap((f) => [f, ...under(f.line.id)]);
+    return under();
   }
 
   draw(year: number) {
@@ -74,7 +98,7 @@ export class StageView {
     if (!w || !h) return;
     this.root.setAttribute('viewBox', `0 0 ${w} ${h}`);
 
-    const figures = this.history.figures(year);
+    const figures = this.inRow(this.history.figures(year));
     const total = figures.reduce((sum, f) => sum + f.weight, 0);
     const drops = new Map(figures.map((f) => [f, drop(f)]));
     const deepest = Math.max(0, ...drops.values());
@@ -117,7 +141,6 @@ export class StageView {
       const hand = stage.hand;
       const ready = !!hand && f.near > 0.97 && Math.abs(year - stage.year) < 1;
       write.hidden = !ready;
-      write.textContent = width < 190 ? 'Write it' : `Write it: ${hand?.tool.toLowerCase()}`;
       link.hidden = !stage.link || f.near < 0.5;
       if (stage.link) {
         link.href = `#${stage.link.letter}/${stage.link.year}`;
@@ -125,11 +148,41 @@ export class StageView {
       }
       const wide = Math.max(72, Math.min(width - 10, 300));
       const middle = Math.min(Math.max(x, wide / 2 + 6), w - wide / 2 - 6);
-      actor.caption.style.cssText = `left:${middle}px;top:${base + 18 + drops.get(f)! * k}px;width:${wide}px;opacity:${(f.opacity * f.apart ** 6 * Math.min(1, f.near * 5)).toFixed(3)}`;
+      actor.caption.style.cssText = `left:${middle}px;top:${base + 18 + drops.get(f)! * k}px;width:${wide}px;opacity:${(f.opacity * Math.max(0, f.apart * 8 - 7) * Math.min(1, f.near * 5)).toFixed(3)}`;
       actor.group.classList.toggle('writable', ready);
+      const seen = !!stage.seen && f.near > 0.97 && Math.abs(year - stage.year) < 1;
+      actor.text.real.hidden = !seen;
+      if (!seen && actor.group.classList.contains('is-real')) {
+        actor.text.real.ariaPressed = 'false';
+        this.reveal(actor, false);
+      }
     }
     const names = figures.map((f) => f.stage.name).join(', ');
     this.root.setAttribute('aria-label', `${this.history.file.letter}, ${formatYear(year)}: ${names}`);
+  }
+
+  /** Lays the letter over a photograph of the very one it was traced from. */
+  private reveal(actor: Actor, on: boolean) {
+    const { group, real, figure } = actor;
+    group.classList.toggle('is-real', on);
+    const seen = figure?.stage.seen;
+    this.credit.hidden = !on || !seen;
+    if (!on || !seen) return;
+    actor.writing?.stop();
+    const photo = photos[seen.photo];
+    const [[x, y], [w, h], k] = [seen.at, photo.size, seen.scale];
+    real.replaceChildren();
+    // A window on the page: the letter with its neighbours, soft at the edges, ending above the caption.
+    const [left, top, wide] = [-520, -720, 1040];
+    const tall = drop({ ...figure, size: 1 }) + 100 - top;
+    const id = `window-${figure.line.id}`;
+    svg('feGaussianBlur', { stdDeviation: 14 }, svg('filter', { id: `${id}-soft` }, real));
+    const mask = svg('mask', { id, maskUnits: 'userSpaceOnUse', x: left, y: top, width: wide, height: tall }, real);
+    svg('rect', { x: left + 34, y: top + 34, width: wide - 68, height: tall - 68, rx: 60, fill: '#fff', filter: `url(#${id}-soft)` }, mask);
+    const view = svg('g', { mask: `url(#${id})` }, real);
+    svg('image', { href: picture(photo), width: w, height: h, transform: `scale(${k}) translate(${-x} ${-y})` }, view);
+    this.credit.href = photo.source;
+    this.credit.textContent = `${photo.what}. ${photo.credit}. ${photo.licence}`;
   }
 
   /** Handwritten forms documented in exactly this year. */

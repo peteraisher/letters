@@ -225,20 +225,21 @@ lines:
           bar: { d: M128 -420 C39 -462 -65 -457 -134 -400 }
         hand: { tool: Broad pen, order: [-left, -right, -bar] }
 
-      - year: 800
+      - year: 777
         circa: true
         name: Carolingian
         place: Corbie, Francia
         at: [2.51, 49.91]
         ground: vellum
         note: The stem leans over. This is our a.
-        pen: { width: 66, thin: 0.32, angle: 30 }
+        pen: { width: 100, thin: 0.28, angle: 38 }
         soft: 5
         strokes:
-          right: { d: M240 -74 C185 -40 106 34 100 -140 C96 -330 60 -490 -125 -415 }
-          left: { d: M102 -105 C55 -10 -165 45 -170 -105 C-170 -170 -130 -215 -70 -240 }
-          bar: { d: M84 -282 C44 -279 -10 -265 -70 -240 }
+          right: { d: M264 -14 C227 0 177 5 147 -50 C112 -114 62 -290 30 -360 C14 -395 -20 -430 -50 -428 C-80 -426 -110 -412 -133 -396 }
+          left: { d: M70 -114 C0 -80 -80 -62 -140 -62 C-220 -62 -250 -120 -236 -170 C-230 -198 -218 -227 -178 -240 }
+          bar: { d: M40 -300 C-20 -290 -110 -262 -178 -240, angle: 14 }
         hand: { tool: Quill, order: [-right, -left, -bar], pace: 1.1 }
+        seen: { photo: corbie, at: [489, 638.1], scale: 7.62 }
 
       - year: 1470
         name: Humanist small letter

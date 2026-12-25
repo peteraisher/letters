@@ -34,8 +34,14 @@ const forms = tracks.map((t, row) =>
   t.steps.filter((s) => s.stage).map((s, i) => draw(s.shape, S * (i + 0.5), S * (row + 0.8), S / 900, `${s.stage!.name} ${formatYear(s.year)}`)));
 // The in-betweens, a quarter, half and three quarters of the way, wrapped into a grid.
 const COLUMNS = only ? 4 : 9;
-const tweens = tracks.flatMap((t) =>
-  t.blends.flatMap((b, i) => [0.25, 0.5, 0.75].map((v) => ({ shape: b(v), label: `${t.line.id} ${t.steps[i + 1].year} ${v * 100}%` }))));
+// Asked for by year, so that they are what the page shows: a new branch leaves its parent while that is on the move too.
+const tweens = tracks.flatMap((t) => t.steps.slice(1).flatMap(({ year }) => {
+  const [a, b] = [history.stops.findLast((y) => y < year)!, year].map((y) => history.axis(y));
+  return [0.35, 0.5, 0.65].map((v) => {
+    const when = history.axis.invert(a + (b - a) * v);
+    return { shape: history.figures(when).find((f) => f.line === t.line)!.shape, label: `${t.line.id} ${Math.round(when)}` };
+  });
+}));
 const between = Array.from({ length: Math.ceil(tweens.length / COLUMNS) }, (_, row) =>
   tweens.slice(row * COLUMNS, (row + 1) * COLUMNS).map(({ shape, label }, i) => draw(shape, S * (i + 0.5), S * (row + 0.85), S / 960, label)));
 

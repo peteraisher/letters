@@ -17,8 +17,10 @@ export interface Ribbon {
   fold: number;
   /** Corner softness, in units. */
   soft: number;
-  /** The pen, if one wrote it: with the spine, this is all it takes to write the stroke again. `size` scales it at each point. */
+  /** The pen: with the spine, this is all it takes to write the stroke. `size` scales it at each point. */
   nib?: Nib & { size: Float64Array };
+  /** Whether a pen did write it, and its edges and ends are the nib's own. */
+  written?: boolean;
 }
 
 export interface Nib {
@@ -111,7 +113,7 @@ export function write(spine: Float64Array, nib: Nib, size: Float64Array, soft: n
     for (let j = 0; j < CAP; j++) put(way < 0 ? CAP - 1 - j : CAP + n + j, i, rim[j + 1], rim[2 * CAP - 1 - j]);
   }
   const { size: sizes, ...edges } = out;
-  return { ...edges, fold: nib.width * 2, soft, nib: { ...nib, size: sizes } };
+  return { ...edges, fold: nib.width * 2, soft, nib: { ...nib, size: sizes }, written: true };
 }
 
 /** The nib's outline as SVG path data, lying flat. */
@@ -250,7 +252,10 @@ export function inkStroke(stroke: Stroke, stage: Stage): Ribbon {
       ink[side] = which === 0 ? [...extra, ...ink[side]] : [...ink[side], ...extra];
     }
   });
+  const sizes = samples(path).map((t) => swellAt(pen.swell, t));
+  const size = Float64Array.from([...Array(CAP).fill(sizes[0]), ...sizes, ...Array(CAP).fill(sizes.at(-1))]);
   return {
+    nib: { width: pen.width, thin: pen.thin, angle: pen.angle, size },
     a: Float64Array.from(ink.a), b: Float64Array.from(ink.b), fold: 0, c: Float64Array.from(ink.c), angle: Float64Array.from(ink.angle), soft: stage.soft ?? 0,
     serif: ends.some((e) => e.serif) ? { a: Float64Array.from(ink.fa), b: Float64Array.from(ink.fb) } : undefined,
   };

@@ -100,13 +100,22 @@ already existed in Greek, so the curve is not purely an Italian change.
   insular, Carolingian and blackletter g follow its pictures.
 - [Insular G, Wikipedia](https://en.wikipedia.org/wiki/Insular_G) (read). From Roman cursive to Irish half-uncial to Old English, where it became yogh.
 
-- The Merovingian g (750) follows the specimens in the same history: [Corbie a-b](https://medievalwritings.atillo.com.au/scripts/examples/corbie.htm)
-  (read; script of the 7th and 8th centuries, specimen from a Corbie codex of c. 800, so our 750 is the middle of its range),
+- **The g at Corbie (777)** is traced from a photograph, below. Other g's still open at the top:
+  [Corbie a-b](https://medievalwritings.atillo.com.au/scripts/examples/corbie.htm) (read; specimen from a codex of c. 800),
   [Germanic minuscule](https://medievalwritings.atillo.com.au/scripts/examples/germanic1.htm) (read; Lorsch annals of 791, open and closed g on one page) and
   [old Italian book hand](https://medievalwritings.atillo.com.au/scripts/examples/olditalian.htm) (read; Milan, 7th century).
-  Our reading: the half-uncial's back becomes the right side of the bowl, a new stroke curls in on the left,
-  and the flat cap's right end is left over as the ear.
+  Our reading: the half-uncial's back becomes the right side of the bowl, the left side is new, and the flat cap's right end is left over as the ear.
+  Stroke order is a reconstruction: like a 3, in one movement.
 
 **Open:** that the ear became the top of the open g's stem is our way to join the two shapes, not a sourced descent. Yogh and all the type forms are drawn from memory; its dates (c. 1200, gone by 1500) are round figures without a source. Stroke orders
 after Vindolanda are reconstructions. The later Roman cursive g (350) is drawn as one pull from the top, because its
 specimen is one unbroken line; no source for that. Our Carolingian g has an open tail; closed ones existed too.
+
+## Photographs
+
+Shown behind the letters traced from them; credits are in `letters/photos/photos.yaml` and on the page.
+
+- [Bible of Maurdramnus, Amiens, Bibliothèque municipale, ms 7, f. 1v](https://commons.wikimedia.org/wiki/File:%C3%89criture_de_Maurdramnus_(Corbie).png)
+  (CC BY 3.0; dated 771–783, so our 777). Our Carolingian a, c and early g are traced from it. The line closing the bowl of the a can hardly
+  be seen in this photograph; we draw it as in the other a's of the page.
+- [Vindolanda tablet 291](https://commons.wikimedia.org/wiki/File:Vindolanda_tablet_291.jpg) (CC BY-SA 3.0, by Fæ; not used yet). For the Roman handwriting of c. 100.
