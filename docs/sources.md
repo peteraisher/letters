@@ -30,7 +30,23 @@ Drawings and photographs that hold most of the alphabet. The cuts we show are in
 - The house plan (Gardiner's O1) as the source of bēt is the usual reading (as for E). The Egyptian sign is drawn after its shape, not traced.
 - B with its bowl on the left: Thompson's tables, pp. 335–6, plaster at Pompeii and papyrus of 103. That the two bowls became the tall stroke
   and the old stem the new bowl is our reading of the forms in his rows, which show the steps side by side.
-- Venice, 1471: the b of the Quintilian page (see Photographs).
+- Venice, 1471: the b of the Quintilian page. A cut of it stands behind B, D, P and R.
+
+## D
+
+- Fish (dag) or door (dalt): both readings of the Sinai sign are current; we say so on the page ([Proto-Sinaitic script, Wikipedia](https://en.wikipedia.org/wiki/Proto-Sinaitic_script), search summary).
+- d changes as b does: at Pompeii the stem turns along the floor, by 103 it is the bowl, and the old bowl is the tall stroke. Our reading of Thompson's row D.
+
+## P
+
+- The Sinai sign: mouth (pē) or corner (piʾt); both are proposed (as for D). Trajan's P is open; so is the Formello pi, drawn in Roberts with its hook clear of the stem.
+- Carolingian p: the photograph of Corbie cuts its foot off, so we measure it but do not show it.
+
+## R
+
+- The head (Gardiner's D1) as the source of rēš is the usual reading (as for D).
+- Round r (ꝛ): traced from "colorem" in the herbal (Wellcome MS.573). When it went out of use is given roughly: 1700.
+- The papyrus of c. 350 is the letter of Vitalis to Achillius: "Cum in omnibus bonis benignitas tua sit praedita…". Knowing the text, we name each letter from it; its r is from "traduntur".
 
 ## A
 

@@ -141,7 +141,12 @@ if (options.includes('place') || options.includes('check')) {
       if (!moves.some(Boolean)) break;
     }
   }
-  if (place) {
+  if (place && !stage.seen) {
+    const list = readFileSync('specimens/seen.yaml', 'utf8').split('\n');
+    const i = list.findIndex((l) => l.startsWith(`${name} ${id} ${when}:`));
+    list[i] = `${name} ${id} ${when}: ${JSON.stringify({ ...seen, at: [+ax.toFixed(1), +ay.toFixed(1)], scale: +seen.scale.toFixed(2) })}`;
+    writeFileSync('specimens/seen.yaml', list.join('\n'));
+  } else if (place) {
     const text = readFileSync(path, 'utf8');
     const node = (k: string) => (parseDocument(text).getIn(['lines', line, 'stages', nth, 'seen', k], true) as { range: [number, number] }).range;
     const [[a, b], [c, d]] = [node('at'), node('scale')];
@@ -161,7 +166,8 @@ type Coord = { key: string; at: number; axis: number };
 const parts: Record<string, (string | number)[]> = {};
 const coords: Coord[] = [];
 const smooth: [Coord[], Coord[], Coord[]][] = [];
-const tips: { key: string; point: Coord[]; next: Coord[] }[] = []; // ends of curves, with the handle beside each
+const tips: { key: string; point: Coord[]; next: Coord[]; line: boolean }[] = []; // ends of strokes, with the handle (or the line's far point) beside each
+const rigid = new Set<Coord[]>(); // far points of lines: they lead, and a curve's handle follows
 for (const [key, { d }] of Object.entries(stage.strokes)) {
   const tokens = d.match(/[A-Za-z]|-?[\d.]+/g)!.map((t) => (/[A-Za-z]/.test(t) ? t : +t));
   parts[key] = tokens;
@@ -180,8 +186,10 @@ for (const [key, { d }] of Object.entries(stage.strokes)) {
   coords.push(...own);
   const pts = role.map((_, i) => own.slice(2 * i, 2 * i + 2));
   const xy = (c: Coord[]) => c.map((v) => tokens[v.at] as number);
-  if (role[1] === 'h') tips.push({ key, point: pts[0], next: pts[1] });
-  if (role.at(-2) === 'h') tips.push({ key, point: pts.at(-1)!, next: pts.at(-2)! });
+  for (const [point, next, line] of [[pts[0], pts[1], role[1] === 'l'], [pts.at(-1)!, pts.at(-2)!, role.at(-1) === 'l']] as const) {
+    tips.push({ key, point, next, line });
+    if (line) rigid.add(next);
+  }
   for (let i = 1; i + 1 < pts.length; i++) {
     if (role[i] !== 'p' || role[i + 1] !== 'h' || role[i - 1] !== 'h') continue;
     const [[a, b], [c, e], [f, g]] = [pts[i - 1], pts[i], pts[i + 1]].map(xy);
@@ -192,13 +200,15 @@ for (const [key, { d }] of Object.entries(stage.strokes)) {
 const value = (c: Coord) => parts[c.key][c.at] as number;
 // Where one stroke carries on from another, a nearly smooth join was meant to be smooth: line the two handles up.
 tips.forEach((p, i) => tips.slice(i + 1).forEach((q) => {
-  if (p.key === q.key || kept.has(p.key) || kept.has(q.key)) return;
+  if (p.key === q.key || kept.has(p.key) || kept.has(q.key) || (p.line && q.line)) return;
   const [[x, y], [x2, y2], [ax, ay], [bx, by]] = [p.point, q.point, p.next, q.next].map((c) => c.map(value));
   if (x !== x2 || y !== y2) return;
   const [u, v] = [Math.atan2(y - ay, x - ax), Math.atan2(by - y, bx - x)];
   if (Math.abs(Math.sin(u - v)) > 0.45 || Math.cos(u - v) < 0) return;
-  const [cos, sin] = [Math.cos(u) + Math.cos(v), Math.sin(u) + Math.sin(v)].map((n, _, [c, d]) => n / Math.hypot(c, d));
+  const [m, n] = p.line ? [u, u] : q.line ? [v, v] : [u, v];
+  const [cos, sin] = [Math.cos(m) + Math.cos(n), Math.sin(m) + Math.sin(n)].map((n, _, [c, d]) => n / Math.hypot(c, d));
   for (const [handle, way] of [[p.next, -1], [q.next, 1]] as const) {
+    if (rigid.has(handle)) continue;
     const length = Math.hypot(value(handle[0]) - x, value(handle[1]) - y);
     parts[handle[0].key][handle[0].at] = x + way * cos * length;
     parts[handle[1].key][handle[1].at] = y + way * sin * length;
@@ -229,7 +239,9 @@ const settle = (moved: Coord[]) => {
       parts[still[0].key][still[0].at] = px + (sx / r) * len;
       parts[still[1].key][still[1].at] = py + (sy / r) * len;
     };
-    if (moved.some((m) => b.includes(m))) turn(a, [px - ax, py - ay], px - bx, py - by);
+    if (rigid.has(a)) turn(b, [bx - px, by - py], px - ax, py - ay);
+    else if (rigid.has(b)) turn(a, [px - ax, py - ay], px - bx, py - by);
+    else if (moved.some((m) => b.includes(m))) turn(a, [px - ax, py - ay], px - bx, py - by);
     else if (moved.some((m) => a.includes(m) || p.includes(m))) turn(b, [bx - px, by - py], px - ax, py - ay);
   }
 };
