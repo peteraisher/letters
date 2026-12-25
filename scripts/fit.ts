@@ -6,7 +6,7 @@
  * `place` moves and sizes the photograph instead of the drawing, `check` measures how far off it is, and fails if the photograph would lie clearly better elsewhere.
  * Letters we may measure but not show are listed in specimens/seen.yaml: `e small 510: { file, size, at, scale }`.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmdirSync, writeFileSync } from 'node:fs';
 import { Resvg } from '@resvg/resvg-js';
 import { isScalar, parse, parseDocument } from 'yaml';
 import { inkStroke, ribbonPath } from '../src/engine/ribbon';
@@ -14,6 +14,18 @@ import type { LetterFile, Photo, Stage } from '../src/engine/types';
 
 const [name, id, when, ...options] = process.argv.slice(2);
 const path = `letters/${name}.yaml`;
+/** Fits run side by side and share one file: each must read and write it while no other does. */
+const alone = (change: () => void) => {
+  const lock = `${path}.lock`;
+  mkdirSync('proofs/fit', { recursive: true });
+  for (let tries = 0; ; tries++) {
+    try { mkdirSync(lock); break; } catch (e) {
+      if ((e as NodeJS.ErrnoException).code !== 'EEXIST' || tries > 400) throw e;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 25);
+    }
+  }
+  try { change(); } finally { rmdirSync(lock); }
+};
 const text = readFileSync(path, 'utf8');
 const file: LetterFile = parse(text);
 const line = file.lines.findIndex((l) => l.id === id);
@@ -141,17 +153,19 @@ if (options.includes('place') || options.includes('check')) {
       if (!moves.some(Boolean)) break;
     }
   }
-  if (place && !stage.seen) {
+  if (place) alone(() => {
+  if (!stage.seen) {
     const list = readFileSync('specimens/seen.yaml', 'utf8').split('\n');
     const i = list.findIndex((l) => l.startsWith(`${name} ${id} ${when}:`));
     list[i] = `${name} ${id} ${when}: ${JSON.stringify({ ...seen, at: [+ax.toFixed(1), +ay.toFixed(1)], scale: +seen.scale.toFixed(2) })}`;
     writeFileSync('specimens/seen.yaml', list.join('\n'));
-  } else if (place) {
+  } else {
     const text = readFileSync(path, 'utf8');
     const node = (k: string) => (parseDocument(text).getIn(['lines', line, 'stages', nth, 'seen', k], true) as { range: [number, number] }).range;
     const [[a, b], [c, d]] = [node('at'), node('scale')];
     writeFileSync(path, `${text.slice(0, a)}[${ax.toFixed(1)}, ${ay.toFixed(1)}]${text.slice(b, c)}${seen.scale.toFixed(2)}${text.slice(d)}`);
   }
+  });
   // Three points is more than noise: the photograph would lie better somewhere else.
   const astray = !place && !stage.seen?.eye && was - now > 0.03;
   if (!place) { [ax, ay, seen.scale] = sure; process.exitCode = astray ? 1 : 0; }
@@ -276,16 +290,18 @@ for (const step of [26, 14, 8, 4, 2]) {
 }
 
 // Put the numbers back where they stood; comments and layout stay as they are. Read afresh: other fits may be running.
-const latest = readFileSync(path, 'utf8');
-const doc = parseDocument(latest);
-const changes: [number, number, string][] = [];
-const put = (keys: string[], v: string) => {
-  const node = doc.getIn(['lines', line, 'stages', nth, ...keys], true);
-  if (isScalar(node) && node.range) changes.push([node.range[0], node.range[1], v]);
-};
-for (const key of Object.keys(parts)) if (!kept.has(key)) put(['strokes', key, 'd'], stage.strokes[key].d.replace(/-?\d+\.\d+/g, (n) => String(Math.round(+n))));
-for (const k of nib) put(['pen', k], String(+stage.pen[k]!.toFixed(k === 'thin' ? 2 : 0)));
-writeFileSync(path, changes.sort((p, q) => q[0] - p[0]).reduce((out, [from, to, v]) => out.slice(0, from) + v + out.slice(to), latest));
+alone(() => {
+  const latest = readFileSync(path, 'utf8');
+  const doc = parseDocument(latest);
+  const changes: [number, number, string][] = [];
+  const put = (keys: string[], v: string) => {
+    const node = doc.getIn(['lines', line, 'stages', nth, ...keys], true);
+    if (isScalar(node) && node.range) changes.push([node.range[0], node.range[1], v]);
+  };
+  for (const key of Object.keys(parts)) if (!kept.has(key)) put(['strokes', key, 'd'], stage.strokes[key].d.replace(/-?\d+\.\d+/g, (n) => String(Math.round(+n))));
+  for (const k of nib) put(['pen', k], String(+stage.pen[k]!.toFixed(k === 'thin' ? 2 : 0)));
+  writeFileSync(path, changes.sort((p, q) => q[0] - p[0]).reduce((out, [from, to, v]) => out.slice(0, from) + v + out.slice(to), latest));
+});
 console.log(`${name} ${id} ${when}: off by ${(before * 100).toFixed(0)}% → ${(miss(stage) * 100).toFixed(0)}%${nib.length ? ` pen ${JSON.stringify(stage.pen)}` : ''}`);
 
 draw();
