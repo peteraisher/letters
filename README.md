@@ -47,7 +47,7 @@ Letters we traced but may not show are listed in `letters/seen.yaml`, with how t
 
 ## On a phone
 
-One caption shows at a time: that of the letter touched last, or else the newest. A–Z opens a sheet with every letter as it looked in the year on screen (`src/ui/picker.ts`); a swipe goes to the letter before or after. `tools/phones.js` looks for collisions, for every letter at five screen sizes.
+One caption shows at a time: that of the letter touched last, or else the newest. A–Z opens a sheet with every letter as it looked in the year on screen, capital and small together where both exist (`src/ui/picker.ts`); a swipe goes to the letter before or after. `tools/phones.js` looks for collisions, for every letter at five screen sizes.
 
 ## Pen movement
 

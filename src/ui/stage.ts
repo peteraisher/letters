@@ -41,7 +41,7 @@ const drop = ({ shape, size, weight }: Figure) => {
 };
 
 /** How far the ink of a form reaches to the left, to the right and up, in stage units. */
-const reach = ({ shape, size }: Figure) => {
+export const reach = ({ shape, size }: Figure) => {
   const far = { left: 0, right: 0, up: 0 };
   for (const { a, b } of shape.values()) for (const e of [a, b]) for (let i = 1; i < e.length; i += 2) {
     far.left = Math.max(far.left, -e[i - 1] * size);

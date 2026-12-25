@@ -1,17 +1,36 @@
 import { animate } from 'motion';
 import { letters } from '../data';
 import { formatYear, History, type Figure } from '../engine/history';
+import { pair } from '../engine/pair';
 import { calm, html, svg } from './dom';
 import { Glyph } from './glyph';
+import { reach } from './stage';
 
 /** A finger must travel this far, in pixels, before a swipe counts. */
 const FAR = 64;
 /** Letters under a finger this near the start may still be a tap. */
 const SLOP = 10;
 
-interface Look { figure?: Figure; year: number; alive: boolean }
+interface Look { figures: Figure[]; year: number; alive: boolean }
 
-/** How a letter looked in a year: its first living form, or else the nearest it ever came. */
+/** A tile, in letter units: its width inside the edge, the space between capital and small letter, and the size of a pair. */
+const TILE = { wide: 980, gap: 90, pair: 0.76 };
+
+/** Draws them side by side on one line, as large as the tile allows. */
+const portray = (view: SVGSVGElement, letter: string, figures: Figure[]) => {
+  view.replaceChildren();
+  const sizes = figures.map(reach);
+  const wide = sizes.reduce((sum, r) => sum + r.left + r.right, 0) + TILE.gap * (figures.length - 1);
+  const k = Math.min(figures.length > 1 ? TILE.pair : 1, TILE.wide / wide);
+  let x = (-wide / 2) * k;
+  for (const [i, f] of figures.entries()) {
+    x += sizes[i].left * k;
+    new Glyph(letters.get(letter)!, svg('g', { transform: `translate(${x.toFixed(1)} 0) scale(${(k * f.size).toFixed(4)})` }, view)).draw(f.shape);
+    x += (sizes[i].right + TILE.gap) * k;
+  }
+};
+
+/** How a letter looked in a year, or else the nearest it ever came. */
 class Past {
   private history: History;
   constructor(letter: string) {
@@ -19,11 +38,10 @@ class Past {
   }
   at(year: number): Look {
     const { stops, file } = this.history;
-    // A guest from another letter's page does not stand for this one.
-    const best = (y: number) => this.history.figures(y).find((f) => f.opacity > 0.5 && !f.line.id.startsWith('to-'));
-    const last = file.lines.every((l) => l.until !== undefined) ? stops.findLast((s) => best(s)) ?? stops[0] : Infinity;
+    const best = (y: number) => pair(this.history.figures(y), file.lines);
+    const last = file.lines.every((l) => l.until !== undefined) ? stops.findLast((s) => best(s).length) ?? stops[0] : Infinity;
     const near = Math.min(Math.max(year, stops[0]), last);
-    return { figure: best(near), year: near, alive: near === year };
+    return { figures: best(near), year: near, alive: near === year };
   }
 }
 
@@ -32,7 +50,7 @@ export class Picker {
   private pasts = new Map<string, Past>();
   private sheet = html('dialog', { id: 'letters', 'aria-label': 'Choose a letter' }, document.body);
   private title: HTMLElement;
-  private tiles = new Map<string, { link: HTMLAnchorElement; view: SVGSVGElement; glyph?: Glyph }>();
+  private tiles = new Map<string, { link: HTMLAnchorElement; view: SVGSVGElement }>();
   private filling = 0;
   private order: string[];
 
@@ -87,11 +105,7 @@ export class Picker {
     const look = this.past(letter).at(year);
     tile.link.href = this.address(letter, look);
     tile.link.classList.toggle('absent', !look.alive);
-    tile.glyph ??= new Glyph(letters.get(letter)!, svg('g', {}, tile.view));
-    if (look.figure) {
-      tile.glyph.draw(look.figure.shape);
-      (tile.glyph.el.parentElement as unknown as SVGGElement).setAttribute('transform', `scale(${look.figure.size})`);
-    }
+    portray(tile.view, letter, look.figures);
     tile.link.classList.add('ready');
   }
 
@@ -137,8 +151,7 @@ export class Picker {
       look = this.past(next()).at(this.year());
       peek.hidden = false;
       peek.classList.toggle('left', way < 0);
-      view.replaceChildren();
-      if (look.figure) new Glyph(letters.get(next())!, svg('g', { transform: `scale(${look.figure.size})` }, view)).draw(look.figure.shape);
+      portray(view, next(), look.figures);
     };
     const rest = (from: number) => {
       const done = () => (move(0), (peek.hidden = true), (way = 0));
