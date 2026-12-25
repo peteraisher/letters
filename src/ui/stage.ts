@@ -25,7 +25,7 @@ interface Actor {
   glyph: Glyph;
   pen: SVGGElement;
   caption: HTMLElement;
-  text: { name: HTMLElement; when: HTMLElement; note: HTMLElement; write: HTMLButtonElement };
+  text: { name: HTMLElement; when: HTMLElement; note: HTMLElement; write: HTMLButtonElement; link: HTMLAnchorElement };
   figure?: Figure;
   writing?: { stop(): void };
 }
@@ -58,6 +58,7 @@ export class StageView {
         when: html('span', {}, caption),
         note: html('p', {}, caption),
         write: html('button', { type: 'button', class: 'write' }, caption),
+        link: html('a', { class: 'link' }, caption),
       },
     };
     actor.text.write.addEventListener('click', () => void this.write(id));
@@ -108,8 +109,8 @@ export class StageView {
       if (!actor.writing) actor.glyph.draw(f.shape);
 
       const { stage, line } = f;
-      const { name, when, note, write } = actor.text;
-      const lost = line.until !== undefined;
+      const { name, when, note, write, link } = actor.text;
+      const lost = line.until !== undefined && !line.onward;
       name.textContent = stage.name;
       when.textContent = lost && width < 100 ? `until ${formatYear(line.until!)}` : lost ? `${formatDate(stage)}, gone by ${formatYear(line.until!)}` : `${stage.place}, ${formatDate(stage)}`;
       note.textContent = width < 190 ? '' : (stage.note ?? '');
@@ -117,6 +118,11 @@ export class StageView {
       const ready = !!hand && f.near > 0.97 && Math.abs(year - stage.year) < 1;
       write.hidden = !ready;
       write.textContent = width < 190 ? 'Write it' : `Write it: ${hand?.tool.toLowerCase()}`;
+      link.hidden = !stage.link || f.near < 0.5;
+      if (stage.link) {
+        link.href = `#${stage.link.letter}/${stage.link.year}`;
+        link.textContent = `Follow ${stage.link.letter} →`;
+      }
       const wide = Math.max(72, Math.min(width - 10, 300));
       const middle = Math.min(Math.max(x, wide / 2 + 6), w - wide / 2 - 6);
       actor.caption.style.cssText = `left:${middle}px;top:${base + 18 + drops.get(f)! * k}px;width:${wide}px;opacity:${(f.opacity * f.apart ** 6 * Math.min(1, f.near * 5)).toFixed(3)}`;

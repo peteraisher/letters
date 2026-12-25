@@ -87,3 +87,18 @@ already existed in Greek, so the curve is not purely an Italian change.
   8th-century date is also quoted. Geoffroy Tory argued for ç in French in 1529; general from a book of 1533.
 
 **Open:** both cedillas are drawn from memory, as are the type forms (Venice, Didot, Caslon, Akzidenz, Futura).
+
+## G
+
+- Wallace (see C) (read). G is C with "a vertical bar" added "to the bottom of its curved stroke", soon after the middle of the 3rd century BCE;
+  perhaps by Spurius Carvilius Ruga. Fig. 2.5 is the sarcophagus of Scipio Barbatus, with an early G. We show 230 BCE.
+- [G, Wikipedia](https://en.wikipedia.org/wiki/G) (read). Ruga's school opened about 230 BCE. The loop-tail g is the older form, in 9th-century
+  Carolingian; the open tail grew out of copying; humanist type brought the closed tail back. Hempl (1899) thought G came from zeta: a minority view.
+- [Vindolanda tablets, letter forms](https://romaninscriptionsofbritain.org/tabvindol/vol-I/introduction/ch4-d) (G entry read). Three strokes; the cap "is made last".
+- [The History of g, Medieval Writing](https://medievalwritings.atillo.com.au/scripts/letters/historyg.htm) and
+  [part 2](https://medievalwritings.atillo.com.au/scripts/letters/historyg2.htm) (read, specimens looked at). Our late Roman cursive, half-uncial ("lightning bolt"),
+  insular, Carolingian and blackletter g follow its pictures.
+- [Insular G, Wikipedia](https://en.wikipedia.org/wiki/Insular_G) (read). From Roman cursive to Irish half-uncial to Old English, where it became yogh.
+
+**Open:** yogh and all the type forms are drawn from memory; its dates (c. 1200, gone by 1500) are round figures without a source. Stroke orders
+after Vindolanda are reconstructions. Our Carolingian g has an open tail; closed ones existed too.

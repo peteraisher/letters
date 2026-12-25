@@ -77,8 +77,11 @@ export class Timeline {
         const bend = Math.min(60, this.x(steps[1].year) - x0);
         d = `M${x0} ${y0}C${x0 + bend / 2} ${y0} ${x0 + bend / 2} ${at} ${x0 + bend} ${at}`;
       }
-      svg('path', { d: `${d}H${end}`, class: line.until === undefined ? '' : 'lost' }, branches);
-      if (line.until !== undefined) svg('path', { d: `M${end - 4} ${at - 4}l8 8m0-8l-8 8`, class: 'cross' }, branches);
+      svg('path', { d: `${d}H${end}`, class: line.until === undefined || line.onward ? '' : 'lost' }, branches);
+      if (line.onward) {
+        const to = svg('a', { class: 'onward', href: `#${line.onward}/${line.stages[0].year}` }, root);
+        svg('text', { x: end + 4, y: at + 6 }, to).textContent = `${line.onward} →`;
+      } else if (line.until !== undefined) svg('path', { d: `M${end - 4} ${at - 4}l8 8m0-8l-8 8`, class: 'cross' }, branches);
     }
 
     // Year labels, wherever there is room for one.
@@ -153,7 +156,7 @@ export class Timeline {
     addEventListener('pointerup', (e) => {
       if (from === undefined) return;
       from = undefined;
-      const onNode = (e.target as Element).closest?.('.node');
+      const onNode = (e.target as Element).closest?.('.node, .onward');
       if (this.dragged || !onNode) this.on.release(year(e));
     });
     addEventListener('pointercancel', () => (from = undefined));

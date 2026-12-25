@@ -16,7 +16,7 @@ const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 const [wanted, start] = location.hash.slice(1).split('/');
 const letter = letters.has(wanted?.toUpperCase()) ? wanted.toUpperCase() : [...letters.keys()].sort()[0];
-const history = new History(await letters.get(letter)!());
+const history = new History(letters.get(letter)!);
 document.title = `${letter}: the life of a letter`;
 
 for (const l of alphabet) {
@@ -79,6 +79,13 @@ function go(to: number, seconds?: number): Promise<void> {
   });
 }
 
+/** Seconds it takes to read what is new in a year, with a moment to look at the letters first. */
+function reading(at: number) {
+  const words = history.file.lines.flatMap((l) => l.stages).filter((s) => s.year === at)
+    .flatMap((s) => `${s.name} ${s.place} ${s.note ?? ''}`.trim().split(/\s+/));
+  return 1.2 + words.length * 0.3;
+}
+
 /** Go to a documented year, and if a pen made what is there, watch it write. */
 async function visit(to: number) {
   const mine = turn;
@@ -97,9 +104,9 @@ async function play() {
   if (year >= history.stops.at(-1)!) await go(history.stops[0], 2.5);
   for (const stop of history.stops.filter((s) => s > year)) {
     if (mine !== turn) return;
-    await visit(stop);
+    await go(stop);
     if (mine !== turn) return;
-    await pause(1100);
+    await Promise.all([visit(stop), pause(reading(stop) * 1000)]);
   }
   if (mine === turn) halt();
 }

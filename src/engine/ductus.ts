@@ -106,7 +106,8 @@ export class Ductus {
       const t = time - p.start;
       let i = p.clock.findLastIndex((c) => c <= t);
       let f = 0;
-      if (i >= SAMPLES - 1) i = SAMPLES - 1;
+      // Rounding can leave the clock a hair short of the end, and the stroke without its last mark.
+      if (time >= p.end || i >= SAMPLES - 1) i = SAMPLES - 1;
       else f = (t - p.clock[i]) / (p.clock[i + 1] - p.clock[i] || 1);
       const done = i + f;
       // The ribbon has the nib's own mark before and after the stroke itself.

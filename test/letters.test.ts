@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { svgPathProperties } from 'svg-path-properties';
 import { parse } from 'yaml';
 import { Ductus } from '../src/engine/ductus';
+import { family } from '../src/engine/family';
 import { History } from '../src/engine/history';
 import { inkStroke, penFor, strandOf } from '../src/engine/ribbon';
 import type { LetterFile, Palette } from '../src/engine/types';
@@ -11,8 +12,8 @@ const read = (f: string) => parse(readFileSync(`letters/${f}`, 'utf8'));
 const palette: Palette = read('palette.yaml');
 
 // Every letter file, present and future, is held to the same rules.
-describe.each(readdirSync('letters').filter((f) => /^[a-z]\.yaml$/.test(f)))('%s', (name) => {
-  const file: LetterFile = read(name);
+const files = readdirSync('letters').filter((f) => /^[a-z]\.yaml$/.test(f)).map((f): LetterFile => read(f));
+describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, file) => {
   const stages = file.lines.flatMap((l) => l.stages);
 
   it('uses known grounds, inks and strands', () => {
@@ -21,6 +22,10 @@ describe.each(readdirSync('letters').filter((f) => /^[a-z]\.yaml$/.test(f)))('%s
       for (const key of Object.keys(s.strokes)) expect(file.strands, s.name).toHaveProperty(strandOf(key));
     }
     for (const s of Object.values(file.strands)) expect(palette.inks).toHaveProperty(s.ink);
+  });
+
+  it('says little enough to read in passing', () => {
+    for (const s of stages) expect((s.note ?? '').length, `${s.name}: ${s.note}`).toBeLessThanOrEqual(45);
   });
 
   it('tells each line in order', () => {
@@ -166,7 +171,9 @@ describe.each(readdirSync('letters').filter((f) => /^[a-z]\.yaml$/.test(f)))('%s
       const d = new Ductus(s);
       expect(d.duration, s.name).toBeGreaterThan(0.5);
       expect(d.duration, s.name).toBeLessThan(12);
-      expect(d.at(d.duration).inked.size).toBe(s.hand!.order.length);
+      const { inked } = d.at(d.duration);
+      expect(inked.size).toBe(s.hand!.order.length);
+      for (const [key, [from, to]] of inked) expect(to - from, `${s.name}, ${key}: the whole stroke`).toBe(inkStroke(s.strokes[key], s).angle.length - 1);
     }
   });
 });

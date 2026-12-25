@@ -184,7 +184,8 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
     const [start, end] = [touching(0, TOUCH), touching(n - 1, TOUCH)];
     if (!start || !end || Math.hypot(start.here[0] - end.here[0], start.here[1] - end.here[1]) < TOUCH) {
       const middle = [w.c[2 * (n >> 1)], w.c[2 * (n >> 1) + 1]];
-      const held = touching(n >> 1, 2 * TOUCH);
+      // It grows from the end that is attached, or else from its own middle.
+      const held = start ?? end ?? touching(n >> 1, 2 * TOUCH);
       const there = held?.there ?? middle;
       return { ...w, c: w.c.map((_, i) => there[i % 2]), bud: held?.here ?? middle };
     }

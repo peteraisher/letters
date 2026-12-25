@@ -1,0 +1,29 @@
+import type { LetterFile, Line } from './types';
+
+/**
+ * Joins letters that grew out of one another. A line that `begins` in another letter takes over that letter's
+ * early forms; the other letter in turn shows the newcomer leaving. Each links to the other's page.
+ */
+export function family(files: Map<string, LetterFile>): Map<string, LetterFile> {
+  const guests = new Map<string, Line[]>();
+  const strands = new Map([...files].map(([k, f]) => [k, { ...f.strands }]));
+
+  const joined = new Map([...files].map(([letter, file]) => {
+    const lines = file.lines.map((line): Line => {
+      if (!line.begins) return line;
+      const { letter: origin, line: id } = line.begins;
+      const source = files.get(origin)?.lines.find((l) => l.id === id);
+      if (!source) throw new Error(`${letter}: "${line.id}" begins in an unknown line, ${origin} ${id}`);
+      const [first, ...rest] = line.stages;
+      const { year } = first;
+      strands.set(letter, { ...files.get(origin)!.strands, ...file.strands });
+      strands.set(origin, { ...file.strands, ...strands.get(origin)! });
+      // It is seen off at the next thing that happens in the letter it leaves.
+      const until = Math.min(...files.get(origin)!.lines.flatMap((l) => l.stages.map((s) => s.year)).filter((y) => y > year));
+      guests.set(origin, [...(guests.get(origin) ?? []), { id: `to-${letter}`, from: id, onward: letter, until, stages: [{ ...first, link: { letter, year } }] }]);
+      return { ...line, stages: [...source.stages.filter((s) => s.year < year), { ...first, link: { letter: origin, year } }, ...rest] };
+    });
+    return [letter, { ...file, lines }] as const;
+  }));
+  return new Map([...joined].map(([k, f]) => [k, { ...f, strands: strands.get(k)!, lines: [...f.lines, ...(guests.get(k) ?? [])] }]));
+}

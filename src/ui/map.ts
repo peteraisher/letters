@@ -46,7 +46,7 @@ export class MapView {
       this.finds.push({ el: svg('circle', { class: 'find', r: 1.7, cx, cy }, root), year: Math.min(...same.map((s) => s.year)) });
     }
     for (const { line } of history.tracks) {
-      this.moves.set(line.id, svg('path', { class: line.until === undefined ? 'move' : 'move lost' }, root));
+      this.moves.set(line.id, svg('path', { class: line.until === undefined || line.onward ? 'move' : 'move lost' }, root));
     }
     for (const { line } of history.tracks) {
       const el = svg('g', { class: 'traveller' }, root);

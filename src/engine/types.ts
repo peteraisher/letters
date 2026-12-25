@@ -42,7 +42,10 @@ export interface Stage {
   at: [number, number];
   /** Key into palette.yaml grounds. */
   ground: string;
+  /** At most 45 characters: it has to be read before the letter moves on. */
   note?: string;
+  /** Another letter's page, at the year the two part. Worked out by family.ts. */
+  link?: { letter: string; year: number };
   pen: Pen;
   /** Corner softness, in units. */
   soft?: number;
@@ -69,6 +72,10 @@ export interface Line {
   id: string;
   /** The line this one grows out of. */
   from?: string;
+  /** The other letter this one began as: its forms up to our first are ours too. */
+  begins?: { letter: string; line: string };
+  /** The letter this form goes on to become, on a page of its own. Worked out by family.ts. */
+  onward?: string;
   /** Set when the form died out. */
   until?: number;
   /** Size it settles to after its last documented form (default 1). */

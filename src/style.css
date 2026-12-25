@@ -82,6 +82,10 @@ button {
   font-size: 15px;
   cursor: pointer;
 }
+.link { display: inline-block; margin-top: 8px; padding: 6px 16px; border-radius: 99px; background: var(--ink); color: var(--ground); font-weight: 600; text-decoration: none; pointer-events: auto; }
+.link[hidden] { display: none; }
+.onward { cursor: pointer; font-size: 15px; font-weight: 600; fill: var(--ink); }
+
 button:hover, #play, #ink[aria-pressed='true'] { background: var(--ink); color: var(--ground); }
 button[hidden] { display: none; }
 :focus-visible { outline: 2.5px solid var(--ink); outline-offset: 3px; }

@@ -20,6 +20,8 @@ Forms are drawn as **strokes, not outlines**: a centre line, and the pen that mo
 | --- | --- |
 | `strands` | A stroke followed through its whole life. The same strand is the same ink everywhere. |
 | `lines` | A lineage. `from` names the line it grows out of; it divides on the way to its first form. `until` marks it as lost. |
+| `begins` | The other letter a line began as. Its early forms are borrowed, both pages show the parting, and each links to the other. |
+| `note` | At most 45 characters: it is read while the letters move. Playback waits long enough to read what is new. |
 | `d` | Centre line, as SVG path data. Baseline `y=0`, x-height about `-470`, cap height `-700`, centred on `x=0`. |
 | `pen` | `width`; `thin` (1 round point, 0.2 broad nib); `angle` in degrees; `swell` for pressure along the stroke. |
 | `ends`, `start`, `end` | `round`, `cut` (angle of the end), `serif` (reach to left and right), `point` (trim to a point along this angle). |
@@ -42,7 +44,7 @@ which may turn (`angle` on a stroke) but not change size. Speed follows the two-
 slowed down for looking. A broad nib is pulled, down or to the right, and hardly ever pushed; the tests check
 this. Stroke orders are reconstructions from the letter shapes, not records.
 
-Sources, and what is still unproven, are in [docs/sources.md](docs/sources.md).
+Sources, and what is still unproven, are in [docs/sources.md](docs/sources.md). What is still to come is in [docs/plan.md](docs/plan.md).
 
 ## Git
 

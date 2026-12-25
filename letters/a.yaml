@@ -38,7 +38,7 @@ lines:
         place: Serabit el-Khadim, Sinai
         at: [33.46, 29.04]
         ground: sandstone
-        note: Miners keep the picture but want only its first sound.
+        note: Kept only for its first sound.
         pen: { width: 38 }
         soft: 10
         ends: { round: true }
@@ -55,7 +55,7 @@ lines:
         place: Byblos, Phoenicia
         at: [35.65, 34.12]
         ground: limestone
-        note: Turned on its side, and no longer an ox.
+        note: The ox falls on its side.
         pen: { width: 50, swell: [0.8, 1, 1.1, 1, 0.95] }
         soft: 8
         ends: { round: true }
@@ -70,7 +70,7 @@ lines:
         place: Athens, Greece
         at: [23.73, 37.98]
         ground: pottery
-        note: Greeks have no use for the consonant. It becomes a vowel.
+        note: In Greek it becomes a vowel.
         pen: { width: 40, swell: [0.7, 1, 1, 1.05, 0.9] }
         soft: 6
         ends: { round: true }
@@ -85,7 +85,7 @@ lines:
         place: Marsiliana, Etruria
         at: [11.35, 42.53]
         ground: ivory
-        note: On its feet at last. The horns are now legs.
+        note: On its feet. The horns are now legs.
         pen: { width: 44 }
         soft: 6
         ends: { round: true }
@@ -113,7 +113,7 @@ lines:
         place: Trajan’s Column, Rome
         at: [12.48, 41.89]
         ground: marble
-        note: Brushed first, then cut. Our capital has barely moved since.
+        note: Brushed first, then cut.
         pen: { width: 72 }
         soft: 1
         ends: { cut: 0 }
@@ -128,7 +128,7 @@ lines:
         place: Venice
         at: [12.33, 45.44]
         ground: paper
-        note: Printers pair the Roman capital with the small letters. Two alphabets become one.
+        note: Printers pair it with the small letter.
         pen: { width: 76 }
         soft: 7
         ends: { cut: 0 }
@@ -143,7 +143,7 @@ lines:
         place: Didot, Paris
         at: [2.35, 48.86]
         ground: smooth
-        note: Sharpened by copperplate and smooth paper.
+        note: Sharpened by smoother paper.
         pen: { width: 88 }
         ends: { cut: 0 }
         serif: { slab: 15, bracket: 2 }
@@ -157,7 +157,7 @@ lines:
         place: Caslon, London
         at: [-0.12, 51.51]
         ground: poster
-        note: The feet come off, so it can shout.
+        note: The feet come off.
         pen: { width: 122 }
         ends: { cut: 0 }
         strokes:
@@ -170,7 +170,7 @@ lines:
         place: Futura, Frankfurt
         at: [8.68, 50.11]
         ground: modern
-        note: Three strokes. Upside down, still an ox.
+        note: Upside down, still an ox.
         pen: { width: 80 }
         ends: { cut: 0 }
         strokes:
@@ -187,7 +187,7 @@ lines:
         place: Vindolanda, Britain
         at: [-2.36, 54.99]
         ground: wood
-        note: Written fast, the crossbar is dropped. The small letter begins.
+        note: Written fast, it loses its crossbar.
         pen: { width: 40, thin: 0.6, angle: 35 }
         soft: 6
         strokes:
@@ -201,7 +201,7 @@ lines:
         place: Oxyrhynchus, Egypt
         at: [30.66, 28.53]
         ground: papyrus
-        note: Joined up. The left leg curls into a bowl.
+        note: The left leg curls into a bowl.
         pen: { width: 44, thin: 0.55, angle: 35 }
         soft: 6
         strokes:
@@ -229,7 +229,7 @@ lines:
         place: Corbie, Francia
         at: [2.51, 49.91]
         ground: vellum
-        note: The stem leans over the bowl. This is our a.
+        note: The stem leans over. This is our a.
         pen: { width: 66, thin: 0.32, angle: 30 }
         soft: 5
         strokes:
@@ -243,7 +243,7 @@ lines:
         place: Venice
         at: [12.33, 45.44]
         ground: paper
-        note: Printers revive the Carolingian hand, thinking it was Roman.
+        note: Carolingian, mistaken for Roman.
         pen: { width: 70, thin: 0.42, angle: 22 }
         soft: 7
         strokes:
