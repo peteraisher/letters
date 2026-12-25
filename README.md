@@ -35,8 +35,10 @@ Grounds and inks are in `letters/palette.yaml`.
 
 Thick and thin are not drawn: an elliptical nib is swept along the path at its angle, and the ink is what it
 covers. Speed follows the two-thirds power law of handwriting (slower where the path bends), times `pace`,
-slowed down for looking. A broad nib is pulled, down or to
-the right, and hardly ever pushed; the tests check this. Stroke orders are reconstructions from the letter shapes, not records.
+slowed down for looking. A broad nib is pulled, down or to the right, and hardly ever pushed; the tests check
+this. Stroke orders are reconstructions from the letter shapes, not records.
+
+Sources, and what is still unproven, are in [docs/sources.md](docs/sources.md).
 
 ## Git
 
