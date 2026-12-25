@@ -1,0 +1,53 @@
+---
+name: trace-a-letter
+description: How to add or correct a letterform in this repository, from finding a real example to merging. Use when drawing a new form, line, aside or lost letter, when a form looks wrong, or when someone reports a glitch in a shape or in a morph.
+---
+
+# Trace a letter
+
+Memory is wrong about letterforms more often than not. No form is drawn until there is a real example of it to look at,
+and a date, place or claim that the example does not support is checked or marked as a guess.
+
+Everything runs from the root of the repository. Python tools need `python3 -m venv specimens/.venv` and
+`specimens/.venv/bin/pip install -r tools/requirements.txt`; `$P` below is that Python. Pictures you make go to
+`specimens/v1.png`, which git ignores, like all of `specimens/`.
+
+## 1. Find an original
+
+- Look in `docs/sources.md` first: "Specimens for every letter" and "Where to find specimens". Many plates hold a whole alphabet.
+- `$P tools/find.py commons "…"`, `category`, `archive`; then `get` or `leaf` to download. One at a time: Commons blocks haste.
+- Check the date and place of the object, and the licence of the photograph itself.
+- May we show it? Then cut it small into `letters/photos/`, describe it in `photos.yaml` (`light: true` for pale ink on dark), and give the form `seen`.
+  If not (fonts, book figures, no licence), it stays in `specimens/`, and its place goes in `letters/seen.yaml`, with a line there on how to get it back.
+- Write the source in `docs/sources.md` now: what it shows, whether it was read or only seen in a search, and what it does not settle.
+
+## 2. Measure and draw
+
+- `$P tools/rule.py specimens/v1.png 900 20 photo:x,y,W,H` lays a pixel ruler over a cut. Read off the baseline and the letter's middle (`at`) and its height (`scale` = units per pixel; capitals are 700 high, x-height is about 470).
+- `$P tools/ink.py` prints the centre line and the width of the ink; `$P tools/font.py` draws a typeface large.
+- A whole new letter can start as a draft, `specimens/drafts/x.txt`: `$P tools/draft.py x measure`, then `$P tools/draft.py x`. Never run it again over a letter that has been fitted.
+- Change one form with `setstage` in `tools/stage.py`, or by hand. The README explains the format.
+- Draw a strand in the same direction in every form. Let strokes that touch share a point. Pull a broad nib, do not push it.
+
+## 3. Fit
+
+- `scripts/fit-all.sh x "small 510" "capital 113 place" "small 1457 pen"` moves the drawing onto the ink. `place` moves the photograph instead; `pen` fits the nib too.
+- Look at the result large: `$P tools/fitsheet.py x-small-510`. A low number is not enough, and a high one may only mean faint ink.
+
+## 4. Look, and look at what moves
+
+- `npm run proof -- x`: read `x-large.png` for the joints and `x-morphs.png` for the in-betweens.
+- `npx vite-node tools/zoom.ts -- J,small,1457,.5,tail,25,144,2` shows one spot of one in-between close up.
+- Open `http://localhost:5199/#X/year` (`npx vite --port 5199`), press "The real one", and check that the caption, the timeline and the map have room. `tools/overlap.js` checks the map for every letter.
+- In Didot and other print, compare the ends: does the hairline run into its ball, does the stem stay thick as far down as in the original?
+
+## 5. Merge
+
+- `npx vitest run`, then `scripts/merge.sh branch "message"`. It stops if a test fails or a photograph lies out of place, and it commits **everything** in the working tree: look at `git status` first.
+
+## When someone finds a fault
+
+Fix it, then ask how it could have been caught without them. Measure that kind of fault in every letter and in the
+in-betweens, not only where it was seen, fix what turns up, and keep the measure as a test (`test/faults.ts`,
+`test/letters.test.ts`). Check that the new test fails on the old code. A long list of findings may mean that the measure is wrong: look at the
+worst ones before believing it. If many letters share the fault, the cause is probably in `src/engine/`, not in the drawings.

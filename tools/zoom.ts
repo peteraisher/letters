@@ -1,0 +1,10 @@
+// In-betweens close up: npx vite-node tools/zoom.ts -- LETTER,line,year,share,label,x,y,zoom … → specimens/v1.png
+// (J,small,1457,.5,tail,25,144,2 is j halfway from 1457 to its next form, twice as large, around 25,144)
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs'; import { parse } from 'yaml'; import { Resvg } from '@resvg/resvg-js';
+import { family } from '../src/engine/family'; import { History } from '../src/engine/history'; import { ribbonPath } from '../src/engine/ribbon';
+const files = readdirSync('letters').filter((f) => /^[a-z]\.yaml$/.test(f)).map((f) => parse(readFileSync('letters/' + f, 'utf8'))); const F = family(new Map(files.map((f: any) => [f.letter, f])));
+const C = ['#a33', '#36a', '#283', '#a60', '#728', '#088'];
+let s = ''; const A = process.argv.slice(2).filter((x) => x.includes(',')); const W = 6;
+A.forEach((a, n) => { const [L, line, y, t, key, x, yy, z] = a.split(','); const tr = new History(F.get(L)!).tracks.find((q) => q.line.id === line)!; const i = tr.steps.findIndex((q) => q.year === +y); const sh = tr.blends[i](+t); const k = +(z ?? 1);
+  s += `<svg x="${(n % W) * 320}" y="${Math.floor(n / W) * 340}" width="316" height="336" viewBox="${+x - 400 / k} ${+yy - 425 / k} ${800 / k} ${850 / k}"><rect x="-2000" y="-2000" width="4000" height="4000" fill="#fff"/>${[...sh].filter(([, r]) => { let hit = false; for (let m = 0; m < r.a.length; m += 2) if (Math.abs(r.a[m] - +x) < 380 / k && Math.abs(r.a[m + 1] - +yy) < 400 / k) hit = true; return hit; }).map(([q, r], j) => `<path d="${ribbonPath(r)}" fill="${C[j % 6]}" stroke="${C[j % 6]}" stroke-width="${r.soft}" stroke-linejoin="round" fill-opacity=".75" stroke-opacity=".75"/>`).join('')}<circle cx="${x}" cy="${yy}" r="${40 / k}" fill="none" stroke="red" stroke-width="${6 / k}"/><text x="${+x - 390 / k}" y="${+yy - 385 / k}" font-size="${36 / k}">${L} ${line} ${y} ${key} ${t}</text></svg>`; });
+const H = Math.ceil(A.length / W) * 340; writeFileSync('specimens/v1.png', new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="${H}">${s}</svg>`).render().asPng());

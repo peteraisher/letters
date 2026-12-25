@@ -41,6 +41,11 @@ const outside = (line: Point[], [x, y]: Point) => {
   return within ? 0 : near;
 };
 
+/** Where each form lies in an original we may trace but not show. */
+const traced = Object.keys(read('seen.yaml'));
+/** Forms with no original to lay under them; docs/sources.md says why. */
+const UNTRACED = ['c capital -580', 'g capital 1816'];
+
 const files = readdirSync('letters').filter((f) => /^[a-z]\.yaml$/.test(f)).map((f): LetterFile => read(f));
 describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, file) => {
   const stages = file.lines.flatMap((l) => l.stages);
@@ -410,4 +415,11 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
       for (const [key, [from, to]] of inked) expect(to - from, `${s.name}, ${key}: the whole stroke`).toBe(inkStroke(s.strokes[key], s).angle.length - 1);
     }
   });
+});
+
+it('has a real example behind every form', () => {
+  const forms = files.flatMap((f) => f.lines.flatMap((l) => l.stages.map((s) => ({ seen: s.seen, name: `${f.letter.toLowerCase()} ${l.id} ${s.year}` }))));
+  const names = new Set(forms.map((f) => f.name));
+  expect(forms.filter((f) => !f.seen && ![...traced, ...UNTRACED].includes(f.name)).map((f) => f.name), 'drawn from memory?').toEqual([]);
+  expect([...traced, ...UNTRACED].filter((n) => !names.has(n)), 'no such form any more').toEqual([]);
 });

@@ -25,7 +25,7 @@ Forms are drawn as **strokes, not outlines**: a centre line, and the pen that mo
 | `d` | Centre line, as SVG path data. Baseline `y=0`, x-height about `-470`, cap height `-700`, centred on `x=0`. |
 | `pen` | `width`; `thin` (1 round point, 0.2 broad nib); `angle` in degrees; `swell` for pressure along the stroke. |
 | `ends`, `start`, `end` | `round`, `cut` (angle of the end), `serif` (reach to left and right), `point` (trim to a point along this angle). |
-| `seen` | The real letter this was traced from: `photo` (in `letters/photos/photos.yaml`), `at` (pixel under the origin) and `scale` (units to a pixel). `npm run seen` draws every such letter over its photograph. |
+| `seen` | The real letter this was traced from: `photo` (in `letters/photos/photos.yaml`; `light: true` there means pale ink on dark), `at` (pixel under the origin) and `scale` (units to a pixel). `npm run seen` draws every such letter over its photograph. |
 | `hand` | The tool, stroke `order` (a leading `-` means drawn from end to start) and `pace`. |
 
 To keep a morph clean, draw a strand in the same direction in every stage, and let strokes that touch share a point.
@@ -38,6 +38,9 @@ To trace a real letter, draw it roughly, give it `seen`, and run `npm run fit --
 
 `npm run proof -- a` draws contact sheets of every form and every in-between into `proofs/`. Look closely at `a-large.png`, where faults at the joints show, and draw one line (`npm run proof -- a small`) to see its in-betweens large; `npm run proof -- a small` draws one line, larger.
 `npm test` checks every letter file.
+
+The whole way from finding an original to merging is in [.claude/skills/trace-a-letter](.claude/skills/trace-a-letter/SKILL.md); `tools/` has what it uses.
+Letters we traced but may not show are listed in `letters/seen.yaml`, with how to get their pictures back into `specimens/`, which is not in git.
 
 ## Pen movement
 
@@ -52,4 +55,4 @@ Sources, and what is still unproven, are in [docs/sources.md](docs/sources.md). 
 ## Git
 
 `npm install` points git at `.githooks/`. Merging into local `main` pushes it to `origin` in the background
-(log: `.git/mirror.log`). `scripts/mirror.sh` pushes again; `--check` compares.
+(log: `.git/mirror.log`). `scripts/merge.sh branch "message"` tests, commits everything and merges. `scripts/mirror.sh` pushes again; `--check` compares.

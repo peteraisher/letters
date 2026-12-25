@@ -4,7 +4,7 @@
  * Points that coincide stay together, smooth joins stay smooth (also from one stroke into the next), and upright or level lines stay so.
  * Options: `stiff=3` trusts the drawing more, `near=40` looks less far around it, `pen` also fits the nib, `raw` accepts light ink on dark, `keep=bar,top` leaves strokes alone,
  * `place` moves and sizes the photograph instead of the drawing, `check` measures how far off it is, and fails if the photograph would lie clearly better elsewhere.
- * Letters we may measure but not show are listed in specimens/seen.yaml: `e small 510: { file, size, at, scale }`.
+ * Letters we may measure but not show are listed in letters/seen.yaml: `e small 510: { file, size, at, scale }`.
  */
 import { existsSync, mkdirSync, readFileSync, rmdirSync, writeFileSync } from 'node:fs';
 import { Resvg } from '@resvg/resvg-js';
@@ -32,7 +32,7 @@ const line = file.lines.findIndex((l) => l.id === id);
 const nth = file.lines[line].stages.findIndex((s) => s.year === +when);
 const stage: Stage = structuredClone(file.lines[line].stages[nth]);
 const photos: Record<string, Photo> = parse(readFileSync('letters/photos/photos.yaml', 'utf8'));
-const extra = existsSync('specimens/seen.yaml') ? parse(readFileSync('specimens/seen.yaml', 'utf8')) : {};
+const extra = existsSync('letters/seen.yaml') ? parse(readFileSync('letters/seen.yaml', 'utf8')) : {};
 const light = options.includes('raw') || !!(stage.seen && photos[stage.seen.photo].light); // light ink on dark
 const seen = stage.seen ? { ...stage.seen, file: `letters/photos/${photos[stage.seen.photo].file}`, size: photos[stage.seen.photo].size } : extra[`${name} ${id} ${when}`];
 if (!seen) throw new Error(`${name} ${id} ${when}: no photograph to fit to`);
@@ -172,10 +172,10 @@ if (options.includes('place') || options.includes('check')) {
   const [bare, bx, by] = worst();
   if (place) alone(() => {
   if (!stage.seen) {
-    const list = readFileSync('specimens/seen.yaml', 'utf8').split('\n');
+    const list = readFileSync('letters/seen.yaml', 'utf8').split('\n');
     const i = list.findIndex((l) => l.startsWith(`${name} ${id} ${when}:`));
     list[i] = `${name} ${id} ${when}: ${JSON.stringify({ ...seen, at: [+ax.toFixed(1), +ay.toFixed(1)], scale: +seen.scale.toFixed(2) })}`;
-    writeFileSync('specimens/seen.yaml', list.join('\n'));
+    writeFileSync('letters/seen.yaml', list.join('\n'));
   } else {
     const text = readFileSync(path, 'utf8');
     const node = (k: string) => (parseDocument(text).getIn(['lines', line, 'stages', nth, 'seen', k], true) as { range: [number, number] }).range;
