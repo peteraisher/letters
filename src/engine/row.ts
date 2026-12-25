@@ -5,8 +5,8 @@ export const WIDE = 830;
 /** The least white between the ink of two neighbours. */
 const GAP = 60;
 
-/** A form that is here, neither leaving its parent nor on its way out: 0 to 1. */
-export const settled = (f: Figure) => f.opacity * Math.max(0, f.apart * 8 - 7);
+/** A form that is here, neither leaving its parent nor on its way out: 0 to 1. A ghost stays, pale as it is, and so does its caption. */
+export const settled = (f: Figure) => (f.ghost ? 1 : f.opacity) * Math.max(0, f.apart * 8 - 7);
 
 /** The latest form: where there is room for one caption, it is this one's. It stays so while it changes into its next form, though its caption fades. */
 export const latest = (figures: Figure[]) => {

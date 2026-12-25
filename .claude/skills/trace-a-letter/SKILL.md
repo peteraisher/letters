@@ -52,5 +52,5 @@ Everything runs from the root of the repository. Python tools need `python3 -m v
 
 Fix it, then ask how it could have been caught without them. Measure that kind of fault in every letter and in the
 in-betweens, not only where it was seen, fix what turns up, and keep the measure as a test (`test/faults.ts`,
-`test/letters.test.ts`). Check that the new test fails on the old code. A long list of findings may mean that the measure is wrong: look at the
+`test/letters.ts`). Check that the new test fails on the old code. A long list of findings may mean that the measure is wrong: look at the
 worst ones before believing it. If many letters share the fault, the cause is probably in `src/engine/`, not in the drawings.

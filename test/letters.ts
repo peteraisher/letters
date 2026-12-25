@@ -47,7 +47,11 @@ const outside = (line: Point[], [x, y]: Point) => {
 const traced = Object.keys(read('seen.yaml'));
 
 const files = readdirSync('letters').filter((f) => /^(?!palette|seen)[a-z]+\.yaml$/.test(f)).map((f): LetterFile & { file: string } => ({ ...read(f), file: f.slice(0, -5) }));
-describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, file) => {
+const all = [...family(new Map(files.map((f) => [f.letter, f])))];
+/** How many files share the letters between them, so that they are tested side by side. */
+export const PARTS = 4;
+/** Holds every fourth letter, from the given one on, to the rules. */
+export const check = (part: number) => describe.each(all.filter((_, i) => i % PARTS === part))('%s', (_, file) => {
   const stages = file.lines.flatMap((l) => l.stages);
 
   it('uses known grounds, inks and strands', () => {
@@ -423,9 +427,21 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
     expect(hops).toEqual([]);
   });
 
-  it('shows nothing today that has died out', () => {
+  it('shows nothing today that has died out, unless the whole letter has: then a ghost of it', () => {
     const history = new History(file);
-    expect(history.figures(history.now).filter((f) => f.line.until !== undefined).map((f) => f.line.id)).toEqual([]);
+    const today = history.figures(history.now);
+    expect(today.filter((f) => f.line.until !== undefined && !f.ghost).map((f) => f.line.id)).toEqual([]);
+    const alive = file.lines.some((l) => l.until === undefined);
+    for (const f of today) alive ? expect(f.ghost).toBe(false) : expect(f.opacity).toBeLessThan(0.5);
+  });
+
+  it('never has an empty stage, from its first form until today', () => {
+    const history = new History(file);
+    const from = history.axis(history.stops[0]);
+    for (let i = 0; i <= 200; i++) {
+      const year = history.axis.invert(from + ((1 - from) * i) / 200);
+      expect(Math.max(0, ...history.figures(year).map((f) => f.opacity)), `in ${Math.round(year)}`).toBeGreaterThan(0.2);
+    }
   });
 
   it('does not round off the ends where two printed strokes run on into each other, which would leave a neck', () => {
@@ -518,7 +534,7 @@ describe.each([...family(new Map(files.map((f) => [f.letter, f])))])('%s', (_, f
   });
 });
 
-it('has a real example behind every form', () => {
+export const checkExamples = () => it('has a real example behind every form', () => {
   const forms = files.flatMap((f) => f.lines.filter((l) => !l.visits).flatMap((l) => l.stages.map((s) => ({ seen: s.seen, name: `${f.file} ${l.id} ${s.year}` }))));
   const names = new Set(forms.map((f) => f.name));
   expect(forms.filter((f) => !f.seen && !traced.includes(f.name)).map((f) => f.name), 'drawn from memory?').toEqual([]);

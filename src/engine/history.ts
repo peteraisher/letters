@@ -19,6 +19,8 @@ export interface Figure {
   stage: Stage;
   near: number;
   at: [number, number];
+  /** The last form of a letter that has died out: it pales, but stays. */
+  ghost: boolean;
 }
 
 interface Step {
@@ -38,6 +40,8 @@ const smooth = (t: number) => t * t * t * (t * (6 * t - 15) + 10);
 const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
 /** How much of the axis (0–1) a lost form takes to fade. */
 const FADE = 0.035;
+/** How much ink the last forms of a dead letter keep: its page never ends empty. */
+const GHOST = 0.25;
 /** The least room between two forms of one line, where a year apart is 7. */
 const ROOM = 13;
 
@@ -55,8 +59,13 @@ export class History {
   /** Year → 0–1. Long silences are compressed, busy decades opened up. */
   readonly axis;
   readonly tracks: Track[] = [];
+  /** The last forms of a letter that nobody writes any more. Empty for a living one. */
+  private readonly ghosts: Set<string>;
 
   constructor(readonly file: LetterFile) {
+    const own = file.lines.filter((l) => !l.onward);
+    const end = Math.max(...own.map((l) => l.until ?? Infinity));
+    this.ghosts = new Set(own.filter((l) => end < Infinity && l.until === end).map((l) => l.id));
     this.stops = [...new Set(file.lines.flatMap((l) => l.stages.map((s) => s.year)))].sort((a, b) => a - b);
     const marks = [...this.stops, this.now];
     const places: number[] = [];
@@ -127,14 +136,15 @@ export class History {
       const apart = born === undefined ? 1 : smooth(this.between(born, steps[parent ? 1 : 0].year, year));
       // What has died out is gone by today, however late it died.
       const gone = line.until === undefined ? 0 : clamp01((this.axis(year) - this.axis(line.until)) / Math.min(FADE, this.axis(this.now) - this.axis(line.until)));
-      if (gone >= 1) return [];
+      const ghost = this.ghosts.has(line.id);
+      if (gone >= 1 && !ghost) return [];
       const settled = smooth(clamp01((this.axis(year) - this.axis(steps.at(-1)!.year)) / FADE));
       const size = 1 + ((line.size ?? 1) - 1) * settled;
       return [{
-        line, apart, size,
+        line, apart, size, ghost,
         // First it fades, then the row closes up: neighbours never move into a form that can still be seen.
-        weight: apart * (1 - smooth(clamp01(2 * gone - 1))) * size,
-        opacity: Math.min(1, apart * 12) * clamp01(1 - 2 * gone),
+        weight: apart * (ghost ? 1 : 1 - smooth(clamp01(2 * gone - 1))) * size,
+        opacity: Math.min(1, apart * 12) * Math.max(ghost ? GHOST : 0, 1 - 2 * gone),
         ...this.pose(track, year),
       }];
     });
