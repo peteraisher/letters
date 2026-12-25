@@ -41,6 +41,9 @@ const timeline = new Timeline($('timeline'), history, {
 });
 
 const stops = history.grounds();
+// Where the row of letters has no room, the letter stands by the year, and opens the sheet as well.
+$('year').dataset.letter = letter;
+$('year').addEventListener('click', () => $('pick').click());
 new Picker([alphabet, lost], letter, $('pick'), $('stage'), () => year, () => halt());
 
 const ground = scaleLinear<string>()

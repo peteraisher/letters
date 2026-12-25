@@ -193,6 +193,8 @@ footer { padding: 0 0 6px; }
 #pick { display: none; }
 @media (max-width: 700px), (max-height: 500px), (pointer: coarse) {
   #alphabet { display: none; }
+  #year { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  #year::before { content: attr(data-letter); margin-right: 0.36em; font-weight: 800; }
   #pick { display: block; order: 3; margin-left: auto; min-height: 44px; min-width: 64px; background: var(--ink); color: var(--ground); }
   #controls button { min-height: 44px; }
   body { grid-template-rows: minmax(0, 1fr) auto; padding-top: max(6px, env(safe-area-inset-top)); }
