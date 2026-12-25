@@ -169,7 +169,7 @@ lines:
           up: { d: M-135 -196 L-131 -37 }
           last: { d: M100 -281 C195 -278 167 -103 183 -39 C210 67 348 95 451 22 }
           last.arch: { d: M-135 -196 C-56 -268 31 -283 100 -281 }
-        hand: { tool: Reed pen, order: [stem, down, up, last.arch, last], pace: 2.4 }
+        hand: { tool: Reed pen, order: [-stem, down, up, last.arch, last], pace: 2.4 }
 
       - year: 350
         circa: true

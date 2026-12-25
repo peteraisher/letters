@@ -294,7 +294,7 @@ above; Marc Drogin, *Medieval Calligraphy*; Bischoff, *Latin Palaeography*.
 **Open:** that the ear became the top of the open g's stem is our way to join the two shapes, not a sourced descent. Yogh is the red initial in a
 [leech-book of c. 1400](https://wellcomecollection.org/works/a6p5e6mk) (Wellcome MS.409, page image 120: “ȝyf þey be whyte”), its two strokes read off the ink. The smaller ȝ in the text has a long
 straight tail. [Yogh, Wikipedia](https://en.wikipedia.org/wiki/Yogh) (search extract) gives its use as about 1150 to 1500. Stroke orders
-after Vindolanda are reconstructions. The later Roman cursive g (350) is drawn as one pull from the top, because its
+after Vindolanda are reconstructions. The Oxyrhynchus m (103) is written in two strokes: up from the foot of the first leg, over and down the middle, then the second arch. A reader saw it, and the original agrees: its first arch is one even line. A light reed can be pushed so; a broad stiff pen cannot. The later Roman cursive g (350) is drawn as one pull from the top, because its
 specimen is one unbroken line; no source for that. Closed Carolingian tails existed too (Lorsch, [Clm 21218](https://commons.wikimedia.org/wiki/File:M%C3%BCnchen_BSB_Clm_21218_fol_1r.jpg), early 9th century).
 
 ## Printed letters
