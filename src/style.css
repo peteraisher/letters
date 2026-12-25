@@ -43,12 +43,12 @@ main { position: relative; }
   pointer-events: none;
 }
 
-/* Overprinted like inks on a press: where strokes cross, they darken. */
+/* Overprinted like inks on a press: where strands cross, they darken. */
+.strand { mix-blend-mode: multiply; }
 .ink {
   fill: var(--ink);
   stroke: var(--ink);
   stroke-linejoin: round;
-  mix-blend-mode: multiply;
   transition: opacity 0.2s;
 }
 .plain .ink { --ink: #1d1712 !important; }

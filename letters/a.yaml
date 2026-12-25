@@ -121,7 +121,7 @@ lines:
         strokes:
           right: { d: M256 0 L-37.7 -728.8, end: { point: 68.6 }, start: { serif: [66, 72] }, swell: [1.03, 0.98, 1] }
           left: { d: M-268 0 L17.2 -728.8, width: 30, end: { point: -68 }, start: { serif: [74, 64] } }
-          bar: { d: M158 -256 L-176 -256, width: 29, ends: {} }
+          bar: { d: M191 -256 L-184 -256, width: 29, start: { cut: 112 }, end: { cut: 69 } }
 
       - year: 1470
         name: Humanist capital
@@ -136,7 +136,7 @@ lines:
         strokes:
           right: { d: M242 0 L-6 -700, start: { serif: [78, 78] }, end: { serif: [68, 34] } }
           left: { d: M-246 0 L18.6 -700, width: 32, start: { serif: [76, 74] } }
-          bar: { d: M152 -242 L-160 -242, width: 30 }
+          bar: { d: M197 -242 L-172 -242, width: 30, start: { cut: 110 }, end: { cut: 69 } }
 
       - year: 1784
         name: Modern face
@@ -148,9 +148,9 @@ lines:
         ends: { cut: 0 }
         serif: { slab: 15, bracket: 2 }
         strokes:
-          right: { d: M233 0 L-10 -700, start: { serif: [108, 78] } }
-          left: { d: M-257 0 L-6.4 -700, width: 17, start: { serif: [82, 102] } }
-          bar: { d: M130 -212 L-172 -212, width: 17 }
+          right: { d: M233 0 L-37 -712, start: { serif: [108, 78] }, end: { point: 68.8 } }
+          left: { d: M-257 0 L19 -712, width: 17, start: { serif: [82, 102] }, end: { point: -69.2 } }
+          bar: { d: M200 -212 L-184 -212, width: 17, start: { cut: 111 }, end: { cut: 69 } }
 
       - year: 1816
         name: First sans serif
@@ -163,7 +163,7 @@ lines:
         strokes:
           right: { d: M250 0 L30 -700 }
           left: { d: M-250 0 L-30 -700, width: 112 }
-          bar: { d: M160 -200 L-160 -200, width: 104 }
+          bar: { d: M251 -200 L-246 -200, width: 104, start: { cut: 107 }, end: { cut: 73 } }
 
       - year: 1927
         name: Geometric
@@ -176,7 +176,7 @@ lines:
         strokes:
           right: { d: M280 0 L-44 -700, end: { point: 65.2 } }
           left: { d: M-280 0 L44 -700, end: { point: -65.2 } }
-          bar: { d: M170 -232 L-170 -232, width: 76 }
+          bar: { d: M217 -232 L-217 -232, width: 76, start: { cut: 115 }, end: { cut: 65 } }
 
   - id: small
     from: capital
@@ -249,7 +249,7 @@ lines:
         strokes:
           right: { d: M212 -64 C172 -46 76 32 72 -110 C72 -190 76 -260 74 -325 C70 -430 -60 -450 -128 -335, swell: [0.5, 0.8, 1.1, 1.1, 1.1, 1, 0.9, 1.3], end: { round: true } }
           left: { d: M72 -100 C30 -15 -150 40 -160 -88 C-162 -135 -130 -160 -90 -178, swell: [0.7, 1, 1.1, 1] }
-          bar: { d: M74 -238 C30 -222 -41 -200 -90 -178, swell: [0.8, 1, 1] }
+          bar: { d: M109 -250 C45 -227 -41 -200 -90 -178, swell: [0.8, 1, 1], start: { cut: 90 } }
 
       - year: 1784
         name: Modern face
@@ -258,10 +258,10 @@ lines:
         ground: smooth
         pen: { width: 82, thin: 0.16, angle: 0 }
         strokes:
-          right: { d: M212 -62 C196 -8 84 34 80 -80 L80 -285 C80 -470 -70 -430 -138 -375, swell: [0.35, 0.6, 1, 1, 1, 1, 0.8, 0.8] }
+          right: { d: M212 -62 C196 -8 84 34 80 -80 L80 -285 C80 -455 -169 -440 -169 -340, swell: [0.35, 0.6, 1, 1, 1, 0.9, 0.7, 0.55] }
           right.ball: { d: M-140 -392 L-140 -288, width: 104, thin: 1, start: { round: true }, end: { round: true } }
           left: { d: M80 -130 C50 5 -192 45 -192 -110 C-192 -190 -140 -228 -60 -238, swell: [0.8, 1, 1.05, 1] }
-          bar: { d: M82 -240 C40 -242 -20 -243 -60 -238 }
+          bar: { d: M121 -239 C60 -243 -20 -243 -60 -238, start: { cut: 90 } }
 
       - year: 1898
         name: Grotesque
@@ -272,7 +272,7 @@ lines:
         strokes:
           right: { d: M232 -42 C172 -42 148 -58 148 -120 L148 -345 C148 -500 -110 -530 -156 -350 }
           left: { d: M148 -170 C120 -10 -186 30 -186 -135 C-186 -200 -150 -226 -96 -238 }
-          bar: { d: M148 -285 C60 -262 -42 -250 -96 -238 }
+          bar: { d: M191 -296 C80 -267 -42 -250 -96 -238, start: { cut: 90 } }
 
   - id: italic
     from: small
@@ -323,7 +323,7 @@ lines:
         strokes:
           right: { d: M265 0 L-14 -700, start: { serif: [22, 22] } }
           left: { d: M-265 0 L0 -664, start: { serif: [22, 22] } }
-          bar: { d: M165 -285 C110 -230 50 -170 0 -120 C-50 -170 -110 -230 -165 -285, width: 38, start: { cut: 90 }, end: { cut: 90 } }
+          bar: { d: M172 -292 C110 -230 50 -170 0 -120 C-50 -170 -110 -230 -172 -292, width: 38, start: { cut: 112 }, end: { cut: 68 } }
 
   - id: rustic
     from: capital

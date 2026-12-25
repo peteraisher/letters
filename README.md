@@ -26,6 +26,8 @@ Forms are drawn as **strokes, not outlines**: a centre line, and the pen that mo
 | `hand` | The tool, stroke `order` (a leading `-` means drawn from end to start) and `pace`. |
 
 To keep a morph clean, draw a strand in the same direction in every stage, and let strokes that touch share a point.
+Where a stroke ends on another, carry it to the far edge and `cut` it along that edge; for a pointed top, run both
+strokes to one height and trim them with `point`.
 Each form holds until the last step before the next one, so every year marked on the timeline shows documented forms.
 Grounds and inks are in `letters/palette.yaml`.
 

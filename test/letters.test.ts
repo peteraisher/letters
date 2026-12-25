@@ -4,7 +4,7 @@ import { svgPathProperties } from 'svg-path-properties';
 import { parse } from 'yaml';
 import { Ductus } from '../src/engine/ductus';
 import { History } from '../src/engine/history';
-import { penFor, strandOf } from '../src/engine/ribbon';
+import { inkStroke, penFor, strandOf } from '../src/engine/ribbon';
 import type { LetterFile, Palette } from '../src/engine/types';
 
 const read = (f: string) => parse(readFileSync(`letters/${f}`, 'utf8'));
@@ -81,6 +81,27 @@ describe.each(readdirSync('letters').filter((f) => /^[a-z]\.yaml$/.test(f)))('%s
           if (gap > 45 || bend > 0.4) continue; // not a continuation
           expect(gap, `${s.name}: ${p.key} to ${q.key}, gap`).toBeLessThan(1);
           expect(bend, `${s.name}: ${p.key} to ${q.key}, bend`).toBeLessThan(0.05);
+        }
+      }
+    }
+  });
+
+  it('carries each bar through the stroke it meets, not just up to it', () => {
+    for (const s of stages.filter((x) => !x.hand && !x.ends?.round && x.strokes.bar)) {
+      const { c } = inkStroke(s.strokes.bar, s);
+      const spine = Array.from({ length: c.length / 2 }, (_, i) => [c[2 * i], c[2 * i + 1]]);
+      for (const [key, stroke] of Object.entries(s.strokes).filter(([k]) => strandOf(k) !== 'bar')) {
+        const other = inkStroke(stroke, s).c;
+        const reach = penFor(stroke, s).width / 2 + 3;
+        for (const [x, y] of [spine[0], spine.at(-1)!]) {
+          let near = { gap: Infinity, x: 0, y: 0 };
+          for (let i = 0; i < other.length; i += 2) {
+            const gap = Math.hypot(other[i] - x, other[i + 1] - y);
+            if (gap < near.gap) near = { gap, x: other[i], y: other[i + 1] };
+          }
+          if (near.gap > reach) continue;
+          const crosses = Math.min(...spine.map(([u, v]) => Math.hypot(u - near.x, v - near.y)));
+          expect(crosses, `${s.name}, bar and ${key}`).toBeLessThan(Math.max(5, reach * 0.6));
         }
       }
     }

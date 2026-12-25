@@ -7,6 +7,8 @@ import { svg } from './dom';
 export class Glyph {
   readonly el = svg('g', { class: 'glyph' });
   private paths = new Map<string, SVGPathElement>();
+  /** One layer of ink per strand, so that a stroke never darkens itself. */
+  private strands = new Map<string, SVGGElement>();
 
   constructor(private file: LetterFile, parent: Element) {
     parent.append(this.el);
@@ -23,7 +25,9 @@ export class Glyph {
       let path = this.paths.get(key);
       if (!path) {
         const strand = strandOf(key);
-        path = svg('path', { class: 'ink', 'data-strand': strand }, this.el);
+        let layer = this.strands.get(strand);
+        if (!layer) this.strands.set(strand, (layer = svg('g', { class: 'strand' }, this.el)));
+        path = svg('path', { class: 'ink', 'data-strand': strand }, layer);
         path.style.setProperty('--ink', inks[this.file.strands[strand].ink]);
         this.paths.set(key, path);
       }

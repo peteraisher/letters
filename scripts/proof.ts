@@ -14,9 +14,10 @@ const history = new History(file);
 
 const draw = (shape: Shape, x: number, y: number, k: number, label: string) =>
   `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-400 0H400M-400 -700H400M-400 -470H400" stroke="#0002" stroke-width="3"/>` +
-  [...shape].map(([key, r]) => {
-    const ink = inks[file.strands[strandOf(key)].ink];
-    return `<path d="${ribbonPath(r)}" fill="${ink}" opacity=".8" stroke="${ink}" stroke-width="${r.soft}" stroke-linejoin="round"/>`;
+  [...Map.groupBy(shape, ([key]) => strandOf(key))].map(([strand, strokes]) => {
+    const ink = inks[file.strands[strand].ink];
+    const paths = strokes.map(([, r]) => `<path d="${ribbonPath(r)}" stroke-width="${r.soft}"/>`).join('');
+    return `<g opacity=".8" fill="${ink}" stroke="${ink}" stroke-linejoin="round">${paths}</g>`;
   }).join('') + `<text y="110" font-size="60" text-anchor="middle" font-family="Helvetica">${label}</text></g>`;
 
 const cells = (rows: string[][], size: number) => {
