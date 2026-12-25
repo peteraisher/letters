@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { svgPathProperties } from 'svg-path-properties';
 import { parse } from 'yaml';
 import { Ductus } from '../src/engine/ductus';
 import { History } from '../src/engine/history';
@@ -57,6 +58,24 @@ describe.each(readdirSync('letters').filter((f) => /^[a-z]\.yaml$/.test(f)))('%s
     const history = new History(file);
     for (const year of history.stops) {
       for (const f of history.figures(year)) expect(f.apart, `${f.line.id}, ${year}`).toBe(1);
+    }
+  });
+
+  it('joins strokes that carry on from one another without a step', () => {
+    for (const s of stages) {
+      const ends = Object.entries(s.strokes).flatMap(([key, { d }]) => {
+        const path = new svgPathProperties(d);
+        return [0, path.getTotalLength()].map((at) => ({ key, ...path.getPropertiesAtLength(at) }));
+      });
+      for (const [i, p] of ends.entries()) {
+        for (const q of ends.slice(i + 1).filter((e) => e.key !== p.key)) {
+          const gap = Math.hypot(p.x - q.x, p.y - q.y);
+          const bend = Math.abs(p.tangentX * q.tangentY - p.tangentY * q.tangentX);
+          if (gap > 45 || bend > 0.4) continue; // not a continuation
+          expect(gap, `${s.name}: ${p.key} to ${q.key}, gap`).toBeLessThan(1);
+          expect(bend, `${s.name}: ${p.key} to ${q.key}, bend`).toBeLessThan(0.05);
+        }
+      }
     }
   });
 
