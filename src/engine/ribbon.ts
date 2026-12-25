@@ -17,6 +17,14 @@ export interface Ribbon {
   fold: number;
   /** Corner softness, in units. */
   soft: number;
+  /** The pen, if one wrote it: with the spine, this is all it takes to write the stroke again. `size` scales it at each point. */
+  nib?: Nib & { size: Float64Array };
+}
+
+export interface Nib {
+  width: number;
+  thin: number;
+  angle: number;
 }
 
 export type Shape = Map<string, Ribbon>;
@@ -45,16 +53,70 @@ export const CAP = 16;
  * The point of a nib furthest along a direction, from its centre. `x` runs along the nib's edge.
  * An edged nib is straight, with slightly eased corners; any other is an ellipse.
  */
-function nibReach(half: number, thick: number, nx: number, ny: number, edged: boolean): [number, number] {
-  const q = edged ? 1.15 : 2;
+function nibReach(half: number, thick: number, nx: number, ny: number, q: number): [number, number] {
   const [u, v] = [Math.abs(half * nx), Math.abs(thick * ny)];
   const h = Math.pow(u ** q + v ** q, 1 / q) || 1e-6;
   return [Math.sign(nx) * half * (u / h) ** (q - 1), Math.sign(ny) * thick * (v / h) ** (q - 1)];
 }
 
+/** 2 for a round nib; near 1 for one with a straight edge. In a morph from one to the other, the change is gradual. */
+const bluntness = (thin: number) => 1.15 + 0.85 * clamp01((thin - 0.45) / 0.05);
+
+/** From the middle of a tilted nib to its furthest point in a direction. */
+function reachOf({ width, thin, angle }: Nib, q: number) {
+  const [cos, sin] = [Math.cos(rad(angle)), -Math.sin(rad(angle))];
+  return (nx: number, ny: number, size: number): [number, number] => {
+    const half = (width / 2) * size;
+    const [x, y] = nibReach(half, half * thin, nx * cos + ny * sin, ny * cos - nx * sin, q);
+    return [x * cos - y * sin, x * sin + y * cos];
+  };
+}
+
+/** Writes a stroke: a nib, held at its angle, drawn down a spine. Ends in the nib's own mark. */
+export function write(spine: Float64Array, nib: Nib, size: Float64Array, soft: number, headings?: Float64Array): Ribbon {
+  const n = spine.length / 2;
+  const reach = reachOf(nib, bluntness(nib.thin));
+  const angle = new Float64Array(n);
+  for (let i = 0; i < n; i++) {
+    let heading = headings?.[i];
+    if (heading === undefined) {
+      // The direction between neighbours, looking further if they lie on one spot.
+      let [j, k] = [Math.max(0, i - 1), Math.min(n - 1, i + 1)];
+      while (Math.hypot(spine[2 * k] - spine[2 * j], spine[2 * k + 1] - spine[2 * j + 1]) < 0.5 && (j > 0 || k < n - 1)) [j, k] = [Math.max(0, j - 1), Math.min(n - 1, k + 1)];
+      heading = Math.atan2(spine[2 * k + 1] - spine[2 * j + 1], spine[2 * k] - spine[2 * j]);
+    }
+    angle[i] = i ? heading + Math.round((angle[i - 1] - heading) / (2 * Math.PI)) * 2 * Math.PI : heading;
+  }
+  const total = n + 2 * CAP;
+  const out = { a: new Float64Array(2 * total), b: new Float64Array(2 * total), c: new Float64Array(2 * total), angle: new Float64Array(total), size: new Float64Array(total) };
+  const put = (at: number, i: number, a: number[], b: number[]) => {
+    out.a.set(a, 2 * at);
+    out.b.set(b, 2 * at);
+    out.c.set([spine[2 * i], spine[2 * i + 1]], 2 * at);
+    out.angle[at] = angle[i];
+    out.size[at] = size[i];
+  };
+  for (let i = 0; i < n; i++) {
+    const [vx, vy] = reach(-Math.sin(angle[i]), Math.cos(angle[i]), size[i]);
+    put(CAP + i, i, [spine[2 * i] + vx, spine[2 * i + 1] + vy], [spine[2 * i] - vx, spine[2 * i + 1] - vy]);
+  }
+  for (const [i, way] of [[0, -1], [n - 1, 1]]) {
+    // The whole nib rests on the page where a stroke begins and ends: once round it, from one edge to the other.
+    const [tx, ty, nx, ny] = [Math.cos(angle[i]) * way, Math.sin(angle[i]) * way, -Math.sin(angle[i]), Math.cos(angle[i])];
+    const rim = evenly(Array.from({ length: 61 }, (_, j) => {
+      const [f, g] = [Math.sin((j * Math.PI) / 60), Math.cos((j * Math.PI) / 60)];
+      const [x, y] = reach(nx * g + tx * f, ny * g + ty * f, size[i]);
+      return [spine[2 * i] + x, spine[2 * i + 1] + y];
+    }), 2 * CAP + 1);
+    for (let j = 0; j < CAP; j++) put(way < 0 ? CAP - 1 - j : CAP + n + j, i, rim[j + 1], rim[2 * CAP - 1 - j]);
+  }
+  const { size: sizes, ...edges } = out;
+  return { ...edges, fold: nib.width * 2, soft, nib: { ...nib, size: sizes } };
+}
+
 /** The nib's outline as SVG path data, lying flat. */
 export function nibPath(half: number, thick: number): string {
-  const points = Array.from({ length: 72 }, (_, i) => nibReach(half, thick, Math.cos(rad(i * 5 + 0.1)), Math.sin(rad(i * 5 + 0.1)), thick < half / 2));
+  const points = Array.from({ length: 72 }, (_, i) => nibReach(half, thick, Math.cos(rad(i * 5 + 0.1)), Math.sin(rad(i * 5 + 0.1)), bluntness(thick / half)));
   return `M${points.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}Z`;
 }
 
@@ -91,13 +153,16 @@ export function inkStroke(stroke: Stroke, stage: Stage): Ribbon {
   const path = new svgPathProperties(stroke.d);
   const length = path.getTotalLength();
 
+  if (stage.hand) {
+    const at = samples(path).map((t) => ({ t, ...path.getPropertiesAtLength(t * length) }));
+    return write(
+      Float64Array.from(at.flatMap(({ x, y }) => [x, y])), { width: pen.width, thin: pen.thin, angle: pen.angle },
+      Float64Array.from(at, ({ t }) => swellAt(pen.swell, t)), stage.soft ?? 0, Float64Array.from(at, (p) => Math.atan2(p.tangentY, p.tangentX)),
+    );
+  }
+
   // The nib swept along the path: the ink's edges are the nib's furthest points to either side.
-  const [cos, sin] = [Math.cos(rad(pen.angle)), -Math.sin(rad(pen.angle))];
-  const reach = (nx: number, ny: number, size: number) => {
-    const half = (pen.width / 2) * size;
-    const [x, y] = nibReach(half, half * pen.thin, nx * cos + ny * sin, ny * cos - nx * sin, !!stage.hand && pen.thin < 0.5);
-    return [x * cos - y * sin, x * sin + y * cos] as [number, number];
-  };
+  const reach = reachOf(pen, 2);
 
   const a = new Float64Array(SAMPLES * 2);
   const b = new Float64Array(SAMPLES * 2);
@@ -167,17 +232,10 @@ export function inkStroke(stroke: Stroke, stage: Stage): Ribbon {
     const at = (e: Float64Array) => [e[2 * i], e[2 * i + 1]];
     const out = which === 0 ? -1 : 1;
     const [tx, ty] = [Math.cos(angle[i]) * out, Math.sin(angle[i]) * out];
-    const [nx, ny] = [-Math.sin(angle[i]), Math.cos(angle[i])];
-    const size = swellAt(pen.swell, which);
     const [o, l, r, fl, fr] = [at(c), at(a), at(b), at(feet.a), at(feet.b)];
     // Once round the end, from one edge to the other.
     const rim = [l, ...Array.from({ length: 59 }, (_, j) => {
       const [f, g] = [Math.sin(((j + 1) * Math.PI) / 60), Math.cos(((j + 1) * Math.PI) / 60)];
-      if (stage.hand) {
-        // The whole nib rests on the page where a stroke begins and ends.
-        const [x, y] = reach(nx * g + tx * f, ny * g + ty * f, size);
-        return [o[0] + x, o[1] + y];
-      }
       if (end.round) return [o[0] + (l[0] - o[0]) * g + tx * inset[which] * f, o[1] + (l[1] - o[1]) * g + ty * inset[which] * f];
       return l;
     }), r];
@@ -193,7 +251,7 @@ export function inkStroke(stroke: Stroke, stage: Stage): Ribbon {
     }
   });
   return {
-    a: Float64Array.from(ink.a), b: Float64Array.from(ink.b), fold: stage.hand ? pen.width * 2 : 0, c: Float64Array.from(ink.c), angle: Float64Array.from(ink.angle), soft: stage.soft ?? 0,
+    a: Float64Array.from(ink.a), b: Float64Array.from(ink.b), fold: 0, c: Float64Array.from(ink.c), angle: Float64Array.from(ink.angle), soft: stage.soft ?? 0,
     serif: ends.some((e) => e.serif) ? { a: Float64Array.from(ink.fa), b: Float64Array.from(ink.fb) } : undefined,
   };
 }

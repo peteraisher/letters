@@ -33,7 +33,7 @@ strokes to one height and trim them with `point`.
 Each form holds until the last step before the next one, so every year marked on the timeline shows documented forms.
 Grounds and inks are in `letters/palette.yaml`.
 
-`npm run proof -- a` draws contact sheets of every form and every in-between into `proofs/`. Look closely at `a-large.png`, where faults at the joints show; `npm run proof -- a small` draws one line, larger.
+`npm run proof -- a` draws contact sheets of every form and every in-between into `proofs/`. Look closely at `a-large.png`, where faults at the joints show, and draw one line (`npm run proof -- a small`) to see its in-betweens large; `npm run proof -- a small` draws one line, larger.
 `npm test` checks every letter file.
 
 ## Pen movement

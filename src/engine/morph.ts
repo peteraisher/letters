@@ -1,4 +1,4 @@
-import { CAP, type Ribbon, type Shape } from './ribbon';
+import { CAP, write, type Nib, type Ribbon, type Shape } from './ribbon';
 
 type Points = Float64Array;
 /** A stroke being blended: spine, direction, and the two edges as seen by someone walking along it. */
@@ -11,6 +11,7 @@ interface Walk {
   feet?: { a: Points; b: Points };
   soft: number;
   fold: number;
+  nib?: Nib & { size: Points };
 }
 
 /** How near an end must be to another stroke to count as touching it. */
@@ -150,6 +151,7 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
     feet: r.serif && { a: turnEach(r.serif.a, r.angle, -1), b: turnEach(r.serif.b, r.angle, -1) },
     soft: r.soft,
     fold: r.fold,
+    nib: r.nib,
   });
   const starts = new Map([...from].map(([k, r]) => [k, walk(r, 0, c0)]));
   const goals = new Map([...to].map(([k, r]) => [k, walk(r, -turn, c1)]));
@@ -157,6 +159,7 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
 
   const along = (w: Walk, at: number[], lap = 0): Walk => ({
     c: pick(w.c, at), a: pick(w.a, at), b: pick(w.b, at), soft: w.soft, fold: w.fold,
+    nib: w.nib && { ...w.nib, size: pick(w.nib.size, at, 1) },
     feet: w.feet && { a: pick(w.feet.a, at), b: pick(w.feet.b, at) },
     angle: pick(w.angle, at, 1).map((v) => v + lap),
   });
@@ -168,8 +171,8 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
   const carry = (w: Walk, own: Map<string, Walk>, other: Map<string, Walk>, side: 0 | 1): Walk & { bud?: number[] } => {
     const n = w.angle.length;
     /** The nearest point on a stroke both shapes have, and where that point is in the other shape. */
-    const touching = (at: number, reach: number) => {
-      const [x, y] = [w.c[2 * at], w.c[2 * at + 1]];
+    const touching = (at: number, reach: number, of: Walk = w) => {
+      const [x, y] = [of.c[2 * at], of.c[2 * at + 1]];
       let best: { gap: number; here: number[]; there: number[] } | undefined;
       for (const k of shared) {
         const [c, d] = [own.get(k)!.c, other.get(k)!.c];
@@ -181,11 +184,24 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
       }
       return best && { ...best, by: [best.there[0] - x, best.there[1] - y] };
     };
+    /** A ball at the tip of an ear hangs on by the ear: it holds where the ear does. */
+    const through = () => {
+      for (const [k, r] of own) {
+        if (r === w || shared.includes(k)) continue;
+        const m = r.angle.length - 1;
+        for (const [near, far] of [[0, m], [m, 0]]) {
+          const reach = [0, n >> 1, n - 1].map((i) => Math.hypot(w.c[2 * i] - r.c[2 * near], w.c[2 * i + 1] - r.c[2 * near + 1]));
+          const held = Math.min(...reach) < TOUCH && touching(far, TOUCH, r);
+          if (held) return held;
+        }
+      }
+      return undefined;
+    };
     const [start, end] = [touching(0, TOUCH), touching(n - 1, TOUCH)];
     if (!start || !end || Math.hypot(start.here[0] - end.here[0], start.here[1] - end.here[1]) < TOUCH) {
       const middle = [w.c[2 * (n >> 1)], w.c[2 * (n >> 1) + 1]];
       // It grows from the end that is attached, or else from its own middle.
-      const held = start ?? end ?? touching(n >> 1, 2 * TOUCH);
+      const held = start ?? end ?? touching(n >> 1, 2 * TOUCH) ?? through();
       const there = held?.there ?? middle;
       return { ...w, c: w.c.map((_, i) => there[i % 2]), bud: held?.here ?? middle };
     }
@@ -222,6 +238,15 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
           whole.map((v, i) => bud[i % 2] + (spot[i] - bud[i % 2]) * gone + (v - bud[i % 2]) * wet);
         const place = p.bud ? budding(p.bud, q.c, p.c, 1 - t) : q.bud ? budding(q.bud, p.c, q.c, t) : mix(p.c, q.c, t);
         const c = around(place, turn * t, [0, 0], centre);
+        const soft = (p.soft + (q.soft - p.soft) * t) * wet;
+        if (p.nib && q.nib) {
+          // Between two written forms, the pen writes too: it keeps its own angle whichever way the stroke turns.
+          const [m, n] = [p.nib, q.nib];
+          const at = (x: number, y: number) => x + (y - x) * t;
+          const size = mix(m.size, n.size, t).map((v) => v * wet);
+          const nib = { width: at(m.width, n.width), thin: at(m.thin, n.thin), angle: at(m.angle, n.angle) };
+          return [[key, write(c.slice(2 * CAP, -2 * CAP), nib, size.slice(CAP, -CAP), soft)] as const];
+        }
         const angle = mix(p.angle, q.angle, t).map((v) => v + turn * t);
         const feet = (side: 'a' | 'b') =>
           p.feet && q.feet ? mix(p.feet[side], q.feet[side], t)
@@ -230,7 +255,7 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
         const out = (local?: Points) => local && turnEach(local, angle, 1).map((v) => v * wet);
         const edge = (side: 'a' | 'b', serif?: Points) => out(mix(p[side], q[side], t))!.map((v, i) => c[i] + v + (serif?.[i] ?? 0));
         const [fa, fb] = [out(feet('a')), out(feet('b'))];
-        return [[key, { c, angle, a: edge('a', fa), b: edge('b', fb), serif: fa && fb && { a: fa, b: fb }, soft: (p.soft + (q.soft - p.soft) * t) * wet, fold: Math.max(p.fold, q.fold) }] as const];
+        return [[key, { c, angle, a: edge('a', fa), b: edge('b', fb), serif: fa && fb && { a: fa, b: fb }, soft, fold: Math.max(p.fold, q.fold) }] as const];
       }),
     );
   };

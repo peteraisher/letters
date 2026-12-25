@@ -33,7 +33,7 @@ const S = 210;
 const forms = tracks.map((t, row) =>
   t.steps.filter((s) => s.stage).map((s, i) => draw(s.shape, S * (i + 0.5), S * (row + 0.8), S / 900, `${s.stage!.name} ${formatYear(s.year)}`)));
 // The in-betweens, a quarter, half and three quarters of the way, wrapped into a grid.
-const COLUMNS = 9;
+const COLUMNS = only ? 4 : 9;
 const tweens = tracks.flatMap((t) =>
   t.blends.flatMap((b, i) => [0.25, 0.5, 0.75].map((v) => ({ shape: b(v), label: `${t.line.id} ${t.steps[i + 1].year} ${v * 100}%` }))));
 const between = Array.from({ length: Math.ceil(tweens.length / COLUMNS) }, (_, row) =>

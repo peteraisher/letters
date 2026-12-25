@@ -100,6 +100,13 @@ already existed in Greek, so the curve is not purely an Italian change.
   insular, Carolingian and blackletter g follow its pictures.
 - [Insular G, Wikipedia](https://en.wikipedia.org/wiki/Insular_G) (read). From Roman cursive to Irish half-uncial to Old English, where it became yogh.
 
-**Open:** yogh and all the type forms are drawn from memory; its dates (c. 1200, gone by 1500) are round figures without a source. Stroke orders
+- The Merovingian g (750) follows the specimens in the same history: [Corbie a-b](https://medievalwritings.atillo.com.au/scripts/examples/corbie.htm)
+  (read; script of the 7th and 8th centuries, specimen from a Corbie codex of c. 800, so our 750 is the middle of its range),
+  [Germanic minuscule](https://medievalwritings.atillo.com.au/scripts/examples/germanic1.htm) (read; Lorsch annals of 791, open and closed g on one page) and
+  [old Italian book hand](https://medievalwritings.atillo.com.au/scripts/examples/olditalian.htm) (read; Milan, 7th century).
+  Our reading: the half-uncial's back becomes the right side of the bowl, a new stroke curls in on the left,
+  and the flat cap's right end is left over as the ear.
+
+**Open:** that the ear became the top of the open g's stem is our way to join the two shapes, not a sourced descent. Yogh and all the type forms are drawn from memory; its dates (c. 1200, gone by 1500) are round figures without a source. Stroke orders
 after Vindolanda are reconstructions. The later Roman cursive g (350) is drawn as one pull from the top, because its
 specimen is one unbroken line; no source for that. Our Carolingian g has an open tail; closed ones existed too.

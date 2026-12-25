@@ -47,6 +47,8 @@ lines:
           back: { d: M-131.2 -655.5 A322 346 0 1 0 246.0 -103.6, end: { cut: 90 } }
           top: { d: M-131.2 -655.5 A322 346 0 0 1 227 -615.1, end: { cut: 86, serif: [52, 4] } }
           tail: { d: M208 -300 L208 -48, start: { cut: 0, serif: [72, 66] }, end: { cut: 33 } }
+          # The flat top of the stem, which outlives it as the bar.
+          tail.bar: { d: M100 -296 L310 -296, width: 8, thin: 1 }
 
       - year: 1784
         name: Modern face
@@ -59,7 +61,7 @@ lines:
           back: { d: M-69.6 -684.8 A290 352 0 1 0 246.0 -129.4, swell: [1, 1, 1, 1, 0.8, 0.45], end: { cut: 90 } }
           top: { d: M-69.6 -684.8 A290 352 0 0 1 242.2 -576.3, swell: [1, 1, 0.55], end: { cut: 90, serif: [120, 0] } }
           tail: { d: M200 -290 L200 -57, start: { cut: 0 }, end: { cut: 38 } }
-          tail.slab: { d: M66 -284 L306 -284, width: 13, thin: 1 }
+          tail.bar: { d: M66 -284 L306 -284, width: 13, thin: 1 }
 
       - year: 1816
         name: First sans serif
@@ -71,7 +73,9 @@ lines:
         strokes:
           back: { d: M-105 -621.9 A272 300 0 1 0 262.2 -237.6, start: { cut: 115 } }
           top: { d: M-105 -621.9 A272 300 0 0 1 262.2 -462.4, start: { cut: 115 } }
-          tail: { d: M60 -290 L323 -290, width: 104, thin: 1 }
+          tail.bar: { d: M60 -290 L323 -290, width: 104, thin: 1 }
+          # What is left of the stem, inside the bar.
+          tail: { d: M262 -342 L262 -286, width: 92, thin: 1, end: { cut: 38 } }
 
       - year: 1927
         name: Geometric
@@ -84,7 +88,8 @@ lines:
         strokes:
           back: { d: M-143 -632.3 A326 326 0 1 0 337.6 -276.7, start: { cut: 120 }, end: { cut: 0 } }
           top: { d: M-143 -632.3 A326 326 0 0 1 246.5 -584.5, start: { cut: 120 } }
-          tail: { d: M60 -312 L380 -312, width: 76 }
+          tail.bar: { d: M60 -312 L380 -312, width: 76 }
+          tail: { d: M341 -350 L341 -325, start: { cut: 0 }, end: { cut: 0 } }
 
   - id: small
     from: capital
@@ -134,22 +139,39 @@ lines:
           top: { d: M-170 -446 L190 -452 }
         hand: { tool: Broad pen, order: [back, tail, top] }
 
+      - year: 750
+        circa: true
+        name: Merovingian
+        place: Corbie, Francia
+        at: [2.51, 49.91]
+        ground: vellum
+        note: A new stroke curls in on the left.
+        pen: { width: 58, thin: 0.36, angle: 25 }
+        soft: 5
+        strokes:
+          top.curl: { d: M-34 -446 C-130 -410 -160 -272 -54 -262 }
+          back: { d: M50 -448 C90 -390 80 -290 0 -225 }
+          tail: { d: M0 -225 C40 -170 150 -110 146 0 C142 80 100 111 45 140 }
+          tail.left: { d: M-90 70 C-80 130 -10 168 45 140 }
+          top: { d: M-84 -446 L190 -452 }
+        hand: { tool: Quill, order: [top.curl, back, tail, tail.left, top], pace: 1.1 }
+
       - year: 800
         circa: true
         name: Carolingian
         place: Corbie, Francia
         at: [2.51, 49.91]
         ground: vellum
-        note: The top closes into a bowl.
+        note: The bowl closes. The cap’s end is now an ear.
         pen: { width: 66, thin: 0.32, angle: 30 }
         soft: 5
         strokes:
-          back: { d: M-10 -450 C-150 -461 -170 -230 -20 -215 }
-          top: { d: M-10 -450 C120 -440 110 -202 -20 -215 }
-          top.ear: { d: M66 -400 C100 -410 130 -425 160 -450 }
+          top.curl: { d: M-10 -450 C-150 -461 -170 -230 -20 -215 }
+          back: { d: M-10 -450 C120 -440 110 -202 -20 -215 }
+          top: { d: M66 -400 C100 -410 130 -425 160 -450 }
           tail: { d: M-60 -222 C-130 -170 -70 -115 30 -100 C180 -76 200 70 50 155 }
           tail.left: { d: M-130 110 C-110 175 0 183 50 155 }
-        hand: { tool: Quill, order: [back, top, top.ear, tail, tail.left], pace: 1.1 }
+        hand: { tool: Quill, order: [top.curl, back, top, tail, tail.left], pace: 1.1 }
 
       - year: 1470
         name: Humanist small letter
@@ -160,9 +182,9 @@ lines:
         pen: { width: 70, thin: 0.42, angle: 22 }
         soft: 5
         strokes:
-          back: { d: M-40.5 -451.1 A118 128 0 0 0 -36.4 -198.2 }
-          top: { d: M-40.5 -451.1 A118 128 0 1 1 -36.4 -198.2 }
-          top.ear: { d: M66 -408 C100 -414 140 -424 180 -440, end: { round: true } }
+          top.curl: { d: M-40.5 -451.1 A118 128 0 0 0 -36.4 -198.2 }
+          back: { d: M-40.5 -451.1 A118 128 0 1 1 -36.4 -198.2 }
+          top: { d: M66 -408 C100 -414 140 -424 180 -440, end: { round: true } }
           tail: { d: M-80 -222 C-150 -170 -130 -92 -40 -85 C60 -76 190 -80 190 34 C190 120 100 166 10 166 }
           tail.left: { d: M-70 -92 C-160 -40 -196 20 -176 74 C-152 140 -80 166 10 166 }
 
@@ -174,9 +196,9 @@ lines:
         pen: { width: 74, thin: 0.17, angle: 0 }
         soft: 2
         strokes:
-          back: { d: M-29.8 -462.5 A112 138 0 0 0 -29.8 -187.5 }
-          top: { d: M-29.8 -462.5 A112 138 0 1 1 -29.8 -187.5 }
-          top.ear: { d: M60 -416 C90 -462 130 -474 166 -452, width: 16, thin: 1 }
+          top.curl: { d: M-29.8 -462.5 A112 138 0 0 0 -29.8 -187.5 }
+          back: { d: M-29.8 -462.5 A112 138 0 1 1 -29.8 -187.5 }
+          top: { d: M60 -416 C90 -462 130 -474 166 -452, width: 16, thin: 1 }
           top.ball: { d: M176 -462 L176 -386, width: 76, thin: 1, start: { round: true }, end: { round: true } }
           tail: { d: M-80 -236 C-156 -176 -140 -76 -30 -76 C80 -76 196 -90 196 30 C196 130 100 172 0 172, width: 76, thin: 0.2, angle: 80, swell: [0.3, 0.7, 1, 1, 0.8, 0.4, 0.2] }
           tail.left: { d: M-96 -84 C-160 -40 -200 20 -186 74 C-168 144 -90 172 0 172, width: 16, thin: 1 }
@@ -189,12 +211,15 @@ lines:
         place: Akzidenz, Berlin
         at: [13.40, 52.52]
         ground: handbill
-        note: The loop opens up again.
+        note: The ear drops to a stem. The loop opens.
         pen: { width: 86, thin: 0.86, angle: 0 }
         strokes:
-          back: { d: M-25.3 -445.2 A176 206 0 0 0 -25.3 -34.8 }
-          top: { d: M-25.3 -445.2 A176 206 0 1 1 -25.3 -34.8 }
-          tail: { d: M170 -470 L170 40 C170 196 -120 204 -168 84, start: { cut: 0 } }
+          top.curl: { d: M-25.3 -445.2 A176 206 0 0 0 -25.3 -34.8 }
+          back: { d: M-25.3 -445.2 A176 206 0 1 1 -25.3 -34.8 }
+          top: { d: M170 -120 L170 -424 }
+          # The ear’s ball, squared off, inside the top of the stem.
+          top.ball: { d: M170 -470 L170 -378, start: { cut: 0 }, end: { cut: 0 } }
+          tail: { d: M170 -120 L170 40 C170 196 -120 204 -168 84 }
 
       - year: 1927
         name: Geometric
@@ -204,9 +229,11 @@ lines:
         note: A circle and a hook.
         pen: { width: 74 }
         strokes:
-          back: { d: M-38 -441.2 A207 207 0 0 0 -38 -28.8 }
-          top: { d: M-38 -441.2 A207 207 0 1 1 -38 -28.8 }
-          tail: { d: M187 -470 L187 20 C187 196 -60 212 -146 118, start: { cut: 0 } }
+          top.curl: { d: M-38 -441.2 A207 207 0 0 0 -38 -28.8 }
+          back: { d: M-38 -441.2 A207 207 0 1 1 -38 -28.8 }
+          top: { d: M187 -120 L187 -423 }
+          top.ball: { d: M187 -470 L187 -376, start: { cut: 0 }, end: { cut: 0 } }
+          tail: { d: M187 -120 L187 20 C187 196 -60 212 -146 118 }
 
   # Forms that did not make it.
   - id: insular
@@ -259,9 +286,9 @@ lines:
         pen: { width: 112, thin: 0.12, angle: 42 }
         soft: 3
         strokes:
-          back: { d: M-10 -480 L-110 -390 L-110 -210 L0 -130 }
-          top: { d: M-10 -480 L100 -390 L100 -150 }
-          top.ear: { d: M90 -430 L215 -450 }
+          top.curl: { d: M-10 -480 L-110 -390 L-110 -210 L0 -130 }
+          back: { d: M-10 -480 L100 -390 L100 -150 }
+          top: { d: M90 -430 L215 -450 }
           tail: { d: M100 -150 L100 90 L-20 198 }
           tail.left: { d: M0 -130 L-100 -40 L-100 110 L-20 198 }
-        hand: { tool: Broad quill, order: [back, top, top.ear, tail, tail.left], pace: 0.8 }
+        hand: { tool: Broad quill, order: [top.curl, back, top, tail, tail.left], pace: 0.8 }
