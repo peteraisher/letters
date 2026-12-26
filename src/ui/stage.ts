@@ -25,11 +25,11 @@ const clarity = (f: Figure) => settled(f) * Math.min(1, f.near * 5);
  * How far a form hangs below the line, in stage units, beyond the usual dip of a round letter:
  * over its own caption, and over those to its left and right, which a long tail may reach.
  */
-const drop = ({ shape, size, weight }: Figure) => {
+const drop = ({ shape, size, weight, present }: Figure) => {
   const low = { own: 0, left: 0, right: 0 };
   const edge = (weight * WIDE) / 2;
   for (const { a, b } of shape.values()) for (const e of [a, b]) for (let i = 1; i < e.length; i += 2) {
-    const [x, y] = [e[i - 1] * size, Math.max(0, e[i] - 30) * size];
+    const [x, y] = [e[i - 1] * size, Math.max(0, e[i] - 30) * size * present];
     // Eased in as the tail nears the next column, so that no caption jumps.
     const over = Math.min(1, Math.max(0, (Math.abs(x) - edge) / 80 + 1));
     const side = x < 0 ? 'left' : 'right';
@@ -129,13 +129,9 @@ export class StageView {
   }
 
   /** How far a form reaches into the map's corner, in pixels. Nothing if it stays below or to the left of it. */
-  private intrusion({ shape, size, opacity }: Figure, x: number, base: number, k: number): number {
-    let [right, top] = [-Infinity, Infinity];
-    for (const { a, b } of shape.values()) for (const e of [a, b]) for (let i = 1; i < e.length; i += 2) {
-      right = Math.max(right, x + e[i - 1] * size * k);
-      top = Math.min(top, base + e[i] * size * k);
-    }
-    return opacity * Math.max(0, Math.min(right - this.map.left, 3 * (this.map.bottom - top)));
+  private intrusion(f: Figure, x: number, base: number, k: number): number {
+    const { right, up } = reach(f);
+    return f.opacity * Math.max(0, Math.min(x + right * k - this.map.left, 3 * (this.map.bottom - base + up * k)));
   }
 
   /** Touching a letter, or near it, brings its caption. */
@@ -164,13 +160,18 @@ export class StageView {
     const rooms = figures.map(slot);
     const total = rooms.reduce((sum, r) => sum + r.left + r.right, 0);
     const low = figures.map(drop);
-    const drops = new Map(figures.map((f, i) => [f, Math.max(low[i].own, low[i - 1]?.right ?? 0, low[i + 1]?.left ?? 0)]));
+    // What hangs over from next door. A neighbour that is only half here leaves room for the one behind it.
+    const beside = (i: number, way: 1 | -1): number => {
+      const j = i + way;
+      return low[j] ? Math.max(low[j][way > 0 ? 'left' : 'right'], (1 - figures[j].present) * beside(j, way)) : 0;
+    };
+    const drops = new Map(figures.map((f, i) => [f, Math.max(low[i].own, beside(i, -1), beside(i, 1))]));
     const deepest = Math.max(0, ...drops.values());
     const lying = LOW.matches;
     const single = lying || NARROW.matches;
     const [left, right, head, under] = lying ? [ASIDE.left, ASIDE.right, 8, 16] : [0, 0, HEAD, FOOT];
     const reaches = new Map(single ? figures.map((f) => [f, reach(f)]) : []);
-    const tallest = Math.max(TALL, ...[...reaches.values()].map((r) => r.up));
+    const tallest = Math.max(TALL, ...[...reaches].map(([f, r]) => r.up * f.present));
     let k = Math.min((w - left - right) / total, Math.max(80, h - head - under) / (tallest + deepest));
     let middle = (left + w - right) / 2;
     const foot = () => Math.min(h - under - deepest * k, Math.max(h / 2 + 330 * k, single ? head + tallest * k : 0));
@@ -180,7 +181,10 @@ export class StageView {
     const place = (id: string): number => {
       const { f, x } = slots.get(id)!;
       const parent = f.line.from;
-      return parent && slots.has(parent) && f.apart < 1 ? x * f.apart + place(parent) * (1 - f.apart) : x;
+      if (!parent || !slots.has(parent) || f.apart >= 1) return x;
+      // A parent that dies out lets go of it.
+      const held = (1 - f.apart) * slots.get(parent)!.f.stays;
+      return x * (1 - held) + place(parent) * held;
     };
     const settle = () => {
       let left = middle - (total * k) / 2;
@@ -205,7 +209,14 @@ export class StageView {
     // On a phone every pixel counts: the row fits by its ink, not by its slots.
     const ink = () => {
       const x = figures.map((f) => place(f.line.id));
-      return [Math.min(...figures.map((f, i) => x[i] - reaches.get(f)!.left * k)), Math.max(...figures.map((f, i) => x[i] + reaches.get(f)!.right * k))];
+      let [from, to] = [Infinity, -Infinity];
+      // Those that are fully here first; the others reach beyond them only as far as they are present.
+      figures.map((f, i) => ({ f, x: x[i] })).sort((a, b) => b.f.present - a.f.present).forEach(({ f, x }, i) => {
+        const [a, b] = [x - reaches.get(f)!.left * k, x + reaches.get(f)!.right * k];
+        from = i ? from - Math.max(0, from - a) * f.present : a;
+        to = i ? to + Math.max(0, b - to) * f.present : b;
+      });
+      return [from, to];
     };
     if (single && figures.length) {
       const [from, to] = [left + 8, w - right - 8];

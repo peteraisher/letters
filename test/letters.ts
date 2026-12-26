@@ -393,6 +393,23 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
     expect(tight).toEqual([]);
   });
 
+  it('lets a form count for nothing in the row at the moment it comes or goes, so that the others do not jump', () => {
+    const history = new History(file);
+    const find = (id: string, year: number) => history.figures(year).find((f) => f.line.id === id);
+    for (const { id, stages, until } of file.lines) for (const other of [history.stops[0], history.now]) {
+      // Between a year that has it and one that does not, the very last moment that it is there.
+      let [here, not] = [other < stages[0].year ? stages[0].year : (until ?? other), other];
+      if (!find(id, here) || find(id, not)) continue;
+      for (let i = 0; i < 40; i++) {
+        const middle = (here + not) / 2;
+        if (find(id, middle)) here = middle;
+        else not = middle;
+      }
+      const last = find(id, here)!;
+      expect([last.present, last.weight, last.opacity].map((v) => Math.abs(Math.round(v * 100))), `${id}, ${here}`).toEqual([0, 0, 0]);
+    }
+  });
+
   it('says on the front page what it was, briefly, and has a form for it', () => {
     const { stages: way } = new Lineage(file);
     expect(`${file.letter} was ${file.was.what}.`.length).toBeLessThanOrEqual(32);

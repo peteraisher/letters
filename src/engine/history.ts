@@ -13,6 +13,10 @@ export interface Figure {
   /** Share of the stage this form claims, 0–1. */
   weight: number;
   opacity: number;
+  /** 1 while it lives, then down to 0 once it has faded and the row closes up. */
+  stays: number;
+  /** How much it counts when the row is fitted to the screen: 0 before it has come and once it has gone. */
+  present: number;
   /** Drawn size: a form arrives full size, then settles to its line's own. */
   size: number;
   /** Nearest documented form, and how close we are to it (0–1). */
@@ -140,10 +144,13 @@ export class History {
       if (gone >= 1 && !ghost) return [];
       const settled = smooth(clamp01((this.axis(year) - this.axis(steps.at(-1)!.year)) / FADE));
       const size = 1 + ((line.size ?? 1) - 1) * settled;
+      // First it fades, then the row closes up: neighbours never move into a form that can still be seen.
+      const stays = ghost ? 1 : 1 - smooth(clamp01(2 * gone - 1));
       return [{
-        line, apart, size, ghost,
-        // First it fades, then the row closes up: neighbours never move into a form that can still be seen.
-        weight: apart * (ghost ? 1 : 1 - smooth(clamp01(2 * gone - 1))) * size,
+        line, apart, size, ghost, stays,
+        weight: apart * stays * size,
+        // It comes from nothing, or out of a parent that may be smaller, and has its room before it has all its ink.
+        present: Math.min(1, apart * 24) * stays,
         opacity: Math.min(1, apart * 12) * Math.max(ghost ? GHOST : 0, 1 - 2 * gone),
         ...this.pose(track, year),
       }];

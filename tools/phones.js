@@ -18,7 +18,7 @@ async (page) => {
             const hit = (a, b) => a && b && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2;
             const captions = [...document.querySelectorAll('.caption')].filter((c) => box(c) && +c.style.opacity > 0.3);
             const words = captions.flatMap((c) => [...c.querySelectorAll('strong, span, p, button, a')].filter((e) => e.textContent && box(e)).map((e) => { const g = document.createRange(); g.selectNodeContents(e); return e.matches('button, a') ? box(e) : g.getBoundingClientRect(); }));
-            const letters = [...document.querySelectorAll('.letters > g')].filter((g) => g.style.display !== 'none' && +g.style.opacity > 0.3).flatMap((g) => [...g.querySelectorAll('.glyph path')].map(box).filter(Boolean));
+            const letters = [...document.querySelectorAll('.letters > g')].filter((g) => g.style.display !== 'none' && +g.style.opacity > 0.24).flatMap((g) => [...g.querySelectorAll('.glyph path')].map(box).filter(Boolean));
             const fixed = [...document.querySelectorAll('#controls button, #year')].map(box), nav = { left: 0, right: innerWidth, top: -999, bottom: 0 };
             const line = box(document.querySelector('#timeline'));
             const out = [];
