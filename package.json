@@ -4,7 +4,7 @@
   "license": "SEE LICENSE IN README.md",
   "type": "module",
   "scripts": {
-    "card": "vite-node scripts/card.ts",
+    "card": "vite-node scripts/card.ts && vite-node scripts/icon.ts",
     "predev": "npm run card",
     "dev": "vite --open",
     "prebuild": "npm run card",
