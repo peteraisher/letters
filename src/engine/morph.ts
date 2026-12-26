@@ -133,8 +133,8 @@ function meet(shape: Shape) {
     const run = r.runs?.[end];
     const s = run && shape.get(run.into);
     if (!s || done.has(`${key}${end}`)) continue;
-    const back = s.runs?.findIndex((x) => x?.into === key) as 0 | 1;
-    if (back !== 0 && back !== 1) continue;
+    const back = run.end;
+    if (s.runs?.[back]?.into !== key) continue;
     done.add(`${run.into}${back}`);
     const tip = (x: Ribbon, e: 0 | 1) => (e ? x.angle.length - 1 - CAP : CAP);
     const [i, j] = [tip(r, end), tip(s, back)];
@@ -289,9 +289,9 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
   const runs = (key: string, t: number): Ribbon['runs'] => {
     const both = [0, 1].map((end): Run | undefined => {
       const [p, q] = [from.get(key)?.runs?.[end], to.get(key)?.runs?.[end]];
-      if (p && q && p.into === q.into) return { into: p.into, how: p.how + (q.how - p.how) * t };
+      if (p && q && p.into === q.into && p.end === q.end) return { ...p, how: p.how + (q.how - p.how) * t };
       const [here, there] = [(p?.how ?? 0) * leaving(t), (q?.how ?? 0) * arriving(t)];
-      return here ? { into: p!.into, how: here } : there ? { into: q!.into, how: there } : undefined;
+      return here ? { ...p!, how: here } : there ? { ...q!, how: there } : undefined;
     });
     return both.some(Boolean) ? [both[0], both[1]] : undefined;
   };

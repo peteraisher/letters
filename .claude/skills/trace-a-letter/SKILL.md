@@ -48,6 +48,7 @@ Everything runs from the root of the repository. Python tools need `python3 -m v
 ## 5. Merge
 
 - `npx vitest run`, then `scripts/merge.sh branch "message"`. It stops if a test fails or a photograph lies out of place, and it commits **everything** in the working tree: look at `git status` first.
+- It checks photographs only for the letter files that changed. After a change in `src/engine/`, run `scripts/check-seen.sh` over all letters yourself (four minutes).
 
 ## When someone finds a fault
 

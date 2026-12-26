@@ -141,8 +141,8 @@ export function parted(shape: Shape): { gap: number; key: string } {
   for (const [key, r] of shape) for (const end of [0, 1] as const) {
     const run = r.runs?.[end];
     const other = run && shape.get(run.into);
-    const back = other?.runs?.findIndex((x) => x?.into === key);
-    if (!run || !other || back === undefined || back < 0) continue;
+    if (!run || other?.runs?.[run.end]?.into !== key) continue;
+    const back = run.end;
     const [p, q] = [tips(r)[end], tips(other)[back]];
     const sides = end !== back ? [other.a, other.b] : [other.b, other.a];
     const gap = run.how < 0.5 ? 0 : Math.max(apart(at(r.a, p), at(sides[0], q)), apart(at(r.b, p), at(sides[1], q)));

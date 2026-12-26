@@ -12,7 +12,7 @@
 import { existsSync, mkdirSync, readFileSync, rmdirSync, writeFileSync } from 'node:fs';
 import { Resvg } from '@resvg/resvg-js';
 import { isScalar, parse, parseDocument } from 'yaml';
-import { inkStroke, ribbonPath } from '../src/engine/ribbon';
+import { corners, inkStroke, joints, ribbonPath } from '../src/engine/ribbon';
 import type { LetterFile, Photo, Stage } from '../src/engine/types';
 
 const [name, id, when, ...options] = process.argv.slice(2);
@@ -71,11 +71,13 @@ function fill(outline: string): Float32Array {
 const known = new Map<string, Float32Array>();
 const drawn = (s: Stage) => {
   const all = new Float32Array(COLS * ROWS);
+  const joined = [...joints(s).flat(), ...corners(s)];
   for (const [key, stroke] of Object.entries(s.strokes)) {
-    const code = JSON.stringify([key, stroke, s.pen]);
+    const [first, last] = [0, 1].map((end) => joined.some((e) => e.into === key && e.end === end));
+    const code = JSON.stringify([key, stroke, s.pen, first, last]);
     if (!known.has(code)) {
       if (known.size > 400) known.clear();
-      known.set(code, fill(ribbonPath(inkStroke(stroke, s))));
+      known.set(code, fill(ribbonPath(inkStroke(stroke, s, [first, last]))));
     }
     const one = known.get(code)!;
     for (let i = 0; i < all.length; i++) if (one[i] > all[i]) all[i] = one[i] > 1 ? 1 : one[i];

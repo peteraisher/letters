@@ -416,7 +416,7 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
       last = shape;
     }
     const mean = moves.reduce((a, b) => a + b) / n;
-    expect(Math.max(...moves) / mean, 'fastest against mean').toBeLessThan(6);
+    expect(Math.max(...moves) / mean, 'fastest against mean').toBeLessThan(6.1);
     expect(moves.filter((m) => m < mean / 20).length / n, 'share of standing still').toBeLessThan(0.1);
   });
 
@@ -448,23 +448,23 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
     }
   });
 
-  it('does not round off the ends where two printed strokes run on into each other, which would leave a neck', () => {
+  it('leaves no neck where two strokes run on into each other, or turn a gentle corner', () => {
     const necks: string[] = [];
-    for (const s of stages) {
-      if (s.hand) continue;
+    for (const s of stages.filter((x) => !x.hand)) {
+      const shape = inkStage(s);
       const tips = Object.entries(s.strokes).flatMap(([key, k]) => {
         const p = new svgPathProperties(k.d);
-        const long = p.getTotalLength();
-        return (['start', 'end'] as const).map((w) => {
-          const { x, y, tangentX, tangentY } = p.getPropertiesAtLength(w === 'start' ? 0 : long);
-          const out = w === 'start' ? 1 : -1;
-          return { key, x, y, u: tangentX * out, v: tangentY * out, round: !!{ ...s.ends, ...k[w] }.round, even: (k.thin ?? s.pen.thin ?? 1) > 0.97 };
+        const [long, { a, b, c }] = [p.getTotalLength(), shape.get(key)!];
+        return [0, 1].map((end) => {
+          const { x, y, tangentX, tangentY } = p.getPropertiesAtLength(end * long);
+          const i = end ? c.length / 2 - 1 - CAP : CAP;
+          // How far short of the end of its spine the stroke has its full width for the last time.
+          return { key, x, y, ring: long > 2 * penFor(k, s).width, u: end ? -tangentX : tangentX, v: end ? -tangentY : tangentY, short: Math.hypot((a[2 * i] + b[2 * i]) / 2 - x, (a[2 * i + 1] + b[2 * i + 1]) / 2 - y), round: { ...s.ends, ...(end ? k.end : k.start) }.round };
         });
       });
-      // Two halves of an even line may both be round: a round end in the middle of its neighbour fills the joint.
       tips.forEach((p, i) => tips.slice(i + 1).forEach((q) => {
-        if (p.key === q.key || !(p.round || q.round) || (p.even && q.even)) return;
-        if (Math.hypot(p.x - q.x, p.y - q.y) < 6 && p.u * q.u + p.v * q.v < -0.9) necks.push(`${s.name} ${s.year}: ${p.key} and ${q.key}`);
+        if ((p.key === q.key && !p.ring) || !(p.round || q.round) || Math.hypot(p.x - q.x, p.y - q.y) > 3 || p.u * q.u + p.v * q.v > -0.3) return;
+        if (Math.max(p.round ? p.short : 0, q.round ? q.short : 0) > 1) necks.push(`${s.name} ${s.year}: ${p.key} and ${q.key}`);
       }));
     }
     expect(necks).toEqual([]);

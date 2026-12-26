@@ -28,6 +28,8 @@ export interface Ribbon {
 export interface Run {
   /** The stroke it ran on into. */
   into: string;
+  /** Which end of it. */
+  end: 0 | 1;
   /** From 1, one movement, to 0, apart. */
   how: number;
 }
@@ -164,7 +166,8 @@ export function samples(path: InstanceType<typeof svgPathProperties>): number[] 
   return ts;
 }
 
-export function inkStroke(stroke: Stroke, stage: Stage): Ribbon {
+/** `runs` says whether the stroke runs on into another, or turns a corner into it, at its start and at its end. */
+export function inkStroke(stroke: Stroke, stage: Stage, runs: [boolean, boolean] = [false, false]): Ribbon {
   const pen = penFor(stroke, stage);
   const ends: [End, End] = [
     { ...stage.ends, ...stroke.start },
@@ -189,12 +192,14 @@ export function inkStroke(stroke: Stroke, stage: Stage): Ribbon {
   const b = new Float64Array(SAMPLES * 2);
   const c = new Float64Array(SAMPLES * 2);
   const angle = new Float64Array(SAMPLES);
-  // A round end is drawn past the last sample, so the samples stop short of it.
-  const inset = ends.map((end, which) => {
+  // A round end is drawn past the last sample.
+  const rounding = ends.map((end, which) => {
     if (!end.round) return 0;
     const { tangentX, tangentY } = path.getPropertiesAtLength(which * length);
     return Math.min(Math.hypot(...reach(-tangentY, tangentX, swellAt(pen.swell, which))), length * 0.49);
   });
+  // So the samples stop short of it, unless the stroke runs on: then it is as wide as ever where it meets the next.
+  const inset = rounding.map((r, which) => (runs[which] ? 0 : r));
   const ts = samples(path).map((t) => (inset[0] + t * (length - inset[0] - inset[1])) / length);
   const feet = { a: new Float64Array(SAMPLES * 2), b: new Float64Array(SAMPLES * 2) };
   for (let i = 0; i < SAMPLES; i++) {
@@ -250,7 +255,7 @@ export function inkStroke(stroke: Stroke, stage: Stage): Ribbon {
     // Once round the end, from one edge to the other.
     const rim = [l, ...Array.from({ length: 59 }, (_, j) => {
       const [f, g] = [Math.sin(((j + 1) * Math.PI) / 60), Math.cos(((j + 1) * Math.PI) / 60)];
-      if (end.round) return [o[0] + (l[0] - o[0]) * g + tx * inset[which] * f, o[1] + (l[1] - o[1]) * g + ty * inset[which] * f];
+      if (end.round) return [o[0] + (l[0] - o[0]) * g + tx * rounding[which] * f, o[1] + (l[1] - o[1]) * g + ty * rounding[which] * f];
       return l;
     }), r];
     const round = evenly(rim, 2 * CAP + 1);
@@ -366,8 +371,44 @@ function trim(a: Float64Array, b: Float64Array, tip: number, inside: number, ang
   }
 }
 
+type Tip = Omit<Run, 'how'>;
+/** The round ends of a form that no pen wrote, and how two of them meet: by how much the line turns there, if they do. */
+function roundTips(stage: Stage) {
+  if (stage.hand) return { tips: [], turn: () => undefined };
+  const tips = Object.entries(stage.strokes).flatMap(([into, stroke]) => {
+    const path = new svgPathProperties(stroke.d);
+    return ([0, 1] as const).flatMap((end) => {
+      if (!{ ...stage.ends, ...(end ? stroke.end : stroke.start) }.round) return [];
+      const { x, y, tangentX, tangentY } = path.getPropertiesAtLength(end * path.getTotalLength());
+      return [{ into, end, x, y, ring: path.getTotalLength() > 2 * penFor(stroke, stage).width, out: Math.atan2(tangentY, tangentX) + (end ? 0 : Math.PI) }];
+    });
+  });
+  type T = (typeof tips)[number];
+  return { tips, turn: (p: T, q: T) => (p === q || (p.into === q.into && !p.ring) || Math.hypot(p.x - q.x, p.y - q.y) > 3 ? undefined : Math.acos(Math.min(1, Math.max(-1, -Math.cos(p.out - q.out)))) / rad(1)) };
+}
+
+/** Where two round ends meet and go the same way: one line, in two inks, or a ring that closes. */
+export function joints(stage: Stage): [Tip, Tip][] {
+  const { tips, turn } = roundTips(stage);
+  const pairs = tips.flatMap((p, i) => tips.slice(i + 1).filter((q) => (turn(p, q) ?? 90) < 6).map((q) => [p, q] as [Tip, Tip]));
+  // Rings close first: whatever touches one there is not part of its line.
+  const met = new Set<Tip>();
+  return pairs.sort((m, n) => Number(n[0].into === n[1].into) - Number(m[0].into === m[1].into)).filter(([p, q]) => !met.has(p) && !met.has(q) && met.add(p).add(q));
+}
+
+/** Round ends that meet at a gentle corner. Each is centred on the corner, or there would be a neck. */
+export function corners(stage: Stage): Tip[] {
+  const { tips, turn } = roundTips(stage);
+  return tips.filter((p) => tips.some((q) => p.into !== q.into && (turn(p, q) ?? 90) < 75));
+}
+
 export function inkStage(stage: Stage): Shape {
-  const shape: Shape = new Map(Object.entries(stage.strokes).map(([key, s]) => [key, inkStroke(s, stage)]));
+  const one = joints(stage);
+  const full = [...one.flat(), ...corners(stage)];
+  const meets = (key: string, end: 0 | 1) => full.some((e) => e.into === key && e.end === end);
+  const shape: Shape = new Map(Object.entries(stage.strokes).map(([key, s]) => [key, inkStroke(s, stage, [meets(key, 0), meets(key, 1)])]));
+  // A ring in one ink needs no more than that. Two strokes stop at the line where they meet.
+  for (const [p, q] of one) if (p.into !== q.into) for (const [here, there] of [[p, q], [q, p]]) (shape.get(here.into)!.runs ??= [])[here.end] = { into: there.into, end: there.end, how: 1 };
   // Strokes written one after the other that meet, going the same way with the same nib, are one movement.
   const order = stage.hand?.order ?? [];
   order.slice(1).forEach((entry, i) => {
@@ -377,8 +418,9 @@ export function inkStage(stage: Stage): Shape {
     const gap = Math.hypot(r.c[2 * out] - s.c[2 * into], r.c[2 * out + 1] - s.c[2 * into + 1]);
     const turn = Math.cos(r.angle[out] - s.angle[into]) * (p.back === q.back ? 1 : -1);
     if (gap > 3 || turn < 0.995 || r.nib?.angle !== s.nib?.angle) return;
-    (r.runs ??= [])[p.back ? 0 : 1] = { into: q.key, how: 1 };
-    (s.runs ??= [])[q.back ? 1 : 0] = { into: p.key, how: 1 };
+    const [last, first] = [p.back ? 0 : 1, q.back ? 1 : 0] as const;
+    (r.runs ??= [])[last] = { into: q.key, end: first, how: 1 };
+    (s.runs ??= [])[first] = { into: p.key, end: last, how: 1 };
   });
   return shape;
 }
@@ -392,6 +434,9 @@ export function brink({ c, angle, a, b }: Ribbon, end: 0 | 1) {
   const side = Math.cos(way) * dy - Math.sin(way) * dx < 0 ? -1 : 1;
   return { x: c[2 * i], y: c[2 * i + 1], width, along: [dx / width, dy / width], out: [(side * dy) / width, (-side * dx) / width] };
 }
+
+/** The part of a ribbon that is on show: where it runs on into another stroke, it has no end of its own. */
+export const shown = ({ runs, a }: Ribbon): [number, number] => [runs?.[0] ? CAP : 0, a.length / 2 - 1 - (runs?.[1] ? CAP : 0)];
 
 /** SVG path data for a ribbon, or for the part of it between two sample positions. */
 export function ribbonPath(ink: Ribbon, from = 0, to = ink.a.length / 2 - 1): string {

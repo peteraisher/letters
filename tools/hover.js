@@ -22,7 +22,9 @@ async (page) => {
   await tile('R').hover(); await page.waitForTimeout(600); await expect('on to R', 'R');
   await page.mouse.move(640, 60); await page.waitForTimeout(1700); await expect('off R half-way', '');
   if ((await ink('R')) !== r) bad.push('R does not come home');
-  await page.waitForTimeout(3200); if ((await back()).length !== 1) bad.push('left alone, nobody takes a turn');
+  // Between two turns there is a moment when nobody is away.
+  let turn = false; for (let i = 0; i < 60 && !turn; i++) { await page.waitForTimeout(100); turn = (await back()).length === 1; }
+  if (!turn) bad.push('left alone, nobody takes a turn');
   await tile('C').focus(); await page.waitForTimeout(100); await expect('focus on C', 'C');
   await page.keyboard.press('Tab'); await page.waitForTimeout(100); await expect('Tab', 'D');
   await page.evaluate(() => document.activeElement.blur()); await page.waitForTimeout(100); await expect('focus gone', '');

@@ -4,7 +4,7 @@ import { Resvg } from '@resvg/resvg-js';
 import { parse } from 'yaml';
 import { family } from '../src/engine/family';
 import { formatYear, History } from '../src/engine/history';
-import { ribbonPath, strandOf, type Shape } from '../src/engine/ribbon';
+import { ribbonPath, shown, strandOf, type Shape } from '../src/engine/ribbon';
 import type { LetterFile, Palette } from '../src/engine/types';
 
 const name = (process.argv.slice(2).find((a) => /^[a-z]+$/i.test(a)) ?? 'a').toLowerCase();
@@ -18,7 +18,7 @@ const draw = (shape: Shape, x: number, y: number, k: number, label: string) =>
   `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-400 0H400M-400 -700H400M-400 -470H400" stroke="#0002" stroke-width="3"/>` +
   [...Map.groupBy(shape, ([key]) => strandOf(key))].map(([strand, strokes]) => {
     const ink = inks[file.strands[strand].ink];
-    const paths = strokes.map(([, r]) => `<path d="${ribbonPath(r)}" stroke-width="${r.soft}"/>`).join('');
+    const paths = strokes.map(([, r]) => `<path d="${ribbonPath(r, ...shown(r))}" stroke-width="${r.soft}"/>`).join('');
     return `<g opacity=".8" fill="${ink}" stroke="${ink}" stroke-linejoin="round">${paths}</g>`;
   }).join('') + `<text y="110" font-size="60" text-anchor="middle" font-family="Helvetica">${label}</text></g>`;
 
