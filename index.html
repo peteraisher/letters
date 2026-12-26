@@ -15,6 +15,14 @@
     <meta property="og:image:alt" content="An ox’s head turns, step by step, into the letter A" />
     <meta name="twitter:card" content="summary_large_image" />
     <script>
+      // A browser may still hold an older version of this page, whose files went when a newer one was published. Then fetch it afresh, but never in circles.
+      const stale = () => {
+        if (Date.now() - (sessionStorage.getItem('afresh') ?? 0) < 20000) return;
+        sessionStorage.setItem('afresh', Date.now());
+        location.reload();
+      };
+      addEventListener('vite:preloadError', stale);
+      addEventListener('error', (e) => e.target instanceof Element && e.target.matches('script, link') && stale(), true);
       // The page keeps its colour from one letter to the next.
       const ground = sessionStorage.getItem('ground');
       if (ground) document.documentElement.style.background = ground;

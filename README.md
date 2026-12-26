@@ -52,6 +52,8 @@ Letters we traced but may not show are listed in `letters/seen.yaml`, with how t
 
 One caption shows at a time: that of the letter touched last, or else the newest. The letter stands by the year. A–Z opens a sheet with every letter as it looked in the year on screen, capital and small together where both exist (`src/ui/picker.ts`); a swipe goes to the letter before or after. `tools/phones.js` looks for collisions, for every letter at five screen sizes.
 
+Publishing removes the files of the version before, while a browser may keep the old page for ten minutes. A page that misses a file fetches itself afresh, once (`index.html`); `tools/stale.cjs` tries it.
+
 ## Pen movement
 
 Thick and thin are not drawn: a nib is swept along the path at its angle, and the ink is what it covers, ends
