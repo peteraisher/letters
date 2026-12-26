@@ -1,7 +1,7 @@
 import { animate } from 'motion';
 import { alphabet, grounds, letters, lost } from './data';
 import { Lineage } from './engine/lineage';
-import { dropcap, type Spot } from './engine/dropcap';
+import { dropcap, onTheWay, type Spot } from './engine/dropcap';
 import { round } from './engine/round';
 import { reach } from './engine/row';
 import { calm, html, svg } from './ui/dom';
@@ -11,8 +11,8 @@ import { Glyph } from './ui/glyph';
 const WIDE = 940;
 /** Seconds: back to the beginning, a look at it, home again. */
 const [BACK, LOOK, HOME] = [2.2, 2, 1.3];
-/** How long a letter takes to grow, in seconds, and how much ink the others keep meanwhile. */
-const [SWELL, ASIDE] = [0.95, 0.7];
+/** How long a letter takes to grow, in seconds. */
+const SWELL = 0.95;
 /** The middle of a tile, in letter units. */
 const MIDDLE = -275;
 
@@ -70,7 +70,9 @@ class Tile {
   /** Moves its corner, in tiles, and says how much ink it keeps. */
   set(x: number, y: number, ink: number) {
     const { style } = this.link;
-    style.transform = `translate(${(x * 100).toFixed(2)}%, ${(y * 100).toFixed(2)}%) scale(${(1 + this.size).toFixed(4)})`;
+    // It grows from its middle, so half of what it gains is added to the way: that puts its corner where it belongs.
+    const half = this.size / 2;
+    style.transform = `translate(${((x + half) * 100).toFixed(2)}%, ${((y + half) * 100).toFixed(2)}%) scale(${(1 + this.size).toFixed(4)})`;
     style.zIndex = this.size ? '1' : '';
     this.svg.style.opacity = ink.toFixed(3);
     this.panel.style.opacity = this.size.toFixed(3);
@@ -113,34 +115,26 @@ tiles.find((t) => t.letter === lost[0])?.link.classList.add('lost');
 
 /** Where everyone goes when a letter grows, for each letter. */
 let plans = new Map<Tile, Spot[]>();
+/** How many tiles there is room for. */
+let [across, down] = [0, 0];
 /** Notes where each letter stands, which depends on the screen. */
 function survey() {
   const [x, y] = [tiles[0].link.offsetWidth, tiles[0].link.offsetHeight];
   for (const t of tiles) t.spot = { column: Math.round(t.link.offsetLeft / x), row: Math.round(t.link.offsetTop / y) };
   const spots = tiles.map((t) => t.spot);
   const columns = Math.max(...spots.map((s) => s.column)) + 1;
-  const spare = Math.round(grid.clientWidth / x) > columns;
+  across = Math.round(grid.clientWidth / x);
+  down = spots.at(-1)!.row + 1;
+  const spare = across > columns;
   plans = new Map(tiles.map((t, i) => [t, dropcap(spots, i, columns, spare)]));
   makeRoom();
 }
 /** A letter grows like a drop cap, and the others make room. */
 function makeRoom() {
-  const growing = tiles.filter((t) => t.size > 0);
-  tiles.forEach((t, i) => {
-    let [x, y, ink] = [0, 0, 1];
-    for (const big of growing) {
-      const s = big.size;
-      const to = plans.get(big)![i];
-      const [dx, dy] = [to.column - t.spot.column, to.row - t.spot.row];
-      if (dy && big !== t) {
-        // On to the next line: out at the end of this one, and in at the start of that.
-        if (s < 0.5) x += s;
-        else [x, y] = [x + dx - (1 - s), y + dy];
-        ink *= (1 - 2 * s) ** 2;
-      } else [x, y] = [x + dx * s, y + dy * s];
-      if (big !== t) ink *= 1 - (1 - ASIDE) * s;
-    }
-    t.set(x, y, ink + (1 - ink) * t.size);
+  const growing = tiles.flatMap((t, big) => (t.size > 0 ? [{ big, size: t.size, plan: plans.get(t)! }] : []));
+  onTheWay(tiles.map((t) => t.spot), growing, across, down).forEach((to, i) => {
+    const { column, row } = tiles[i].spot;
+    tiles[i].set(to.column - column, to.row - row, to.ink);
   });
 }
 survey();

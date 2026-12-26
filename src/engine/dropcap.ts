@@ -36,3 +36,32 @@ export function dropcap(spots: Spot[], big: number, columns: number, spare: bool
     return { column: at % columns, row: Math.floor(at++ / columns) };
   });
 }
+
+/** How much ink the others keep while a letter is large. */
+const ASIDE = 0.7;
+/** A letter that is growing, or on its way home: which one, how far (0 to 1), and where everyone goes for it. */
+export interface Growing { big: number; size: number; plan: Spot[] }
+
+/**
+ * Where everyone is at one moment, and how much ink they have, while letters grow and shrink.
+ * On the way, too, everything stays inside a grid of `columns` by `rows`: there is text above it, and the edge of the screen beside it.
+ */
+export function onTheWay(spots: Spot[], growing: Growing[], columns: number, rows: number) {
+  return spots.map((s, i) => {
+    let { column, row } = s;
+    let [size, fade, aside] = [0, 1, 1];
+    for (const g of growing) {
+      const [dx, dy] = [g.plan[i].column - s.column, g.plan[i].row - s.row];
+      if (g.big === i) size = g.size;
+      else aside *= 1 - (1 - ASIDE) * g.size;
+      if (dy && g.big !== i) {
+        // On to the next line: out at the end of this one, and in at the start of that.
+        if (g.size < 0.5) column += g.size;
+        else [column, row] = [column + dx - (1 - g.size), row + dy];
+        fade *= (1 - 2 * g.size) ** 2;
+      } else [column, row] = [column + dx * g.size, row + dy * g.size];
+    }
+    const inside = (at: number, all: number) => Math.max(0, Math.min(at, all - 1 - size));
+    return { column: inside(column, columns), row: inside(row, rows), size, ink: fade * (aside + (1 - aside) * size) };
+  });
+}
