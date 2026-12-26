@@ -8,7 +8,7 @@ async (page) => {
     await p.emulateMedia({ reducedMotion: 'reduce' });
     while (jobs.length) {
       const [l, width, height] = jobs.shift();
-      await p.setViewportSize({ width, height }); await p.goto('about:blank'); await p.goto(`http://localhost:5199/#${l}/-1900`);
+      await p.setViewportSize({ width, height }); await p.goto('about:blank'); await p.goto(`http://localhost:5199/#${l}/-1900`).catch(() => p.goto(`http://localhost:5199/#${l}/-1900`));
       await p.waitForFunction(() => document.querySelector('#stage .letters g')); await p.waitForTimeout(300);
       bad.push(...(await p.evaluate((steps) => {
         const stage = document.querySelector('#stage'), roll = (deltaY) => stage.dispatchEvent(new WheelEvent('wheel', { deltaY }));

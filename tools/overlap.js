@@ -6,7 +6,7 @@ async (page) => {
     while (all.length) {
       const L = all.shift(); let worst = [0, 0], over = 0;
       for (const y of [-650,113,350,510,777,1000,1125,1270,1430,1471,1600,1816,1874,1927]) {
-        await p.goto('about:blank'); await p.goto(`http://localhost:5199/#${L}/${y}`); await p.waitForSelector('.letters path', { state: 'attached' }); await p.waitForTimeout(500);
+        await p.goto('about:blank'); await p.goto(`http://localhost:5199/#${L}/${y}`).catch(() => p.goto(`http://localhost:5199/#${L}/${y}`)); await p.waitForSelector('.letters path', { state: 'attached' }); await p.waitForTimeout(500);
         const o = await p.evaluate(() => {
           const m = document.querySelector('#map').getBoundingClientRect(); const ml = m.left + m.width * .14, mb = m.top + m.height * .84;
           let big = 0;

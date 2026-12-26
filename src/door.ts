@@ -1,4 +1,5 @@
 import { animate } from 'motion';
+import { address, follow, note } from './address';
 import { alphabet, grounds, letters, lost } from './data';
 import { Lineage } from './engine/lineage';
 import { dropcap, onTheWay, type Spot } from './engine/dropcap';
@@ -39,7 +40,7 @@ class Tile {
   constructor(readonly letter: string, parent: Element) {
     const file = letters.get(letter)!;
     this.line = new Lineage(file, grounds);
-    this.link = html('a', { href: `#${letter}`, 'aria-label': `${letter} was ${file.was.what}` }, parent);
+    this.link = html('a', { href: address(letter), 'aria-label': `${letter} was ${file.was.what}` }, parent);
     this.panel = html('i', {}, this.link);
     this.svg = svg('svg', { viewBox: '-500 -780 1000 1010', 'aria-hidden': 'true' }, this.link);
     this.body = svg('g', {}, this.svg);
@@ -211,7 +212,7 @@ grid.addEventListener('pointerleave', () => point());
 grid.addEventListener('click', (e) => {
   if (!e.isTrusted || !pointed || (e as PointerEvent).pointerType !== 'mouse' || e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault();
-  location.hash = pointed.letter;
+  follow(address(pointed.letter));
 });
 grid.addEventListener('focusin', (e) => point(tiles.find((t) => t.link === e.target)));
 grid.addEventListener('focusout', () => point());
@@ -239,6 +240,7 @@ const warm = () => {
 /** Shows the front page. Gives back how to leave it. */
 export function open(): () => void {
   away = false;
+  note();
   document.documentElement.style.setProperty('--ground', grounds.modern);
   const leaving = new AbortController();
   atNightfall(undefined, leaving.signal);

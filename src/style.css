@@ -256,13 +256,7 @@ footer { padding: 0 0 6px; }
   .tiles { grid-template-columns: repeat(11, 1fr); }
   .tiles .lost { grid-column-start: 6; }
 }
-/* The next letter, coming in as the page is swiped. */
-.peek { position: absolute; right: 12px; top: calc(50% - 70px); width: 110px; height: 116px; pointer-events: none; transition: scale 0.15s; scale: 0.8; }
-.peek.left { right: auto; left: 12px; }
-.peek.sure { scale: 1.25; }
-.peek[hidden] { display: none; }
-.peek svg { width: 100%; height: 100%; }
-@media (prefers-reduced-motion: reduce) { #letters, .peek { transition: none; } }
+@media (prefers-reduced-motion: reduce) { #letters { transition: none; } }
 
 /* On a narrow page, the source of a photograph goes below the caption. */
 @media (max-width: 700px) and (min-height: 501px) {

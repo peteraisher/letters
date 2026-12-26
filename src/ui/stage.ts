@@ -1,4 +1,5 @@
 import { animate } from 'motion';
+import { address } from '../address';
 import { inks, photos, view as viewOf } from '../data';
 import { SOFT, windowOn } from '../engine/window';
 import { Ductus } from '../engine/ductus';
@@ -280,7 +281,7 @@ export class StageView {
       write.hidden = !ready;
       link.hidden = !stage.link || f.near < 0.5;
       if (stage.link) {
-        link.href = `#${stage.link.letter}/${stage.link.year}`;
+        link.href = address(stage.link.letter, stage.link.year);
         link.textContent = `Follow ${stage.link.letter} →`;
       }
       const wide = Math.max(72, Math.min(width - 10, 300));

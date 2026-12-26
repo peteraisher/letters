@@ -8,7 +8,7 @@ async (page) => {
     while (all.length) {
       const L = all.shift();
       for (const y of [113, 777, 1000, 1270, 1477, 1927]) {
-        await p.goto('about:blank'); await p.goto(`http://localhost:5199/#${L}/${y}`); await p.waitForFunction(() => document.querySelector('#year')?.textContent); await p.waitForTimeout(300);
+        await p.goto('about:blank'); await p.goto(`http://localhost:5199/#${L}/${y}`).catch(() => p.goto(`http://localhost:5199/#${L}/${y}`)); await p.waitForFunction(() => document.querySelector('#year')?.textContent); await p.waitForTimeout(450);
         // A letter that had died out by then.
         if (!(await p.locator('.letters path').count())) continue;
         for (const [width, height] of sizes) {

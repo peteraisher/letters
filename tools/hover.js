@@ -3,9 +3,9 @@ async (page) => {
   const bad = [];
   page.on('pageerror', (e) => bad.push(String(e)));
   await page.setViewportSize({ width: 1280, height: 800 }); await page.goto('about:blank'); await page.goto('http://localhost:5199/'); await page.waitForTimeout(1500);
-  const tile = (l) => page.locator(`#door a[href="#${l}"]`);
+  const tile = (l) => page.locator(`#door a[aria-label^="${l} was"]`);
   const ink = (l) => tile(l).locator('svg').innerHTML();
-  const back = () => page.evaluate(() => [...document.querySelectorAll('#door .back')].map((a) => a.hash.slice(1)).join());
+  const back = () => page.evaluate(() => [...document.querySelectorAll('#door .back')].map((a) => decodeURIComponent(a.pathname).split('/').at(-2)).join());
   const expect = async (what, want) => { const is = await back(); if (is !== want) bad.push(`${what}: ${is || 'none'} in the past, not ${want || 'none'}`); };
   // What you see is what you get, also when it has been pushed aside: A stands large, and J, K and the rest of their line have slid over.
   for (const l of 'KPCJ') {

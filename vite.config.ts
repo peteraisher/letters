@@ -1,5 +1,6 @@
 import { parse } from 'yaml';
 import { defineConfig } from 'vite';
+import { pagesPlugin } from './scripts/pages';
 import { windowsPlugin } from './scripts/windows';
 
 export default defineConfig({
@@ -11,6 +12,7 @@ export default defineConfig({
   server: { watch: { ignored: ['**/specimens/**', '**/proofs/**', '**/dist/**', '**/*.lock/**'] } },
   plugins: [
     windowsPlugin(),
+    pagesPlugin(),
     {
       name: 'yaml',
       transform(code, id) {

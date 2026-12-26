@@ -11,7 +11,7 @@ ox's horns become the legs of an A; then the A divides, and one half becomes a.
 Drag the timeline, pick a form, use the arrow keys, or scroll. Space plays the whole history. Point at a
 stroke to follow it everywhere it ever appeared. Click a handwritten form to watch the pen write it.
 
-With no letter in the address you get the front page (`src/door.ts`): the alphabet, where one letter at a time, in shuffled order, grows like a drop cap (`src/engine/dropcap.ts`) and goes back to what it was. `npm run card` draws the picture for shared links and the tab's icon.
+With no letter in the address you get the front page (`src/door.ts`): the alphabet, where one letter at a time, in shuffled order, grows like a drop cap (`src/engine/dropcap.ts`) and goes back to what it was. `npm run icon` draws the tab's icon.
 
 ## How it works
 
@@ -50,7 +50,9 @@ Letters we traced but may not show are listed in `letters/seen.yaml`, with how t
 
 ## On a phone
 
-One caption shows at a time: that of the letter touched last, or else the newest. The letter stands by the year. A–Z opens a sheet with every letter as it looked in the year on screen, capital and small together where both exist (`src/ui/picker.ts`); a swipe goes to the letter before or after. `tools/phones.js` looks for collisions, for every letter at five screen sizes.
+One caption shows at a time: that of the letter touched last, or else the newest. The letter stands by the year. A–Z opens a sheet with every letter as it looked in the year on screen, capital and small together where both exist (`src/ui/picker.ts`). Sideways is time, everywhere: a finger pulls it along on the letters as on the timeline, whose playhead stays in the middle of a narrow screen (`src/ui/pull.ts`). `tools/phones.js` looks for collisions, for every letter at five screen sizes.
+
+Every letter and every documented year has an address of its own, such as `K/61/` (`src/address.ts`). The build writes a page for each, with its own title and picture, so that a shared link shows what it leads to (`scripts/pages.ts`).
 
 Going from letter to letter changes the page in place (`src/main.ts`): `open` in `src/page.ts` and `src/door.ts` gives back how to leave. Listeners outside a page's own elements take its `gone` signal. `tools/turns.cjs` checks that nothing stays behind, stalls or is loaded again.
 

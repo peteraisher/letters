@@ -1,10 +1,13 @@
+import { address } from '../address';
 import { formatDate, formatYear, type History } from '../engine/history';
 import { inkStage } from '../engine/ribbon';
 import { html, svg, watchSize } from './dom';
 import { Glyph } from './glyph';
+import { pullable, type Pull } from './pull';
 
 const PAD = 44;
-const MIN = 1040;
+/** No shorter than this between the first form and today. Where the screen is narrower, the playhead stays in the middle and time is pulled past it. */
+const MIN = 952;
 const THUMB = 34;
 
 /** The family tree, laid along time. Drag anywhere on it, or pick a form. */
@@ -12,13 +15,14 @@ export class Timeline {
   private root: SVGSVGElement;
   private head!: SVGGElement;
   private nodes: { el: Element; year: number }[] = [];
-  private width = MIN;
+  private width = 0;
+  private pad = PAD;
   private year = 0;
 
   constructor(
     private host: HTMLElement,
     private history: History,
-    private on: { scrub(year: number): void; release(year: number): void; pick(year: number): void },
+    private on: { scrub(year: number): void; release(year: number): void; pick(year: number): void; pull: Pull },
     gone: AbortSignal,
   ) {
     this.root = svg('svg', { role: 'group', 'aria-label': 'Timeline' }, html('div', { class: 'scroller' }, host));
@@ -26,14 +30,24 @@ export class Timeline {
     watchSize(host, gone, () => this.layout());
   }
 
-  private x = (year: number) => PAD + this.history.axis(year) * (this.width - 2 * PAD);
+  /** Pixels from the first form to today. */
+  get span() {
+    return this.width - 2 * this.pad;
+  }
+
+  /** Whether time is pulled past the playhead, or the playhead along time. */
+  get pulled() {
+    return this.width > this.host.clientWidth;
+  }
+
+  private x = (year: number) => this.pad + this.history.axis(year) * this.span;
 
   /** Rows: the first line runs straight; lost forms rise above it, living ones drop below. */
   private lanes() {
     const { tracks, now } = this.history;
     const taken = new Map<number, [number, number][]>();
     const lane = new Map<string, number>();
-    const room = (THUMB * 1.3) / (this.width - 2 * PAD);
+    const room = (THUMB * 1.3) / this.span;
     // Latest branches first, so they sit closest in and older ones arch over them.
     const waiting = tracks.toSorted((a, b) => (b.parent ? b.steps[0].year : Infinity) - (a.parent ? a.steps[0].year : Infinity) || 0);
     while (waiting.length) {
@@ -53,7 +67,9 @@ export class Timeline {
   private layout() {
     const { history, root, host } = this;
     if (!host.clientWidth) return;
-    this.width = Math.max(MIN, host.clientWidth);
+    const wide = host.clientWidth;
+    this.pad = wide - 2 * PAD < MIN ? wide / 2 : PAD;
+    this.width = Math.max(MIN, wide - 2 * PAD) + 2 * this.pad;
     const height = host.clientHeight;
     root.setAttribute('width', String(this.width));
     root.setAttribute('height', String(height));
@@ -80,7 +96,7 @@ export class Timeline {
       }
       svg('path', { d: `${d}H${end}`, class: line.until === undefined || line.onward ? '' : 'lost' }, branches);
       if (line.onward) {
-        const to = svg('a', { class: 'onward', href: `#${line.onward}/${line.stages[0].year}` }, root);
+        const to = svg('a', { class: 'onward', href: address(line.onward, line.stages[0].year) }, root);
         svg('text', { x: end + 4, y: at + 6 }, to).textContent = `${line.onward} →`;
       } else if (line.until !== undefined) svg('path', { d: `M${end - 4} ${at - 4}l8 8m0-8l-8 8`, class: 'cross' }, branches);
     }
@@ -140,13 +156,15 @@ export class Timeline {
 
   private dragged = false;
   private listen(signal: AbortSignal) {
+    const { pull } = this.on;
+    pullable(this.root, { ...pull, grab: () => ((this.dragged = true), pull.grab()) }, signal, () => this.pulled);
     let from: number | undefined;
     const year = (e: PointerEvent) =>
-      this.history.axis.invert((e.clientX - this.root.getBoundingClientRect().left - PAD) / (this.width - 2 * PAD));
+      this.history.axis.invert((e.clientX - this.root.getBoundingClientRect().left - this.pad) / this.span);
     this.root.addEventListener('pointerdown', (e) => {
       if (e.button) return;
-      from = e.clientX;
       this.dragged = false;
+      if (!this.pulled) from = e.clientX;
     });
     addEventListener('pointermove', (e) => {
       if (from === undefined) return;
@@ -173,13 +191,13 @@ export class Timeline {
       n.el.classList.toggle('past', n.year <= year);
     }
     const scroller = this.root.parentElement!;
-    if (this.width > scroller.clientWidth) scroller.scrollLeft = x - scroller.clientWidth / 2;
+    if (this.pulled) scroller.scrollLeft = x - scroller.clientWidth / 2;
   }
 
   /** Nearest documented year, if it is within a few pixels. */
-  snap(year: number) {
+  snap(year: number, within = 14) {
     const near = [...this.history.stops, this.history.now].reduce((a, b) => (Math.abs(this.x(b) - this.x(year)) < Math.abs(this.x(a) - this.x(year)) ? b : a));
-    return Math.abs(this.x(near) - this.x(year)) < 14 ? near : year;
+    return Math.abs(this.x(near) - this.x(year)) < within ? near : year;
   }
 }
 

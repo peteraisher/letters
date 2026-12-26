@@ -1,11 +1,13 @@
 import { interpolateLab } from 'd3-interpolate';
 import { scaleLinear } from 'd3-scale';
 import { animate } from 'motion';
+import { address, note } from './address';
 import { alphabet, grounds, inks, letters, lost } from './data';
 import { formatYear, History } from './engine/history';
 import { atNightfall, calm, html } from './ui/dom';
 import { MapView } from './ui/map';
 import { Picker } from './ui/picker';
+import { pullable, type Pull } from './ui/pull';
 import { StageView } from './ui/stage';
 import { Timeline } from './ui/timeline';
 
@@ -13,18 +15,29 @@ const $ = (id: string) => document.getElementById(id)!;
 const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** The page of one letter. Gives back how to leave it. */
-export function open(letter: string, start?: string): () => void {
+export function open(letter: string, start?: number): () => void {
   const leaving = new AbortController();
   const gone = leaving.signal;
   const history = new History(letters.get(letter)!);
-  document.title = `${letter}: the life of a letter`;
+  note(letter, start);
 
-  html('a', { href: '#', class: 'home' }, $('alphabet'), 'Letters');
+  html('a', { href: address(), class: 'home' }, $('alphabet'), 'Letters');
   for (const l of [...alphabet, ...lost]) {
-    const link = html('a', letters.has(l) ? { href: `#${l}` } : { 'aria-disabled': 'true' }, $('alphabet'), l);
+    const link = html('a', letters.has(l) ? { href: address(l) } : { 'aria-disabled': 'true' }, $('alphabet'), l);
     if (l === lost[0]) link.classList.add('lost');
     if (l === letter) link.setAttribute('aria-current', 'page');
   }
+
+  /** A finger takes time along, on the letters as on the timeline. */
+  let held = 0;
+  const pulled = (pixels: number) => history.axis.invert(Math.min(1, Math.max(0, held + (pixels / timeline.span) * (timeline.pulled ? -1 : 1))));
+  const pull: Pull = {
+    grab: () => (halt(), (held = history.axis(year))),
+    by: (pixels) => show(pulled(pixels)),
+    // It runs on a little, and comes to rest on a form if one is near.
+    release: (pixels, speed) => void go(timeline.snap(pulled(pixels + speed * 180), 60), 0.4),
+  };
+  pullable($('stage'), pull, gone, (e) => e.pointerType !== 'mouse' && !(e.target as Element).closest('button, a'));
 
   const stage = new StageView($('stage'), history, $('map'), gone);
   const map = new MapView($('map'), history);
@@ -32,13 +45,14 @@ export function open(letter: string, start?: string): () => void {
     scrub: (y) => (halt(), show(y)),
     release: (y) => (halt(), void go(timeline.snap(y), 0.3)),
     pick: (y) => (halt(), void visit(y)),
+    pull,
   }, gone);
 
   const stops = history.grounds();
   // Where the row of letters has no room, the letter stands by the year, and opens the sheet as well.
   $('year').dataset.letter = letter;
   $('year').addEventListener('click', () => $('pick').click(), { signal: gone });
-  new Picker([alphabet, lost], letter, $('pick'), $('stage'), () => year, () => halt(), gone);
+  new Picker([alphabet, lost], letter, $('pick'), () => year, () => halt(), gone);
 
   const ground = scaleLinear<string>()
     .domain(stops.map((s) => history.axis(s.year)))
@@ -53,6 +67,11 @@ export function open(letter: string, start?: string): () => void {
   /** Changes whenever the reader takes over, so anything running on its own gives way. */
   let turn = 0;
 
+  /** Once the letters are still, the address says where. */
+  let noting: ReturnType<typeof setTimeout> | undefined;
+  let noted = start;
+  const noteYear = () => note(letter, (noted = year));
+
   function show(next: number) {
     year = next;
     document.documentElement.style.setProperty('--ground', ground(history.axis(year)));
@@ -60,6 +79,8 @@ export function open(letter: string, start?: string): () => void {
     stage.draw(year);
     map.draw(year);
     timeline.draw(year);
+    clearTimeout(noting);
+    if (year !== noted) noting = setTimeout(noteYear, 300);
   }
 
   function halt() {
@@ -96,13 +117,10 @@ export function open(letter: string, start?: string): () => void {
   async function visit(to: number) {
     const mine = turn;
     await go(to);
-    if (gone.aborted) return;
-    replaceState();
     if (mine === turn && !calm()) await Promise.all(stage.writable(to).map((id) => stage.write(id)));
   }
 
-  const replaceState = () => window.history.replaceState(null, '', `#${letter}/${Math.round(year)}`);
-  atNightfall(replaceState, gone);
+  atNightfall(noteYear, gone);
 
   async function play() {
     halt();
@@ -167,10 +185,11 @@ export function open(letter: string, start?: string): () => void {
 
   // ---- Opening: the letter you know, unwound to where it began.
 
-  if (start && Number.isFinite(+start)) show(+start);
+  if (start !== undefined) show(start);
   else if (calm()) show(history.stops[0]);
   else {
     show(history.now);
+    clearTimeout(noting); // on its way already
     const mine = turn;
     void pause(1100).then(() => (mine === turn ? go(history.stops[0], 6) : undefined));
   }
@@ -178,6 +197,7 @@ export function open(letter: string, start?: string): () => void {
   return () => {
     halt();
     leaving.abort();
+    clearTimeout(noting);
     rules.remove();
     $('story').hidden = true;
     for (const id of ['alphabet', 'stage', 'map', 'timeline']) $(id).replaceChildren();

@@ -1,13 +1,13 @@
-import { animate } from 'motion';
+import { address } from '../address';
 import { letters } from '../data';
 import { formatYear, History, type Figure } from '../engine/history';
 import { pair } from '../engine/pair';
-import { calm, html, svg } from './dom';
+import { html, svg } from './dom';
 import { Glyph } from './glyph';
 import { reach } from '../engine/row';
 
-/** A finger must travel this far, in pixels, before a swipe counts. */
-const FAR = 64;
+/** A finger must pull the sheet down this far, in pixels, before it goes. */
+const FAR = 90;
 /** Letters under a finger this near the start may still be a tap. */
 const SLOP = 10;
 
@@ -48,7 +48,7 @@ class Past {
 /** Kept from one letter to the next. */
 const pasts = new Map<string, Past>();
 
-/** For fingers: every letter as it looked in the year on screen, and a swipe to the one before or after. */
+/** For fingers: every letter as it looked in the year on screen, each a tap away. */
 export class Picker {
   private sheet = html('dialog', { id: 'letters', 'aria-label': 'Choose a letter' }, document.body);
   private title: HTMLElement;
@@ -56,14 +56,14 @@ export class Picker {
   private filling = 0;
   private order: string[];
 
-  constructor(rows: string[][], private here: string, button: HTMLElement, private stage: HTMLElement, private year: () => number, private leave: () => void, gone: AbortSignal) {
+  constructor(rows: string[][], here: string, button: HTMLElement, private year: () => number, private leave: () => void, gone: AbortSignal) {
     this.order = rows.flat();
     const head = html('header', {}, this.sheet);
     this.title = html('h2', {}, head);
-    html('a', { href: '#', class: 'home' }, head, 'About');
+    html('a', { href: address(), class: 'home' }, head, 'About');
     const grid = html('nav', { class: 'tiles' }, this.sheet);
     for (const row of rows) for (const letter of row) {
-      const link = html('a', { href: `#${letter}`, 'aria-label': letter }, grid);
+      const link = html('a', { href: address(letter), 'aria-label': letter }, grid);
       if (row !== rows[0] && letter === row[0]) link.classList.add('lost');
       // The sheet opens on this one. Left to itself, a browser starts at A, and Safari draws a ring there.
       if (letter === here) (link.setAttribute('aria-current', 'page'), (link.autofocus = true));
@@ -83,7 +83,6 @@ export class Picker {
       if (matchMedia('(pointer: coarse)').matches) button.blur();
     });
     this.pullable();
-    this.swipeable(gone);
     gone.addEventListener('abort', () => (cancelAnimationFrame(this.filling), this.sheet.remove()));
   }
 
@@ -92,8 +91,6 @@ export class Picker {
     if (!past) pasts.set(letter, (past = new Past(letter)));
     return past;
   }
-
-  private address = (letter: string, { year }: Look) => `#${letter}/${Math.round(year)}`;
 
   private open() {
     this.leave();
@@ -113,7 +110,7 @@ export class Picker {
   private fill(letter: string, year: number) {
     const tile = this.tiles.get(letter)!;
     const look = this.past(letter).at(year);
-    tile.link.href = this.address(letter, look);
+    tile.link.href = address(letter, look.year);
     tile.link.classList.toggle('absent', !look.alive);
     portray(tile.view, letter, look.figures);
     tile.link.classList.add('ready');
@@ -134,65 +131,9 @@ export class Picker {
       const by = e.type === 'touchend' ? e.changedTouches[0].clientY - from : 0;
       from = undefined;
       sheet.style.translate = '';
-      if (by > FAR * 1.4) sheet.close();
+      if (by > FAR) sheet.close();
     };
     sheet.addEventListener('touchend', drop);
     sheet.addEventListener('touchcancel', drop);
-  }
-
-  /** Swipe the stage: the next letter comes in from the side as this one leaves. */
-  private swipeable(signal: AbortSignal) {
-    const { stage, order } = this;
-    const peek = html('div', { class: 'peek', hidden: '', 'aria-hidden': 'true' }, stage.parentElement!);
-    const view = svg('svg', { viewBox: '-500 -800 1000 1050' }, peek);
-    signal.addEventListener('abort', () => (move(0), peek.remove()));
-    let start: { id: number; x: number; y: number } | undefined;
-    let way = 0;
-    let look: Look | undefined;
-    const next = () => order[(order.indexOf(this.here) + way + order.length) % order.length];
-    const move = (x: number) => {
-      stage.style.transform = x ? `translateX(${x}px)` : '';
-      stage.style.opacity = x ? String(Math.max(0.15, 1 - Math.abs(x) / 260)) : '';
-      peek.style.translate = `${-way * Math.max(0, 90 - Math.abs(x) * 1.1)}px 0`;
-      peek.style.opacity = String(Math.min(1, Math.abs(x) / FAR));
-      peek.classList.toggle('sure', Math.abs(x) >= FAR);
-    };
-    const turn = (to: number) => {
-      way = to;
-      look = this.past(next()).at(this.year());
-      peek.hidden = false;
-      peek.classList.toggle('left', way < 0);
-      portray(view, next(), look.figures);
-    };
-    const rest = (from: number) => {
-      const done = () => (move(0), (peek.hidden = true), (way = 0));
-      if (calm()) done();
-      else animate(from, 0, { duration: 0.22, ease: 'easeOut', onUpdate: (x) => way && move(x), onComplete: done });
-    };
-    stage.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'mouse') return;
-      // A second finger is a pinch, not a swipe.
-      if (start) return void (way && rest(0), (start = undefined));
-      if (e.isPrimary && !(e.target as Element).closest('button, a')) start = { id: e.pointerId, x: e.clientX, y: e.clientY };
-    }, { signal });
-    addEventListener('pointermove', (e) => {
-      if (!start || e.pointerId !== start.id) return;
-      const [x, y] = [e.clientX - start.x, e.clientY - start.y];
-      if (!way && (Math.abs(x) < SLOP || Math.abs(x) < Math.abs(y) * 1.3)) return;
-      if (!way) this.leave();
-      const to = x < 0 ? 1 : -1;
-      if (to !== way) turn(to);
-      move(x);
-    }, { signal });
-    const end = (e: PointerEvent) => {
-      if (!start || e.pointerId !== start.id) return;
-      const x = e.clientX - start.x;
-      start = undefined;
-      if (!way) return;
-      if (e.type === 'pointerup' && Math.abs(x) >= FAR && look) location.hash = this.address(next(), look);
-      else rest(x);
-    };
-    addEventListener('pointerup', end, { signal });
-    addEventListener('pointercancel', end, { signal });
   }
 }

@@ -20,9 +20,13 @@ const WAY = ['B', 'C', 'G', 'S', '', 'E', 'M', 'R', 'Þ', '', 'A', 'C', 'G', 'S'
     fetched = [];
     // Half of them are left in the middle of something: a sheet, a journey, the pen.
     if (i % 2 && WAY[i - 1]) await page.evaluate(() => (document.querySelector('#play').click(), document.querySelector('#pick').click()));
-    const got = await page.evaluate(async (to) => {
+    const got = await page.evaluate(async ([to, home]) => {
       const start = performance.now();
-      location.hash = to && `${to}/1927`;
+      const link = document.createElement('a');
+      link.href = home + (to && `${to}/1927/`);
+      document.body.append(link);
+      link.click();
+      link.remove();
       let [last, worst] = [start, 0];
       let first;
       while (last - start < 1200) {
@@ -30,21 +34,21 @@ const WAY = ['B', 'C', 'G', 'S', '', 'E', 'M', 'R', 'Þ', '', 'A', 'C', 'G', 'S'
         const now = performance.now();
         worst = Math.max(worst, now - last);
         last = now;
-        first ??= document.title.startsWith(to ? `${to}:` : 'Letters') ? now - start : undefined;
+        first ??= document.title.startsWith(to ? `${to} ` : 'Letters') ? now - start : undefined;
       }
       const count = (what) => document.querySelectorAll(what).length;
       const door = document.documentElement.classList.contains('door');
       return {
-        first: Math.round(first), worst: Math.round(worst), same: window.same, door, hash: decodeURIComponent(location.hash),
-        counts: [count('#letters'), count('.peek'), count('#stage > .letters'), count('#map > svg'), count('#timeline svg')].join(),
+        first: Math.round(first), worst: Math.round(worst), same: window.same, door, path: decodeURIComponent(location.pathname),
+        counts: [count('#letters'), count('#stage > .letters'), count('#map > svg'), count('#timeline svg')].join(),
       };
-    }, to);
+    }, [to, address]);
     const name = to || 'the front page';
     long.push(`${name} ${got.first}/${got.worst}`);
     check(got.same, `${name}: the whole page was loaded again`);
     check(got.door === !to, `${name}: the wrong page shows`);
-    check(got.hash === (to && `#${to}/1927`), `${name}: the address says ${got.hash}`);
-    check(got.counts === (to ? '1,1,1,1,1' : '0,0,0,0,0'), `${name}: leftovers, ${got.counts}`);
+    check(got.path.endsWith(to ? `/${to}/1927/` : '/') && !(!to && /\d/.test(got.path)), `${name}: the address says ${got.path}`);
+    check(got.counts === (to ? '1,1,1,1' : '0,0,0,0'), `${name}: leftovers, ${got.counts}`);
     check(got.worst < 250, `${name}: stuck for ${got.worst} ms`);
     if (i > 5) check(!fetched.some((f) => !f.endsWith('.webp')), `${name}: fetched ${fetched.join(' ')}`);
   }
