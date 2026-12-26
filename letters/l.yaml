@@ -88,7 +88,7 @@ lines:
         ground: smooth
         pen: { width: 98 }
         ends: { cut: 0 }
-        serif: { slab: 13, bracket: 14 }
+        serif: { slab: 13, bracket: 2 }
         strokes:
           stem: { d: M-143 -700 L-143 0, start: { cut: 0, serif: [110, 110] } }
           foot: { d: M-300 -7 L293 -7, width: 14, start: { cut: 90 }, end: { cut: 88, serif: [0, 200], bracket: 180 } }
@@ -221,7 +221,7 @@ lines:
         at: [2.35, 48.86]
         ground: smooth
         pen: { width: 98 }
-        serif: { slab: 14, bracket: 14 }
+        serif: { slab: 14, bracket: 2 }
         strokes:
           stem: { d: M0 -707 L0 0, width: 86, start: { cut: 0, serif: [70, 0] }, end: { cut: 0 } }
           foot: { d: M-113 -7 L113 -7, width: 14, start: { cut: 90 }, end: { cut: 90 } }

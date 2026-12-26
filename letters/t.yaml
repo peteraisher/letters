@@ -88,7 +88,7 @@ lines:
         ground: smooth
         pen: { width: 98 }
         ends: { cut: 0 }
-        serif: { slab: 13, bracket: 14 }
+        serif: { slab: 13, bracket: 2 }
         strokes:
           stem: { d: M0 -700 L0 0, end: { cut: 0, serif: [110, 110] } }
           bar: { d: M-295 -693 L295 -693, width: 14, start: { cut: 88, serif: [160, 0], bracket: 150 }, end: { cut: 92, serif: [160, 0], bracket: 150 } }

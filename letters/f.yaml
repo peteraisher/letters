@@ -96,7 +96,7 @@ lines:
         ground: smooth
         pen: { width: 98 }
         ends: { cut: 0 }
-        serif: { slab: 13, bracket: 14 }
+        serif: { slab: 13, bracket: 2 }
         strokes:
           stem: { d: M-118 -700 L-118 0, end: { cut: 0, serif: [110, 110] } }
           top: { d: M-275 -693 L275 -693, width: 14, start: { cut: 90 }, end: { cut: 92, serif: [160, 0], bracket: 150 } }
@@ -209,7 +209,7 @@ lines:
         at: [2.35, 48.86]
         ground: smooth
         pen: { width: 92, thin: 0.14, angle: 0 }
-        serif: { slab: 14, bracket: 14 }
+        serif: { slab: 14, bracket: 2 }
         strokes:
           stem: { d: M-78 -366 L-78 0, width: 86, thin: 1, start: { cut: 0 }, end: { cut: 0, serif: [70, 85] } }
           top: { d: M-78 -366 C-78 -466 -83 -531 -64 -590 C-39 -665 14 -710 70 -708 C112 -706 184 -660 138 -584, thin: 1, swell: [0.92, 0.92, 0.92, 0.88, 0.6, 0.3, 0.15, 0.42, 0.98, 1.0], start: { cut: 0 }, end: { round: true } }

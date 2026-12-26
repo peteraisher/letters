@@ -46,6 +46,20 @@ const outside = (line: Point[], [x, y]: Point) => {
 /** Where each form lies in an original we may trace but not show. */
 const traced = Object.keys(read('seen.yaml'));
 
+/** How far the farthest point of one line lies from another line. */
+const farthest = (from: ArrayLike<number>, to: ArrayLike<number>) => {
+  let far = 0;
+  for (let i = 0; i < from.length; i += 2) {
+    let near = Infinity;
+    for (let k = 0; k < to.length - 2; k += 2) {
+      const [x, y, u, v] = [from[i] - to[k], from[i + 1] - to[k + 1], to[k + 2] - to[k], to[k + 3] - to[k + 1]];
+      const t = Math.min(1, Math.max(0, (x * u + y * v) / (u * u + v * v || 1)));
+      near = Math.min(near, (x - t * u) ** 2 + (y - t * v) ** 2);
+    }
+    far = Math.max(far, near);
+  }
+  return Math.sqrt(far);
+};
 const files = readdirSync('letters').filter((f) => /^(?!palette|seen)[a-z]+\.yaml$/.test(f)).map((f): LetterFile & { file: string } => ({ ...read(f), file: f.slice(0, -5) }));
 const all = [...family(new Map(files.map((f) => [f.letter, f])))];
 /** How many files share the letters between them, so that they are tested side by side. */
@@ -483,14 +497,18 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
       const { shape } = line.at(i / n);
       let most = 0;
       for (const [key, { c }] of shape) {
+        // How far the line moves, and not the points along it: those are dealt out afresh at every form, which nobody sees.
         const d = last?.get(key)?.c;
-        if (d?.length === c.length) for (let k = 0; k < c.length; k += 2) most = Math.max(most, Math.hypot(c[k] - d[k], c[k + 1] - d[k + 1]));
+        if (d) most = Math.max(most, farthest(c, d), farthest(d, c));
       }
       if (i) moves.push(most);
       last = shape;
     }
     const mean = moves.reduce((a, b) => a + b) / n;
     expect(Math.max(...moves) / mean, 'fastest against mean').toBeLessThan(6.1);
+    // A strand that shrinks away may be fast, but then it is for a while. A jump is faster than the moments on both sides of it.
+    const jump = moves.map((m, i) => m - Math.max(moves[i - 1] ?? 0, moves[i + 1] ?? 0));
+    expect(Math.max(...jump) / mean, 'greatest jump against mean').toBeLessThan(1);
     expect(moves.filter((m) => m < mean / 20).length / n, 'share of standing still').toBeLessThan(0.1);
   });
 

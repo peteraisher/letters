@@ -61,7 +61,7 @@ lines:
         at: [2.35, 48.86]
         ground: smooth
         pen: { width: 86, thin: 0.16, angle: 0 }
-        serif: { slab: 14, bracket: 14 }
+        serif: { slab: 14, bracket: 2 }
         strokes:
           left: { d: M114 -130 C94 -60 41 7 -24 8 C-112 9 -151 -38 -153 -130 L-153 -420, swell: [0.2, 0.2, 0.28, 0.7, 1, 1, 1, 1, 1, 1, 1], end: { cut: 0, serif: [70, 0] } }
           right: { d: M147 0 L147 -420, thin: 1, start: { cut: 0, serif: [0, 70] }, end: { cut: 0, serif: [70, 0] } }
@@ -96,7 +96,7 @@ lines:
         ground: smooth
         note: Printers needed a capital to match.
         pen: { width: 98, thin: 0.15, angle: 0 }
-        serif: { slab: 13, bracket: 14 }
+        serif: { slab: 13, bracket: 2 }
         strokes:
           left: { d: M20 3 C-130 3 -196 -80 -196 -210 L-196 -700, end: { cut: 0, serif: [110, 110] } }
           right: { d: M20 3 C160 3 233 -80 233 -230 L233 -700, width: 15, thin: 1, end: { cut: 0, serif: [110, 110] } }
