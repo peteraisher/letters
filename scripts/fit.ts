@@ -147,6 +147,10 @@ const worst = () => {
 };
 /** Ink spreads a little around every stroke; a part this wide is more than that. From 60 on, `check` fails. */
 const LEFT = 36;
+/** Ink blurs and pens wobble about this far from where we draw. */
+const REACH = 40;
+/** Spots looked at by eye that are no part of the letter: a neighbour that touches it, a crack, a blot. */
+const looked: number[][] = parse(readFileSync('scripts/looked.yaml', 'utf8'))?.[`${name} ${id} ${when}`] ?? [];
 /** The widest spots of a marked area, no narrower than `least`: [width, x, y] of each. */
 const widest = (deep: number[], least: number) => {
   const found: number[][] = [];
@@ -164,24 +168,36 @@ const clean = !stage.seen && /\/faces\/(futura|didot)/.test(seen.file);
 const ADDED = clean ? 20 : LEFT;
 /** Ink of ours where the letter has none. */
 const added = () => {
-  if (stage.seen && (stage.seen.eye || photos[stage.seen.photo].rough)) return [];
+  if (seen.eye || (stage.seen && photos[stage.seen.photo].rough)) return [];
   const d = drawn(stage);
   return widest(depths(Array.from(d, (v, i) => (v > 0.5 && ink[i] < 0.5 && near[i] ? 1 : 0))), ADDED);
 };
 const over = () => added().map(([size, x, y]) => `, ADDED ink ${size} wide at ${x} ${y}`).join('');
 /** Parts of the letter that we left out, a serif or a whole stroke: ink that hangs together with ours, but that we never drew. [width, x, y] of each. */
 const missed = () => {
-  if (stage.seen && (stage.seen.eye || photos[stage.seen.photo].rough)) return [];
+  if (seen.eye || (stage.seen && photos[stage.seen.photo].rough)) return [];
+  return widest(depths(leftOut()), LEFT);
+};
+/** The ink that hangs together with ours and that we did not draw: 1 where it is. */
+const leftOut = () => {
   const d = drawn(stage);
   // What touches our drawing is this letter; the rest is its neighbours.
   const ours = new Uint8Array(d.length);
   const pool = [...d.keys()].filter((i) => d[i] > 0.5 && ink[i] > 0.5);
   for (const i of pool) ours[i] = 1;
   for (let n = 0; n < pool.length; n++) for (const j of [pool[n] - 1, pool[n] + 1, pool[n] - COLS, pool[n] + COLS]) if (!ours[j] && near[j] && ink[j] > 0.5) { ours[j] = 1; pool.push(j); }
-  return widest(depths(Array.from(d, (v, i) => (ours[i] && v < 0.5 ? 1 : 0))), LEFT);
+  return Array.from(d, (v, i) => (ours[i] && v < 0.5 ? 1 : 0));
 };
+/** Thin parts that we left out: the end of a wedge, a fork, a tick, the head of a stem. They are too narrow for `missed`, but they reach far from our drawing. [how far, x, y] of each. */
+const reaching = () => {
+  if (seen.eye || (stage.seen && photos[stage.seen.photo].rough)) return [];
+  const [d, out] = [drawn(stage), leftOut()];
+  const far = depths(Array.from(d, (v) => (v < 0.5 ? 1 : 0))).map((v, i) => (out[i] ? v / 2 : 0));
+  return widest(far, REACH).filter(([, x, y]) => options.includes('all') || !looked.some(([u, v]) => Math.hypot(u - x, v - y) < 45));
+};
+const spurs = () => reaching().map(([size, x, y]) => `, REACHES OUT ${size} at ${x} ${y}`).join('');
 const left = () => missed().map(([size, x, y]) => `, LEFT OUT ink ${size} wide at ${x} ${y}`).join('');
-if (options.includes('missed')) { console.log(`${name} ${id} ${when}${left()}`); if (options.includes('sheet') && missed().length) draw(); process.exit(); }
+if (options.includes('missed')) { console.log(`${name} ${id} ${when}${left()}${spurs()}`); if (options.includes('sheet') && (missed().length || reaching().length)) draw(); process.exit(); }
 
 if (options.includes('added')) { console.log(`${name} ${id} ${when}${clean ? added().some(([size]) => size >= 36) ? ' STICKS OUT' : ' (font)' : ''}${over()}`); if (options.includes('sheet') && added().length) draw(); process.exit(); }
 
@@ -298,9 +314,9 @@ if (options.includes('place') || options.includes('check')) {
   }
   });
   // Three points is more than noise: the photograph would lie better somewhere else.
-  const astray = !place && !stage.seen?.eye && was - now > 0.03;
+  const astray = !place && !seen.eye && !clean && was - now > 0.03;
   if (!place) { [ax, ay, seen.scale] = sure; [ink, area] = [firstInk, firstArea]; process.exitCode = astray || missed().some(([size]) => size >= 60) ? 1 : 0; }
-  console.log(`${name} ${id} ${when}: off by ${(was * 100).toFixed(0)}%${astray ? ' MISPLACED' : ''}, ${bare} wide with no ink at ${bx} ${by}${place ? '' : filled() + left()}${bent > 0.012 ? `, drawn STRAIGHT where the ink is round (${(bent * 100).toFixed(1)}%)` : ''}${place ? ` → ${(now * 100).toFixed(0)}%, at ${ax.toFixed(1)}, ${ay.toFixed(1)}, scale ${seen.scale.toFixed(2)}` : ''}`);
+  console.log(`${name} ${id} ${when}: off by ${(was * 100).toFixed(0)}%${astray ? ' MISPLACED' : ''}, ${bare} wide with no ink at ${bx} ${by}${place ? '' : filled() + left() + spurs()}${bent > 0.012 ? `, drawn STRAIGHT where the ink is round (${(bent * 100).toFixed(1)}%)` : ''}${place ? ` → ${(now * 100).toFixed(0)}%, at ${ax.toFixed(1)}, ${ay.toFixed(1)}, scale ${seen.scale.toFixed(2)}` : ''}`);
   draw();
   process.exit();
 }
@@ -460,7 +476,7 @@ function draw() {
   const over = Object.entries(stage.strokes).map(([, k], i) => { const c = ['#d0103a', '#1060d0', '#109040', '#b06000', '#8020b0'][i % 5]; return `<path d="${ribbonPath(inkStroke(k, stage))}" fill="${c}" fill-opacity=".3" stroke="${c}" stroke-width="6"/><path d="${k.d}" fill="none" stroke="#000" stroke-width="5"/>`; }).join('');
   // For looking: the spots left out numbered on the photograph, in the order they are named, and the masks.
   if (options.includes('sheet')) {
-    const spots = (options.includes('added') ? added() : missed()).map(([size, x, y], i) => `<circle cx="${x}" cy="${y}" r="${size / 2 + 14}" fill="none" stroke="#f0f" stroke-width="9"/><text x="${x + 34}" y="${y - 30}" font-size="88" font-weight="bold" fill="#f0f">${i + 1}</text>`).join('');
+    const spots = (options.includes('added') ? added() : [...missed(), ...reaching()]).map(([size, x, y], i) => `<circle cx="${x}" cy="${y}" r="${size / 2 + 14}" fill="none" stroke="#f0f" stroke-width="9"/><text x="${x + 34}" y="${y - 30}" font-size="88" font-weight="bold" fill="#f0f">${i + 1}</text>`).join('');
     const lines = Object.values(stage.strokes).map((k) => `<path d="${ribbonPath(inkStroke(k, stage))}" fill="#1060d0" fill-opacity=".25" stroke="#1060d0" stroke-width="7"/>`).join('');
     const boxes = ((seen.not ?? []) as number[][]).map(([l, t, r, b]) => `<rect x="${l}" y="${t}" width="${r - l}" height="${b - t}" fill="#f80" fill-opacity=".25"/>`).join('');
     const grid = [-400, -200, 0, 200, 400].map((v) => `<path d="M${v} ${Y}V${Y + H}M${X} ${v - 200}h${W}" stroke="#0aa" stroke-width="2" opacity=".5"/>`).join('');

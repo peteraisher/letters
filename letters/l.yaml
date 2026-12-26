@@ -297,5 +297,6 @@ lines:
         seen: { photo: malmesbury, at: [170, 185], scale: 6.5, not: [[-620, -560, -60, -380]] }
         strokes:
           stem: { d: M6 -636 L-12 -128 }
+          stem.fork: { d: M-33 -664 L-26 -596, angle: 4, swell: [0.1, 0.34] }
           foot: { d: M-12 -128 L46 -68 }
-        hand: { tool: Broad quill, order: [stem, foot], pace: 0.8 }
+        hand: { tool: Broad quill, order: [stem, stem.fork, foot], pace: 0.8 }

@@ -259,10 +259,12 @@ lines:
         soft: 4
         seen: { photo: amiatinus, at: [680, 533], scale: 10.2 }
         strokes:
-          left: { d: M-209 -722 L-207 2 }
+          left: { d: M-200 -712 L-207 8, angle: 3 }
+          left.head: { d: M-262 -712 L-184 -718, angle: 0 }
+          left.foot: { d: M-198 10 L-146 11, angle: 0 }
           right: { d: M26 -451 C158 -428 238 -297 218 -184 C205 -107 170 -60 102 -36 }
           bar: { d: M-188 -345 C-130 -432 -27 -460 26 -451 }
-        hand: { tool: Broad pen, order: [left, bar, right] }
+        hand: { tool: Broad pen, order: [left, left.head, left.foot, bar, right] }
 
   - id: textura
     from: small

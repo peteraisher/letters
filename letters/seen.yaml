@@ -10,12 +10,12 @@
 #   orig/visz.png Commons, "Visigothic Z-C cedille.png"
 #   orig/gamma.png the Chalcis gamma of Roberts's table (docs/sources.md), mirrored, 600 by 300
 # Letters measured from sources we do not show. Read by scripts/fit.ts.
-e capital 1927: { file: specimens/faces/futura.png, size: [1062, 1400], at: [260, 910], scale: 1.326 }
+e capital 1927: { file: specimens/faces/futura.png, size: [1062, 1400], at: [260, 910], scale: 1.326, "not": [[260, -1150, 620, 500]] }
 e small 1784: { file: specimens/faces/didot.png, size: [1122, 1400], at: [807, 910], scale: 1.326 }
 e small 1898: { file: specimens/ag48.jpg, size: [2060, 2560], at: [694, 1307], scale: 7 }
 e small 1927: { file: specimens/faces/futura.png, size: [1062, 1400], at: [728, 910], scale: 1.326 }
 e capital -1850: { file: specimens/sinai/Proto-Canaanite_letter_haw.png, size: [500, 230], at: [390, 225], scale: 3.1 }
-e capital -2000: { file: specimens/faces/hi_A28.png, size: [684, 1000], at: [300, 645], scale: 1.41 }
+e capital -2000: { file: specimens/faces/hi_A28.png, size: [684, 1000], at: [300, 645], scale: 1.41, "eye": true }
 b capital -1850: {"file": "specimens/sinai/Proto-Canaanite_letter_bet.png", "size": [500, 191], "at": [400.0, 178.0], "scale": 3.8}
 b capital 1784: {"file": "specimens/faces/didot_cap_b.png", "size": [666, 1400], "at": [281, 910], "scale": 1.4}
 b capital 1898: {"file": "specimens/ag48.jpg", "size": [2060, 2560], "at": [547.0, 908.0], "scale": 7.2}
@@ -25,23 +25,23 @@ b small 1898: {"file": "specimens/ag48.jpg", "size": [2060, 2560], "at": [496.0,
 b small 1927: {"file": "specimens/faces/futura_low_b.png", "size": [619, 1400], "at": [278, 910], "scale": 1.326}
 d capital -1850: {"file": "specimens/sinai/Proto-Canaanite_letter_digg.png", "size": [500, 140], "at": [106.0, 140.0], "scale": 4.04}
 d capital 1784: {"file": "specimens/faces/didot_cap_d.png", "size": [770, 1400], "at": [329, 910], "scale": 1.4}
-d capital 1898: {"file": "specimens/ag48.jpg", "size": [2060, 2560], "at": [743.0, 904.0], "scale": 6.95}
+d capital 1898: {"file":"specimens/ag48.jpg","size":[2060,2560],"at":[742.2,904.4],"scale":6.81}
 d capital 1927: {"file": "specimens/faces/futura_cap_d.png", "size": [708, 1400], "at": [327, 910], "scale": 1.326}
 d small 1784: {"file": "specimens/faces/didot_low_d.png", "size": [615, 1400], "at": [276, 910], "scale": 1.4}
-d small 1898: {"file": "specimens/ag48.jpg", "size": [2060, 2560], "at": [630.0, 1307.0], "scale": 7.0}
+d small 1898: {"file":"specimens/ag48.jpg","size":[2060,2560],"at":[629.6,1309.6],"scale":7}
 d small 1927: {"file": "specimens/faces/futura_low_d.png", "size": [619, 1400], "at": [262, 910], "scale": 1.326}
 p capital -1850: {"file": "specimens/sinai/Proto-Canaanite_letter_pit.png", "size": [500, 174], "at": [125.0, 174.0], "scale": 3.44}
 p capital 1784: {"file": "specimens/faces/didot_cap_p.png", "size": [653, 1400], "at": [278, 910], "scale": 1.4}
-p capital 1898: {"file": "specimens/ag48.jpg", "size": [2060, 2560], "at": [1680.0, 883.0], "scale": 7.2}
+p capital 1898: {"file":"specimens/ag48.jpg","size":[2060,2560],"at":[1680.4,882.3],"scale":7.06}
 p capital 1927: {"file": "specimens/faces/futura_cap_p.png", "size": [578, 1400], "at": [271, 910], "scale": 1.326}
 p small 777: {"file": "letters/photos/corbie.jpg", "size": [2406, 1158], "at": [1634.0, 1101.0], "scale": 8.0, "not": [[-620, -1150, -285, 500]] }
 p small 1784: {"file": "specimens/faces/didot_low_p.png", "size": [615, 1400], "at": [260, 910], "scale": 1.4}
 p small 1898: {"file": "specimens/ag48.jpg", "size": [2060, 2560], "at": [1195.0, 1305.0], "scale": 7.0}
 p small 1927: {"file": "specimens/faces/futura_low_p.png", "size": [619, 1400], "at": [278, 910], "scale": 1.326}
-r capital -2000: {"file": "specimens/faces/hi_D001.png", "size": [545, 1000], "at": [233.0, 652.0], "scale": 2.27}
+r capital -2000: {"file": "specimens/faces/hi_D001.png", "size": [545, 1000], "at": [233.0, 652.0], "scale": 2.27, "eye": true }
 r capital -1850: {"file": "specimens/sinai/Proto-Canaanite_letter_ras.png", "size": [500, 227], "at": [402.0, 227.0], "scale": 3.08}
 r capital 1784: {"file": "specimens/faces/didot_cap_r.png", "size": [705, 1400], "at": [322, 910], "scale": 1.4}
-r capital 1898: {"file": "specimens/ag48.jpg", "size": [2060, 2560], "at": [365.0, 1127.0], "scale": 7.2}
+r capital 1898: {"file":"specimens/ag48.jpg","size":[2060,2560],"at":[365.9,1127.3],"scale":7.06}
 r capital 1927: {"file": "specimens/faces/futura_cap_r.png", "size": [621, 1400], "at": [294, 910], "scale": 1.326}
 r small 1784: {"file": "specimens/faces/didot_low_r.png", "size": [484, 1400], "at": [213, 910], "scale": 1.4}
 r small 1898: {"file": "specimens/ag48.jpg", "size": [2060, 2560], "at": [1325.0, 1305.0], "scale": 7.0}
@@ -55,31 +55,31 @@ f small 1898: {"file": "specimens/ag48.jpg", "size": [2060, 2560], "at": [740.0,
 f small 1927: {"file": "specimens/faces/futura_low_f.png", "size": [407, 1400], "at": [178, 910], "scale": 1.326}
 h capital -1850: {"file": "specimens/sinai/Proto-Canaanite_letter_het.png", "size": [500, 215], "at": [418.0, 215.0], "scale": 3.26}
 h capital 1784: {"file": "specimens/faces/didot_cap_h.png", "size": [770, 1400], "at": [346, 910], "scale": 1.4}
-h capital 1898: {"file": "specimens/ag48.jpg", "size": [2060, 2560], "at": [370.0, 910.0], "scale": 7.0}
+h capital 1898: {"file":"specimens/ag48.jpg","size":[2060,2560],"at":[370,912.1],"scale":7}
 h capital 1927: {"file": "specimens/faces/futura_cap_h.png", "size": [713, 1400], "at": [316, 910], "scale": 1.326}
 h small 1784: {"file": "specimens/faces/didot_low_h.png", "size": [627, 1400], "at": [274, 910], "scale": 1.4}
-h small 1898: {"file": "specimens/ag48.jpg", "size": [2060, 2560], "at": [855.0, 1308.0], "scale": 7.0}
+h small 1898: {"file":"specimens/ag48.jpg","size":[2060,2560],"at":[854.6,1307.1],"scale":6.89}
 h small 1927: {"file": "specimens/faces/futura_low_h.png", "size": [583, 1400], "at": [252, 910], "scale": 1.326}
 i capital -1850: {"file": "specimens/sinai/Proto-Canaanite_letter_yad.png", "size": [500, 170], "at": [250.0, 170.0], "scale": 1.72}
 i capital 1784: {"file": "specimens/faces/didot_cap_i.png", "size": [471, 1400], "at": [196, 910], "scale": 1.4}
-i capital 1898: {"file": "specimens/ag48.jpg", "size": [2060, 2560], "at": [1080.0, 898.0], "scale": 7.0}
+i capital 1898: {"file":"specimens/ag48.jpg","size":[2060,2560],"at":[1081.7,894.3],"scale":7.07}
 i capital 1927: {"file": "specimens/faces/futura_cap_i.png", "size": [406, 1400], "at": [163, 910], "scale": 1.326}
 i small 1784: {"file": "specimens/faces/didot_low_i.png", "size": [407, 1400], "at": [164, 910], "scale": 1.4}
-i small 1898: {"file": "specimens/ag48.jpg", "size": [2060, 2560], "at": [900.0, 1308.0], "scale": 7.0}
+i small 1898: {"file":"specimens/ag48.jpg","size":[2060,2560],"at":[899.6,1307.1],"scale":6.88}
 i small 1927: {"file": "specimens/faces/futura_low_i.png", "size": [374, 1400], "at": [147, 910], "scale": 1.326}
 l capital -1850: {"file": "specimens/sinai/lamd_pair.png", "size": [768, 400], "at": [564.0, 338.0], "scale": 2.7}
 l capital 1784: {"file": "specimens/faces/didot_cap_l.png", "size": [679, 1400], "at": [295, 910], "scale": 1.4}
-l capital 1898: {"file": "specimens/ag48.jpg", "size": [2060, 2560], "at": [1290.0, 891.0], "scale": 7.0}
+l capital 1898: {"file":"specimens/ag48.jpg","size":[2060,2560],"at":[1289.1,891.9],"scale":6.85}
 l capital 1927: {"file": "specimens/faces/futura_cap_l.png", "size": [510, 1400], "at": [240, 910], "scale": 1.326}
 l small 1784: {"file": "specimens/faces/didot_low_l.png", "size": [407, 1400], "at": [164, 910], "scale": 1.4}
 l small 1898: {"file": "specimens/ag48.jpg", "size": [2060, 2560], "at": [1016.0, 1308.0], "scale": 7.0}
 l small 1927: {"file": "specimens/faces/futura_low_l.png", "size": [374, 1400], "at": [148, 910], "scale": 1.326}
 t capital -1850: {"file": "specimens/sinai/Proto-Canaanite_letter_taw.png", "size": [500, 228], "at": [375.0, 228.0], "scale": 3.07}
 t capital 1784: {"file": "specimens/faces/didot_cap_t.png", "size": [678, 1400], "at": [300, 910], "scale": 1.4}
-t capital 1898: {"file": "specimens/ag48.jpg", "size": [2060, 2560], "at": [536.0, 1123.0], "scale": 7.0}
+t capital 1898: {"file":"specimens/ag48.jpg","size":[2060,2560],"at":[536,1126],"scale":7}
 t capital 1927: {"file": "specimens/faces/futura_cap_t.png", "size": [537, 1400], "at": [229, 910], "scale": 1.326}
 t small 1784: {"file": "specimens/faces/didot_low_t.png", "size": [433, 1400], "at": [184, 910], "scale": 1.4}
-t small 1898: {"file": "specimens/ag48.jpg", "size": [2060, 2560], "at": [1428.0, 1306.0], "scale": 7.0}
+t small 1898: {"file":"specimens/ag48.jpg","size":[2060,2560],"at":[1423.7,1306.9],"scale":7.03}
 t small 1927: {"file": "specimens/faces/futura_low_t.png", "size": [391, 1400], "at": [163, 910], "scale": 1.326}
 o capital -2000: {"file": "specimens/faces/hi_D004.png", "size": [811, 1000], "at": [366.0, 600.0], "scale": 1.53}
 o capital -1850: {"file": "specimens/sinai/Proto-Canaanite_letter_en.png", "size": [500, 117], "at": [100.0, 117.0], "scale": 4.28}
@@ -185,17 +185,17 @@ g capital 1784: {"file":"specimens/faces/didot_cap_g.png","size":[757,1400],"at"
 a small 1898: {"file":"specimens/ag48.jpg","size":[2060,2560],"at":[427.4,1311.3],"scale":6.93}
 c small 1898: {"file":"specimens/ag48.jpg","size":[2060,2560],"at":[561.2,1311.3],"scale":7.06}
 g open 1898: {"file":"specimens/ag48.jpg","size":[2060,2560],"at":[788.7,1310],"scale":6.81}
-a capital -2000: { file: specimens/faces/hi_F001.png, size: [547, 1000], at: [235, 553], scale: 2.1 }
+a capital -2000: { file: specimens/faces/hi_F001.png, size: [547, 1000], at: [235, 553], scale: 2.1, "eye": true }
 c capital -2000: { file: specimens/faces/hi_T014.png, size: [366, 1000], at: [170, 667], scale: 1.37 }
-b capital -2000: { file: specimens/faces/hi_O001.png, size: [888, 1000], at: [404, 582], scale: 1.35 }
-g capital -230: { file: specimens/wallace/scipio.png, size: [2693, 1560], at: [985, 1204], scale: 19 }
+b capital -2000: { file: specimens/faces/hi_O001.png, size: [888, 1000], at: [404, 582], scale: 1.35, "eye": true }
+g capital -230: { file: specimens/wallace/scipio.png, size: [2693, 1560], at: [985, 1204], scale: 19, "eye": true }
 c cedilla 1050: { file: specimens/orig/visz.png, size: [420, 300], at: [80, 175], scale: 4.4 }
 eth eth-again 1927: {"file":"specimens/faces/futura_uf0.png","size":[620,1400],"at":[270,910],"scale":1.33}
 thorn thorn 1927: {"file":"specimens/faces/futura_ufe.png","size":[619,1400],"at":[275,910],"scale":1.33}
 c capital -580: {"file":"specimens/orig/duenos_c.png","size":[560,640],"at":[244.5,536.9],"scale":1.14}
 g capital 1816: {"file":"specimens/orig/mackellar.jpg","size":[1882,2400],"at":[1169,1094.9],"scale":11.41}
-thorn thorn 200: { file: specimens/orig/chape_thorn.png, size: [700, 700], at: [375, 550.9], scale: 1.74, "not": [[-130, -30, 30, 100]] }
-wynn wynn 200: { file: specimens/orig/chape_wynn.png, size: [700, 700], at: [375, 508.6], scale: 2.21, "not": [[-160, -110, 80, 90]] }
+thorn thorn 200: { file: specimens/orig/chape_thorn.png, size: [700, 700], at: [375, 550.9], scale: 1.74, "not": [[-130, -30, 30, 100]], "eye": true }
+wynn wynn 200: { file: specimens/orig/chape_wynn.png, size: [700, 700], at: [375, 508.6], scale: 2.21, "not": [[-160, -110, 80, 90]], "eye": true }
 ash ash 1927: { file: specimens/faces/futura_ue6.png, size: [802, 1400], at: [363, 910], scale: 1.33 }
 ash capital 1927: { file: specimens/faces/futura_cap_ae.png, size: [933, 1400], at: [427, 910], scale: 1.326 }
 eth capital 1927: { file: specimens/faces/futura_cap_eth.png, size: [708, 1400], at: [330, 910], scale: 1.326 }

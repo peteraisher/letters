@@ -134,8 +134,8 @@ lines:
         pen: { width: 98 }
         strokes:
           stem: { d: M-156 -700 L-156 0, width: 106, start: { cut: 0 }, end: { cut: 0 } }
-          top: { d: M-209 -651 L-30 -651 C50 -650 90 -591 90 -510 C90 -420 50 -355 -40 -355 L-156 -355 }
-          bottom: { d: M-156 -355 L0 -355 C100 -355 151 -290 151 -205 C151 -110 90 -49 -10 -49 L-209 -49 }
+          top: { d: M-209 -651 L-30 -651 C50 -650 90 -591 90 -510 C90 -430 44 -355 -46 -355 L-156 -355 }
+          bottom: { d: M-156 -355 L-6 -355 C90 -355 153 -290 153 -205 C153 -110 90 -49 -10 -49 L-209 -49 }
 
   - id: small
     from: capital
@@ -279,11 +279,12 @@ lines:
         soft: 4
         seen: { photo: amiatinus, at: [350, 238], scale: 10.2 }
         strokes:
-          stem: { d: M-177 -526 L-199 -32 }
+          stem: { d: M-180 -530 L-199 -32, angle: 4 }
+          stem.head: { d: M-232 -532 L-142 -534, angle: 0 }
           top: { d: M42 -530 C106 -498 152 -448 134 -395 C116 -342 88 -296 67 -273 }
           stem.foot: { d: M-199 -32 L-18 -22 }
           bottom: { d: M67 -273 C150 -220 189 -148 178 -82 C146 -8 70 -14 -18 -22 }
-        hand: { tool: Broad pen, order: [stem, stem.foot, top, bottom] }
+        hand: { tool: Broad pen, order: [stem, stem.head, stem.foot, top, bottom] }
 
   - id: textura
     from: small
@@ -314,5 +315,6 @@ lines:
         seen: { photo: malmesbury, at: [436, 308], scale: 6.5, not: [[238, -1150, 620, 500]] }
         strokes:
           stem: { d: M-30 -516 L-22 -34 L106 40 }
+          stem.fork: { d: M-118 -562 L-60 -470, angle: -20, swell: [0.1, 0.34] }
           bottom: { d: M106 -412 L234 -312 L240 -58 L106 40, angle: 32 }
-        hand: { tool: Broad quill, order: [stem, bottom], pace: 0.8 }
+        hand: { tool: Broad quill, order: [stem, stem.fork, bottom], pace: 0.8 }

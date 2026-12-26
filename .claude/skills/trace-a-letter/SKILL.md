@@ -47,6 +47,7 @@ our Æ of 970 covered the ink well enough, with a bar of even width that no quil
 - Look at the result large: `$P tools/fitsheet.py x-small-510`. A low number is not enough, and a high one may only mean faint ink.
 
 - `fit … check` also names ink we LEFT OUT (a serif, a thickened stem top) and fails from 60 units on. `HOW=missed SHEET=sheet scripts/check-seen.sh x` draws the spots, numbered, into `proofs/missed/`.
+  It names thin parts too, such as a wedge, a fork or a tick, by how far they REACH OUT of our drawing: draw them, or, if a neighbour, a stain or a crack is to blame, add the spot to `scripts/looked.yaml`.
   If the ink belongs to a neighbouring letter, mask it: `seen: { …, not: [[left, top, right, bottom]] }`, in letter units. Stone, leather and metal are `rough: true` in `photos.yaml`: there only the eye can judge.
 
 - Forms measured from fonts have no photograph for `merge.sh` to check: `npx vite-node tools/off.ts` (or `-- a g`) lists them all, worst first, and draws

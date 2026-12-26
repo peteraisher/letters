@@ -99,8 +99,8 @@ lines:
         serif: { slab: 13, bracket: 2 }
         strokes:
           stem: { d: M-118 -700 L-118 0, end: { cut: 0, serif: [110, 110] } }
-          top: { d: M-275 -693 L275 -693, width: 14, start: { cut: 90 }, end: { cut: 92, serif: [160, 0], bracket: 150 } }
-          middle: { d: M-167 -364 L140 -364, width: 14, start: { cut: 90 }, end: { cut: 90, serif: [140, 140], bracket: 90 } }
+          top: { d: M-275 -693 L275 -693, width: 14, start: { cut: 90 }, end: { cut: 92, serif: [160, 0], bracket: 168 } }
+          middle: { d: M-167 -364 L142 -364, width: 14, start: { cut: 90 }, end: { cut: 90, serif: [147, 138], bracket: 112 } }
 
       - year: 1816
         name: First sans serif
@@ -212,7 +212,7 @@ lines:
         serif: { slab: 14, bracket: 2 }
         strokes:
           stem: { d: M-78 -366 L-78 0, width: 86, thin: 1, start: { cut: 0 }, end: { cut: 0, serif: [70, 85] } }
-          top: { d: M-78 -366 C-78 -466 -83 -531 -64 -590 C-39 -665 14 -710 70 -708 C112 -706 184 -660 138 -584, thin: 1, swell: [0.92, 0.92, 0.92, 0.88, 0.6, 0.3, 0.15, 0.42, 0.98, 1.0], start: { cut: 0 }, end: { round: true } }
+          top: { d: M-78 -366 C-78 -466 -83 -531 -64 -590 C-39 -665 14 -710 70 -708 C108 -706 172 -654 132 -576, thin: 1, swell: [0.92, 0.92, 0.92, 0.88, 0.6, 0.3, 0.15, 0.23, 0.87, 1.0], start: { cut: 0 }, end: { round: true } }
           middle: { d: M-194 -412 L88 -412, width: 14, thin: 1, start: { cut: 90 }, end: { cut: 90 } }
 
       - year: 1898

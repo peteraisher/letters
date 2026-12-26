@@ -231,9 +231,10 @@ lines:
         soft: 4
         seen: { photo: amiatinus, at: [84, 838], scale: 10.2 }
         strokes:
-          stem: { d: M-268 -572 L-233 394 }
+          stem: { d: M-262 -578 L-233 394, angle: 5 }
+          stem.head: { d: M-288 -578 L-212 -580, angle: 0 }
           bowl: { d: M-50 -545 C110 -518 265 -367 268 -218 C271 -53 150 24 24 20 C-44 18 -82 0 -108 -16 }
-        hand: { tool: Broad pen, order: [stem, bowl] }
+        hand: { tool: Broad pen, order: [stem, stem.head, bowl] }
 
   - id: textura
     from: small

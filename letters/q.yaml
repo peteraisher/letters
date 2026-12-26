@@ -118,9 +118,9 @@ lines:
         ground: modern
         pen: { width: 100 }
         strokes:
-          left: { d: M-8 -663 C-178 -663 -316 -523 -316 -350 C-316 -177 -178 -37 -8 -37 }
-          right: { d: M-8 -663 C162 -663 300 -523 300 -350 C300 -177 162 -37 -8 -37 }
-          tail: { d: M25 -275 L305 0, width: 95, start: { cut: 0 }, end: { cut: 0 } }
+          left: { d: M-8 -663 C-181 -663 -320 -523 -320 -350 C-320 -177 -181 -37 -8 -37 }
+          right: { d: M-8 -663 C165 -663 304 -523 304 -350 C304 -177 165 -37 -8 -37 }
+          tail: { d: M17 -275 L306 8, width: 95, start: { cut: 0 }, end: { cut: 0 } }
 
   - id: small
     from: capital

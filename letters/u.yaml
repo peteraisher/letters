@@ -98,7 +98,7 @@ lines:
         pen: { width: 98, thin: 0.15, angle: 0 }
         serif: { slab: 13, bracket: 2 }
         strokes:
-          left: { d: M20 3 C-130 3 -196 -80 -196 -210 L-196 -700, end: { cut: 0, serif: [110, 110] } }
+          left: { d: M20 3 C-130 3 -196 -80 -196 -210 L-196 -700, swell: [1, 0.93, 0.86, 0.94, 1, 1, 1, 1, 1, 1], end: { cut: 0, serif: [110, 110] } }
           right: { d: M20 3 C160 3 233 -80 233 -230 L233 -700, width: 15, thin: 1, end: { cut: 0, serif: [110, 110] } }
 
       - year: 1816
