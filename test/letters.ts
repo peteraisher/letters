@@ -401,6 +401,19 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
     expect(loose).toEqual([]);
   });
 
+  it('holds the pen one way where two strokes meet end to end, or the corners of one nib stick out of the other', () => {
+    const twisted = file.lines.flatMap((l) => l.stages).filter((s) => s.hand).flatMap((s) => {
+      const tips = [...inkStage(s)].flatMap(([key, r]) => ([0, 1] as const).filter((end) => !r.runs?.[end]).map((end) => {
+        const last = r.c.length / 2 - 1;
+        const i = end ? last - CAP : CAP;
+        return { key, x: r.c[2 * i], y: r.c[2 * i + 1], angle: penFor(s.strokes[key], s).angle };
+      }));
+      return tips.flatMap((p, i) => tips.slice(i + 1).filter((q) => p.key !== q.key && Math.hypot(p.x - q.x, p.y - q.y) < 12 && Math.abs(p.angle - q.angle) > 8)
+        .map((q) => `${s.name} ${s.year}: ${p.key} at ${p.angle}° meets ${q.key} at ${q.angle}°`));
+    });
+    expect(twisted).toEqual([]);
+  });
+
   it('lets a form count for nothing in the row at the moment it comes or goes, so that the others do not jump', () => {
     const history = new History(file);
     const find = (id: string, year: number) => history.figures(year).find((f) => f.line.id === id);

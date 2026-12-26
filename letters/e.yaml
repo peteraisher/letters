@@ -338,7 +338,7 @@ lines:
           stem: { d: M-53 -401 C-87 -396 -132 -408 -136 -382 C-147 -298 -126 -229 -132 -144 }
           bottom: { d: M-132 -144 C-69 -102 -29 -49 48 -31 C92 -21 137 -57 201 -61 }
           top: { d: M-18 -452 L123 -335 }
-          middle: { d: M-54 -220 L123 -335, angle: 24 }
+          middle: { d: M-66 -224 L88 -318, angle: 26 }
         hand: { tool: Broad quill, order: [stem, bottom, top, -middle], pace: 0.8 }
 
       - year: 1457
