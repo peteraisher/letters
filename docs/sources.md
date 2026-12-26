@@ -188,11 +188,15 @@ above; Marc Drogin, *Medieval Calligraphy*; Bischoff, *Latin Palaeography*.
 
 - [Carolingian Minuscule: Letter Forms and Aspect, Lancaster](https://www.lancaster.ac.uk/users/yorkdoom/palweb/week10/palwk10d.htm)
   (search summary). Letter forms rest on Roman half-uncial, with some insular influence.
+- **Stroke order of p:** no source found. We write stem, right side, bottom, as in blackletter; the ink at Corbie allows it but does not prove it.
+  [Dartmouth's guide](https://sites.dartmouth.edu/ancientbooks/2016/05/23/how-to-write-caroline-minuscule/) (text read) gives only the pen angle, 30°, and links to videos (not watched).
 
 ### Blackletter (1457)
 
 - [Gothic Textura Quadrata: An Alternate Ductus, The Pensive Pen](http://www.thepensivepen.com/2013/11/technique-gothic-textura-quadrata.html)
-  (found, not read). About stroke order in textura.
+  (read; a modern calligrapher's method, not a record of a scribe's). In p the bottom of the bowl is the last stroke but the flourish: it "starts to
+  the left of stroke 1, and subtly curves up before coming down to finish closing the bowl". So our p writes stem, right side, bottom.
+  He says books teach b and d otherwise: first the stem with the bottom in one stroke, then the top and right.
 
 ### Early forms
 

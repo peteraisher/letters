@@ -625,6 +625,9 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
   it('writes every stroke of a handwritten form', () => {
     for (const s of stages.filter((x) => x.hand)) {
       expect(s.hand!.order.map((k) => k.replace(/^-/, '')).sort(), s.name).toEqual(Object.keys(s.strokes).sort());
+      // A foot or a tick finishes a stroke, so it is written after it: the bottom of p's bowl closes what the right side left open.
+      const order = s.hand!.order.map((k) => k.replace(/^-/, ''));
+      for (const k of order.filter((k) => /\.(foot|tick)$/.test(k))) expect(order.indexOf(k), `${s.name}: ${k}`).toBeGreaterThan(order.indexOf(k.replace(/\.\w+$/, '')));
       const d = new Ductus(s);
       expect(d.duration, s.name).toBeGreaterThan(0.5);
       expect(d.duration, s.name).toBeLessThan(12);

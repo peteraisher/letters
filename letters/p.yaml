@@ -169,7 +169,7 @@ lines:
           stem: { d: M-236 -286 C-200 -262 -174 -240 -172 -186 L-174 420, swell: [1.35, 1.1, 1, 1, 1, 1, 1] }
           bowl: { d: M-163 -264 C-22 -340 194 -312 198 -170 C201 -85 152 5 70 11 }
           bowl.foot: { d: M-165 29 L70 11 }
-        hand: { tool: Quill, order: [stem, bowl.foot, bowl], pace: 1.1 }
+        hand: { tool: Quill, order: [stem, bowl, bowl.foot], pace: 1.1 }
 
       - year: 1471
         name: Humanist small letter
@@ -255,7 +255,7 @@ lines:
           stem.foot: { d: M-116 110 L-109 194, angle: 4, swell: [0.94, 0.94] }
           bowl: { d: M-78 -420 C-36 -430 -5 -462 38 -446 C98 -424 145 -388 170 -330 C199 -263 195 -198 176 -130 C163 -80 120 -60 86 -24 }
           bowl.foot: { d: M-88 -84 L86 -24 }
-        hand: { tool: Broad quill, order: [stem, stem.foot, bowl.foot, bowl], pace: 0.8 }
+        hand: { tool: Broad quill, order: [stem, stem.foot, bowl, bowl.foot], pace: 0.8 }
 
       - year: 1457
         name: Blackletter
@@ -269,4 +269,4 @@ lines:
           stem: { d: M-188 -404 L-123 -356 L-123 100 }
           bowl: { d: M8 -432 L117 -340 L117 -34 L34 12 }
           bowl.foot: { d: M-113 -52 L34 12 }
-        hand: { tool: Broad quill, order: [stem, bowl.foot, bowl], pace: 0.8 }
+        hand: { tool: Broad quill, order: [stem, bowl, bowl.foot], pace: 0.8 }
