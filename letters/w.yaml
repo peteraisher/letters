@@ -23,6 +23,7 @@ lines:
         soft: 2
         ends: { cut: 0 }
         seen: { photo: hengwrt, at: [540, 950], scale: 0.92, eye: true }
+        painted: true
         strokes:
           left: { d: M-106 18 L-280 -709, width: 100, swell: [0.26, 0.6, 1], start: { point: 71.7 } }
           right: { d: M-132 18 L121 -700, width: 105, swell: [0.24, 0.55, 1], start: { point: -76.5 } }

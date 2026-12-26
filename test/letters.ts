@@ -584,6 +584,11 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
     }
   });
 
+  it('writes on parchment with a pen, as scribes did, and does not cut letters there like type', () => {
+    const cut = stages.filter((s) => s.ground === 'vellum' && !s.hand && !s.painted).map((s) => `${s.name} ${s.year}`);
+    expect(cut, 'give it a `hand`, or say that it was `painted`').toEqual([]);
+  });
+
   it('writes each form with one pen, which may turn but not change size', () => {
     for (const s of stages.filter((x) => x.hand)) {
       const pens = Object.values(s.strokes).map((k) => penFor(k, s));

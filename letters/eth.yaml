@@ -19,13 +19,17 @@ lines:
         at: [-1.5, 52.2]
         ground: vellum
         note: In Old English a word could begin with it.
-        pen: { width: 85, thin: 0.32, angle: 0 }
+        pen: { width: 98, thin: 0.16, angle: 0 }
         soft: 5
         seen: { photo: exeter, at: [1475, 398], scale: 2.71 }
+        # One quill, held flat for stems and turned for the arms; swell is the pen turning on its way. Arms end in a wedge and a tick.
         strokes:
-          stem: { d: M-113 -695.6 L-132 21.6, width: 120, thin: 1, start: { cut: 0 }, end: { cut: 0 } }
-          bowl: { d: M-282 -682 L-54 -682 C188 -682 322 -539 323 -342 C324 -155 210 8 -2 8 L-338 8 }
-          bar: { d: M-379 -370 L151 -369, width: 34, thin: 1, swell: [2.4, 1, 1, 1, 2.4] }
+          stem: { d: M-112 -684 C-116 -560 -122 -440 -122 -350 C-124 -220 -128 -110 -132 -2, swell: [1.25, 1.08, 1, 1, 1.05, 1.2] }
+          bowl: { d: M-250 -676 L-40 -680 C148 -686 322 -540 324 -346 C326 -170 196 20 -20 18 C-120 18 -220 2 -300 0, angle: 14, swell: [0.75, 0.75, 0.8, 0.9, 0.95, 0.9, 0.85, 0.75, 0.75, 0.75, 0.75] }
+          bar: { d: M-326 -378 L112 -374, angle: 24, swell: [1.15, 0.9, 0.8, 0.8, 1.1] }
+          bar.tick: { d: M-366 -432 L-364 -286, angle: 78, swell: [0.35, 0.7, 0.85, 0.7, 0.35] }
+          bar.tick.end: { d: M147 -424 L133 -270, angle: 75, swell: [0.35, 0.7, 0.85, 0.7, 0.35] }
+        hand: { tool: Quill, order: [stem, bowl, bar, bar.tick, bar.tick.end], pace: 0.8 }
 
       - year: 1874
         name: Capital in print

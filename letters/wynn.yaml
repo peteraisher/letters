@@ -62,13 +62,15 @@ lines:
         at: [-1.5, 52.2]
         ground: vellum
         note: "“ƿe”, we: a poem begins."
-        pen: { width: 98, thin: 1 }
+        pen: { width: 98, thin: 0.16, angle: 0 }
         soft: 5
         seen: { photo: exeter, at: [975, 397], scale: 2.71 }
-        serif: { slab: 10, bracket: 34 }
+        # One quill, held flat for stems and turned for the arms; swell is the pen turning on its way.
         strokes:
-          stem: { d: M-103 -699.4 L-103 4, start: { cut: 0 }, end: { cut: 0, serif: [42, 42] } }
-          bowl: { d: M-210 -686 L76 -686 C156 -686 170 -647 158 -571 C140 -455 64 -340 -66 -215, width: 58, swell: [0.45, 0.5, 1, 0.8, 0.4] }
+          stem: { d: M-102 -684 L-108 -8, swell: [1, 1, 0.98, 1.05] }
+          stem.foot: { d: M-176 -10 L-46 -6, swell: [1.1, 1.2, 1] }
+          bowl: { d: M-196 -680 C-120 -700 20 -688 80 -686 C162 -682 176 -604 150 -536 C108 -424 36 -316 -46 -222, angle: 36, swell: [0.45, 0.5, 0.5, 0.55, 0.75, 0.68, 0.52, 0.42, 0.35] }
+        hand: { tool: Quill, order: [stem, stem.foot, bowl], pace: 0.8 }
 
   - id: small
     from: wynn

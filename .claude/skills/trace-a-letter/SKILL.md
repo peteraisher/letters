@@ -23,6 +23,14 @@ Everything runs from the root of the repository. Python tools need `python3 -m v
 
 ## 2. Measure and draw
 
+First ask how it was made, not only where the ink lies. A close fit can still be a thing nobody would have written:
+our Æ of 970 covered the ink well enough, with a bar of even width that no quill could make.
+
+- What tool, on what? A quill, reed or brush gets a `hand`; type, stone and scratches do not; a coloured-in initial is `painted`.
+- Which strokes, in what order and direction? Where does the pen's angle make them thick or thin, and does it turn? The slant of a stroke's tip shows the angle.
+- How does this scribe, cutter or typeface end a stroke? Look at the other letters of the same line: they share their habits.
+- Draw that, with one nib. If only a lot of `swell`, or an odd `width`, makes it fit, the strokes are probably wrong. Then check it against the ink.
+
 - `$P tools/rule.py specimens/v1.png 900 20 photo:x,y,W,H` lays a pixel ruler over a cut. Read off the baseline and the letter's middle (`at`) and its height (`scale` = units per pixel; capitals are 700 high, x-height is about 470).
 - `$P tools/ink.py` prints the centre line and the width of the ink; `$P tools/font.py` draws a typeface large.
 - A whole new letter can start as a draft, `specimens/drafts/x.txt`: `$P tools/draft.py x measure`, then `$P tools/draft.py x`. Never run it again over a letter that has been fitted.

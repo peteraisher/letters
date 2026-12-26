@@ -61,6 +61,8 @@ export interface Stage {
   strokes: Record<string, Stroke>;
   /** How the letter was written, for forms made by a moving pen. Its strokes end in the nib's own mark, not in `ends`. */
   hand?: Hand;
+  /** Drawn and coloured in like a picture, not written: a grand initial. It has no `hand`. */
+  painted?: boolean;
   /** The real thing: where this very form stands in a photograph. */
   seen?: Seen;
 }

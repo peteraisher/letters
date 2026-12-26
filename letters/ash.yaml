@@ -20,17 +20,22 @@ lines:
         at: [-1.5, 52.2]
         ground: vellum
         note: From “Hwæt”, the call to listen.
-        pen: { width: 100, thin: 1 }
+        pen: { width: 98, thin: 0.16, angle: 0 }
         soft: 5
         seen: { photo: exeter, at: [380, 384], scale: 2.75 }
-        serif: { slab: 10, bracket: 34 }
+        # One quill, held flat for stems and turned for the arms; swell is the pen turning on its way. Arms end in a wedge and a tick.
         strokes:
-          right: { d: M15 4 L15 -694, start: { cut: 0, serif: [36, 0] }, end: { cut: 0 } }
-          left: { d: M-286 -8 L-121 -694, swell: [0.95, 0.75, 0.45], start: { cut: 0, serif: [40, 34] }, end: { cut: 0 } }
-          bar: { d: M-6 -424 C-68 -308 -100 -271 -133 -270 C-165 -269 -182 -324 -202 -374, width: 30 }
-          bar.top: { d: M-224 -680 L359 -680, width: 28, swell: [1, 1, 1, 2.2] }
-          bar.mid: { d: M18 -343 L361 -343, width: 28, swell: [1, 1.6, 1.2, 2.2] }
-          bar.foot: { d: M12 -14 L336 -14, width: 36, swell: [1, 1, 1.4, 1.8] }
+          right: { d: M16 -12 L20 -684, swell: [1, 1.02, 1.02] }
+          left: { d: M-280 -36 C-270 -80 -262 -130 -252 -200 C-240 -280 -206 -360 -186 -440 C-168 -520 -142 -600 -134 -680, angle: 20, swell: [1.02, 0.72, 0.5, 0.45, 0.45, 0.52] }
+          left.foot: { d: M-292 -18 L-262 -18 }
+          bar: { d: M-38 -390 C-72 -326 -106 -296 -140 -284 L-176 -384, angle: 48, swell: [0.3, 0.3, 0.32, 0.38, 0.5, 0.58, 0.62] }
+          bar.top: { d: M-196 -676 L318 -674, angle: 26, swell: [0.8, 0.82, 0.85, 0.9, 1] }
+          bar.top.tick: { d: M323 -660 C334 -640 344 -610 350 -560, angle: 50, swell: [1, 0.8, 0.35] }
+          bar.mid: { d: M20 -346 L326 -342, angle: 28, swell: [0.95, 0.95, 0.95, 1.1] }
+          bar.mid.tick: { d: M354 -424 L348 -268, angle: 78, swell: [0.35, 0.7, 0.85, 0.7, 0.35] }
+          bar.foot: { d: M20 -26 L302 -26, angle: 24, swell: [0.8, 0.9, 1, 1.05] }
+          bar.foot.tick: { d: M339 -114 C336 -80 330 -60 322 -34, angle: 52, swell: [0.35, 0.6, 0.85] }
+        hand: { tool: Quill, order: [-left, left.foot, -bar, -right, bar.top, bar.top.tick, bar.mid, bar.mid.tick, bar.foot, bar.foot.tick], pace: 0.8 }
 
       - year: 1874
         name: Capital in print
