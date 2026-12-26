@@ -153,14 +153,14 @@ lines:
         at: [2.35, 48.86]
         ground: smooth
         note: Sharpened by smoother paper.
-        pen: { width: 110 }
+        pen: { width: 114 }
         ends: { cut: 0 }
-        serif: { slab: 24, bracket: 2 }
-        seen: { photo: didot, at: [732.3, 2056.1], scale: 9.41 }
+        serif: { slab: 25, bracket: 2 }
+        seen: { photo: didot, at: [732.3, 2055.8], scale: 9.91 }
         strokes:
-          right: { d: M204 0 L-23 -698, start: { serif: [72, 72] }, end: { point: 73.9, flat: 36.9 } }
-          left: { d: M-190 0 L12 -698, width: 27, start: { serif: [92, 92] }, end: { point: -72, flat: 36.9 } }
-          bar: { d: M176 -262 L-128 -262, width: 23, start: { cut: 108 }, end: { cut: 73.9 } }
+          right: { d: M219 0 L-24 -698, start: { serif: [102, 69] }, end: { point: 71.6, flat: 41 } }
+          left: { d: M-222 0 L9.8 -698, width: 28, start: { serif: [58, 115] }, end: { point: -70.8, flat: 41 } }
+          bar: { d: M188.5 -261 L-150.1 -261, width: 25, start: { cut: 109.2 }, end: { cut: 71.6 } }
 
       - year: 1816
         name: First sans serif
@@ -272,12 +272,11 @@ lines:
         place: Didot, Paris
         at: [2.35, 48.86]
         ground: smooth
-        pen: { width: 86, thin: 0.17, angle: 0 }
+        pen: { width: 86 }
         strokes:
-          right: { d: M235 -30 C219 -9 196 -2 175 4 C133 17 104 -12 102 -71 L102 -290 C102 -381 66 -424 -4 -428 C-60 -431 -112 -410 -142 -342, swell: [0.2, 0.6, 1, 1, 1, 1, 0.8, 0.3] }
-          right.ball: { d: M-124 -383 L-124 -283, width: 82, thin: 1, start: { round: true }, end: { round: true } }
-          left: { d: M98 -102 C83 -42 18 -6 -59 2 C-115 8 -153 -30 -153 -87 C-153 -152 -110 -179 -44 -201, swell: [0.6, 0.9, 1, 0.8] }
-          bar: { d: M102 -290 C83 -238 28 -225 -44 -201, swell: [0.4, 0.5, 0.8] }
+          right: { d: M224 -17 C205 -5 187 0 166 -1 C125 -3 102 -30 102 -95 L102 -285 C102 -375 70 -428 -13 -428 C-80 -428 -123 -395 -123 -325 L-123 -284, swell: [0.16, 0.18, 0.21, 0.36, 0.66, 0.9, 0.99, 1, 0.99, 0.98, 0.98, 0.98, 0.98, 0.98, 0.94, 0.86, 0.71, 0.48, 0.28, 0.18, 0.17, 0.19, 0.26, 0.45, 0.73, 0.94, 0.98, 0.98], end: { round: true } }
+          left: { d: M76 -150 C68.7 -116.8 62.4 -81 46.3 -51.1 C29.1 -19 0.3 -3.4 -35.4 0 C-71.1 3.3 -105.2 -5.8 -130.6 -31.6 C-154.7 -56.1 -160.6 -94 -144.8 -124.8 C-128 -157.4 -98.7 -174.8 -66.1 -189.3, swell: [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.19, 0.24, 0.38, 0.63, 0.89, 0.98, 0.96, 0.85, 0.61, 0.38, 0.25] }
+          bar: { d: M74 -333 C70 -287 63 -243 18 -221 C-5 -210 -36 -202 -66.1 -189.3, swell: [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.25] }
 
       - year: 1898
         name: Grotesque

@@ -51,8 +51,7 @@ lines:
         serif: { slab: 14, bracket: 14 }
         strokes:
           stem: { d: M82 -420 L82 100, start: { cut: 0, serif: [70, 0] }, end: { cut: 0 } }
-          tail: { d: M82 100 C82 195 50 262 -14 262 C-60 262 -91 232 -91 178, start: { cut: 0 }, end: { round: true }, swell: [1, 1, 0.98, 0.85, 0.5, 0.17, 0.2, 0.35, 0.5] }
-          tail.ball: { d: M-91 144 L-91 222, width: 79, start: { round: true }, end: { round: true } }
+          tail: { d: M82 100 C82 150 73 182 59 209 C42 243 18 270 -20 270 C-64 270 -93 240 -93 195 L-93 143, start: { cut: 0 }, end: { round: true }, swell: [1, 0.98, 0.93, 0.83, 0.64, 0.4, 0.21, 0.17, 0.19, 0.38, 0.72, 0.88, 0.9, 0.9] }
           dot: { d: M82 -702 L82 -598, width: 104, start: { round: true }, end: { round: true } }
 
       - year: 1898
@@ -90,8 +89,7 @@ lines:
         serif: { slab: 13, bracket: 14 }
         strokes:
           stem: { d: M49 -700 L49 -200, start: { cut: 0, serif: [110, 110] } }
-          tail: { d: M49 -200 C49 -90 30 7 -60 7 C-112 7 -150 -24 -151 -112, swell: [1, 1, 0.98, 0.85, 0.5, 0.17, 0.2, 0.35, 0.5], end: { round: true } }
-          tail.ball: { d: M-151 -156 L-151 -40, width: 116, start: { round: true }, end: { round: true } }
+          tail: { d: M49 -200 C49 -150 50 -108 39 -74 C25 -31 -5 8 -62 8 C-115 8 -153 -35 -153 -95 L-153 -157, swell: [1, 1, 0.99, 0.96, 0.9, 0.81, 0.68, 0.5, 0.33, 0.2, 0.15, 0.16, 0.25, 0.45, 0.72, 0.97, 1.1, 1.16, 1.18, 1.18, 1.18], end: { round: true } }
 
       - year: 1816
         name: First sans serif

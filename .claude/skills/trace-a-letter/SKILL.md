@@ -29,6 +29,10 @@ Everything runs from the root of the repository. Python tools need `python3 -m v
 - Change one form with `setstage` in `tools/stage.py`, or by hand. The README explains the format.
 - Draw a strand in the same direction in every form. Let strokes that touch share a point. Pull a broad nib, do not push it.
 
+- Print with hairlines and drops (Didot) wants a round pen with pressure, not a flat nib: `$P tools/pressure.py "a small 1784" 86 "x,y x,y …"` follows
+  the ink along a rough path and prints `d` and `swell`. The drop is the end of the stroke, not a stroke of its own. Smooth out the dents where another
+  stroke joins, and do not cut a stroke in two where its width is changing fast, unless `swell` has many steps there.
+
 ## 3. Fit
 
 - `scripts/fit-all.sh x "small 510" "capital 113 place" "small 1457 pen"` moves the drawing onto the ink. `place` moves the photograph instead; `pen` fits the nib too.
@@ -36,6 +40,9 @@ Everything runs from the root of the repository. Python tools need `python3 -m v
 
 - `fit … check` also names ink we LEFT OUT (a serif, a thickened stem top) and fails from 60 units on. `HOW=missed SHEET=sheet scripts/check-seen.sh x` draws the spots, numbered, into `proofs/missed/`.
   If the ink belongs to a neighbouring letter, mask it: `seen: { …, not: [[left, top, right, bottom]] }`, in letter units. Stone, leather and metal are `rough: true` in `photos.yaml`: there only the eye can judge.
+
+- Forms measured from fonts have no photograph for `merge.sh` to check: `npx vite-node tools/off.ts` (or `-- a g`) lists them all, worst first, and draws
+  the worst into `specimens/off.png`. Run it after changing one; from about 20 units on, look. The Egyptian signs are single lines on purpose.
 
 ## 4. Look, and look at what moves
 
