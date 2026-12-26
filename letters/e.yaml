@@ -315,10 +315,11 @@ lines:
         seen: { photo: amiatinus, at: [488, 136], scale: 10.2, not: [[365, -1150, 620, 500]] }
         strokes:
           stem: { d: M-106 -430 C-204 -381 -196 -218 -122 -114 }
-          top: { d: M-106 -430 C-4 -481 144 -484 255 -440 }
+          top: { d: M-106 -430 C-60 -453 20 -476 100 -476 L262 -468 }
+          top.tick: { d: M250 -460 C262 -410 300 -366 334 -322, angle: 6, swell: [0.85, 0.34, 0.16, 0.12] }
           middle: { d: M-140 -302 L318 -304 }
           bottom: { d: M-122 -114 C-36 6 60 28 249 -56 }
-        hand: { tool: Broad pen, order: [stem, bottom, top, middle] }
+        hand: { tool: Broad pen, order: [stem, bottom, top, top.tick, middle] }
 
   - id: textura
     from: small

@@ -208,11 +208,11 @@ lines:
         note: The slope becomes an arch.
         pen: { width: 106, thin: 0.26, angle: 30 }
         soft: 5
-        seen: { photo: corbie, at: [1410, 458], scale: 7, not: [[-620, -1150, -220, 500]] }
+        seen: { photo: corbie, at: [1410, 458], scale: 7, not: [[-620, -1150, -290, 500]] }
         strokes:
-          stem: { d: M-170 -272 L-136 -5 }
-          diag: { d: M-132 -172 C-94 -235 -52 -268 9 -268 }
-          right: { d: M9 -268 C118 -268 150 -232 148 -148 L122 -10 }
+          stem: { d: M-226 -236 C-190 -244 -152 -270 -150 -222 L-150 -10 }
+          diag: { d: M-140 -176 C-98 -236 -52 -266 9 -268 }
+          right: { d: M9 -268 C112 -270 142 -232 138 -148 L128 -10 }
         hand: { tool: Quill, order: [stem, diag, right], pace: 1.1 }
 
       - year: 1471
@@ -239,8 +239,8 @@ lines:
         serif: { slab: 14, bracket: 2 }
         strokes:
           stem: { d: M-157 -420 L-157 0, thin: 1, start: { cut: 0, serif: [70, 0] }, end: { cut: 0, serif: [70, 70] } }
-          diag: { d: M-147 -290 C-110 -390 -20 -427 50 -427, width: 14, thin: 1 }
-          right: { d: M50 -427 C130 -427 157 -370 157 -300 L157 0, end: { cut: 0, serif: [70, 70] } }
+          diag: { d: M-122 -230 C-112 -340 -50 -424 50 -424, width: 14, thin: 1 }
+          right: { d: M50 -424 C126 -424 157 -378 157 -290 L157 0, width: 86, thin: 1, swell: [0.17, 0.32, 0.62, 0.9, 1, 1, 1, 1, 1, 1, 1, 1, 1], end: { cut: 0, serif: [70, 70] } }
 
       - year: 1898
         name: Grotesque
@@ -281,8 +281,9 @@ lines:
         strokes:
           stem: { d: M-234 -472 L-254 -32, angle: 78 }
           diag: { d: M-207 -470 L211 -72 }
-          right: { d: M200 -466 C240 -466 258 -462 258 -430 L258 -190 L209 -50, angle: 78, swell: [0.45, 0.8, 1, 1, 1] }
-        hand: { tool: Broad pen, order: [stem, diag, right] }
+          right: { d: M258 -462 L256 -52, angle: 80, swell: [1.2, 0.8, 0.8, 0.9] }
+          right.head: { d: M212 -488 L292 -490, angle: 0, swell: [1, 1.5, 1] }
+        hand: { tool: Broad pen, order: [stem, diag, right, right.head] }
 
   - id: textura
     from: small

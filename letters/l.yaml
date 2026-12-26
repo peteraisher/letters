@@ -262,9 +262,11 @@ lines:
         soft: 4
         seen: { photo: amiatinus, at: [500, 937], scale: 8 }
         strokes:
-          stem: { d: M-100 -681 L-87 -20 }
-          foot: { d: M-87 -20 L208 0 }
-        hand: { tool: Broad pen, order: [stem, foot] }
+          stem: { d: M-92 -684 L-88 -16, angle: 2, swell: [0.95, 0.88, 0.95] }
+          stem.head: { d: M-132 -690 L-70 -690, angle: 0 }
+          foot: { d: M-88 -8 L198 -6, angle: 2 }
+          foot.tick: { d: M212 2 L230 40, angle: 4, swell: [0.75, 0.12] }
+        hand: { tool: Broad pen, order: [stem, stem.head, foot, foot.tick] }
 
   - id: textura
     from: small
@@ -281,8 +283,8 @@ lines:
         soft: 5
         seen: { photo: herbal, at: [1405, 405], scale: 7.5 }
         strokes:
-          stem: { d: M-24 -530 L-2 -76 }
-          foot: { d: M-2 -76 L80 2 }
+          stem: { d: M-14 -534 L-14 -86 }
+          foot: { d: M-14 -86 L74 -2 }
         hand: { tool: Broad quill, order: [stem, foot], pace: 0.8 }
 
       - year: 1457

@@ -13,6 +13,7 @@ Drawings and photographs that hold most of the alphabet. The cuts we show are in
 - [Marsiliana tablet, drawing on Commons](https://commons.wikimedia.org/wiki/File:Abecedarium_von_Marsiliana_d%27Albegna.jpg) (seen). A to X, written from right to left.
 - [Edward Maunde Thompson, *An Introduction to Greek and Latin Palaeography*, 1912](https://archive.org/details/greeklatin00thomuoft) (public domain; plates read). Tables of Roman handwriting, scans 355–6: letters
   scratched in plaster and wax at Pompeii and in Dacia, and dated papyri. **Each column has its own date** (1, 27–61, 41–54, 103, 156, 166): `dates` in `photos.yaml` holds them, and a test compares. No. 93 Codex Amiatinus (uncial, c. 700), no. 98 Hilary (half-uncial, before 510),
+  Read off its page: arms are hairlines closed by a wedge or a tick (E, F, L, S, T), and in T the pen lies almost flat, since the left arm thickens as it slopes. How the wedges were made is our guess.
   no. 110 a letter of the 4th century, no. 113 a deed of Ravenna, 572. No. 110 concerns a man of Hermopolis; that it was written there is our inference.
 - Franz Steffens, *Lateinische Paläographie*, 1903 (public domain). Plates from the 1st century BCE to the 18th.
 - [Trajan's Column, by MumblerJamie](https://commons.wikimedia.org/wiki/File:Inscription,_Trajan%27s_Column.jpg) (CC BY-SA 2.0). Nineteen capitals; none of H, J, K, U, W, Y or Z. We squared the photograph up,

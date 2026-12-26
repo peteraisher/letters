@@ -179,6 +179,6 @@ lines:
         soft: 3
         seen: { photo: malmesbury, at: [182, 305], scale: 6.2 }
         strokes:
-          left: { d: M-58 -18 L-108 -78 L-108 -424 }
-          right: { d: M169 -10 L116 -68 L116 -422 }
+          left: { d: M-52 -32 L-104 -84 L-104 -390 L-146 -432 }
+          right: { d: M172 -32 L120 -84 L120 -384 L76 -424 }
         hand: { tool: Broad quill, order: [-left, -right], pace: 0.8 }
