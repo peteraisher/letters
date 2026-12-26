@@ -11,7 +11,7 @@ ox's horns become the legs of an A; then the A divides, and one half becomes a.
 Drag the timeline, pick a form, use the arrow keys, or scroll. Space plays the whole history. Point at a
 stroke to follow it everywhere it ever appeared. Click a handwritten form to watch the pen write it.
 
-With no letter in the address you get the front page (`src/door.ts`): the alphabet, going back one letter at a time to what it was. `npm run card` draws the picture for shared links and the tab's icon.
+With no letter in the address you get the front page (`src/door.ts`): the alphabet, where one letter at a time, in shuffled order, grows like a drop cap (`src/engine/dropcap.ts`) and goes back to what it was. `npm run card` draws the picture for shared links and the tab's icon.
 
 ## How it works
 

@@ -17,9 +17,9 @@ export const latest = (figures: Figure[]) => {
 /** A stroke at least this thick counts in full. */
 const HAIR = 12;
 
-/** How far the ink of a form reaches to the left, to the right and up, in stage units. A stroke that thins away lets go little by little. */
+/** How far the ink of a form reaches to the left, to the right, up and down, in stage units. A stroke that thins away lets go little by little. */
 export const reach = ({ shape, size }: Pick<Figure, 'shape' | 'size'>) => {
-  const far = { left: 0, right: 0, up: 0 };
+  const far = { left: 0, right: 0, up: 0, down: 0 };
   for (const { a, b } of shape.values()) {
     let wide = 0;
     for (let i = 0; i < a.length && wide < HAIR; i += 2) wide = Math.max(wide, Math.hypot(a[i] - b[i], a[i + 1] - b[i + 1]));
@@ -28,6 +28,7 @@ export const reach = ({ shape, size }: Pick<Figure, 'shape' | 'size'>) => {
       far.left = Math.max(far.left, -e[i - 1] * k);
       far.right = Math.max(far.right, e[i - 1] * k);
       far.up = Math.max(far.up, -e[i] * k);
+      far.down = Math.max(far.down, e[i] * k);
     }
   }
   return far;

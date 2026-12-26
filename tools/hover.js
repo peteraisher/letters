@@ -7,6 +7,12 @@ async (page) => {
   const ink = (l) => tile(l).locator('svg').innerHTML();
   const back = () => page.evaluate(() => [...document.querySelectorAll('#door .back')].map((a) => a.hash.slice(1)).join());
   const expect = async (what, want) => { const is = await back(); if (is !== want) bad.push(`${what}: ${is || 'none'} in the past, not ${want || 'none'}`); };
+  // What you see is what you get, also when it has been pushed aside: A stands large, and J, K and the rest of their line have slid over.
+  for (const l of 'KPCJ') {
+    const b = await tile(l).boundingBox(); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.waitForTimeout(1100); await expect(`at ${l}, wherever it was`, l);
+    await page.mouse.move(b.x + b.width / 2 + 3, b.y + b.height / 2 + 2); await page.waitForTimeout(50); await expect(`a little further on ${l}`, l);
+  }
+  await page.mouse.move(640, 60); await page.waitForTimeout(1700);
   const [k, r] = [await ink('K'), await ink('R')];
   await tile('K').hover(); await page.waitForTimeout(2500); await expect('on K', 'K');
   if ((await ink('K')) === k) bad.push('K does not move');
@@ -16,7 +22,7 @@ async (page) => {
   await tile('R').hover(); await page.waitForTimeout(600); await expect('on to R', 'R');
   await page.mouse.move(640, 60); await page.waitForTimeout(1700); await expect('off R half-way', '');
   if ((await ink('R')) !== r) bad.push('R does not come home');
-  await page.waitForTimeout(3200); await expect('left alone', 'S');
+  await page.waitForTimeout(3200); if ((await back()).length !== 1) bad.push('left alone, nobody takes a turn');
   await tile('C').focus(); await page.waitForTimeout(100); await expect('focus on C', 'C');
   await page.keyboard.press('Tab'); await page.waitForTimeout(100); await expect('Tab', 'D');
   await page.evaluate(() => document.activeElement.blur()); await page.waitForTimeout(100); await expect('focus gone', '');

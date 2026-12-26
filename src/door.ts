@@ -1,6 +1,8 @@
 import { animate } from 'motion';
 import { alphabet, grounds, letters, lost } from './data';
 import { Lineage } from './engine/lineage';
+import { dropcap, type Spot } from './engine/dropcap';
+import { round } from './engine/round';
 import { reach } from './engine/row';
 import { calm, html, svg } from './ui/dom';
 import { Glyph } from './ui/glyph';
@@ -9,34 +11,71 @@ import { Glyph } from './ui/glyph';
 const WIDE = 940;
 /** Seconds: back to the beginning, a look at it, home again. */
 const [BACK, LOOK, HOME] = [2.2, 2, 1.3];
+/** How long a letter takes to grow, in seconds, and how much ink the others keep meanwhile. */
+const [SWELL, ASIDE] = [0.95, 0.7];
+/** The middle of a tile, in letter units. */
+const MIDDLE = -275;
 
 /** A letter that can go back to what it was. */
 class Tile {
   readonly link: HTMLAnchorElement;
   private readonly line: Lineage;
-  private readonly spot: SVGGElement;
+  private readonly svg: SVGSVGElement;
+  private readonly body: SVGGElement;
+  private readonly panel: HTMLElement;
   private readonly glyph: Glyph;
   private moving?: { stop(): void };
+  private swelling?: { stop(): void };
+  /** 0 as large as the rest, 1 as large as it gets. */
+  size = 0;
+  private placed = 0;
+  private figure?: ReturnType<Lineage['at']>;
+  private far?: ReturnType<typeof reach>;
+  spot: Spot = { column: 0, row: 0 };
   busy = false;
   /** 0 is today, 1 is where it began. */
   private past = 0;
 
   constructor(readonly letter: string, parent: Element) {
     const file = letters.get(letter)!;
-    this.line = new Lineage(file);
+    this.line = new Lineage(file, grounds);
     this.link = html('a', { href: `#${letter}`, 'aria-label': `${letter} was ${file.was.what}` }, parent);
-    this.spot = svg('g', {}, svg('svg', { viewBox: '-500 -780 1000 1010', 'aria-hidden': 'true' }, this.link));
-    this.glyph = new Glyph(file, this.spot);
+    this.panel = html('i', {}, this.link);
+    this.svg = svg('svg', { viewBox: '-500 -780 1000 1010', 'aria-hidden': 'true' }, this.link);
+    this.body = svg('g', {}, this.svg);
+    this.glyph = new Glyph(file, this.body);
   }
 
   draw(past = this.past) {
     this.past = past;
-    const figure = this.line.at(past);
-    const far = reach(figure);
-    const k = Math.min(1, WIDE / (far.left + far.right));
-    this.spot.setAttribute('transform', `translate(${(((far.left - far.right) / 2) * k).toFixed(1)} 0) scale(${(k * figure.size).toFixed(4)})`);
-    this.glyph.draw(figure.shape);
+    this.figure = this.line.at(past);
+    this.far = reach(this.figure);
+    this.panel.style.background = this.figure.ground;
+    this.place();
+    this.glyph.draw(this.figure.shape);
     this.link.classList.add('ready');
+  }
+
+  /** At rest a letter stands on the line with the others. In its turn it stands in the middle, and fills the room it has. */
+  private place() {
+    if (!this.figure || !this.far) return;
+    const { left, right, up, down } = this.far;
+    const mix = (a: number, b: number) => a + (b - a) * this.size;
+    const [rest, full] = [Math.min(1, WIDE / (left + right)), Math.min(WIDE / (left + right), WIDE / (up + down))];
+    const k = mix(rest, full);
+    const y = mix(0, MIDDLE + ((up - down) / 2) * full);
+    this.body.setAttribute('transform', `translate(${(((left - right) / 2) * k).toFixed(1)} ${y.toFixed(1)}) scale(${(k * this.figure.size).toFixed(4)})`);
+  }
+
+  /** Moves its corner, in tiles, and says how much ink it keeps. */
+  set(x: number, y: number, ink: number) {
+    const { style } = this.link;
+    style.transform = `translate(${(x * 100).toFixed(2)}%, ${(y * 100).toFixed(2)}%) scale(${(1 + this.size).toFixed(4)})`;
+    style.zIndex = this.size ? '1' : '';
+    this.svg.style.opacity = ink.toFixed(3);
+    this.panel.style.opacity = this.size.toFixed(3);
+    if (this.size !== this.placed) this.place();
+    this.placed = this.size;
   }
 
   /** Does a little of what the journey needs beforehand; false when all is ready. */
@@ -46,7 +85,14 @@ class Tile {
     while (this.prepare());
     this.moving?.stop();
     this.link.classList.toggle('back', past === 1);
-    if (calm()) return this.draw(past);
+    this.swelling?.stop();
+    if (calm()) {
+      this.size = past;
+      makeRoom();
+      return this.draw(past);
+    }
+    // It steps forward first, and changes when all eyes are on it.
+    this.swelling = animate(this.size, past, { duration: SWELL, ease: [0.3, 0, 0.1, 1], onUpdate: (v) => ((this.size = v), makeRoom()) });
     this.busy = true;
     this.moving = animate(this.past, past, {
       duration: Math.max(0.3, (past ? BACK : HOME) * Math.abs(past - this.past)),
@@ -61,19 +107,53 @@ class Tile {
 }
 
 document.documentElement.style.setProperty('--ground', grounds.modern);
-const grid = document.querySelector('#door .tiles')!;
+const grid = document.querySelector<HTMLElement>('#door .tiles')!;
 const tiles = [...alphabet, ...lost].filter((l) => letters.has(l)).map((l) => new Tile(l, grid));
 tiles.find((t) => t.letter === lost[0])?.link.classList.add('lost');
 
+/** Where everyone goes when a letter grows, for each letter. */
+let plans = new Map<Tile, Spot[]>();
+/** Notes where each letter stands, which depends on the screen. */
+function survey() {
+  const [x, y] = [tiles[0].link.offsetWidth, tiles[0].link.offsetHeight];
+  for (const t of tiles) t.spot = { column: Math.round(t.link.offsetLeft / x), row: Math.round(t.link.offsetTop / y) };
+  const spots = tiles.map((t) => t.spot);
+  const columns = Math.max(...spots.map((s) => s.column)) + 1;
+  const spare = Math.round(grid.clientWidth / x) > columns;
+  plans = new Map(tiles.map((t, i) => [t, dropcap(spots, i, columns, spare)]));
+  makeRoom();
+}
+/** A letter grows like a drop cap, and the others make room. */
+function makeRoom() {
+  const growing = tiles.filter((t) => t.size > 0);
+  tiles.forEach((t, i) => {
+    let [x, y, ink] = [0, 0, 1];
+    for (const big of growing) {
+      const s = big.size;
+      const to = plans.get(big)![i];
+      const [dx, dy] = [to.column - t.spot.column, to.row - t.spot.row];
+      if (dy && big !== t) {
+        // On to the next line: out at the end of this one, and in at the start of that.
+        if (s < 0.5) x += s;
+        else [x, y] = [x + dx - (1 - s), y + dy];
+        ink *= (1 - 2 * s) ** 2;
+      } else [x, y] = [x + dx * s, y + dy * s];
+      if (big !== t) ink *= 1 - (1 - ASIDE) * s;
+    }
+    t.set(x, y, ink + (1 - ink) * t.size);
+  });
+}
+survey();
+addEventListener('resize', survey);
+
 const line = document.getElementById('was')!;
-/** The letter that is in the past now, and the last one that was. */
+/** The letter that is in the past now. */
 let shown: Tile | undefined;
-let last: Tile | undefined;
 /** One letter at a time is in the past, and the line above says what it was. */
 function turn(tile: Tile) {
   if (tile === shown) return;
   shown?.go(0);
-  shown = last = tile;
+  shown = tile;
   tile.go(1);
   line.replaceChildren();
   const words = html('div', {}, line);
@@ -81,18 +161,18 @@ function turn(tile: Tile) {
   html('span', {}, words, ` was ${letters.get(tile.letter)!.was.what}.`);
 }
 
-// Left alone, the alphabet goes back letter by letter. Point at one, and it is that one's turn, for as long as you do.
+// Left alone, the letters go back one after another, now here, now there; A was an ox, so A begins. Point at one, and it is that one's turn, for as long as you do.
+const turns = round(tiles, tiles[0], (a, b) => Math.hypot(a.spot.column - b.spot.column, a.spot.row - b.spot.row) > 2.5);
 let pointed: Tile | undefined;
 let timer = 0;
 const wait = () => {
   clearTimeout(timer);
   if (!calm()) timer = window.setTimeout(() => {
-    if (!pointed) turn(tiles[(tiles.indexOf(last!) + 1) % tiles.length]);
+    if (!pointed) turn(turns.next().value);
     wait();
   }, (BACK + LOOK) * 1000);
 };
-const point = (at?: EventTarget | null) => {
-  const tile = tiles.find((t) => t.link === (at as Element | null)?.closest?.('a'));
+const point = (tile?: Tile) => {
   if (tile === pointed) return;
   pointed = tile;
   if (tile) turn(tile);
@@ -102,10 +182,33 @@ const point = (at?: EventTarget | null) => {
   }
   wait();
 };
+/** Where the pointer was when it chose its letter, in tiles. */
+let chosen = { x: 0, y: 0 };
+/** The letter you see under the pointer. Once chosen it stays so on all of its block, and until the pointer clearly moves on: letters slide home beneath it. */
+const under = (e: MouseEvent) => {
+  const box = grid.getBoundingClientRect();
+  const { offsetWidth, offsetHeight } = tiles[0].link;
+  const [x, y] = [(e.clientX - box.left) / offsetWidth, (e.clientY - box.top) / offsetHeight];
+  const plan = shown ? plans.get(shown)! : tiles.map((t) => t.spot);
+  const found = tiles.find((t, i) => {
+    const [across, down] = [x - plan[i].column, y - plan[i].row];
+    const side = t === shown ? 2 : 1;
+    return across >= 0 && across < side && down >= 0 && down < side;
+  });
+  if (found === pointed || (pointed && Math.hypot(x - chosen.x, y - chosen.y) < 0.6)) return pointed;
+  chosen = { x, y };
+  return found;
+};
 // Only a mouse that moves: one that happens to lie there must not choose what a newcomer sees first.
-grid.addEventListener('pointermove', (e) => (e as PointerEvent).pointerType === 'mouse' && point(e.target));
+grid.addEventListener('pointermove', (e) => e.pointerType === 'mouse' && point(under(e)));
 grid.addEventListener('pointerleave', () => point());
-grid.addEventListener('focusin', (e) => point(e.target));
+// With a mouse, the letter that has grown is the one you get, even if another is still sliding past.
+grid.addEventListener('click', (e) => {
+  if (!e.isTrusted || !pointed || (e as PointerEvent).pointerType !== 'mouse' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  location.hash = pointed.letter;
+});
+grid.addEventListener('focusin', (e) => point(tiles.find((t) => t.link === e.target)));
 grid.addEventListener('focusout', () => point());
 
 // Letter by letter, so that the page itself is there at once.
@@ -123,6 +226,6 @@ const warm = () => {
   while (cold.length && !tiles.some((t) => t.busy) && performance.now() < until) if (!cold[0].prepare()) cold.shift();
   if (cold.length) setTimeout(warm, 20);
 };
-turn(tiles[0]);
+turn(turns.next().value);
 fill();
 wait();

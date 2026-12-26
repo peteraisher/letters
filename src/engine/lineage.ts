@@ -1,3 +1,4 @@
+import { interpolateRgb } from 'd3-interpolate';
 import { morph } from './morph';
 import { inkStage, type Shape } from './ribbon';
 import type { LetterFile, Stage } from './types';
@@ -34,7 +35,8 @@ export class Lineage {
   /** Where on the way each form is reached, 0–1. */
   private marks?: number[];
 
-  constructor(readonly file: LetterFile) {
+  /** `grounds` are the colours of what the forms are written on. */
+  constructor(readonly file: LetterFile, private readonly grounds: Record<string, string> = {}) {
     const { lines, was } = file;
     let line = lines.find((l) => l.id === 'capital') ?? lines[0];
     this.size = line.size ?? 1;
@@ -51,6 +53,8 @@ export class Lineage {
 
   private shape = (i: number) => (this.shapes[i] ??= inkStage(this.stages[i]));
 
+  private ground = (i: number) => this.grounds[this.stages[i].ground] ?? '#fff';
+
   /** Does one piece of the slow work; false when there is none left. */
   prepare(): boolean {
     const i = this.blends.length;
@@ -60,10 +64,10 @@ export class Lineage {
   }
 
   /** 0 is the latest form, 1 what it was. */
-  at(past: number): { shape: Shape; size: number } {
+  at(past: number): { shape: Shape; size: number; ground: string } {
     const size = this.size + (1 - this.size) * past;
-    if (past <= 0) return { shape: this.shape(0), size };
-    if (past >= 1) return { shape: this.shape(this.stages.length - 1), size };
+    if (past <= 0) return { shape: this.shape(0), size, ground: this.ground(0) };
+    if (past >= 1) return { shape: this.shape(this.stages.length - 1), size, ground: this.ground(this.stages.length - 1) };
     while (this.prepare());
     if (!this.marks) {
       let sum = 0;
@@ -71,6 +75,7 @@ export class Lineage {
       this.marks = ends.map((v) => v / sum);
     }
     const i = this.marks.findLastIndex((m) => m <= past);
-    return { shape: this.blends[i]((past - this.marks[i]) / (this.marks[i + 1] - this.marks[i])), size };
+    const t = (past - this.marks[i]) / (this.marks[i + 1] - this.marks[i]);
+    return { shape: this.blends[i](t), size, ground: interpolateRgb(this.ground(i), this.ground(i + 1))(t) };
   }
 }

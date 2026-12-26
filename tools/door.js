@@ -2,7 +2,7 @@
 async (page) => {
   const bad = [];
   page.on('pageerror', (e) => bad.push(String(e)));
-  for (const [width, height] of [[1920, 1080], [1280, 800], [1024, 768], [768, 1024], [390, 844], [375, 667], [320, 568], [844, 390], [667, 375]]) {
+  for (const [width, height] of [[1920, 1080], [1280, 800], [1024, 768], [768, 1024], [1024, 1366], [390, 844], [375, 667], [320, 568], [844, 390], [667, 375]]) {
     await page.setViewportSize({ width, height }); await page.goto('about:blank'); await page.goto('http://localhost:5199/'); await page.waitForTimeout(700);
     bad.push(...(await page.evaluate(async () => {
       const box = (q) => document.querySelector(q).getBoundingClientRect(), out = [], top = box('#door .tiles').top;
