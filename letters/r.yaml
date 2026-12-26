@@ -141,7 +141,7 @@ lines:
         strokes:
           stem: { d: M-172 -700 L-172 0, width: 106, start: { cut: 0 }, end: { cut: 0 } }
           bowl: { d: M-225 -651 L-40 -651 C60 -651 112 -590 112 -492 C112 -390 60 -333 -40 -333 L-172 -333 }
-          leg: { d: M-40 -333 L163 0, end: { cut: 0 } }
+          leg: { d: M-80 -333 L162 0, width: 105, end: { cut: 0 } }
 
   - id: small
     from: capital
@@ -266,8 +266,8 @@ lines:
         pen: { width: 101, thin: 0.88, angle: 0 }
         strokes:
           stem: { d: M-93 -442 L-93 0, width: 103, thin: 1, start: { cut: 0 }, end: { cut: 0 } }
-          bowl: { d: M-93 -350 C-50 -400 0 -405 60 -405 }
-          leg: { d: M60 -405 C90 -405 110 -395 125 -385 }
+          bowl: { d: M-86 -270 C-78 -315 -57 -347 -30 -367 C-4 -388 25 -405 60 -405, thin: 1, swell: [0.6, 0.6, 0.68, 0.78, 0.87, 0.94, 0.97] }
+          leg: { d: M60 -405 C82 -405 102 -395 120 -382, thin: 1, swell: [0.97, 1, 1.01], end: { cut: 63.4 } }
 
   - id: uncial
     from: capital

@@ -177,8 +177,8 @@ lines:
         ends: { cut: 0 }
         strokes:
           stem: { d: M-147 -765 L-147 0, width: 103 }
-          arm: { d: M-147 -145 L110 -442, start: { cut: 90 } }
-          leg: { d: M-80 -270 L131 0, start: { cut: 49 } }
+          arm: { d: M-147 -183 L116 -442, width: 94, start: { cut: 90 } }
+          leg: { d: M-85 -270 L132 0, width: 102, start: { cut: 44.6 } }
 
   - id: textura
     from: small
