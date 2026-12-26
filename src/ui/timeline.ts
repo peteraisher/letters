@@ -1,6 +1,6 @@
 import { formatDate, formatYear, type History } from '../engine/history';
 import { inkStage } from '../engine/ribbon';
-import { html, svg } from './dom';
+import { html, svg, watchSize } from './dom';
 import { Glyph } from './glyph';
 
 const PAD = 44;
@@ -19,10 +19,11 @@ export class Timeline {
     private host: HTMLElement,
     private history: History,
     private on: { scrub(year: number): void; release(year: number): void; pick(year: number): void },
+    gone: AbortSignal,
   ) {
     this.root = svg('svg', { role: 'group', 'aria-label': 'Timeline' }, html('div', { class: 'scroller' }, host));
-    this.listen();
-    new ResizeObserver(() => this.layout()).observe(host);
+    this.listen(gone);
+    watchSize(host, gone, () => this.layout());
   }
 
   private x = (year: number) => PAD + this.history.axis(year) * (this.width - 2 * PAD);
@@ -138,7 +139,7 @@ export class Timeline {
   }
 
   private dragged = false;
-  private listen() {
+  private listen(signal: AbortSignal) {
     let from: number | undefined;
     const year = (e: PointerEvent) =>
       this.history.axis.invert((e.clientX - this.root.getBoundingClientRect().left - PAD) / (this.width - 2 * PAD));
@@ -152,14 +153,14 @@ export class Timeline {
       if (!this.dragged && Math.abs(e.clientX - from) < 5) return;
       this.dragged = true;
       this.on.scrub(year(e));
-    });
+    }, { signal });
     addEventListener('pointerup', (e) => {
       if (from === undefined) return;
       from = undefined;
       const onNode = (e.target as Element).closest?.('.node, .onward');
       if (this.dragged || !onNode) this.on.release(year(e));
-    });
-    addEventListener('pointercancel', () => (from = undefined));
+    }, { signal });
+    addEventListener('pointercancel', () => (from = undefined), { signal });
   }
 
   draw(year: number) {

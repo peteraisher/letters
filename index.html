@@ -25,9 +25,6 @@
       };
       addEventListener('vite:preloadError', stale);
       addEventListener('error', (e) => e.target instanceof Element && e.target.matches('script, link') && stale(), true);
-      // The page keeps its colour from one letter to the next.
-      const ground = sessionStorage.getItem('ground');
-      if (ground) document.documentElement.style.background = ground;
       // With no letter in the address, this is the front page.
       if (location.hash.length < 2) document.documentElement.classList.add('door');
     </script>

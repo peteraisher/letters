@@ -52,6 +52,10 @@ Letters we traced but may not show are listed in `letters/seen.yaml`, with how t
 
 One caption shows at a time: that of the letter touched last, or else the newest. The letter stands by the year. A–Z opens a sheet with every letter as it looked in the year on screen, capital and small together where both exist (`src/ui/picker.ts`); a swipe goes to the letter before or after. `tools/phones.js` looks for collisions, for every letter at five screen sizes.
 
+Going from letter to letter changes the page in place (`src/main.ts`): `open` in `src/page.ts` and `src/door.ts` gives back how to leave. Listeners outside a page's own elements take its `gone` signal. `tools/turns.cjs` checks that nothing stays behind, stalls or is loaded again.
+
+The page never loads a whole photograph. The build cuts out the window round each letter (`scripts/windows.ts`), and opening a letter fetches its windows; `tools/real.cjs` times that on a slow line. `faint: true` in `photos.yaml` raises the contrast of what is shown, never of what we measure.
+
 Publishing removes the files of the version before, while a browser may keep the old page for ten minutes. A page that misses a file fetches itself afresh, once (`index.html`); `tools/stale.cjs` tries it.
 
 ## Pen movement

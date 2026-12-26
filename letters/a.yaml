@@ -244,14 +244,14 @@ lines:
         at: [2.51, 49.91]
         ground: vellum
         note: The stem leans over. This is our a.
-        pen: { width: 100, thin: 0.28, angle: 38 }
+        pen: { width: 151, thin: 0.06, angle: 27 }
         soft: 5
         strokes:
-          right: { d: M264 -14 C227 0 177 5 147 -50 C112 -114 62 -290 30 -360 C14 -395 -20 -430 -50 -428 C-80 -426 -110 -412 -133 -396 }
-          left: { d: M70 -114 C0 -80 -80 -62 -140 -62 C-220 -62 -250 -120 -236 -170 C-230 -198 -218 -227 -178 -240 }
-          bar: { d: M40 -300 C-20 -290 -110 -262 -178 -240, angle: 14 }
+          right: { d: M276 -24 C246 -18 202 -6 173 -50 C140 -88 112 -178 99 -257 C88 -328 69 -380 18 -393 C-19 -402 -54 -406 -81 -396 }
+          left: { d: M140 -129 C96 -115 7 -79 -32 -55 C-101 -13 -163 2 -211 -52 C-254 -101 -236 -171 -145 -239 }
+          bar: { d: M75 -326 C12 -318 -73 -293 -145 -239 }
         hand: { tool: Quill, order: [-right, -left, -bar], pace: 1.1 }
-        seen: { photo: corbie, at: [489, 638.1], scale: 7.62 }
+        seen: { photo: corbie, at: [1715, 637], scale: 8.3 }
 
       - year: 1470
         name: Humanist small letter

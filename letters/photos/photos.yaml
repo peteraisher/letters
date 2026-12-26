@@ -8,6 +8,7 @@ corbie:
   licence: CC BY 3.0
   source: https://commons.wikimedia.org/wiki/File:%C3%89criture_de_Maurdramnus_(Corbie).png
 vindolanda:
+  faint: true
   # Cut from the photograph at (300, 1080); the same size.
   file: vindolanda.jpg
   size: [720, 320]
@@ -71,6 +72,7 @@ herbal:
   licence: Public domain
   source: https://wellcomecollection.org/works/dbdy7m9q
 trajan:
+  faint: true
   rough: true
   # Squared up from a photograph taken from below; its height is set so that the O is nearly round.
   file: trajan.jpg
@@ -269,6 +271,7 @@ godescalc:
   licence: Public domain
   source: https://commons.wikimedia.org/wiki/File:Paris_BnF_nal_1206_fol_126va_detail.jpg
 kylver:
+  faint: true
   # Cut at (90, 330) and enlarged four times.
   file: kylver.jpg
   size: [2800, 1400]

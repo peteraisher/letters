@@ -1,5 +1,6 @@
 import { parse } from 'yaml';
 import { defineConfig } from 'vite';
+import { windowsPlugin } from './scripts/windows';
 
 export default defineConfig({
   // Relative paths, so the build can be hosted anywhere.
@@ -9,6 +10,7 @@ export default defineConfig({
   // Pictures and measurements that the tools write all the time are none of the page's business.
   server: { watch: { ignored: ['**/specimens/**', '**/proofs/**', '**/dist/**', '**/*.lock/**'] } },
   plugins: [
+    windowsPlugin(),
     {
       name: 'yaml',
       transform(code, id) {

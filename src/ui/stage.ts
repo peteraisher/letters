@@ -1,10 +1,10 @@
 import { animate } from 'motion';
-import { inks, photos, picture } from '../data';
+import { inks, photos, view as viewOf } from '../data';
 import { SOFT, windowOn } from '../engine/window';
 import { Ductus } from '../engine/ductus';
 import { formatDate, formatYear, type Figure, type History } from '../engine/history';
 import { nibPath } from '../engine/ribbon';
-import { html, svg } from './dom';
+import { html, svg, watchSize } from './dom';
 import { Glyph } from './glyph';
 import { latest, reach, settled, slot, WIDE } from '../engine/row';
 
@@ -65,19 +65,23 @@ export class StageView {
   private picked?: string;
   private current?: string;
   private mark: SVGRectElement;
+  /** Held on to, so that the browser keeps them ready. */
+  private pictures: HTMLImageElement[] = [];
   /** The corner the map takes up, without its faded edges. */
   private map = { left: Infinity, bottom: 0 };
 
-  constructor(private host: HTMLElement, private history: History, map: HTMLElement) {
+  constructor(private host: HTMLElement, private history: History, map: HTMLElement, gone: AbortSignal) {
     this.root = svg('svg', { class: 'letters', role: 'img' }, host);
     this.captions = html('div', { class: 'captions' }, host);
     this.mark = svg('rect', { class: 'picked', width: 28, height: 3, rx: 1.5 }, this.root);
     this.root.addEventListener('click', (e) => this.pick(e.clientX - this.root.getBoundingClientRect().left));
     this.credit = html('a', { class: 'credit', target: '_blank', rel: 'noreferrer', hidden: '' }, host);
-    new ResizeObserver(() => {
+    watchSize(host, gone, () => {
       this.map = { left: map.offsetLeft + map.offsetWidth * 0.14, bottom: map.offsetTop + map.offsetHeight * 0.84 };
       this.draw(this.year);
-    }).observe(host);
+    });
+    gone.addEventListener('abort', () => this.still());
+    this.fetch();
   }
 
   private actor(figure: Figure): Actor {
@@ -146,9 +150,26 @@ export class StageView {
     this.draw(this.year);
   }
 
+  /** Fetches what the photographs show of this letter before anyone asks, so that they are there at once. */
+  private fetch() {
+    for (const { seen } of this.history.file.lines.flatMap((l) => l.stages)) {
+      if (!seen) continue;
+      const picture = new Image();
+      picture.src = viewOf(seen).src;
+      // Unpacked too, or the first look would wait for that.
+      picture.decode().catch(() => {});
+      this.pictures.push(picture);
+    }
+  }
+
+  /** Every pen is put down. */
+  private still() {
+    for (const a of this.actors.values()) a.writing?.stop();
+  }
+
   draw(year: number) {
     if (year !== this.year) {
-      for (const a of this.actors.values()) a.writing?.stop();
+      this.still();
       this.picked = undefined;
     }
     this.year = year;
@@ -289,7 +310,8 @@ export class StageView {
     // Behind the other letters, so that the page never covers them.
     this.root.prepend(group);
     const photo = photos[seen.photo];
-    const [[x, y], [w, h], k] = [seen.at, photo.size, seen.scale];
+    const [[x, y], k] = [seen.at, seen.scale];
+    const { src, box } = viewOf(seen);
     real.replaceChildren();
     // A window on the page: the letter with its neighbours, soft at the edges.
     const { left, top, right, bottom } = windowOn(figure.shape, seen, photo);
@@ -299,9 +321,9 @@ export class StageView {
     const mask = svg('mask', { id, maskUnits: 'userSpaceOnUse', x: left, y: top, width: wide, height: tall }, real);
     svg('rect', { x: left + SOFT, y: top + SOFT, width: wide - 2 * SOFT, height: tall - 2 * SOFT, rx: 60, fill: '#fff', filter: `url(#${id}-soft)` }, mask);
     const view = svg('g', { mask: `url(#${id})` }, real);
-    svg('image', { href: picture(photo), width: w, height: h, transform: `scale(${k}) translate(${-x} ${-y})` }, view);
+    svg('image', { href: src, x: box.left, y: box.top, width: box.width, height: box.height, transform: `scale(${k}) translate(${-x} ${-y})` }, view);
     this.credit.href = photo.source;
-    this.credit.textContent = `${photo.what}. ${photo.credit}. ${photo.licence}`;
+    this.credit.textContent = `${photo.what}. ${photo.credit}. ${photo.licence}${photo.faint ? ', contrast raised' : ''}`;
   }
 
   /** Handwritten forms documented in exactly this year. */

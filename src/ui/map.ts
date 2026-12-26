@@ -8,6 +8,13 @@ import { Glyph } from './glyph';
 const { w: W, h: H } = MAP;
 const SCALE = 0.03;
 
+/** The coast is large, so it comes after the letter, and once. */
+let coast: Promise<ReturnType<typeof feature>> | undefined;
+const coastline = () => (coast ??= import('world-atlas/land-50m.json').then(({ default: world }) => {
+  const topology = world as unknown as Parameters<typeof feature>[0];
+  return feature(topology, topology.objects.land);
+}));
+
 /** Where the letter is, the move it has just made, and dots where it has been. Framed to fit its places. */
 export class MapView {
   private moves = new Map<string, SVGPathElement>();
@@ -38,10 +45,7 @@ export class MapView {
       const label = svg('g', { class: 'label' }, el);
       this.marks.set(line.id, { el, label, glyph: new Glyph(history.file, label) });
     }
-    void import('world-atlas/land-50m.json').then(({ default: world }) => {
-      const topology = world as unknown as Parameters<typeof feature>[0];
-      land.setAttribute('d', path(feature(topology, topology.objects.land)) ?? '');
-    });
+    void coastline().then((shape) => land.setAttribute('d', path(shape) ?? ''));
   }
 
   draw(year: number) {

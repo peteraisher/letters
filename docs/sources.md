@@ -322,8 +322,8 @@ specimen is one unbroken line; no source for that. Closed Carolingian tails exis
 Shown behind the letters traced from them; credits are in `letters/photos/photos.yaml` and on the page.
 
 - [Bible of Maurdramnus, Amiens, Bibliothèque municipale, ms 7, f. 1v](https://commons.wikimedia.org/wiki/File:%C3%89criture_de_Maurdramnus_(Corbie).png)
-  (CC BY 3.0; dated 771–783, so our 777). Our Carolingian a, c and early g are traced from it. The line closing the bowl of the a can hardly
-  be seen in this photograph; we draw it as in the other a's of the page.
+  (CC BY 3.0; dated 771–783, so our 777). Our Carolingian a, c and early g are traced from it. The a is that of "manumitti": its bowl
+  tapers into a hairline towards the stem, above and below. Where the hairline fades out we carry it on; in the a of "libera" it can be seen further.
 - [Vindolanda tablet 291](https://commons.wikimedia.org/wiki/File:Vindolanda_tablet_291.jpg) (CC BY-SA 3.0, by Fæ). The Roman a and c are
   traced from "ad nos iucundiorem", line 6 of the [published reading](https://romaninscriptionsofbritain.org/inscriptions/TabVindol291) (read).
   Its only g, in "rogo" (line 4), is too faint to trace; the long-tailed letter before it is an r. So our g of c. 100 has no photograph.

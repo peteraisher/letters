@@ -86,6 +86,8 @@ export interface Photo {
   light?: boolean;
   /** Stone, leather or metal whose grain and shadows look like ink: `fit missed` cannot tell what was left out. */
   rough?: boolean;
+  /** Hardly any difference between letter and ground: the page shows it with more contrast. We measure it as it is. */
+  faint?: boolean;
   /** What it shows, in a few words. */
   what: string;
   /** Who to thank, and under which licence it may be shown. */

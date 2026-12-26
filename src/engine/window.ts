@@ -6,6 +6,9 @@ export const SOFT = 34;
 /** How far the window reaches past the letter at least, so that the soft edge never touches its ink. */
 const ROOM = 2 * SOFT + 12;
 
+/** The name of the window round one letter in a photograph. */
+export const windowKey = ({ photo, at }: Seen) => `${photo}-${at.map(Math.round).join('-')}`;
+
 export interface Box { left: number; top: number; right: number; bottom: number }
 
 /** The box round a letter's ink. */

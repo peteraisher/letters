@@ -80,6 +80,16 @@ class Tile {
     this.placed = this.size;
   }
 
+  /** Home at once: nobody is looking. */
+  rest() {
+    this.moving?.stop();
+    this.swelling?.stop();
+    this.busy = false;
+    this.size = 0;
+    this.link.classList.remove('back');
+    this.draw(0);
+  }
+
   /** Does a little of what the journey needs beforehand; false when all is ready. */
   prepare = () => this.line.prepare();
 
@@ -108,18 +118,19 @@ class Tile {
   }
 }
 
-document.documentElement.style.setProperty('--ground', grounds.modern);
-atNightfall();
 const grid = document.querySelector<HTMLElement>('#door .tiles')!;
 const tiles = [...alphabet, ...lost].filter((l) => letters.has(l)).map((l) => new Tile(l, grid));
 tiles.find((t) => t.letter === lost[0])?.link.classList.add('lost');
 
+/** The reader is with a letter: this page rests, and is ready when they come back. */
+let away = true;
 /** Where everyone goes when a letter grows, for each letter. */
 let plans = new Map<Tile, Spot[]>();
 /** How many tiles there is room for. */
 let [across, down] = [0, 0];
 /** Notes where each letter stands, which depends on the screen. */
 function survey() {
+  if (away) return;
   const [x, y] = [tiles[0].link.offsetWidth, tiles[0].link.offsetHeight];
   for (const t of tiles) t.spot = { column: Math.round(t.link.offsetLeft / x), row: Math.round(t.link.offsetTop / y) };
   const spots = tiles.map((t) => t.spot);
@@ -138,7 +149,6 @@ function makeRoom() {
     tiles[i].set(to.column - column, to.row - row, to.ink);
   });
 }
-survey();
 addEventListener('resize', survey);
 
 const line = document.getElementById('was')!;
@@ -210,6 +220,7 @@ grid.addEventListener('focusout', () => point());
 const left = [...tiles];
 const fill = () => {
   const until = performance.now() + 10;
+  if (away) return;
   while (left.length && performance.now() < until) left.shift()!.draw();
   if (left.length) requestAnimationFrame(fill);
   else warm();
@@ -217,10 +228,30 @@ const fill = () => {
 // Then the journeys are made ready, while nothing moves, so that none of them stumbles on the way.
 const cold = [...tiles];
 const warm = () => {
+  if (away) return;
   const until = performance.now() + 8;
   while (cold.length && !tiles.some((t) => t.busy) && performance.now() < until) if (!cold[0].prepare()) cold.shift();
   if (cold.length) setTimeout(warm, 20);
+  // And the page behind the door.
+  else void import('./page');
 };
-turn(turns.next().value);
-fill();
-wait();
+
+/** Shows the front page. Gives back how to leave it. */
+export function open(): () => void {
+  away = false;
+  document.documentElement.style.setProperty('--ground', grounds.modern);
+  const leaving = new AbortController();
+  atNightfall(undefined, leaving.signal);
+  survey();
+  turn(turns.next().value);
+  fill();
+  wait();
+  return () => {
+    away = true;
+    leaving.abort();
+    clearTimeout(timer);
+    pointed = shown = undefined;
+    for (const t of tiles) if (t.size || t.busy) t.rest();
+    makeRoom();
+  };
+}

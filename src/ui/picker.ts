@@ -45,16 +45,18 @@ class Past {
   }
 }
 
+/** Kept from one letter to the next. */
+const pasts = new Map<string, Past>();
+
 /** For fingers: every letter as it looked in the year on screen, and a swipe to the one before or after. */
 export class Picker {
-  private pasts = new Map<string, Past>();
   private sheet = html('dialog', { id: 'letters', 'aria-label': 'Choose a letter' }, document.body);
   private title: HTMLElement;
   private tiles = new Map<string, { link: HTMLAnchorElement; view: SVGSVGElement }>();
   private filling = 0;
   private order: string[];
 
-  constructor(rows: string[][], private here: string, button: HTMLElement, private stage: HTMLElement, private year: () => number, private leave: () => void) {
+  constructor(rows: string[][], private here: string, button: HTMLElement, private stage: HTMLElement, private year: () => number, private leave: () => void, gone: AbortSignal) {
     this.order = rows.flat();
     const head = html('header', {}, this.sheet);
     this.title = html('h2', {}, head);
@@ -69,7 +71,7 @@ export class Picker {
       html('b', { 'aria-hidden': 'true' }, link, letter);
       this.tiles.set(letter, { link, view });
     }
-    button.addEventListener('click', () => this.open());
+    button.addEventListener('click', () => this.open(), { signal: gone });
     // Outside the sheet, or on the letter already open: just close.
     this.sheet.addEventListener('click', (e) => {
       const tile = (e.target as Element).closest<HTMLAnchorElement>('.tiles a');
@@ -81,12 +83,13 @@ export class Picker {
       if (matchMedia('(pointer: coarse)').matches) button.blur();
     });
     this.pullable();
-    this.swipeable();
+    this.swipeable(gone);
+    gone.addEventListener('abort', () => (cancelAnimationFrame(this.filling), this.sheet.remove()));
   }
 
   private past(letter: string) {
-    let past = this.pasts.get(letter);
-    if (!past) this.pasts.set(letter, (past = new Past(letter)));
+    let past = pasts.get(letter);
+    if (!past) pasts.set(letter, (past = new Past(letter)));
     return past;
   }
 
@@ -138,10 +141,11 @@ export class Picker {
   }
 
   /** Swipe the stage: the next letter comes in from the side as this one leaves. */
-  private swipeable() {
+  private swipeable(signal: AbortSignal) {
     const { stage, order } = this;
     const peek = html('div', { class: 'peek', hidden: '', 'aria-hidden': 'true' }, stage.parentElement!);
     const view = svg('svg', { viewBox: '-500 -800 1000 1050' }, peek);
+    signal.addEventListener('abort', () => (move(0), peek.remove()));
     let start: { id: number; x: number; y: number } | undefined;
     let way = 0;
     let look: Look | undefined;
@@ -170,7 +174,7 @@ export class Picker {
       // A second finger is a pinch, not a swipe.
       if (start) return void (way && rest(0), (start = undefined));
       if (e.isPrimary && !(e.target as Element).closest('button, a')) start = { id: e.pointerId, x: e.clientX, y: e.clientY };
-    });
+    }, { signal });
     addEventListener('pointermove', (e) => {
       if (!start || e.pointerId !== start.id) return;
       const [x, y] = [e.clientX - start.x, e.clientY - start.y];
@@ -179,7 +183,7 @@ export class Picker {
       const to = x < 0 ? 1 : -1;
       if (to !== way) turn(to);
       move(x);
-    });
+    }, { signal });
     const end = (e: PointerEvent) => {
       if (!start || e.pointerId !== start.id) return;
       const x = e.clientX - start.x;
@@ -188,7 +192,7 @@ export class Picker {
       if (e.type === 'pointerup' && Math.abs(x) >= FAR && look) location.hash = this.address(next(), look);
       else rest(x);
     };
-    addEventListener('pointerup', end);
-    addEventListener('pointercancel', end);
+    addEventListener('pointerup', end, { signal });
+    addEventListener('pointercancel', end, { signal });
   }
 }
