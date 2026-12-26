@@ -4,7 +4,7 @@
  * Points that coincide stay together, smooth joins stay smooth (also from one stroke into the next), and upright or level lines stay so.
  * Options: `stiff=3` trusts the drawing more, `near=40` looks less far around it, `pen` also fits the nib, `raw` accepts light ink on dark, `keep=bar,top` leaves strokes alone,
  * `place` moves and sizes the photograph instead of the drawing, `check` measures how far off it is, and fails if the photograph would lie clearly better elsewhere;
- * it also names holes in the letter that we inked over, and strokes drawn in straight lines where the ink is round. `holes` does only that, quickly, and `missed` only names ink we left out, such as a serif.
+ * it also names holes in the letter that we inked over, and strokes drawn in straight lines where the ink is round. `holes` does only that, quickly, and `missed` only names ink we left out, such as a serif; `added` names ink of ours where the letter has none.
  * `round` rounds the corners of a drawing in straight lines where the ink is round (`round dry` only says what that would gain;
  * `round all` rounds every corner, for a fit to straighten where it should).
  * Letters we may measure but not show are listed in letters/seen.yaml: `e small 510: { file, size, at, scale }`.
@@ -145,6 +145,28 @@ const worst = () => {
 };
 /** Ink spreads a little around every stroke; a part this wide is more than that. From 60 on, `check` fails. */
 const LEFT = 36;
+/** The widest spots of a marked area, no narrower than `least`: [width, x, y] of each. */
+const widest = (deep: number[], least: number) => {
+  const found: number[][] = [];
+  for (let k = 0; k < 12; k++) {
+    const top = deep.reduce((a, v, i) => (v > deep[a] ? i : a), 0);
+    if (2 * deep[top] * STEP < least) break;
+    const [x, y] = spot(top);
+    found.push([Math.round(2 * deep[top] * STEP), x, y]);
+    deep.forEach((_, i) => { const [u, v] = spot(i); if (Math.hypot(u - x, v - y) < 90) deep[i] = 0; });
+  }
+  return found;
+};
+/** A typeface has clean edges, so there ink of ours beside it is a fault: a corner that sticks out, a bar that runs too far. */
+const clean = !stage.seen && /\/faces\/(futura|didot)/.test(seen.file);
+const ADDED = clean ? 20 : LEFT;
+/** Ink of ours where the letter has none. */
+const added = () => {
+  if (stage.seen && (stage.seen.eye || photos[stage.seen.photo].rough)) return [];
+  const d = drawn(stage);
+  return widest(depths(Array.from(d, (v, i) => (v > 0.5 && ink[i] < 0.5 && near[i] ? 1 : 0))), ADDED);
+};
+const over = () => added().map(([size, x, y]) => `, ADDED ink ${size} wide at ${x} ${y}`).join('');
 /** Parts of the letter that we left out, a serif or a whole stroke: ink that hangs together with ours, but that we never drew. [width, x, y] of each. */
 const missed = () => {
   if (stage.seen && (stage.seen.eye || photos[stage.seen.photo].rough)) return [];
@@ -154,19 +176,12 @@ const missed = () => {
   const pool = [...d.keys()].filter((i) => d[i] > 0.5 && ink[i] > 0.5);
   for (const i of pool) ours[i] = 1;
   for (let n = 0; n < pool.length; n++) for (const j of [pool[n] - 1, pool[n] + 1, pool[n] - COLS, pool[n] + COLS]) if (!ours[j] && near[j] && ink[j] > 0.5) { ours[j] = 1; pool.push(j); }
-  const deep = depths(Array.from(d, (v, i) => (ours[i] && v < 0.5 ? 1 : 0)));
-  const found: number[][] = [];
-  for (let k = 0; k < 12; k++) {
-    const top = deep.reduce((a, v, i) => (v > deep[a] ? i : a), 0);
-    if (2 * deep[top] * STEP < LEFT) break;
-    const [x, y] = spot(top);
-    found.push([Math.round(2 * deep[top] * STEP), x, y]);
-    deep.forEach((_, i) => { const [u, v] = spot(i); if (Math.hypot(u - x, v - y) < 90) deep[i] = 0; });
-  }
-  return found;
+  return widest(depths(Array.from(d, (v, i) => (ours[i] && v < 0.5 ? 1 : 0))), LEFT);
 };
 const left = () => missed().map(([size, x, y]) => `, LEFT OUT ink ${size} wide at ${x} ${y}`).join('');
 if (options.includes('missed')) { console.log(`${name} ${id} ${when}${left()}`); if (options.includes('sheet') && missed().length) draw(); process.exit(); }
+
+if (options.includes('added')) { console.log(`${name} ${id} ${when}${clean ? added().some(([size]) => size >= 36) ? ' STICKS OUT' : ' (font)' : ''}${over()}`); if (options.includes('sheet') && added().length) draw(); process.exit(); }
 
 /** Holes in the letter that we inked over, and holes we drew where the scribe left none: [size, x, y] of each. */
 const holes = (mine: ArrayLike<number>, theirs: ArrayLike<number>) => {
@@ -259,6 +274,7 @@ if (options.includes('place') || options.includes('check')) {
     return false;
   };
   const sure = [ax, ay, seen.scale];
+  const [firstInk, firstArea] = [ink, area];
   {
     for (const step of place ? [24, 12, 6, 3] : [18, 9]) for (let round = 0; round < (place ? 3 : 2); round++) {
       const moves = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1], [0, -1.17, 1], [0, 1.17, -1]].map(([x, y, g]) => { let n = 0; while (n < 4 && shift(x * step, y * step, (g * step) / 600)) n++; return n; });
@@ -281,7 +297,7 @@ if (options.includes('place') || options.includes('check')) {
   });
   // Three points is more than noise: the photograph would lie better somewhere else.
   const astray = !place && !stage.seen?.eye && was - now > 0.03;
-  if (!place) { [ax, ay, seen.scale] = sure; process.exitCode = astray || missed().some(([size]) => size >= 60) ? 1 : 0; }
+  if (!place) { [ax, ay, seen.scale] = sure; [ink, area] = [firstInk, firstArea]; process.exitCode = astray || missed().some(([size]) => size >= 60) ? 1 : 0; }
   console.log(`${name} ${id} ${when}: off by ${(was * 100).toFixed(0)}%${astray ? ' MISPLACED' : ''}, ${bare} wide with no ink at ${bx} ${by}${place ? '' : filled() + left()}${bent > 0.012 ? `, drawn STRAIGHT where the ink is round (${(bent * 100).toFixed(1)}%)` : ''}${place ? ` → ${(now * 100).toFixed(0)}%, at ${ax.toFixed(1)}, ${ay.toFixed(1)}, scale ${seen.scale.toFixed(2)}` : ''}`);
   draw();
   process.exit();
@@ -442,7 +458,7 @@ function draw() {
   const over = Object.entries(stage.strokes).map(([, k], i) => { const c = ['#d0103a', '#1060d0', '#109040', '#b06000', '#8020b0'][i % 5]; return `<path d="${ribbonPath(inkStroke(k, stage))}" fill="${c}" fill-opacity=".3" stroke="${c}" stroke-width="6"/><path d="${k.d}" fill="none" stroke="#000" stroke-width="5"/>`; }).join('');
   // For looking: the spots left out numbered on the photograph, in the order they are named, and the masks.
   if (options.includes('sheet')) {
-    const spots = missed().map(([size, x, y], i) => `<circle cx="${x}" cy="${y}" r="${size / 2 + 14}" fill="none" stroke="#f0f" stroke-width="9"/><text x="${x + 34}" y="${y - 30}" font-size="88" font-weight="bold" fill="#f0f">${i + 1}</text>`).join('');
+    const spots = (options.includes('added') ? added() : missed()).map(([size, x, y], i) => `<circle cx="${x}" cy="${y}" r="${size / 2 + 14}" fill="none" stroke="#f0f" stroke-width="9"/><text x="${x + 34}" y="${y - 30}" font-size="88" font-weight="bold" fill="#f0f">${i + 1}</text>`).join('');
     const lines = Object.values(stage.strokes).map((k) => `<path d="${ribbonPath(inkStroke(k, stage))}" fill="#1060d0" fill-opacity=".25" stroke="#1060d0" stroke-width="7"/>`).join('');
     const boxes = ((seen.not ?? []) as number[][]).map(([l, t, r, b]) => `<rect x="${l}" y="${t}" width="${r - l}" height="${b - t}" fill="#f80" fill-opacity=".25"/>`).join('');
     const grid = [-400, -200, 0, 200, 400].map((v) => `<path d="M${v} ${Y}V${Y + H}M${X} ${v - 200}h${W}" stroke="#0aa" stroke-width="2" opacity=".5"/>`).join('');

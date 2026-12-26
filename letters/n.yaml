@@ -133,9 +133,9 @@ lines:
         pen: { width: 106 }
         ends: { cut: 0 }
         strokes:
-          stem: { d: M-257 -700 L-257 0 }
+          stem: { d: M-257 -687 L-257 0, start: { cut: -46.1 } }
           diag: { d: M-381 -745 L378 45, width: 101, start: { cut: 0, point: 90 }, end: { cut: 0, point: 90 } }
-          right: { d: M254 -700 L254 0 }
+          right: { d: M254 -700 L254 -13, end: { cut: -46.1 } }
 
   - id: small
     from: capital

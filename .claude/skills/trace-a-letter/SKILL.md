@@ -42,6 +42,7 @@ Everything runs from the root of the repository. Python tools need `python3 -m v
 - `npm run proof -- x`: read `x-large.png` for the joints and `x-morphs.png` for the in-betweens.
 - `npx vite-node tools/zoom.ts -- J,small,1457,.5,tail,25,144,2` shows one spot of one in-between close up.
 - Open `http://localhost:5199/#X/year` (`npx vite --port 5199`), press "The real one", and check that the caption, the timeline and the map have room. `tools/overlap.js` checks the map for every letter, `tools/phones.js` the layout on phones, `tools/safari.cjs` the letter sheet and the swipe in Safari.
+- `HOW=added SHEET=sheet scripts/check-seen.sh x` marks ink of ours where the letter has none, such as a stem's corner beside a pointed diagonal.
 - In Didot and other print, compare the ends: does the hairline run into its ball, does the stem stay thick as far down as in the original?
 
 ## 5. Merge

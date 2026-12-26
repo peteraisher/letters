@@ -6,6 +6,8 @@ export default defineConfig({
   base: './',
   // The coastline is the one big chunk, and loads on its own after the letter.
   build: { chunkSizeWarningLimit: 600 },
+  // Pictures and measurements that the tools write all the time are none of the page's business.
+  server: { watch: { ignored: ['**/specimens/**', '**/proofs/**', '**/dist/**', '**/*.lock/**'] } },
   plugins: [
     {
       name: 'yaml',
