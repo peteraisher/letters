@@ -236,10 +236,10 @@ lines:
         ends: { round: true }
         seen: { photo: quintilian, at: [620, 495], scale: 7.2 }
         strokes:
-          stem: { d: M-18 -330 C-64 -265 -84 -182 -70 -120, start: { round: false }, end: { round: false } }
-          top: { d: M-18 -330 C28 -394 136 -388 158 -284, start: { round: false } }
-          middle: { d: M-78 -217 C10 -234 98 -239 158 -284, start: { round: false } }
-          bottom: { d: M-70 -120 C-42 2 82 30 187 -31, start: { round: false } }
+          stem: { d: M-18 -334 C-70 -269 -86 -187 -70 -116, start: { round: false }, end: { round: false } }
+          top: { d: M-18 -334 C35 -400 136 -392 164 -254, start: { round: false }, end: { cut: 13, round: false } }
+          middle: { d: M-78 -213 C12 -234 104 -256 217 -290, start: { round: false }, end: { cut: -40, round: false } }
+          bottom: { d: M-70 -116 C-41 11 80 30 187 -31, start: { round: false } }
 
       - year: 1784
         name: Modern face

@@ -187,15 +187,15 @@ lines:
         place: Venice
         at: [12.33, 45.44]
         ground: paper
-        note: One quick turn from stem to bowl.
+        note: No foot. The stem ends in the bowl.
         pen: { width: 92, thin: 0.42, angle: 22 }
         soft: 4
         ends: { round: true }
         serif: { slab: 36, bracket: 46 }
         seen: { photo: venice, at: [2348, 149], scale: 7.5 }
         strokes:
-          stem: { d: M-120 -700 L-110 -38, start: { cut: 24, serif: [48, 0], round: false } }
-          bottom: { d: M-97 -354 C-30 -410 82 -431 156 -384 C263 -316 253 -120 156 -52 C85 -2 -42 6 -110 -38 }
+          stem: { d: M-120 -700 L-110 -10, start: { cut: 24, serif: [48, 0], round: false }, end: { cut: -12.5, round: false } }
+          bottom: { d: M-97 -354 C-30 -410 82 -431 156 -384 C263 -316 253 -120 156 -52 C85 -2 -40 -16 -154 -54.5, end: { cut: 90.9, round: false } }
 
       - year: 1784
         name: Modern face

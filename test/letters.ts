@@ -193,9 +193,9 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
   });
 
   it('turns every corner alike: round for a tool with round ends, square for one without', () => {
-    for (const s of stages.filter((x) => !x.hand)) for (const [key, stroke] of Object.entries(s.strokes)) {
+    for (const s of stages.filter((x) => !x.hand)) for (const [key, stroke, ink] of [...inkStage(s)].map(([k, r]) => [k, s.strokes[k], r] as const)) {
       const parts = new svgPathProperties(stroke.d).getParts();
-      const { a, b, c, nib } = inkStage(s).get(key)!;
+      const { a, b, c, nib } = ink;
       const round = [stroke.start, stroke.end].some((e) => ({ ...s.ends, ...e }).round);
       parts.slice(0, -1).forEach((part, n) => {
         const [p, q] = [part.getTangentAtLength(part.length), parts[n + 1].getTangentAtLength(0)];
@@ -210,6 +210,27 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
         const want = round ? half : half / Math.cos(turn / 2);
         expect(Math.abs(out / want - 1), `${s.name} ${s.year}: ${key}, corner at ${x} ${y}`).toBeLessThan(0.03);
       });
+    }
+  });
+
+  it('hides the round end of a printed stroke in the stroke it joins', () => {
+    for (const s of stages.filter((x) => !x.hand && x.year > 1000)) {
+      const shape = inkStage(s);
+      const inks = Object.entries(s.strokes).map(([key, stroke]) => ({ key, stroke, ink: shape.get(key)! }));
+      for (const { key, stroke, ink } of inks) for (const end of [0, 1] as const) {
+        if (!{ ...s.ends, ...(end ? stroke.end : stroke.start) }.round || ink.runs?.[end]) continue;
+        const { x, y } = brink(ink, end);
+        const others = inks.filter((o) => o.key !== key).map((o) => outline(o.ink));
+        if (!others.some((o) => outside(o, [x, y]) === 0)) continue;
+        // Its middle is in the other stroke; what lies ahead of that may not come out on the far side, as a lobe.
+        const way = ink.angle[end ? ink.angle.length - 1 : 0] + (end ? 0 : Math.PI);
+        const out = Array.from({ length: CAP }, (_, j) => (end ? ink.angle.length - 1 - j : j))
+          .flatMap((i) => [ink.a, ink.b].map((e): Point => [e[2 * i], e[2 * i + 1]]))
+          .filter(([px, py]) => (px - x) * Math.cos(way) + (py - y) * Math.sin(way) > 1)
+          .map((p) => Math.min(...others.map((o) => outside(o, p))));
+        // Futura's ash is traced from the font, which has that bulge.
+        if (!(file.letter === 'Æ' && s.year === 1927)) expect(Math.max(0, ...out), `${s.name} ${s.year}: ${key} comes out of the far side`).toBeLessThan(6);
+      }
     }
   });
 
