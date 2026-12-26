@@ -1,3 +1,5 @@
+import { night } from '../data';
+
 type Attrs = Record<string, string | number>;
 
 export function svg<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Attrs = {}, parent?: Element) {
@@ -16,11 +18,16 @@ export function html<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs
 }
 
 /** At nightfall every colour changes, so the page starts afresh, where it was. Until the reader leaves it, if `gone` says so. */
-export const atNightfall = (before = () => {}, gone?: AbortSignal) =>
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+export function atNightfall(before = () => {}, gone?: AbortSignal) {
+  const dark = matchMedia('(prefers-color-scheme: dark)');
+  const afresh = () => {
     before();
     location.reload();
-  }, { signal: gone });
+  };
+  dark.addEventListener('change', afresh, { signal: gone });
+  // Night may have fallen while the page was being drawn, before anyone listened.
+  if (dark.matches !== night) setTimeout(() => gone?.aborted || afresh());
+}
 
 /** Watches the size of an element until the reader leaves the page. */
 export function watchSize(el: Element, gone: AbortSignal, then: () => void) {
