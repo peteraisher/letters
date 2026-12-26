@@ -166,6 +166,32 @@ export function samples(path: InstanceType<typeof svgPathProperties>): number[] 
   return ts;
 }
 
+/** At most this many samples draw a sharp corner. */
+const TURN = 9;
+/** A sharper turn than this would run out into a spike. */
+const MITRE = rad(120);
+
+/** Where to sample a stroke that no pen wrote, between its round ends. Each sharp corner gets samples of its own, `turn` of the way round it. */
+function stops(path: InstanceType<typeof svgPathProperties>, [first, last]: number[]) {
+  const length = path.getTotalLength();
+  const parts = path.getParts();
+  let done = 0;
+  const sharp = parts.slice(0, -1).flatMap((part, n) => {
+    done += part.length;
+    const [p, q] = [part.getTangentAtLength(part.length), parts[n + 1].getTangentAtLength(0)];
+    if (p.x * q.x + p.y * q.y > 0.95 || done <= first || done >= length - last) return [];
+    return [{ s: done, from: Math.atan2(p.y, p.x), by: Math.atan2(p.x * q.y - p.y * q.x, p.x * q.x + p.y * q.y) }];
+  });
+  // The corners take half the samples at most, so that the curves between them stay smooth.
+  const each = Math.min(TURN, Math.floor(SAMPLES / 2 / Math.max(1, sharp.length)));
+  const rest = SAMPLES - each * sharp.length;
+  const at: { s: number; turn?: number; from?: number; by?: number }[] = [
+    ...Array.from({ length: rest }, (_, i) => ({ s: first + ((1 - Math.cos((Math.PI * i) / (rest - 1))) / 2) * (length - first - last) })),
+    ...sharp.flatMap((corner) => Array.from({ length: each }, (_, k) => ({ ...corner, turn: k / (each - 1) }))),
+  ].sort((x, y) => x.s - y.s);
+  return at;
+}
+
 /** `runs` says whether the stroke runs on into another, or turns a corner into it, at its start and at its end. */
 export function inkStroke(stroke: Stroke, stage: Stage, runs: [boolean, boolean] = [false, false]): Ribbon {
   const pen = penFor(stroke, stage);
@@ -200,14 +226,23 @@ export function inkStroke(stroke: Stroke, stage: Stage, runs: [boolean, boolean]
   });
   // So the samples stop short of it, unless the stroke runs on: then it is as wide as ever where it meets the next.
   const inset = rounding.map((r, which) => (runs[which] ? 0 : r));
-  const ts = samples(path).map((t) => (inset[0] + t * (length - inset[0] - inset[1])) / length);
+  const spots = stops(path, inset);
+  const ts = spots.map(({ s }) => s / length);
   const feet = { a: new Float64Array(SAMPLES * 2), b: new Float64Array(SAMPLES * 2) };
   for (let i = 0; i < SAMPLES; i++) {
     const at = path.getPropertiesAtLength(ts[i] * length);
     [c[2 * i], c[2 * i + 1]] = [at.x, at.y];
-    const heading = Math.atan2(at.tangentY, at.tangentX);
+    const { turn, from = 0, by = 0 } = spots[i];
+    const heading = turn === undefined ? Math.atan2(at.tangentY, at.tangentX) : from + by * turn;
     angle[i] = i ? heading + Math.round((angle[i - 1] - heading) / (2 * Math.PI)) * 2 * Math.PI : heading;
-    const [vx, vy] = reach(-at.tangentY, at.tangentX, swellAt(pen.swell, ts[i]));
+    const side = (way: number) => reach(-Math.sin(way), Math.cos(way), swellAt(pen.swell, ts[i]));
+    let [vx, vy] = side(heading);
+    if (turn !== undefined && !ends.some((e) => e.round) && Math.abs(by) < MITRE) {
+      // A tool with round ends turns round, as the nib does; without them, both edges run on until they meet.
+      const [[px, py], [qx, qy]] = [side(from), side(from + by)];
+      const on = ((qx - px) * Math.sin(from + by) - (qy - py) * Math.cos(from + by)) / Math.sin(by);
+      [vx, vy] = [px + Math.cos(from) * on, py + Math.sin(from) * on];
+    }
     a.set([at.x + vx, at.y + vy], 2 * i);
     b.set([at.x - vx, at.y - vy], 2 * i);
   }
@@ -269,11 +304,12 @@ export function inkStroke(stroke: Stroke, stage: Stage, runs: [boolean, boolean]
       ink[side] = which === 0 ? [...extra, ...ink[side]] : [...ink[side], ...extra];
     }
   });
-  const sizes = samples(path).map((t) => swellAt(pen.swell, t));
+  const sizes = ts.map((t) => swellAt(pen.swell, t));
   const size = Float64Array.from([...Array(CAP).fill(sizes[0]), ...sizes, ...Array(CAP).fill(sizes.at(-1))]);
   return {
     nib: { width: pen.width, thin: pen.thin, angle: pen.angle, size },
-    a: Float64Array.from(ink.a), b: Float64Array.from(ink.b), fold: pen.width * 3 + 60, c: Float64Array.from(ink.c), angle: Float64Array.from(ink.angle), soft: stage.soft ?? 0,
+    a: Float64Array.from(ink.a), b: Float64Array.from(ink.b), fold: pen.width * 3 + (spots.some(({ by = 0 }) => Math.abs(by) > MITRE) ? 120 : 60), // a hairpin leaves a longer loop
+    c: Float64Array.from(ink.c), angle: Float64Array.from(ink.angle), soft: stage.soft ?? 0,
     serif: ends.some((e) => e.serif) ? { a: Float64Array.from(ink.fa), b: Float64Array.from(ink.fb) } : undefined,
   };
 }
@@ -384,11 +420,14 @@ function openTips(stage: Stage) {
   if (stage.hand) return { tips: [], turn: () => undefined };
   const tips = Object.entries(stage.strokes).flatMap(([into, stroke]) => {
     const path = new svgPathProperties(stroke.d);
+    const { width } = penFor(stroke, stage);
+    // One that nearly comes back to where it began would fill its own eye if it were any longer.
+    const [from, to] = [path.getPointAtLength(0), path.getPointAtLength(path.getTotalLength())];
     return ([0, 1] as const).flatMap((end) => {
       const { round = false, cut, serif, point } = { ...stage.ends, ...(end ? stroke.end : stroke.start) };
       if (!round && ((stage.soft ?? 0) < SOFT || [cut, serif, point].some((v) => v !== undefined))) return [];
       const { x, y, tangentX, tangentY } = path.getPropertiesAtLength(end * path.getTotalLength());
-      return [{ into, end, round, x, y, ring: path.getTotalLength() > 2 * penFor(stroke, stage).width, out: Math.atan2(tangentY, tangentX) + (end ? 0 : Math.PI) }];
+      return [{ into, end, round, x, y, ring: path.getTotalLength() > 2 * width, loop: path.getTotalLength() > 2 * width && Math.hypot(from.x - to.x, from.y - to.y) < width, out: Math.atan2(tangentY, tangentX) + (end ? 0 : Math.PI) }];
     });
   });
   type T = (typeof tips)[number];
@@ -404,10 +443,10 @@ export function joints(stage: Stage): [Tip, Tip][] {
   return pairs.sort((m, n) => Number(n[0].into === n[1].into) - Number(m[0].into === m[1].into)).filter(([p, q]) => !met.has(p) && !met.has(q) && met.add(p).add(q));
 }
 
-/** Round ends that meet at a gentle corner. Each is centred on the corner, or there would be a neck. */
+/** Round ends that meet at a corner. Each is centred on it, or there would be a neck, or two lobes side by side. */
 export function corners(stage: Stage): Tip[] {
   const { tips, turn } = openTips(stage);
-  return tips.filter((p) => tips.some((q) => p.round && p.into !== q.into && (turn(p, q) ?? 90) < 75));
+  return tips.filter((p) => tips.some((q) => p.round && p.into !== q.into && (turn(p, q) ?? 180) < 150) && !p.loop);
 }
 
 export function inkStage(stage: Stage): Shape {

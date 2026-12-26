@@ -20,11 +20,10 @@ lines:
         note: The plan of a house, with its door.
         pen: { width: 30 }
         soft: 6
-        ends: { round: true }
         strokes:
           stem: { d: M0 -450 L330 -450 L330 -20 L90 -20 }
-          top: { d: M0 -450 L-330 -450 L-330 -20 }
-          bottom: { d: M-330 -20 L-90 -20 }
+          top: { d: M0 -450 L-330 -450 L-330 -5 }
+          bottom: { d: M-345 -20 L-90 -20 }
 
       - year: -1850
         circa: true

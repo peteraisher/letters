@@ -192,6 +192,27 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
     expect(stages.filter((s) => !s.hand).flatMap((s) => loops(inkStage(s)).filter((l) => !rings.some((r) => l.startsWith(r))).map((l) => `${s.name} ${s.year}: ${l}`))).toEqual([]);
   });
 
+  it('turns every corner alike: round for a tool with round ends, square for one without', () => {
+    for (const s of stages.filter((x) => !x.hand)) for (const [key, stroke] of Object.entries(s.strokes)) {
+      const parts = new svgPathProperties(stroke.d).getParts();
+      const { a, b, c, nib } = inkStage(s).get(key)!;
+      const round = [stroke.start, stroke.end].some((e) => ({ ...s.ends, ...e }).round);
+      parts.slice(0, -1).forEach((part, n) => {
+        const [p, q] = [part.getTangentAtLength(part.length), parts[n + 1].getTangentAtLength(0)];
+        const turn = Math.acos(Math.max(-1, Math.min(1, p.x * q.x + p.y * q.y)));
+        if (turn < 0.35 || turn > 2 || penFor(stroke, s).thin < 1) return;
+        const { x, y } = part.getPointAtLength(part.length);
+        const at = [...nib!.size.keys()].filter((i) => Math.hypot(c[2 * i] - x, c[2 * i + 1] - y) < 0.1);
+        // Out from the corner, half-way between the two lines: as far as the tool's rim, or as the square corner's tip.
+        const [ux, uy] = [p.x - q.x, p.y - q.y].map((v) => v / Math.hypot(p.x - q.x, p.y - q.y));
+        const out = Math.max(...at.flatMap((i) => [a, b].map((e) => (e[2 * i] - x) * ux + (e[2 * i + 1] - y) * uy)));
+        const half = (nib!.width / 2) * nib!.size[at[0]];
+        const want = round ? half : half / Math.cos(turn / 2);
+        expect(Math.abs(out / want - 1), `${s.name} ${s.year}: ${key}, corner at ${x} ${y}`).toBeLessThan(0.03);
+      });
+    }
+  });
+
   it('does not lift the pen in the middle of a stroke', () => {
     // The Gothic g closes its bowl first; that its tail then starts where the bowl's left side ended is a guess.
     expect(stages.filter((s) => s.hand && !(file.letter === 'G' && s.year === 1250)).flatMap(split)).toEqual([]);

@@ -32,7 +32,7 @@ Drawings and photographs that hold most of the alphabet. The cuts we show are in
 
 ## B
 
-- The house plan (Gardiner's O1) as the source of bēt is the usual reading (as for E). The Egyptian sign is drawn after its shape, not traced.
+- The house plan (Gardiner's O1) as the source of bēt is the usual reading (as for E). The Egyptian sign is drawn after its shape, not traced. Its corners and the ends at the door are square, as in Noto Sans Egyptian Hieroglyphs.
 - B with its bowl on the left: Thompson's tables, scans 355–6, plaster at Pompeii and papyrus of 103. That the two bowls became the tall stroke
   and the old stem the new bowl is our reading of the forms in his rows, which show the steps side by side.
 - Venice, 1471: the b of the Quintilian page. A cut of it stands behind B, D, P and R.

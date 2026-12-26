@@ -171,7 +171,11 @@ export function loops(shape: Shape): string[] {
   return [...shape].flatMap(([key, r]) => [r.a, r.b].flatMap((side) => {
     const e = unfold(side, r.fold);
     const p = Array.from({ length: e.length / 2 }, (_, i) => at(e, i)).filter((q, i, all) => !i || apart(q, all[i - 1]) > 0.01);
-    const turn = ([a, b]: Point, [c, d]: Point, [x, y]: Point) => Math.sign((c - a) * (y - b) - (d - b) * (x - a));
+    // On a straight line, rounding alone can put a point on either side.
+    const turn = ([a, b]: Point, [c, d]: Point, [x, y]: Point) => {
+      const off = ((c - a) * (y - b) - (d - b) * (x - a)) / Math.hypot(c - a, d - b);
+      return Math.abs(off) < 0.01 ? 0 : Math.sign(off);
+    };
     for (let i = 0; i < p.length - 3; i++) {
       let run = 0;
       for (let j = i + 2; j < p.length - 1 && run < 260; j++) {
