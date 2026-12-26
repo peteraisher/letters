@@ -97,6 +97,8 @@ main { position: relative; }
 /* On one line, even where that is wider than the letter's own place; its empty ends must not cover a neighbour's buttons. */
 .choices { margin: 0 -60px; white-space: nowrap; pointer-events: none; }
 .choices button { pointer-events: auto; }
+.choices.stacked { margin: 0 -10px; white-space: normal; }
+.choices.stacked > * { margin-top: 5px; white-space: nowrap; }
 .write { margin: 8px 3px 0; min-height: 32px; padding: 4px 13px; font-size: 14px; }
 .picked { fill: var(--ink); }
 @media (max-width: 700px) {

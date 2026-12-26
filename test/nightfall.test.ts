@@ -1,10 +1,15 @@
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 
 // The colours are chosen when the code loads, and the page listens for nightfall only once it is drawn.
 let dark = false;
 let heard: (() => void)[] = [];
 const reload = vi.fn();
 
+// The first load is slow on a busy computer: once beforehand, so that it does not count against a test.
+beforeAll(async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {} }));
+  await import('../src/ui/dom');
+}, 60_000);
 beforeEach(() => {
   [dark, heard] = [false, []];
   reload.mockClear();

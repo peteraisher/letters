@@ -13,11 +13,16 @@ const TALL = 740;
 /** Pixels kept clear above for the year, and below for captions. */
 const HEAD = 76;
 const FOOT = 150;
+/** Pixels a caption and its two buttons like to have. */
+const COLUMN = 200;
 /** On a phone there is room for one caption: upright below the letters, on its side to the left of them. The style sheet has the same two. */
 const NARROW = matchMedia('(max-width: 700px)');
 const LOW = matchMedia('(max-height: 500px)');
 /** Lying down: pixels kept for the caption on the left, and for the map and the buttons on the right. */
 const ASIDE = { left: 232, right: 234 };
+
+/** Long words may break where their column is too narrow, and only there: a soft hyphen shows only at the end of a line. */
+const breakable = (text: string) => text.replace('Contrapollonopolis', 'Contra\u00ADpollono\u00ADpolis').replace('Blackletter', 'Black\u00ADletter').replace('handwriting', 'hand\u00ADwriting');
 
 /** A caption fades while its form is still leaving its parent, or turning into the next. */
 const clarity = (f: Figure) => settled(f) * Math.min(1, f.near * 5);
@@ -180,7 +185,7 @@ export class StageView {
 
     const figures = this.inRow(this.history.figures(year));
     const rooms = figures.map(slot);
-    const total = rooms.reduce((sum, r) => sum + r.left + r.right, 0);
+    let total = rooms.reduce((sum, r) => sum + r.left + r.right, 0);
     const low = figures.map(drop);
     // What hangs over from next door. A neighbour that is only half here leaves room for the one behind it.
     const beside = (i: number, way: 1 | -1): number => {
@@ -196,6 +201,19 @@ export class StageView {
     const tallest = Math.max(TALL, ...[...reaches].map(([f, r]) => r.up * f.present));
     let k = Math.min((w - left - right) / total, Math.max(80, h - head - under) / (tallest + deepest));
     let middle = (left + w - right) / 2;
+    // On a low screen letters are small and their columns with them: these widen as far as the row has room, for the captions.
+    if (!single) {
+      const open = figures.map((f) => f.weight / f.size);
+      const column = Math.min(COLUMN, (0.7 * w) / open.reduce((sum, o) => sum + o, 0));
+      rooms.forEach((room, i) => {
+        const least = (open[i] * column) / 2 / k;
+        room.left = Math.max(room.left, least);
+        room.right = Math.max(room.right, least);
+      });
+      total = Math.max(total, Math.min(w / k, rooms.reduce((sum, room) => sum + room.left + room.right, 0)));
+      const wide = rooms.reduce((sum, room) => sum + room.left + room.right, 0);
+      if (wide > total) rooms.forEach((room) => { room.left *= total / wide; room.right *= total / wide; });
+    }
     const foot = () => Math.min(h - under - deepest * k, Math.max(h / 2 + 330 * k, single ? head + tallest * k : 0));
 
     // Each form has a slot; until it is fully apart it sits part-way back inside its parent.
@@ -273,8 +291,8 @@ export class StageView {
       const { stage, line } = f;
       const { name, when, note, write, link } = actor.text;
       const lost = line.until !== undefined && !line.onward;
-      name.textContent = stage.name;
-      when.textContent = lost && width < 100 ? `until ${formatYear(line.until!)}` : lost ? `${formatDate(stage)}, gone by ${formatYear(line.until!)}` : `${stage.place}, ${formatDate(stage)}`;
+      name.textContent = breakable(stage.name);
+      when.textContent = lost && width < 100 ? `until ${formatYear(line.until!)}` : lost ? `${formatDate(stage)}, gone by ${formatYear(line.until!)}` : breakable(`${stage.place}, ${formatDate(stage)}`);
       note.textContent = width < 190 ? '' : (stage.note ?? '');
       const hand = stage.hand;
       const ready = !!hand && f.near > 0.97 && Math.abs(year - stage.year) < 1;
@@ -296,8 +314,34 @@ export class StageView {
         this.reveal(actor, false);
       }
     }
+    if (!single) this.part(slots.keys());
     const names = figures.map((f) => f.stage.name).join(', ');
     this.root.setAttribute('aria-label', `${this.history.file.letter}, ${formatYear(year)}: ${names}`);
+  }
+
+  /** Buttons stand on one line, wider than their caption. Where that line runs into the caption beside it, they go below one another. */
+  private part(ids: Iterable<string>) {
+    const rows = [...ids].map((id) => this.actors.get(id)!.caption).map((caption) => {
+      const parts = [...caption.children] as HTMLElement[];
+      const choices = parts.pop()!;
+      choices.classList.remove('stacked');
+      return { choices, parts };
+    });
+    const boxes = (of: Element[]) => of.map((e) => {
+      const text = document.createRange();
+      text.selectNodeContents(e);
+      return e.matches('button, a') ? e.getBoundingClientRect() : text.getBoundingClientRect();
+    }).filter((r) => r.width);
+    const all = rows.map(({ choices, parts }) => ({ buttons: boxes([...choices.children]), text: boxes(parts) }));
+    const touch = (a: DOMRect, b: DOMRect) => a.left < b.right + 4 && b.left < a.right + 4 && a.top < b.bottom + 2 && b.top < a.bottom + 2;
+    rows.forEach(({ choices, parts }, i) => {
+      const { buttons } = all[i];
+      const hit = buttons.length > 1 && all.some((other, j) => j !== i && buttons.some((a) => [...other.text, ...other.buttons].some((b) => touch(a, b))));
+      choices.classList.toggle('stacked', hit);
+      // On a low screen a note can push them onto the buttons of the page: then it makes way.
+      const page = boxes([...document.querySelectorAll('#controls button')]);
+      if (boxes([...choices.children]).some((a) => page.some((b) => touch(a, b)))) parts.at(-1)!.textContent = '';
+    });
   }
 
   /** Lays the letter over a photograph of the very one it was traced from. */
