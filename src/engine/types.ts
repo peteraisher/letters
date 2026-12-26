@@ -22,6 +22,8 @@ export interface End {
    * For two legs that meet, give the angle of the other leg. Needs `cut`.
    */
   point?: number;
+  /** With `point`: how much of the end stays flat, from that corner on. For two legs that meet, the width of their shared top. */
+  flat?: number;
   /** Round the end off. */
   round?: boolean;
   /** How far this end's serif curves back along the stroke, where it differs from the stage's. */

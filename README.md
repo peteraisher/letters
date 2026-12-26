@@ -30,13 +30,13 @@ Forms are drawn as **strokes, not outlines**: a centre line, and the pen that mo
 | `note` | At most 45 characters: it is read while the letters move. Playback waits long enough to read what is new. |
 | `d` | Centre line, as SVG path data. Baseline `y=0`, x-height about `-470`, cap height `-700`, centred on `x=0`. |
 | `pen` | `width`; `thin` (1 round point, 0.2 broad nib); `angle` in degrees; `swell` for pressure along the stroke. |
-| `ends`, `start`, `end` | `round`, `cut` (angle of the end), `serif` (reach to left and right), `point` (trim to a point along this angle). |
+| `ends`, `start`, `end` | `round`, `cut` (angle of the end), `serif` (reach to left and right), `point` (trim to a point along this angle), `flat` (with `point`: leave this much of the end blunt). |
 | `seen` | The real letter this was traced from: `photo` (in `letters/photos/photos.yaml`; `light: true` there means pale ink on dark), `at` (pixel under the origin) and `scale` (units to a pixel). `npm run seen` draws every such letter over its photograph. |
 | `hand` | The tool, stroke `order` (a leading `-` means drawn from end to start) and `pace`. |
 
 To keep a morph clean, draw a strand in the same direction in every stage, and let strokes that touch share a point.
 Where a stroke ends on another, carry it to the far edge and `cut` it along that edge; for a pointed top, run both
-strokes to one height and trim them with `point`.
+strokes to one height and trim them with `point`; if the top is blunt, give both the same `flat`, the distance between their outer corners.
 Each form holds until the last step before the next one, so every year marked on the timeline shows documented forms.
 Grounds and inks are in `letters/palette.yaml`. On a dark screen the strokes are light instead of ink, and brighten where they cross: `lights` holds those colours, and the dark grounds are worked out from the pale ones (`src/engine/night.ts`). Photographs keep the inks.
 

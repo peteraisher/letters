@@ -158,8 +158,8 @@ lines:
         serif: { slab: 24, bracket: 2 }
         seen: { photo: didot, at: [732.3, 2056.1], scale: 9.41 }
         strokes:
-          right: { d: M204 0 L-23 -698, start: { serif: [72, 72] }, end: { point: 73.9 } }
-          left: { d: M-190 0 L12 -698, width: 27, start: { serif: [92, 92] }, end: { point: -72 } }
+          right: { d: M204 0 L-23 -698, start: { serif: [72, 72] }, end: { point: 73.9, flat: 36.9 } }
+          left: { d: M-190 0 L12 -698, width: 27, start: { serif: [92, 92] }, end: { point: -72, flat: 36.9 } }
           bar: { d: M176 -262 L-128 -262, width: 23, start: { cut: 108 }, end: { cut: 73.9 } }
 
       - year: 1816
@@ -185,8 +185,8 @@ lines:
         pen: { width: 104 }
         ends: { cut: 0 }
         strokes:
-          right: { d: M283 0 L-53 -744, end: { point: 65.7 } }
-          left: { d: M-283 0 L53 -744, end: { point: -65.7 } }
+          right: { d: M283 0 L-53 -744, end: { point: 65.7, flat: 8.1 } }
+          left: { d: M-283 0 L53 -744, end: { point: -65.7, flat: 8.1 } }
           bar: { d: M241 -220 L-241 -220, width: 100, start: { cut: 114.3 }, end: { cut: 65.7 } }
 
   - id: small

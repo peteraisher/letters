@@ -242,7 +242,7 @@ export function inkStroke(stroke: Stroke, stage: Stage, runs: [boolean, boolean]
     b[i] += feet.b[i];
   }
   ends.forEach((end, which) => {
-    if (end.point !== undefined) trim(a, b, which === 0 ? 0 : SAMPLES - 1, which === 0 ? 1 : SAMPLES - 2, end.point);
+    if (end.point !== undefined) trim(a, b, which === 0 ? 0 : SAMPLES - 1, which === 0 ? 1 : SAMPLES - 2, end.point, end.flat);
   });
 
   const ink = { a: [...a], b: [...b], c: [...c], angle: [...angle], fa: [...feet.a], fb: [...feet.b] };
@@ -346,7 +346,7 @@ export function unfold(raw: Float64Array, longest: number) {
 }
 
 /** Slides ink that lies beyond a line through one corner of the end back onto that line. */
-function trim(a: Float64Array, b: Float64Array, tip: number, inside: number, angle: number) {
+function trim(a: Float64Array, b: Float64Array, tip: number, inside: number, angle: number, flat = 0) {
   const at = (e: Float64Array, i: number) => [e[2 * i], e[2 * i + 1]] as const;
   // Along the end's edge, then along the trimming line, pointed into the stroke.
   const [ax, ay] = at(a, tip);
@@ -357,7 +357,9 @@ function trim(a: Float64Array, b: Float64Array, tip: number, inside: number, ang
   const [ex, ey] = [bx - ax, by - ay];
   // Start from the corner whose line crosses the stroke, not the one whose line leaves it.
   const lean = (lx * iy - ly * ix) / (ex * iy - ey * ix || 1);
-  const [cx, cy, sign] = lean > 0 ? [ax, ay, 1] : [bx, by, -1];
+  const sign = lean > 0 ? 1 : -1;
+  const kept = (sign * flat) / (Math.hypot(ex, ey) || 1);
+  const [cx, cy] = [(sign > 0 ? ax : bx) + ex * kept, (sign > 0 ? ay : by) + ey * kept];
   const across = (ex * ly - ey * lx) * sign;
   for (const e of [a, b]) {
     for (let i = 0; i < SAMPLES; i++) {

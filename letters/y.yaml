@@ -48,8 +48,8 @@ lines:
         pen: { width: 78 }
         ends: { cut: 0 }
         strokes:
-          left: { d: M12 -355 L-225 -700 }
-          right: { d: M-5 -355 L215 -700 }
+          left: { d: M12 -355 L-225 -700, start: { point: 57.5, flat: 76.5 } }
+          right: { d: M-5 -355 L215 -700, start: { point: -55.5, flat: 76.5 } }
           stem: { d: M3 -385 L3 0 }
 
       - year: 1927
@@ -60,8 +60,8 @@ lines:
         pen: { width: 104 }
         ends: { cut: 0 }
         strokes:
-          left: { d: M5 -305 L-221 -700 }
-          right: { d: M-5 -305 L221 -700 }
+          left: { d: M5 -305 L-221 -700, start: { point: 60.2, flat: 109.8 } }
+          right: { d: M-5 -305 L221 -700, start: { point: -60.2, flat: 109.8 } }
           stem: { d: M0 -360 L0 0, width: 106 }
 
   - id: small
@@ -120,7 +120,7 @@ lines:
         ground: handbill
         pen: { width: 75 }
         strokes:
-          left: { d: M15 -10 L-143 -455, start: { cut: 0 }, end: { cut: 0 } }
+          left: { d: M12 -10 L-143 -455, start: { cut: 0 }, end: { cut: 0 } }
           right: { d: M12 -10 L157 -455, start: { cut: 0 }, end: { cut: 0 } }
           stem: { d: M12 -10 L-20 90 C-45 165 -65 192 -110 192 L-160 190, start: { cut: 0 }, end: {} }
 

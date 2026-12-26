@@ -83,9 +83,9 @@ lines:
         serif: { slab: 4, bracket: 70 }
         seen: { photo: trajan, at: [1917.0, 464.2], scale: 5.73, eye: true }
         strokes:
-          stem: { d: M-310 -688 L-310 -12, width: 40, start: { cut: 0, serif: [44, 0] }, end: { cut: 0, serif: [44, 44] } }
-          diag: { d: M-310 -688 L310 -12, width: 66, start: { cut: 0 }, end: { cut: 0 } }
-          right: { d: M310 -688 L310 -12, width: 40, start: { cut: 0, serif: [44, 44] }, end: { cut: 0 } }
+          stem: { d: M-305 -706 L-305 -12, width: 40, start: { cut: 0, point: -43.1 }, end: { cut: 0, serif: [44, 44] } }
+          diag: { d: M-373.3 -706 L368.3 -12, width: 66, start: { cut: 0, point: 90 }, end: { cut: 0, point: 90 } }
+          right: { d: M300 -694 L300 -12, width: 40, start: { cut: 0, serif: [44, 44] }, end: { cut: 0, point: -43.1 } }
 
       - year: 1784
         name: Modern face
@@ -97,7 +97,7 @@ lines:
         serif: { slab: 13, bracket: 14 }
         strokes:
           stem: { d: M-218 -700 L-218 0, width: 16, start: { cut: 0, serif: [110, 0] }, end: { cut: 0, serif: [110, 110] } }
-          diag: { d: M-185 -700 L267 12, end: { cut: 0, point: 90 } }
+          diag: { d: M-185 -700 L264.9 12, end: { cut: 0, point: 90 } }
           right: { d: M215 -700 L215 12, width: 16, start: { cut: 0, serif: [110, 110] } }
 
       - year: 1816

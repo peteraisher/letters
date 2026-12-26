@@ -291,9 +291,43 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
         const rests = Object.entries(s.strokes).some(([k, o]) => k !== key && outside(outline(inkStroke(o, s)), [x, y]) < 3);
         return { key, w, x, y, away, rests };
       }));
+      const inks = Object.values(s.strokes).map((o) => outline(inkStroke(o, s)));
+      // Between the outer corners of two legs the top is full of ink, not two points with a notch.
+      tips.forEach((p, i) => tips.slice(i + 1).forEach((q) => {
+        const wide = Math.hypot(q.x - p.x, q.y - p.y);
+        if (q.key === p.key || q.away !== p.away || wide > 60) return;
+        const bare = [0.1, 0.3, 0.5, 0.7, 0.9].some((t) => inks.every((o) => outside(o, [p.x + (q.x - p.x) * t, p.y + (q.y - p.y) * t]) > 0.5));
+        if (bare) open.push(`${s.name} ${s.year}: a notch ${wide.toFixed(1)} wide between ${p.key} and ${q.key}`);
+      }));
       for (const p of tips) if (!p.rests && !tips.some((q) => q.key !== p.key && q.away === p.away && Math.hypot(q.x - p.x, q.y - p.y) < 40)) open.push(`${s.name} ${s.year}: ${p.w} of ${p.key} ends at ${Math.round(p.x)} ${Math.round(p.y)}, with no other leg's point there`);
     }
     expect(open).toEqual([]);
+  });
+
+  it('lets no corner of one leg stick out past the other where two legs stand on one foot', () => {
+    const barbs: string[] = [];
+    for (const s of stages.filter((x) => !x.hand)) {
+      const inks = Object.entries(s.strokes).map(([key, stroke]) => ({ key, stroke, ink: inkStroke(stroke, s) }));
+      const ends = inks.flatMap(({ key, stroke, ink }) => (['start', 'end'] as const).flatMap((w) => {
+        const end = { ...s.ends, ...stroke[w] };
+        if (end.round || end.serif) return [];
+        const [i, step] = w === 'start' ? [CAP, 1] : [ink.a.length / 2 - 1 - CAP, -1];
+        const [tip, back] = [i, i + 12 * step].map((n) => [ink.a, ink.b].map((e): Point => [e[2 * n], e[2 * n + 1]]).sort((p, q) => p[0] - q[0]));
+        return [{ key, tip, middle: back[0][0] + back[1][0] }];
+      }));
+      ends.forEach((p, i) => ends.slice(i + 1).forEach((q) => {
+        const levels = [...p.tip, ...q.tip].map(([, y]) => y);
+        if (p.key === q.key || Math.max(...levels) - Math.min(...levels) > 1.5) return;
+        const [l, r] = p.middle < q.middle ? [p, q] : [q, p];
+        if (l.tip[0][0] > r.tip[1][0] || r.tip[0][0] > l.tip[1][0]) return; // they do not touch
+        // The leg that goes right must not reach further left than the other, nor the other way round.
+        // A third stroke, such as the top bar of Æ, may hide it.
+        const hidden = (c: Point) => inks.some((o) => o.key !== p.key && o.key !== q.key && outside(outline(o.ink), c) < 0.5);
+        const out = Math.max(...[[l.tip[0], r.tip[0]], [l.tip[1], r.tip[1]]].map(([a, b]) => (hidden(a) || hidden(b) ? 0 : a[0] - b[0])));
+        if (out > 1) barbs.push(`${s.name} ${s.year}: ${l.key} and ${r.key} cross, and a corner sticks out by ${out.toFixed(1)}`);
+      }));
+    }
+    expect(barbs).toEqual([]);
   });
 
   it('dates each form by the column of the table it was taken from', () => {

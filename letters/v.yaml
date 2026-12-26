@@ -95,8 +95,8 @@ lines:
         ends: { cut: 0 }
         serif: { slab: 13, bracket: 14 }
         strokes:
-          left: { d: M43 30 L-229 -700, start: { cut: 0, point: 69.6 }, end: { cut: 0, serif: [110, 110] } }
-          right: { d: M-2 30 L270 -700, width: 15, start: { cut: 0, point: -69.6 }, end: { cut: 0, serif: [110, 110] } }
+          left: { d: M43 30 L-229 -700, start: { cut: 0, point: 69.6, flat: 15.3 }, end: { cut: 0, serif: [110, 110] } }
+          right: { d: M-2 30 L270 -700, width: 15, start: { cut: 0, point: -69.6, flat: 15.3 }, end: { cut: 0, serif: [110, 110] } }
 
       - year: 1898
         name: Grotesque
@@ -106,8 +106,8 @@ lines:
         pen: { width: 78 }
         ends: { cut: 0 }
         strokes:
-          left: { d: M-1 0 L-263 -700 }
-          right: { d: M-19 0 L238 -700 }
+          left: { d: M-1 0 L-263 -700, start: { point: 69.8, flat: 65.2 } }
+          right: { d: M-19 0 L238 -700, start: { point: -69.5, flat: 65.2 } }
 
       - year: 1927
         name: Geometric
@@ -116,8 +116,8 @@ lines:
         ground: modern
         pen: { width: 104 }
         strokes:
-          left: { d: M49 47 L-253 -700, start: { cut: 0, point: 68 }, end: { cut: 0 } }
-          right: { d: M-52 47 L250 -700, start: { cut: 0, point: -68 }, end: { cut: 0 } }
+          left: { d: M49 47 L-253 -700, start: { cut: 0, point: 68, flat: 11.2 }, end: { cut: 0 } }
+          right: { d: M-52 47 L250 -700, start: { cut: 0, point: -68, flat: 11.2 }, end: { cut: 0 } }
 
   - id: small
     from: capital
@@ -157,8 +157,8 @@ lines:
         pen: { width: 84 }
         serif: { slab: 14, bracket: 14 }
         strokes:
-          left: { d: M42 22 L-131 -420, start: { cut: 0, point: 67 }, end: { cut: 0, serif: [70, 70] } }
-          right: { d: M-4 22 L182 -420, width: 15, start: { cut: 0, point: -67 }, end: { cut: 0, serif: [60, 70] } }
+          left: { d: M42 22 L-131 -420, start: { cut: 0, point: 67, flat: 7.2 }, end: { cut: 0, serif: [70, 70] } }
+          right: { d: M-4 22 L182 -420, width: 15, start: { cut: 0, point: -67, flat: 7.2 }, end: { cut: 0, serif: [60, 70] } }
 
       - year: 1898
         name: Grotesque
@@ -167,8 +167,8 @@ lines:
         ground: handbill
         pen: { width: 75 }
         strokes:
-          left: { d: M2 0 L-166 -455, start: { cut: 0 }, end: { cut: 0 } }
-          right: { d: M-10 0 L151 -455, start: { cut: 0 }, end: { cut: 0 } }
+          left: { d: M2 0 L-166 -455, start: { cut: 0, point: 70.5, flat: 67.8 }, end: { cut: 0 } }
+          right: { d: M-10 0 L151 -455, start: { cut: 0, point: -69.7, flat: 67.8 }, end: { cut: 0 } }
 
       - year: 1927
         name: Geometric
@@ -177,8 +177,8 @@ lines:
         ground: modern
         pen: { width: 98 }
         strokes:
-          left: { d: M50 26 L-172 -442, start: { cut: 0, point: 64.6 }, end: { cut: 0 } }
-          right: { d: M-50 26 L172 -442, start: { cut: 0, point: -64.6 }, end: { cut: 0 } }
+          left: { d: M50 26 L-172 -442, start: { cut: 0, point: 64.6, flat: 8.5 }, end: { cut: 0 } }
+          right: { d: M-50 26 L172 -442, start: { cut: 0, point: -64.6, flat: 8.5 }, end: { cut: 0 } }
 
   - id: textura
     from: small

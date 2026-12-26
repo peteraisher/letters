@@ -93,10 +93,10 @@ lines:
         serif: { slab: 4, bracket: 70 }
         seen: { photo: trajan, at: [2031.3, 684.3], scale: 5.49, eye: true }
         strokes:
-          stem: { d: M-300 -688 L-350 -12, width: 40, start: { cut: 0 }, end: { cut: 0, serif: [44, 44] } }
-          down: { d: M-300 -688 L0 -4, width: 66, start: { cut: 0 }, end: { cut: 0 } }
-          up: { d: M300 -688 L0 -4, width: 40, start: { cut: 0 }, end: { cut: 0 } }
-          last: { d: M300 -688 L350 -12, width: 66, start: { cut: 0 }, end: { cut: 0, serif: [44, 44] } }
+          stem: { d: M-280 -706 L-350 -12, width: 40, start: { cut: 0, point: -62.9 }, end: { cut: 0, serif: [44, 44] } }
+          down: { d: M-337 -706 L25 -4, width: 66, start: { cut: 0, point: 84.3 }, end: { cut: 0, point: 61.6 } }
+          up: { d: M345.7 -706 L-34.7 -4, width: 40, start: { cut: 0, point: -85 }, end: { cut: 0, point: -62.9 } }
+          last: { d: M289.9 -706 L350 -12, width: 66, start: { cut: 0, point: 61.6 }, end: { cut: 0, serif: [44, 44] } }
 
       - year: 1784
         name: Modern face
@@ -109,7 +109,7 @@ lines:
         strokes:
           stem: { d: M-285 -700 L-285 0, width: 16, start: { cut: 0, serif: [110, 0] }, end: { cut: 0, serif: [110, 110] } }
           down: { d: M-233 -700 L9 0, width: 97, end: { cut: 0, point: 71 } }
-          up: { d: M190 -700 L-49 0, width: 14 }
+          up: { d: M190 -700 L-49 0, width: 14, end: { point: -70.9 } }
           last: { d: M242 -700 L242 0, start: { cut: 0, serif: [0, 110] }, end: { cut: 0, serif: [110, 110] } }
 
       - year: 1898
@@ -133,10 +133,10 @@ lines:
         pen: { width: 100 }
         ends: { cut: 0 }
         strokes:
-          stem: { d: M-186 -740 L-334 0, start: { cut: 0, point: -66.2 } }
-          down: { d: M-284 -740 L53 25, start: { cut: 0, point: 78.7 }, end: { cut: 0, point: 66.2 } }
-          up: { d: M284 -740 L-53 25, start: { cut: 0, point: -78.7 }, end: { cut: 0, point: -66.2 } }
-          last: { d: M186 -740 L334 0, start: { cut: 0, point: 66.2 } }
+          stem: { d: M-186 -740 L-334 0, start: { cut: 0, point: -66.2, flat: 7.6 } }
+          down: { d: M-284 -740 L53 25, start: { cut: 0, point: 78.7, flat: 7.6 }, end: { cut: 0, point: 66.2, flat: 3.3 } }
+          up: { d: M284 -740 L-53 25, start: { cut: 0, point: -78.7, flat: 7.6 }, end: { cut: 0, point: -66.2, flat: 3.3 } }
+          last: { d: M186 -740 L334 0, start: { cut: 0, point: 66.2, flat: 7.6 } }
 
   - id: small
     from: capital
