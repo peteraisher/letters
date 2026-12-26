@@ -1,7 +1,7 @@
 # A fish or a door; then a triangle; then its own mirror image.
 letter: D
 # What it was, for the front page.
-was: { what: "a fish, or a door" }
+was: { what: "a fish, or a door", quiet: true }
 
 strands:
   stem: { ink: crimson, story: "one side → stem → round bowl" }

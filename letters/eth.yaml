@@ -1,7 +1,7 @@
 # A d with a line across it.
 letter: Ð
 # What it was, for the front page.
-was: { what: "a D", year: 113 }
+was: { what: "a D", year: 113, quiet: true }
 
 strands:
   stem: { ink: crimson, story: "one side → stem → round bowl" }

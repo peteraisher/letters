@@ -1,6 +1,6 @@
 letter: C
 # What it was, for the front page.
-was: { what: "a throwing stick, perhaps" }
+was: { what: "a throwing stick, perhaps", quiet: true }
 
 # Two strokes for its whole life: down the back, and across the top.
 strands:

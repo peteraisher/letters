@@ -397,6 +397,8 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
     const { stages: way } = new Lineage(file);
     expect(`${file.letter} was ${file.was.what}.`.length).toBeLessThanOrEqual(32);
     expect(file.was.what).not.toMatch(/[.]$/);
+    // What is unsure, or little known, does not push itself forward.
+    if (/perhaps|guess|\bor\b/.test(file.was.what) || !/[A-Z]/.test(file.letter)) expect(file.was.quiet).toBe(true);
     if (file.was.year) expect(way.at(-1)!.year).toBe(file.was.year);
     expect(way.length).toBeGreaterThan(1);
   });

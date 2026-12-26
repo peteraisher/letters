@@ -24,7 +24,7 @@ Forms are drawn as **strokes, not outlines**: a centre line, and the pen that mo
 | Field | Meaning |
 | --- | --- |
 | `strands` | A stroke followed through its whole life. The same strand is the same ink everywhere. |
-| `was` | Ends the sentence “A was …” on the front page: `what`, and the `year` it looked like that if not the first. Say “perhaps” where the sources do. |
+| `was` | Ends the sentence “A was …” on the front page: `what`, and the `year` it looked like that if not the first. Say “perhaps” where the sources do. `quiet: true` keeps a letter from taking a turn by itself: its origin is unsure or dull, or few readers know the letter. |
 | `lines` | A lineage. `from` names the line it grows out of; it divides on the way to its first form. `until` marks it as lost. |
 | `begins` | The other letter a line began as. Its early forms are borrowed, both pages show the parting, and each links to the other. |
 | `note` | At most 45 characters: it is read while the letters move. Playback waits long enough to read what is new. |

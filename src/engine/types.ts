@@ -124,8 +124,9 @@ export interface LetterFile {
   letter: string;
   strands: Record<string, { ink: string; story: string }>;
   lines: Line[];
-  /** Ends the sentence “A was …” on the front page. `year` is when it looked like that; without one, at the start. */
-  was: { what: string; year?: number };
+  /** Ends the sentence “A was …” on the front page. `year` is when it looked like that; without one, at the start.
+   * A `quiet` letter takes no turn by itself there, only when pointed at: its origin is unsure, dull, or few readers know the letter. */
+  was: { what: string; year?: number; quiet?: boolean };
 }
 
 export interface Palette {

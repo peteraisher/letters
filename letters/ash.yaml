@@ -1,7 +1,7 @@
 # a and e, written as one letter.
 letter: Æ
 # What it was, for the front page.
-was: { what: "an A and an E", year: 970 }
+was: { what: "an A and an E", year: 970, quiet: true }
 
 strands:
   right:  { ink: blue,    story: "horn → leg → stem" }

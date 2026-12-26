@@ -161,8 +161,8 @@ function turn(tile: Tile) {
   html('span', {}, words, ` was ${letters.get(tile.letter)!.was.what}.`);
 }
 
-// Left alone, the letters go back one after another, now here, now there; A was an ox, so A begins. Point at one, and it is that one's turn, for as long as you do.
-const turns = round(tiles, tiles[0], (a, b) => Math.hypot(a.spot.column - b.spot.column, a.spot.row - b.spot.row) > 2.5);
+// Left alone, the letters go back one after another, now here, now there; A was an ox, so A begins. The quiet ones wait to be asked. Point at one, and it is that one's turn, for as long as you do.
+const turns = round(tiles.filter((t) => !letters.get(t.letter)!.was.quiet), tiles[0], (a, b) => Math.hypot(a.spot.column - b.spot.column, a.spot.row - b.spot.row) > 2.5);
 let pointed: Tile | undefined;
 let timer = 0;
 const wait = () => {
