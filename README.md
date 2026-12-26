@@ -38,7 +38,7 @@ To keep a morph clean, draw a strand in the same direction in every stage, and l
 Where a stroke ends on another, carry it to the far edge and `cut` it along that edge; for a pointed top, run both
 strokes to one height and trim them with `point`.
 Each form holds until the last step before the next one, so every year marked on the timeline shows documented forms.
-Grounds and inks are in `letters/palette.yaml`.
+Grounds and inks are in `letters/palette.yaml`. On a dark screen the strokes are light instead of ink, and brighten where they cross: `lights` holds those colours, and the dark grounds are worked out from the pale ones (`src/engine/night.ts`). Photographs keep the inks.
 
 To trace a real letter, draw it roughly, give it `seen`, and run `npm run fit -- e small 510`: it nudges the points until our ink covers the scribe's, and leaves a picture in `proofs/fit/`. `scripts/fit-all.sh e "small 510" "small 777 pen"` does several at once. If the drawing is right but the photograph sits badly under it, add `place`. `scripts/check-seen.sh e` measures every overlay of a letter and says which photograph is out of place: run it after any change, since setting bars level by hand moves them off the ink.
 

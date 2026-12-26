@@ -1,7 +1,13 @@
 :root {
   --ground: #ecd48a;
   --ink: #1d1712;
-  color-scheme: light;
+  /* What is written on an ink. */
+  --on: #fff;
+  color-scheme: light dark;
+}
+/* By night the strokes are light on a dark ground (engine/night.ts), and brighten where they cross. */
+@media (prefers-color-scheme: dark) {
+  :root { --ground: #1e1b14; --ink: #efe8dc; --on: #14120e; }
 }
 * { box-sizing: border-box; min-width: 0; }
 html, body { height: 100%; }
@@ -48,15 +54,19 @@ main { position: relative; }
   pointer-events: none;
 }
 
-/* Overprinted like inks on a press: where strands cross, they darken. */
+/* Overprinted like inks on a press: where strands cross, they darken. By night they are light, and brighten; but a photograph is as pale as ever. */
 .strand { mix-blend-mode: multiply; }
+@media (prefers-color-scheme: dark) { :not(.is-real) > .glyph > .strand { mix-blend-mode: screen; } }
 .ink {
   fill: var(--ink);
   stroke: var(--ink);
   stroke-linejoin: round;
   transition: opacity 0.2s;
 }
-.plain .ink { --ink: #1d1712 !important; }
+.plain .ink { --ink: inherit !important; stroke-width: calc(var(--soft) * 1px + 1.5px); }
+.plain .glyph > .strand { mix-blend-mode: normal !important; }
+/* In one colour nothing has to fade into anything: the strokes just overlap. */
+.plain .strand > g > g { clip-path: none; }
 /* Where the pen ran on, one ink flows into the next: not in black, nor over a photograph. */
 .plain .flow, .is-real .flow { display: none; }
 .writable .glyph { cursor: pointer; }
@@ -66,7 +76,7 @@ main { position: relative; }
 .real { opacity: 0; transition: opacity 0.35s; pointer-events: none; }
 .is-real .real { opacity: 1; }
 /* A pale edge, so that the outline shows on black ink too. */
-.is-real .ink { fill-opacity: 0.12; stroke-width: 9; mix-blend-mode: normal; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff); }
+.is-real .ink { --ink: var(--day) !important; fill-opacity: 0.12; stroke-width: 9; mix-blend-mode: normal; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff); }
 .credit { position: absolute; left: clamp(16px, 2.4vw, 34px); top: calc(8px + 1.15 * clamp(30px, 4.6vw, 68px)); width: min(210px, 44vw); font-size: 13px; line-height: 1.35; color: inherit; }
 .credit[hidden] { display: none; }
 
@@ -76,7 +86,7 @@ main { position: relative; }
 .lifted .edge { opacity: 0.25; }
 .mark { opacity: 0; transition: opacity 0.2s; }
 .mark.on { opacity: 1; }
-.mark text { fill: #fff; font-size: 38px; font-weight: 700; text-anchor: middle; }
+.mark text { fill: var(--on); font-size: 38px; font-weight: 700; text-anchor: middle; }
 .mark circle { stroke: var(--ground); stroke-width: 6; }
 .tool { font-size: 44px; font-weight: 500; text-anchor: middle; fill: var(--ink); }
 
@@ -162,7 +172,7 @@ footer { padding: 0 0 6px; }
   top: 0;
   padding: 4px 12px;
   border-radius: 99px;
-  color: #fff;
+  color: var(--on);
   font-weight: 600;
   font-size: 15px;
   white-space: nowrap;
@@ -221,6 +231,7 @@ footer { padding: 0 0 6px; }
 #letters:not([open]) { translate: 0 100%; }
 @starting-style { #letters[open] { translate: 0 100%; } }
 #letters::backdrop { background: #1d171266; }
+@media (prefers-color-scheme: dark) { #letters::backdrop { background: #000a; } }
 #letters header { display: flex; justify-content: space-between; align-items: baseline; margin: 0 6px 8px; }
 #letters .home { padding: 8px 0 8px 16px; color: inherit; font-weight: 600; font-size: 15px; }
 #letters h2 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }

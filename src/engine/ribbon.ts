@@ -372,24 +372,30 @@ function trim(a: Float64Array, b: Float64Array, tip: number, inside: number, ang
 }
 
 type Tip = Omit<Run, 'how'>;
-/** The round ends of a form that no pen wrote, and how two of them meet: by how much the line turns there, if they do. */
-function roundTips(stage: Stage) {
+/** Where soft ink has square ends that meet, they overlap by that softness: a thin line across the stroke, unless they are joined. */
+const SOFT = 1.5;
+/**
+ * The ends of a form that no pen wrote where strokes may be joined, and how two of them meet: by how much the line turns there, if they do.
+ * Those are the round ones, and in soft ink the plain square ones.
+ */
+function openTips(stage: Stage) {
   if (stage.hand) return { tips: [], turn: () => undefined };
   const tips = Object.entries(stage.strokes).flatMap(([into, stroke]) => {
     const path = new svgPathProperties(stroke.d);
     return ([0, 1] as const).flatMap((end) => {
-      if (!{ ...stage.ends, ...(end ? stroke.end : stroke.start) }.round) return [];
+      const { round = false, cut, serif, point } = { ...stage.ends, ...(end ? stroke.end : stroke.start) };
+      if (!round && ((stage.soft ?? 0) < SOFT || [cut, serif, point].some((v) => v !== undefined))) return [];
       const { x, y, tangentX, tangentY } = path.getPropertiesAtLength(end * path.getTotalLength());
-      return [{ into, end, x, y, ring: path.getTotalLength() > 2 * penFor(stroke, stage).width, out: Math.atan2(tangentY, tangentX) + (end ? 0 : Math.PI) }];
+      return [{ into, end, round, x, y, ring: path.getTotalLength() > 2 * penFor(stroke, stage).width, out: Math.atan2(tangentY, tangentX) + (end ? 0 : Math.PI) }];
     });
   });
   type T = (typeof tips)[number];
-  return { tips, turn: (p: T, q: T) => (p === q || (p.into === q.into && !p.ring) || Math.hypot(p.x - q.x, p.y - q.y) > 3 ? undefined : Math.acos(Math.min(1, Math.max(-1, -Math.cos(p.out - q.out)))) / rad(1)) };
+  return { tips, turn: (p: T, q: T) => (p === q || p.round !== q.round || (p.into === q.into && !(p.round && p.ring)) || Math.hypot(p.x - q.x, p.y - q.y) > 3 ? undefined : Math.acos(Math.min(1, Math.max(-1, -Math.cos(p.out - q.out)))) / rad(1)) };
 }
 
-/** Where two round ends meet and go the same way: one line, in two inks, or a ring that closes. */
+/** Where two such ends meet and go the same way: one line, in two inks, or a ring that closes. */
 export function joints(stage: Stage): [Tip, Tip][] {
-  const { tips, turn } = roundTips(stage);
+  const { tips, turn } = openTips(stage);
   const pairs = tips.flatMap((p, i) => tips.slice(i + 1).filter((q) => (turn(p, q) ?? 90) < 6).map((q) => [p, q] as [Tip, Tip]));
   // Rings close first: whatever touches one there is not part of its line.
   const met = new Set<Tip>();
@@ -398,8 +404,8 @@ export function joints(stage: Stage): [Tip, Tip][] {
 
 /** Round ends that meet at a gentle corner. Each is centred on the corner, or there would be a neck. */
 export function corners(stage: Stage): Tip[] {
-  const { tips, turn } = roundTips(stage);
-  return tips.filter((p) => tips.some((q) => p.into !== q.into && (turn(p, q) ?? 90) < 75));
+  const { tips, turn } = openTips(stage);
+  return tips.filter((p) => tips.some((q) => p.round && p.into !== q.into && (turn(p, q) ?? 90) < 75));
 }
 
 export function inkStage(stage: Stage): Shape {

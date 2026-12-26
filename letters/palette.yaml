@@ -24,3 +24,10 @@ inks:
   crimson: "#b00f38"
   green:   "#08705a"
   umber:   "#4a3426"
+
+# The same four on a dark screen, where strokes are light: where they cross, they brighten. The dark grounds are worked out from those above.
+lights:
+  blue:    "#5f86ff"
+  crimson: "#f8506f"
+  green:   "#22b78c"
+  umber:   "#b08a68"

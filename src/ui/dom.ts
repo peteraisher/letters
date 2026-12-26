@@ -15,4 +15,12 @@ export function html<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs
   return el;
 }
 
+/** At nightfall every colour changes, so the page starts afresh, where it was. */
+export const atNightfall = (before = () => {}) =>
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    before();
+    sessionStorage.removeItem('ground');
+    location.reload();
+  });
+
 export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;

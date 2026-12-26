@@ -4,7 +4,7 @@ import { Lineage } from './engine/lineage';
 import { dropcap, onTheWay, type Spot } from './engine/dropcap';
 import { round } from './engine/round';
 import { reach } from './engine/row';
-import { calm, html, svg } from './ui/dom';
+import { atNightfall, calm, html, svg } from './ui/dom';
 import { Glyph } from './ui/glyph';
 
 /** Width of a tile inside its edge, in letter units. */
@@ -109,6 +109,7 @@ class Tile {
 }
 
 document.documentElement.style.setProperty('--ground', grounds.modern);
+atNightfall();
 const grid = document.querySelector<HTMLElement>('#door .tiles')!;
 const tiles = [...alphabet, ...lost].filter((l) => letters.has(l)).map((l) => new Tile(l, grid));
 tiles.find((t) => t.letter === lost[0])?.link.classList.add('lost');

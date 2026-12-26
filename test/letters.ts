@@ -6,7 +6,7 @@ import { parse } from 'yaml';
 import { Ductus } from '../src/engine/ductus';
 import { family } from '../src/engine/family';
 import { History } from '../src/engine/history';
-import { CAP, inkStage, inkStroke, penFor, strandOf, type Ribbon } from '../src/engine/ribbon';
+import { brink, CAP, inkStage, inkStroke, penFor, strandOf, type Ribbon } from '../src/engine/ribbon';
 import { MAP, Places } from '../src/engine/places';
 import { morph } from '../src/engine/morph';
 import { Lineage } from '../src/engine/lineage';
@@ -391,6 +391,14 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
       return row.slice(1).flatMap((f, i) => (slot(row[i]).right - reach(row[i]).right + slot(f).left - reach(f).left < 59 ? [`${year}: ${row[i].line.id} and ${f.line.id}`] : []));
     });
     expect(tight).toEqual([]);
+  });
+
+  it('joins soft strokes that go straight on into each other, or a thin line would cross them where they overlap', () => {
+    const loose = file.lines.flatMap((l) => l.stages).filter((s) => !s.hand && (s.soft ?? 0) > 1.5).flatMap((s) => {
+      const tips = [...inkStage(s)].flatMap(([key, r]) => ([0, 1] as const).filter((end) => !r.runs?.[end]).map((end) => ({ key, ...brink(r, end) })));
+      return tips.flatMap((p, i) => tips.slice(i + 1).filter((q) => strandOf(p.key) !== strandOf(q.key) && Math.hypot(p.x - q.x, p.y - q.y) < 3 && p.out[0] * q.out[0] + p.out[1] * q.out[1] < -0.995).map((q) => `${s.name} ${s.year}: ${p.key} and ${q.key}`));
+    });
+    expect(loose).toEqual([]);
   });
 
   it('lets a form count for nothing in the row at the moment it comes or goes, so that the others do not jump', () => {

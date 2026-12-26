@@ -3,7 +3,7 @@ import { scaleLinear } from 'd3-scale';
 import { animate } from 'motion';
 import { alphabet, grounds, inks, letters, lost } from './data';
 import { formatYear, History } from './engine/history';
-import { calm, html } from './ui/dom';
+import { atNightfall, calm, html } from './ui/dom';
 import { MapView } from './ui/map';
 import { Picker } from './ui/picker';
 import { StageView } from './ui/stage';
@@ -99,6 +99,7 @@ async function visit(to: number) {
 }
 
 const replaceState = () => window.history.replaceState(null, '', `#${letter}/${Math.round(year)}`);
+atNightfall(replaceState);
 
 async function play() {
   halt();

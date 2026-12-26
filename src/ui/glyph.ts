@@ -1,6 +1,7 @@
 import { rgb } from 'd3-color';
 import { interpolateRgb } from 'd3-interpolate';
-import { inks } from '../data';
+import { dayInks, inks, night } from '../data';
+import { share as shareOf } from '../engine/night';
 import { brink, CAP, ribbonPath, strandOf, type Ribbon, type Shape } from '../engine/ribbon';
 import type { LetterFile } from '../engine/types';
 import { svg } from './dom';
@@ -12,10 +13,9 @@ const FLOW = 150;
 /** Half the strip in which one stroke fades out while the next fades in. Butted up, they would leave a hairline, dark in one browser and pale in another. */
 const SEAM = 10;
 const STEPS = 8;
-/** Inks multiply. So a share of an ink is a power of it, and two shares that add up to one make the whole ink. */
 const share = (ink: string, t: number) => {
   const { r, g, b } = rgb(ink);
-  return `rgb(${[r, g, b].map((v) => (255 * (v / 255) ** t).toFixed(1)).join(' ')})`;
+  return `rgb(${shareOf([r, g, b], t, night).map((v) => v.toFixed(1)).join(' ')})`;
 };
 
 interface Inked {
@@ -52,6 +52,7 @@ export class Glyph {
     const body = svg('g', {}, svg('g', {}, layer));
     const path = svg('path', { class: 'ink', 'data-strand': strand }, body);
     path.style.setProperty('--ink', this.ink(key));
+    path.style.setProperty('--day', dayInks[this.file.strands[strand].ink]);
     const stroke: Inked = { path, body, flows: [] };
     this.strokes.set(key, stroke);
     return stroke;
@@ -141,6 +142,7 @@ export class Glyph {
       for (const path of [stroke.path, ...flows]) path?.setAttribute('d', d);
       for (const path of [stroke.path, ...flows, ...seams]) {
         path?.setAttribute('stroke-width', Math.max(ribbon.soft, SPREAD).toFixed(1));
+        path?.style.setProperty('--soft', ribbon.soft.toFixed(1));
       }
     }
   }

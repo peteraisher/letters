@@ -132,4 +132,6 @@ export interface LetterFile {
 export interface Palette {
   grounds: Record<string, string>;
   inks: Record<string, string>;
+  /** The same inks, as light on a dark screen. */
+  lights: Record<string, string>;
 }
