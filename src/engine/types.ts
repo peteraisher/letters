@@ -63,6 +63,8 @@ export interface Stage {
   hand?: Hand;
   /** Drawn and coloured in like a picture, not written: a grand initial. It has no `hand`. */
   painted?: boolean;
+  /** Taken over from the letter this one began as, which may well live on. Worked out by family.ts. */
+  borrowed?: boolean;
   /** The real thing: where this very form stands in a photograph. */
   seen?: Seen;
 }
@@ -124,8 +126,8 @@ export interface Line {
   id: string;
   /** The line this one grows out of. */
   from?: string;
-  /** The other letter this one began as: its forms up to our first are ours too. */
-  begins?: { letter: string; line: string };
+  /** The other letter this one began as: its forms up to our first are ours too. `at` is the year of the form that leaves it, if that is not our first. */
+  begins?: { letter: string; line: string; at?: number };
   /** A form of another letter that has a page of its own, but belongs in this story too. Stands in for `stages`. */
   visits?: { letter: string; line: string; year: number };
   /** The letter this form goes on to become, on a page of its own. Worked out by family.ts. */
@@ -137,9 +139,17 @@ export interface Line {
   stages: Stage[];
 }
 
+/** One stroke followed through its whole life. */
+export interface Strand {
+  ink: string;
+  story: string;
+  /** Another strand that it makes one thing with, as the two arms of the first v in w: they share an ink and a story, and light up together. A file needs to say no more than this. */
+  with?: string;
+}
+
 export interface LetterFile {
   letter: string;
-  strands: Record<string, { ink: string; story: string }>;
+  strands: Record<string, Strand>;
   lines: Line[];
   /** Ends the sentence “A was …” on the front page. `year` is when it looked like that; without one, at the start.
    * A `quiet` letter takes no turn by itself there, only when pointed at: its origin is unsure, dull, or few readers know the letter. */

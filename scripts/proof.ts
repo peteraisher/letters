@@ -54,6 +54,6 @@ const large = Array.from({ length: Math.ceil(stages.length / LARGE) }, (_, row) 
 mkdirSync('proofs', { recursive: true });
 for (const [suffix, sheet] of [['', cells(forms, S)], ['-morphs', cells(between, S)], ['-large', cells(large, S)]] as const) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${sheet.w} ${sheet.h}"><rect width="100%" height="100%" fill="#fff"/>${sheet.svg}</svg>`;
-  writeFileSync(`proofs/${name}${suffix}.png`, new Resvg(svg, { fitTo: { mode: 'width', value: 2000 } }).render().asPng());
+  writeFileSync(`proofs/${name}${suffix}.png`, new Resvg(svg, { fitTo: { mode: 'width', value: 2000 }, font: { loadSystemFonts: false, fontFiles: ['/System/Library/Fonts/Supplemental/Arial.ttf'], defaultFontFamily: 'Arial' } }).render().asPng());
   console.log(`proofs/${name}${suffix}.png`);
 }

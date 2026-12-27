@@ -126,6 +126,24 @@ function match(p: Walk, q: Walk): [number, number][] {
   return [...cap, ...i.map((v, k) => [v + CAP, j[k] + CAP] as [number, number]), ...cap.toReversed().map(([a, b]) => [n - a, m - b] as [number, number])];
 }
 
+/** Two ends that are only on their way to one movement join as they come to lie together and point the same way: forced together before that, they would fray. */
+function settle(shape: Shape) {
+  const how = new Map<Run, number>();
+  for (const [key, r] of shape) for (const end of [0, 1] as const) {
+    const run = r.runs?.[end];
+    const s = run && shape.get(run.into);
+    if (!run || run.how >= 1 || s?.runs?.[run.end]?.into !== key) continue;
+    const [i, j] = [end ? r.angle.length - 1 - CAP : CAP, run.end ? s.angle.length - 1 - CAP : CAP];
+    const straight = Math.cos(r.angle[i] - s.angle[j]) * (end === run.end ? -1 : 1);
+    const gap = Math.hypot(r.c[2 * i] - s.c[2 * j], r.c[2 * i + 1] - s.c[2 * j + 1]);
+    how.set(run, run.how * clamp01((straight - 0.7) / 0.28) * clamp01((70 - gap) / 60));
+  }
+  for (const r of shape.values()) if (r.runs) {
+    const kept = r.runs.map((run) => (run && how.has(run) ? (how.get(run)! > 0 ? { ...run, how: how.get(run)! } : undefined) : run));
+    r.runs = kept.some(Boolean) ? [kept[0], kept[1]] : undefined;
+  }
+}
+
 /** Two strokes of one movement end on the same line: each edge comes half-way to the other's, over the last stretch before they meet. */
 function meet(shape: Shape) {
   const done = new Set<string>();
@@ -140,13 +158,18 @@ function meet(shape: Shape) {
     const [i, j] = [tip(r, end), tip(s, back)];
     // Walked the same way, left is left; met head on, the sides change over.
     const same = end !== back;
-    for (const side of ['a', 'b', 'c'] as const) {
-      const other = side === 'c' || same ? side : side === 'a' ? 'b' : 'a';
-      const by = [0, 1].map((k) => ((s[other][2 * j + k] - r[side][2 * i + k]) / 2) * Math.min(1, 2 * run.how));
+    const across = (side: 'a' | 'b' | 'c') => (side === 'c' || same ? side : side === 'a' ? 'b' : 'a');
+    const moves = (['a', 'b', 'c'] as const).map((side) => [0, 1].map((k) => ((s[across(side)][2 * j + k] - r[side][2 * i + k]) / 2) * Math.min(1, 2 * run.how)));
+    // The two sides of a nib's mark meet at its tip: the nearer to it, the more they move as one, or the mark would twist.
+    const both = [0, 1].map((k) => (moves[0][k] + moves[1][k]) / 2);
+    for (const [m, side] of (['a', 'b', 'c'] as const).entries()) {
+      const other = across(side);
+      const by = moves[m];
       for (const [e, at, way, sign] of [[r[side], i, end ? -1 : 1, 1], [s[other], j, back ? -1 : 1, -1]] as const) {
         for (let n = -CAP; n < 14; n++) {
           const share = n <= 0 ? 1 : 1 - (n / 14) ** 2 * (3 - (2 * n) / 14);
-          for (const k of [0, 1]) e[2 * (at + n * way) + k] += sign * by[k] * share;
+          const tip = n < 0 && side !== 'c' ? -n / CAP : 0;
+          for (const k of [0, 1]) e[2 * (at + n * way) + k] += sign * (by[k] * (1 - tip) + both[k] * tip) * share;
         }
       }
     }
@@ -253,27 +276,47 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
       return best && { ...best, by: [best.there[0] - x, best.there[1] - y] };
     };
     /** A ball at the tip of an ear hangs on by the ear: it holds where the ear does. */
-    const through = () => {
+    const through = (of: Walk) => {
+      const size = of.angle.length;
       for (const [k, r] of own) {
-        if (r === w || shared.includes(k)) continue;
+        if (r === of || shared.includes(k)) continue;
         const m = r.angle.length - 1;
         for (const [near, far] of [[0, m], [m, 0]]) {
-          const reach = [0, n >> 1, n - 1].map((i) => Math.hypot(w.c[2 * i] - r.c[2 * near], w.c[2 * i + 1] - r.c[2 * near + 1]));
+          const reach = [0, size >> 1, size - 1].map((i) => Math.hypot(of.c[2 * i] - r.c[2 * near], of.c[2 * i + 1] - r.c[2 * near + 1]));
           const held = Math.min(...reach) < TOUCH && touching(far, TOUCH, r);
           if (held) return held;
         }
         // The bar of a new t crosses its stem somewhere on the way: it holds where the stem does.
-        const crossing = r.c.some((x, i) => i % 2 === 0 && Math.hypot(w.c[2 * (n >> 1)] - x, w.c[2 * (n >> 1) + 1] - r.c[i + 1]) < TOUCH);
+        const crossing = r.c.some((x, i) => i % 2 === 0 && Math.hypot(of.c[2 * (size >> 1)] - x, of.c[2 * (size >> 1) + 1] - r.c[i + 1]) < TOUCH);
         const held = crossing && (touching(0, TOUCH, r) ?? touching(m, TOUCH, r));
         if (held) return held;
       }
       return undefined;
     };
+    /** What holds a stroke that does not span two places: the end that is attached, or else its own middle, or what it hangs on by. */
+    const hold = (of: Walk) => {
+      const last = of.angle.length - 1;
+      return touching(0, TOUCH, of) ?? touching(last, TOUCH, of) ?? touching((last + 1) >> 1, 2 * TOUCH, of) ?? through(of);
+    };
+    /** Strokes held by nothing, but touching each other, come and go as one thing: a second v beside the first. This is their middle. */
+    const company = () => {
+      const loose = [...own].filter(([k, r]) => !shared.includes(k) && !hold(r)).map(([, r]) => r);
+      const near = (p: Walk, q: Walk) => {
+        for (let i = 0; i < p.c.length; i += 8) for (let j = 0; j < q.c.length; j += 8) if (Math.hypot(p.c[i] - q.c[j], p.c[i + 1] - q.c[j + 1]) < TOUCH) return true;
+        return false;
+      };
+      const group = [w];
+      for (const r of group) group.push(...loose.filter((q) => !group.includes(q) && near(r, q)));
+      if (group.length < 2) return undefined;
+      return [0, 1].map((k) => {
+        const all = group.flatMap((r) => [...r.c].filter((_, i) => i % 2 === k));
+        return (Math.min(...all) + Math.max(...all)) / 2;
+      });
+    };
     const [start, end] = [touching(0, TOUCH), touching(n - 1, TOUCH)];
     if (!start || !end || Math.hypot(start.here[0] - end.here[0], start.here[1] - end.here[1]) < TOUCH) {
-      const middle = [w.c[2 * (n >> 1)], w.c[2 * (n >> 1) + 1]];
-      // It grows from the end that is attached, or else from its own middle.
-      const held = start ?? end ?? touching(n >> 1, 2 * TOUCH) ?? through();
+      const held = hold(w);
+      const middle = (!held && company()) || [w.c[2 * (n >> 1)], w.c[2 * (n >> 1) + 1]];
       const there = held?.there ?? middle;
       return { ...w, c: w.c.map((_, i) => there[i % 2]), bud: held?.here ?? middle };
     }
@@ -369,6 +412,7 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
     if (t >= 1) return to;
     const now = shape(t);
     for (const [key, ribbon] of now) ribbon.runs = runs(key, t);
+    settle(now);
     meet(now);
     return now;
   };

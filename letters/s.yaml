@@ -298,8 +298,8 @@ lines:
         strokes:
           spine: { d: M-150 -492 C-159 -306 -157 -102 -168 54 C-174 142 -178 218 -184 296, swell: [1, 1, 1, 1, 0.9, 0.6], start: { round: false } }
           top: { d: M-150 -492 C-145 -595 -98 -676 8 -670 L140 -626, swell: [1, 0.95, 0.9, 1, 1], start: { round: false } }
-          z.head: { d: M-94 -324 L36 -424 L148 -340 L4 -158 L48 -116.4, width: 138, thin: 0.32, start: { round: false, cut: 40 }, end: { round: false } }
-          z: { d: M48 -116.4 L114 -54 L-42 158, width: 138, thin: 0.32, start: { round: false }, end: { round: false, cut: 40 } }
+          z.head: { d: M-94 -324 L36 -424 L148 -340 L-38.8 -104, width: 138, thin: 0.32, start: { round: false, cut: 40 }, end: { round: false, cut: -43.4 } }
+          z: { d: M4 -158 L114 -54 L-42 158, width: 138, thin: 0.32, start: { round: false, cut: 30.6 }, end: { round: false, cut: 40 } }
 
       - year: 1898
         name: Grotesque

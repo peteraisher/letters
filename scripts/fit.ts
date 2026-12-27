@@ -42,7 +42,7 @@ if (!seen) throw new Error(`${name} ${id} ${when}: no photograph to fit to`);
 
 // Both the photograph and our drawing are looked at through this window, STEP units to a pixel.
 const [X, Y, W, H, STEP] = [-620, -1150, 1240, 1650, 5];
-const look = (body: string) => new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${W / STEP}" height="${H / STEP}" viewBox="${X} ${Y} ${W} ${H}"><rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="#fff"/>${body}</svg>`).render().pixels;
+const look = (body: string) => new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${W / STEP}" height="${H / STEP}" viewBox="${X} ${Y} ${W} ${H}"><rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="#fff"/>${body}</svg>`, { font: { loadSystemFonts: false } }).render().pixels;
 const grey = (p: Uint8Array) => Float64Array.from({ length: p.length / 4 }, (_, i) => 1 - (p[4 * i] * 0.3 + p[4 * i + 1] * 0.59 + p[4 * i + 2] * 0.11) / 255);
 const COLS = W / STEP;
 const ROWS = H / STEP;
@@ -290,7 +290,7 @@ if (options.includes('place') || options.includes('check')) {
   const [M, FINE] = [200, 2.5];
   const [cw, ch] = [(W + 2 * M) / FINE, (H + 2 * M) / FINE];
   const [ox, oy, ok] = [ax, ay, seen.scale];
-  const wideShot = grey(new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}" viewBox="${X - M} ${Y - M} ${W + 2 * M} ${H + 2 * M}"><rect x="-9999" y="-9999" width="19999" height="19999" fill="#fff"/><image transform="scale(${ok}) translate(${-ox} ${-oy})" width="${seen.size[0]}" height="${seen.size[1]}" href="${data}"/></svg>`).render().pixels);
+  const wideShot = grey(new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}" viewBox="${X - M} ${Y - M} ${W + 2 * M} ${H + 2 * M}"><rect x="-9999" y="-9999" width="19999" height="19999" fill="#fff"/><image transform="scale(${ok}) translate(${-ox} ${-oy})" width="${seen.size[0]}" height="${seen.size[1]}" href="${data}"/></svg>`, { font: { loadSystemFonts: false } }).render().pixels);
   const slide = () => Float64Array.from({ length: COLS * ROWS }, (_, i) => {
     const [ux, uy] = [X + ((i % COLS) + 0.5) * STEP, Y + (Math.floor(i / COLS) + 0.5) * STEP];
     const [px, py] = [ux / seen.scale + ax, uy / seen.scale + ay]; // the pixel now under this spot
@@ -498,10 +498,10 @@ function draw() {
     const boxes = ((seen.not ?? []) as number[][]).map(([l, t, r, b]) => `<rect x="${l}" y="${t}" width="${r - l}" height="${b - t}" fill="#f80" fill-opacity=".25"/>`).join('');
     const grid = [-400, -200, 0, 200, 400].map((v) => `<path d="M${v} ${Y}V${Y + H}M${X} ${v - 200}h${W}" stroke="#0aa" stroke-width="2" opacity=".5"/>`).join('');
     mkdirSync('proofs/missed', { recursive: true });
-    writeFileSync(`proofs/missed/${name}-${id}-${when}.png`, new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${picture(shot + grid + lines + boxes + spots + `<text x="${X + 15}" y="${Y + 90}" font-size="88" font-weight="bold" fill="#c00">${name} ${id} ${when}</text>`, 0)}</svg>`, { fitTo: { mode: 'width', value: 320 }, font: { loadSystemFonts: true } }).render().asPng());
+    writeFileSync(`proofs/missed/${name}-${id}-${when}.png`, new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${picture(shot + grid + lines + boxes + spots + `<text x="${X + 15}" y="${Y + 90}" font-size="88" font-weight="bold" fill="#c00">${name} ${id} ${when}</text>`, 0)}</svg>`, { fitTo: { mode: 'width', value: 320 }, font: { loadSystemFonts: false, fontFiles: ['/System/Library/Fonts/Supplemental/Arial.ttf'], defaultFontFamily: 'Arial' } }).render().asPng());
     return;
   }
   const rule = [0, -470, -700].map((y) => `<path d="M${X} ${y}h${W}" stroke="#0aa" stroke-width="3"/>`).join('');
   mkdirSync('proofs/fit', { recursive: true });
-  writeFileSync(`proofs/fit/${name}-${id}-${when}.png`, new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${2 * W}" height="${H}">${picture(shot + rule, 0)}${picture(shot + rule + over, W)}</svg>`, { fitTo: { mode: 'width', value: 900 } }).render().asPng());
+  writeFileSync(`proofs/fit/${name}-${id}-${when}.png`, new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${2 * W}" height="${H}">${picture(shot + rule, 0)}${picture(shot + rule + over, W)}</svg>`, { fitTo: { mode: 'width', value: 900 }, font: { loadSystemFonts: false, fontFiles: ['/System/Library/Fonts/Supplemental/Arial.ttf'], defaultFontFamily: 'Arial' } }).render().asPng());
 }

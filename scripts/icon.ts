@@ -38,4 +38,4 @@ const draw = (round: number) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox
 mkdirSync('public', { recursive: true });
 writeFileSync('public/tile.svg', draw(14));
 // A phone rounds the corners itself.
-writeFileSync('public/tile.png', new Resvg(draw(0), { fitTo: { mode: 'width', value: 180 } }).render().asPng());
+writeFileSync('public/tile.png', new Resvg(draw(0), { fitTo: { mode: 'width', value: 180 }, font: { loadSystemFonts: false } }).render().asPng());

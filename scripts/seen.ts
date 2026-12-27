@@ -14,4 +14,4 @@ const draw = cells.map(({ file, line, stage }, i) => {
   return [image, image + ink].map((body, j) => `<svg x="${j * 1000}" y="${i * 1100}" width="990" height="1090" viewBox="-500 -760 990 1090">${body}<text x="-480" y="-715" font-size="34">${file.letter} ${line.id} ${stage.year}</text></svg>`).join('');
 }).join('');
 mkdirSync('proofs', { recursive: true });
-writeFileSync('proofs/seen.png', new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="${cells.length * 1100}">${draw}</svg>`, { fitTo: { mode: 'width', value: 1400 } }).render().asPng());
+writeFileSync('proofs/seen.png', new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="${cells.length * 1100}">${draw}</svg>`, { fitTo: { mode: 'width', value: 1400 }, font: { loadSystemFonts: false, fontFiles: ['/System/Library/Fonts/Supplemental/Arial.ttf'], defaultFontFamily: 'Arial' } }).render().asPng());

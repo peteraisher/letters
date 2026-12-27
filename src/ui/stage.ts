@@ -14,6 +14,8 @@ const TALL = 740;
 /** Pixels kept clear above for the year, and below for captions. */
 const HEAD = 76;
 const FOOT = 150;
+/** Pixels a row of buttons may move out from under its caption, nearest first, before it is stacked. */
+const ASTRAY = [0, 25, -25, 50, -50, 75, -75];
 /** Pixels a caption and its two buttons like to have. */
 const COLUMN = 200;
 /** On a phone there is room for one caption: upright below the letters, on its side to the left of them. The style sheet has the same two. */
@@ -306,7 +308,7 @@ export class StageView {
 
       const { stage, line } = f;
       const { name, when, note, write, link } = actor.text;
-      const lost = line.until !== undefined && !line.onward;
+      const lost = line.until !== undefined && !line.onward && !stage.borrowed;
       name.textContent = breakable(stage.name);
       when.textContent = lost && width < 100 ? `until ${formatYear(line.until!)}` : lost ? `${formatDate(stage)}, gone by ${formatYear(line.until!)}` : breakable(`${stage.place}, ${formatDate(stage)}`);
       note.textContent = width < 190 ? '' : (stage.note ?? '');
@@ -339,13 +341,14 @@ export class StageView {
     this.root.setAttribute('aria-label', `${this.history.file.letter}, ${formatYear(year)}: ${names}`);
   }
 
-  /** Buttons stand on one line, wider than their caption. Where that line runs into the caption beside it, they go below one another. */
+  /** Buttons stand on one line, wider than their caption. Where that line runs into the caption beside it, it moves over a little, or else they go below one another. */
   private part(ids: Iterable<string>) {
-    const rows = [...ids].map((id) => this.actors.get(id)!.caption).map((caption) => {
+    const rows = [...ids].map((id) => this.actors.get(id)!).map(({ caption, text: { mean } }) => {
       const parts = [...caption.children] as HTMLElement[];
       const choices = parts.pop()!;
       choices.classList.remove('stacked');
-      return { choices, parts };
+      choices.style.translate = '';
+      return { choices, parts, mean };
     });
     const boxes = (of: Element[]) => of.map((e) => {
       const text = document.createRange();
@@ -354,13 +357,23 @@ export class StageView {
     }).filter((r) => r.width);
     const all = rows.map(({ choices, parts }) => ({ buttons: boxes([...choices.children]), text: boxes(parts) }));
     const touch = (a: DOMRect, b: DOMRect) => a.left < b.right + 4 && b.left < a.right + 4 && a.top < b.bottom + 2 && b.top < a.bottom + 2;
-    rows.forEach(({ choices, parts }, i) => {
+    // On a low screen a note can push them onto the buttons of the page, or the timeline: then it makes way, and after it the average.
+    const page = [...boxes([...document.querySelectorAll('#controls button')]), document.querySelector('#timeline')!.getBoundingClientRect()];
+    rows.forEach(({ choices, parts, mean }, i) => {
       const { buttons } = all[i];
-      const hit = buttons.length > 1 && all.some((other, j) => j !== i && buttons.some((a) => [...other.text, ...other.buttons].some((b) => touch(a, b))));
-      choices.classList.toggle('stacked', hit);
-      // On a low screen a note can push them onto the buttons of the page: then it makes way.
-      const page = boxes([...document.querySelectorAll('#controls button')]);
-      if (boxes([...choices.children]).some((a) => page.some((b) => touch(a, b)))) parts.at(-1)!.textContent = '';
+      if (buttons.length > 1) {
+        const moved = (by: number) => buttons.map((r) => new DOMRect(r.x + by, r.y, r.width, r.height));
+        const free = (row: DOMRect[]) => row.every((a) => a.left > 4 && a.right < innerWidth - 4 && !all.some((other, j) => j !== i && [...other.text, ...other.buttons].some((b) => touch(a, b))));
+        const by = ASTRAY.find((n) => free(moved(n)));
+        choices.classList.toggle('stacked', by === undefined);
+        if (by) {
+          choices.style.translate = `${by}px`;
+          all[i].buttons = moved(by);
+        }
+      }
+      const low = () => boxes([...choices.children]).some((a) => page.some((b) => touch(a, b)));
+      if (low()) parts.at(-1)!.textContent = '';
+      if (low()) mean.hidden = true;
     });
   }
 

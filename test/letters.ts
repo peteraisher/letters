@@ -12,7 +12,7 @@ import { morph } from '../src/engine/morph';
 import { Lineage } from '../src/engine/lineage';
 import { latest, reach, slot } from '../src/engine/row';
 import { inkBox, SOFT, windowKey, windowOn } from '../src/engine/window';
-import { loops, loose, misses, needle, parted, split, steps } from './faults';
+import { holes, loops, loose, misses, needle, parted, split, steps } from './faults';
 import type { Average, LetterFile, Palette, Photo, Stage } from '../src/engine/types';
 
 const read = (f: string) => parse(readFileSync(`letters/${f}`, 'utf8'));
@@ -75,6 +75,19 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
       for (const key of Object.keys(s.strokes)) expect(file.strands, s.name).toHaveProperty(strandOf(key));
     }
     for (const s of Object.values(file.strands)) expect(palette.inks).toHaveProperty(s.ink);
+  });
+
+  it('calls each stroke what it is: two strands tell one story only if they light up together', () => {
+    const whole = new Map<string, string>();
+    for (const [key, s] of Object.entries(file.strands)) {
+      const one = s.with ?? key;
+      expect(whole.get(s.story) ?? one, `${key}, “${s.story}”`).toBe(one);
+      whole.set(s.story, one);
+    }
+    // A form from a letter that is no relation is told in that letter's words.
+    for (const { visits, stages: [stage] } of file.lines) if (visits) for (const key of Object.keys(stage.strokes)) {
+      expect(file.strands[strandOf(key)].story).toBe(files.find((f) => f.letter === visits.letter)!.strands[strandOf(key).replace(`${visits.letter}-`, '')].story);
+    }
   });
 
   it('knows what it is written on from the first year', () => {
@@ -187,6 +200,20 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
     });
     expect(faults).toEqual([]);
   });
+
+  it('opens no gap between two strokes on the way, where neither form has a hole', () => {
+    const faults: string[] = [];
+    for (const { line, steps: forms, blends } of new History(file).tracks) blends.forEach((blend, i) => {
+      // A bowl that closes makes a hole that is large, or soon will be. A tear is small, and stays so for a while.
+      const at = [0, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 1];
+      const seen = at.map((t) => holes(blend(t)).filter((h) => h >= 120));
+      const most = Math.max(seen[0].length, seen.at(-1)!.length);
+      const torn = seen.map((h) => h.length > most && Math.min(...h) < 1500);
+      const first = torn.findIndex((t, n) => t && torn[n + 1]);
+      if (first > 0) faults.push(`${line.id}, after ${forms[i].year}: ${Math.min(...seen[first])} at ${at[first]}`);
+    });
+    expect(faults).toEqual([]);
+  }, 30_000);
 
   it('draws clean outlines, with no loop left at an inside corner', () => {
     const rings = ['detail.eye', 'bowl.tail']; // an ox's eye and a fish's tail
@@ -731,6 +758,15 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
 });
 
 export const checkExamples = () => {
+  it('never loads the fonts of the computer to draw a picture: that takes seconds each time', () => {
+    const slow = ['scripts', 'tools', 'test'].flatMap((dir) => readdirSync(dir).filter((f) => f.endsWith('.ts')).flatMap((f) => {
+      const code = readFileSync(`${dir}/${f}`, 'utf8');
+      const [drawn, quick] = [/new Resvg\(/g, /loadSystemFonts: false/g].map((what) => code.match(what)?.length ?? 0);
+      return drawn > quick ? [`${dir}/${f}`] : [];
+    }));
+    expect(slow).toEqual([]);
+  });
+
   it('has an average only for print, made since the letter was last moved', () => {
     const prints = new Set(files.flatMap((f) => f.lines.flatMap((l) => (l.stages ?? []).filter((s) => s.seen && !s.hand).map((s) => `${f.file} ${l.id} ${s.year}, ${windowKey(s.seen!)}, ${s.seen!.scale}`))));
     expect(Object.entries(averages).map(([key, a]) => `${a.form}, ${key}, ${a.scale}`).filter((a) => !prints.has(a)), 'run tools/stack.py with save').toEqual([]);

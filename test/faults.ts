@@ -1,5 +1,6 @@
+import { Resvg } from '@resvg/resvg-js';
 import { svgPathProperties } from 'svg-path-properties';
-import { CAP, inkStroke, unfold, type Ribbon, type Shape } from '../src/engine/ribbon';
+import { CAP, inkStroke, ribbonPath, unfold, type Ribbon, type Shape } from '../src/engine/ribbon';
 import type { Stage } from '../src/engine/types';
 
 // What the eye calls a glitch, measured.
@@ -185,4 +186,27 @@ export function loops(shape: Shape): string[] {
     }
     return [];
   }));
+}
+
+/** The holes in a letter, such as the eye of an e, each with its area. */
+export function holes(shape: Shape): number[] {
+  const [unit, size] = [5, 320]; // letter units to a pixel, pixels to a side
+  const ink = [...shape].map(([, r]) => `<path d="${ribbonPath(r)}" stroke="#000" stroke-width="${r.soft}" stroke-linejoin="round"/>`);
+  const view = `-${(size * unit) / 2} -1000 ${size * unit} ${size * unit}`;
+  const { pixels } = new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="${view}">${ink.join('')}</svg>`, { font: { loadSystemFonts: false } }).render();
+  const done = Uint8Array.from({ length: size * size }, (_, i) => Number(pixels[4 * i + 3] > 127));
+  const found: number[] = [];
+  for (let first = 0; first < done.length; first++) {
+    if (done[first]) continue;
+    done[first] = 1;
+    const patch = [first];
+    let open = false;
+    for (const i of patch) {
+      const [x, y] = [i % size, Math.floor(i / size)];
+      if (!x || !y || x === size - 1 || y === size - 1) open = true;
+      for (const j of [x ? i - 1 : i, x < size - 1 ? i + 1 : i, i - size, i + size]) if (done[j] === 0) (done[j] = 1, patch.push(j));
+    }
+    if (!open) found.push(patch.length * unit * unit);
+  }
+  return found;
 }

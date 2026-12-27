@@ -4,8 +4,9 @@ letter: W
 was: { what: "two Vs", year: 1400 }
 
 strands:
-  left: { ink: crimson, story: "first v" }
-  right: { ink: blue, story: "first v" }
+  left: { ink: crimson, story: "arms of the hook → first v" }
+  right: { with: left }
+  second: { ink: blue, story: "second v" }
   stem: { ink: green, story: "shaft of the hook" }
 
 lines:
@@ -27,8 +28,8 @@ lines:
         strokes:
           left: { d: M-106 18 L-280 -709, width: 100, swell: [0.26, 0.6, 1], start: { point: 71.7 } }
           right: { d: M-132 18 L121 -700, width: 105, swell: [0.24, 0.55, 1], start: { point: -76.5 } }
-          left.two: { d: M36 0 L-85 -700, width: 78, swell: [0.38, 0.5, 1], start: { point: 75 } }
-          right.two: { d: M6 0 C62 -210 125 -400 316 -690, width: 74, swell: [0.4, 0.5, 1], start: { point: -80 } }
+          second.left: { d: M36 0 L-85 -700, width: 78, swell: [0.38, 0.5, 1], start: { point: 75 } }
+          second.right: { d: M6 0 C62 -210 125 -400 316 -690, width: 74, swell: [0.4, 0.5, 1], start: { point: -80 } }
 
       - year: 1784
         name: Modern face
@@ -41,8 +42,8 @@ lines:
         strokes:
           left: { d: M-145.8 18 L-397.6 -696, start: { cut: 0, point: 70.5, flat: 26 }, end: { cut: 0, serif: [92, 110] } }
           right: { d: M-179.6 18 L20 -540, width: 15, start: { cut: 0, point: -70.5, flat: 26 } }
-          left.two: { d: M219.2 18 L-33.6 -696, start: { cut: 0, point: 70.5, flat: 26 }, end: { cut: 0, serif: [92, 110] } }
-          right.two: { d: M185.4 18 L440 -696, width: 15, start: { cut: 0, point: -70.5, flat: 26 }, end: { cut: 0, serif: [110, 97] } }
+          second.left: { d: M219.2 18 L-33.6 -696, start: { cut: 0, point: 70.5, flat: 26 }, end: { cut: 0, serif: [92, 110] } }
+          second.right: { d: M185.4 18 L440 -696, width: 15, start: { cut: 0, point: -70.5, flat: 26 }, end: { cut: 0, serif: [110, 97] } }
 
       - year: 1898
         name: Grotesque
@@ -54,8 +55,8 @@ lines:
         strokes:
           left: { d: M-247 0 L-467 -700 }
           right: { d: M-234 0 L-5 -700 }
-          left.two: { d: M244 0 L-4 -700, start: { point: 72, flat: 76.4 } }
-          right.two: { d: M238 0 L466 -700, start: { point: -70.5, flat: 76.4 } }
+          second.left: { d: M244 0 L-4 -700, start: { point: 72, flat: 76.4 } }
+          second.right: { d: M238 0 L466 -700, start: { point: -70.5, flat: 76.4 } }
 
       - year: 1927
         name: Geometric
@@ -66,8 +67,8 @@ lines:
         strokes:
           left: { d: M-137 47 L-433 -700, start: { cut: 0, point: 68.4 }, end: { cut: 0 } }
           right: { d: M-246 47 L50 -735, start: { cut: 0, point: -68.4 }, end: { cut: 0, point: -70, flat: 9.1 } }
-          left.two: { d: M235 47 L-50 -735, start: { cut: 0, point: 67.6 }, end: { cut: 0, point: 69.3, flat: 9.1 } }
-          right.two: { d: M126 47 L433 -700, start: { cut: 0, point: -70 }, end: { cut: 0 } }
+          second.left: { d: M235 47 L-50 -735, start: { cut: 0, point: 67.6 }, end: { cut: 0, point: 69.3, flat: 9.1 } }
+          second.right: { d: M126 47 L433 -700, start: { cut: 0, point: -70 }, end: { cut: 0 } }
 
   - id: small
     from: capital
@@ -82,8 +83,8 @@ lines:
         strokes:
           left: { d: M-103 22 L-262 -420, start: { cut: 0, point: 68, flat: 6.7 }, end: { cut: 0, serif: [67, 80] } }
           right: { d: M-148 22 L33 -410, width: 15, start: { cut: 0, point: -68, flat: 6.7 } }
-          left.two: { d: M180 22 L10 -420, start: { cut: 0, point: 68, flat: 6.5 }, end: { cut: 0, serif: [44, 70] } }
-          right.two: { d: M134.5 22 L308 -420, width: 15, start: { cut: 0, point: -68, flat: 6.5 }, end: { cut: 0, serif: [83, 58] } }
+          second.left: { d: M180 22 L10 -420, start: { cut: 0, point: 68, flat: 6.5 }, end: { cut: 0, serif: [44, 70] } }
+          second.right: { d: M134.5 22 L308 -420, width: 15, start: { cut: 0, point: -68, flat: 6.5 }, end: { cut: 0, serif: [83, 58] } }
 
       - year: 1898
         name: Grotesque
@@ -94,8 +95,8 @@ lines:
         strokes:
           left: { d: M-148 0 L-301 -455, start: { cut: 0 }, end: { cut: 0 } }
           right: { d: M-142 0 L3 -455, start: { cut: 0 }, end: { cut: 0 } }
-          left.two: { d: M154 0 L10 -455, start: { cut: 0 }, end: { cut: 0 } }
-          right.two: { d: M160 0 L300 -455, start: { cut: 0 }, end: { cut: 0 } }
+          second.left: { d: M154 0 L10 -455, start: { cut: 0 }, end: { cut: 0 } }
+          second.right: { d: M160 0 L300 -455, start: { cut: 0 }, end: { cut: 0 } }
 
       - year: 1927
         name: Geometric
@@ -106,30 +107,52 @@ lines:
         strokes:
           left: { d: M-76 26 L-296 -442, start: { cut: 0, point: 65, flat: 15.5 }, end: { cut: 0 } }
           right: { d: M-168 26 L49 -477, start: { cut: 0, point: -65, flat: 15.5 }, end: { cut: 0, point: -66.7, flat: 8.7 } }
-          left.two: { d: M168 26 L-49 -477, start: { cut: 0, point: 65, flat: 15.5 }, end: { cut: 0, point: 66.7, flat: 8.7 } }
-          right.two: { d: M76 26 L296 -442, start: { cut: 0, point: -65, flat: 15.5 }, end: { cut: 0 } }
+          second.left: { d: M168 26 L-49 -477, start: { cut: 0, point: 65, flat: 15.5 }, end: { cut: 0, point: 66.7, flat: 8.7 } }
+          second.right: { d: M76 26 L296 -442, start: { cut: 0, point: -65, flat: 15.5 }, end: { cut: 0 } }
 
   - id: textura
     from: capital
+    begins: { letter: V, line: small, at: 1477 }
     until: 1941
     size: 0.5
     stages:
+      # Not a letter of its own: the v of this type, set twice, so that the w can be seen to come from it.
+      - year: 1476
+        circa: true
+        name: Caxton’s v, twice
+        place: Caxton, Bruges
+        at: [3.22, 51.21]
+        ground: paper
+        note: "Pushed together, the first loses its bowl."
+        pen: { width: 160, thin: 0.72, angle: 40 }
+        soft: 5
+        ends: { cut: 40 }
+        strokes:
+          left: { d: M-256 72 C-276 10 -344 -40 -365 -110 C-382 -210 -364 -310 -406 -410 C-450 -500 -530 -536 -632 -570, swell: [0.62, 0.8, 1, 1, 1, 1, 1, 1, 1] }
+          right: { d: M-256 72 C-210 8 -135 -40 -110 -122 C-82 -190 -76 -280 -103 -345 C-132 -420 -205 -454 -320 -376 }
+          right.loop: { d: M-632 -570 C-576 -632 -530 -668 -470 -697 C-410 -724 -355 -740 -291 -738 C-223 -734 -175 -712 -142 -665 C-128 -636 -134 -592 -140 -552, swell: [1, 1, 1, 1, 1, 1, 0.98, 0.9, 0.7], end: { cut: 12 } }
+          left.foot: { d: M-544 -66 L-238 -66, width: 100, thin: 1, start: { cut: 72 } }
+          second.left: { d: M334 72 C314 10 246 -40 225 -110 C208 -210 226 -310 184 -410 C140 -500 60 -536 -42 -570, swell: [0.62, 0.8, 1, 1, 1, 1, 1, 1, 1] }
+          second.right: { d: M334 72 C380 8 455 -40 480 -122 C508 -190 514 -280 487 -345 C458 -420 385 -454 270 -376 }
+          second.loop: { d: M-42 -570 C14 -632 60 -668 120 -697 C180 -724 235 -740 299 -738 C367 -734 415 -712 448 -665 C462 -636 456 -592 450 -552, swell: [1, 1, 1, 1, 1, 1, 0.98, 0.9, 0.7], end: { cut: 12 } }
+          second.foot: { d: M46 -66 L352 -66, width: 100, thin: 1, start: { cut: 72 } }
+
       - year: 1477
-        name: First English print
+        name: Caxton’s w
         place: Caxton, Westminster
         at: [-0.13, 51.5]
         ground: paper
-        note: Metal type, cast to look written.
+        note: Two v closed up. Cast to look written.
         pen: { width: 152, thin: 0.58, angle: 45 }
         soft: 5
         ends: { cut: 45 }
         seen: { photo: caxton, at: [1356.0, 1586.0], scale: 15.6, not: [[378, -1150, 620, 500]] }
         strokes:
           left: { d: M-50 34 C-70 -20 -138 -64 -147 -150 C-154 -290 -156 -430 -252 -636 }
-          left.two: { d: M196 36 C152 -20 96 -70 88 -170 C84 -320 74 -480 10 -620 C-8 -660 -28 -695 -49 -726 }
+          second.left: { d: M196 36 C152 -20 96 -70 88 -170 C84 -320 74 -480 10 -620 C-8 -660 -28 -695 -49 -726 }
           right.loop: { d: M-252 -636 C-207 -690 -120 -738 0 -746 C90 -750 170 -752 236 -724 C290 -700 312 -660 302 -622 C290 -580 250 -536 204 -486, swell: [1, 1, 1, 1, 1, 1, 0.95, 0.75, 0.3] }
           left.foot: { d: M-236 -58 L70 -54, width: 92, thin: 1 }
-          right.two: { d: M196 36 C236 -20 300 -60 316 -150 C326 -225 316 -300 282 -340 C250 -374 215 -376 160 -340 }
+          second.right: { d: M196 36 C236 -20 300 -60 316 -150 C326 -225 316 -300 282 -340 C250 -374 215 -376 160 -340 }
 
   # The rune that wrote this sound before w did.
   - id: wynn

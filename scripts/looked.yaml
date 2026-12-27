@@ -98,6 +98,7 @@ thorn thorn 1874: [[-260, -570, curve where the serif meets the stem], [-10, 215
 u textura 1250: [[-155, -30, the letter before it], [340, -105, hairline where the pen left]]
 u textura 1457: [[280, -30, the i after it], [-15, -400, head of its own second stem], [30, -105, hairline from one stem to the next]]
 v textura 1477: [[-425, -600, blur round the corner], [-25, 130, blur round the point], [120, -505, blur in the notch]]
+w textura 1476: [[-250, 125, blur round the point of the first v]]
 w textura 1477: [[390, -40, the next letter], [205, 85, blur round the point], [-310, -665, blur round the corner]]
 x small 1000: [[-25, -105, blunt corner between two strokes], [-485, 345, a blot under the tail]]
 x small 350: [[-250, -255, crack], [-10, -350, crack]]

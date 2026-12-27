@@ -171,10 +171,13 @@ export function open(letter: string, start?: number): () => void {
   const rules = html('style', {}, document.head);
   addEventListener('pointerover', (e) => {
     const strand = (e.target as Element).closest?.<SVGElement>('#stage .ink')?.dataset.strand;
-    rules.textContent = strand ? `.ink:not([data-strand="${strand}"]) { opacity: .16 }` : '';
+    const { strands } = history.file;
+    const whole = (key: string) => strands[key].with ?? key;
+    const lit = strand ? Object.keys(strands).filter((key) => whole(key) === whole(strand)) : [];
+    rules.textContent = strand ? `.ink${lit.map((key) => `:not([data-strand="${key}"])`).join('')} { opacity: .16 }` : '';
     $('story').hidden = !strand;
     if (strand) {
-      const { story, ink } = history.file.strands[strand];
+      const { story, ink } = strands[strand];
       $('story').textContent = story;
       $('story').style.background = inks[ink];
     }

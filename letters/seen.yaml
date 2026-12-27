@@ -205,3 +205,5 @@ e ampersand 1898: { file: specimens/ag48.jpg, size: [2060, 2560], at: [1470, 148
 e ampersand 1927: { file: specimens/faces/futura_u26.png, size: [711, 1400], at: [335, 910], scale: 1.326 }
 s eszett 1898: { file: specimens/ag48.jpg, size: [2060, 2560], at: [1396, 1483], scale: 7, "not": [[215, -1150, 620, 500]] }
 s eszett 1927: { file: specimens/faces/futura_udf.png, size: [635, 1400], at: [250, 910], scale: 1.326 }
+# The first of the two v stands over the v of V, 1477: the same type. The second is a copy of it.
+w textura 1476: { file: letters/photos/caxton.jpg, size: [3696, 2360], at: [695.2, 1750], scale: 15.6, "not": [[-60, -1150, 900, 500]] }

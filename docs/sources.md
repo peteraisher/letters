@@ -388,6 +388,9 @@ Wikimedia Commons limits downloads; go to the libraries first. Always look at th
   The r has a slanted flag and a drop at the end of its arm, the s ends in wedges, the f has a level bar.
 - **Caxton's type, 1477:** printed, not written: his type No. 2, "as close an imitation of the handwriting of the time as could be made in letters separately cast". So William Blades in the
   preface to the [facsimile of 1877](https://archive.org/details/dictessayingsofp00caxtuoft) (read), which he says was made with "sunbeams instead of types", that is by photography. Our page comes from that facsimile.
+  The type is older than Westminster: it first appears in *Les quatre derrenieres choses*, which Caxton printed with Colard Mansion at Bruges
+  ([Duff, *William Caxton*](https://www.gutenberg.org/ebooks/55919), read; [Blades](https://gutenberg.org/ebooks/78654), read, dates it "1476?"). So W's page can show its v before its w: that form of 1476 is
+  the v of our page of 1477, set twice by us. No print with two such v side by side is claimed. We have not seen a page of the Bruges book.
   k, v and w are drawn to the average of 16, 6 and 24 copies on two pages; the g of Jenson's Eusebius to that of 24. The z stands there only once.
 - **ß:** a ligature of ſ and z. The first is in a fragment of *Wolfdietrich*, about 1300; it is common in handwriting from the early 14th century
   ([ß, Wikipedia](https://en.wikipedia.org/wiki/%C3%9F), read; it cites Brekle 2001). [James Mosley](https://typefoundry.blogspot.com/2008/01/esszett-or.html) (read) agrees that it is ſ and z, and calls its early history
