@@ -188,7 +188,7 @@ lines:
         seen: { photo: hermopolis, at: [1325, 294], scale: 8 }
         strokes:
           stem: { d: M-130 -278 C-142 -240 -188 -247 -190 -208 C-192 -148 -194 -88 -166 -54 }
-          top: { d: M-130 -278 C-95 -385 -2 -482 162 -574 }
+          top: { d: M-130 -278 C-95 -385 20 -496 206 -606 }
           middle: { d: M-112 -292 C2 -288 160 -326 298 -341 }
           bottom: { d: M-166 -54 C-103 21 -20 18 -4 -52 }
         hand: { tool: Reed pen, order: [stem, bottom, top, middle], pace: 1.8 }

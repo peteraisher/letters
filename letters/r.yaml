@@ -183,9 +183,9 @@ lines:
         ground: papyrus
         pen: { width: 40, thin: 0.55, angle: 35 }
         soft: 6
-        seen: { photo: hermopolis, at: [1200, 450], scale: 7 }
+        seen: { photo: hermopolis, at: [1200.9, 449.2], scale: 7.18 }
         strokes:
-          stem: { d: M-122 -216 C-104 96 -118 304 -178 520 }
+          stem: { d: M-122 -216 C-112 40 -158 250 -182 488, swell: [1, 1, 1.5, 2, 1.4] }
           bowl: { d: M-104 -154 L8 -292 }
           leg: { d: M8 -292 L522 -30 }
         hand: { tool: Reed pen, order: [stem, bowl, leg], pace: 1.8 }

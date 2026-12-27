@@ -143,7 +143,7 @@ w small 1784: {"file": "specimens/faces/didot_low_w.png", "size": [718, 1400], "
 w small 1898: {"file":"specimens/ag48.jpg","size":[2060,2560],"at":[833.6,1488],"scale":7}
 w small 1927: {"file": "specimens/faces/futura_low_w.png", "size": [741, 1400], "at": [331, 910], "scale": 1.326}
 y capital 1784: {"file": "specimens/faces/didot_cap_y.png", "size": [692, 1400], "at": [306, 910], "scale": 1.4}
-y capital 1898: {"file":"specimens/ag48.jpg","size":[2060,2560],"at":[1023,1122.2],"scale":7}
+y capital 1898: {"file":"specimens/ag48.jpg","size":[2060,2560],"at":[1023,1118.2],"scale":7}
 y capital 1927: {"file": "specimens/faces/futura_cap_y.png", "size": [620, 1400], "at": [270, 910], "scale": 1.326}
 y small 1784: {"file": "specimens/faces/didot_low_y.png", "size": [536, 1400], "at": [224, 910], "scale": 1.4}
 y small 1898: {"file":"specimens/ag48.jpg","size":[2060,2560],"at":[970.5,1488.5],"scale":6.89}

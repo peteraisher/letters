@@ -150,7 +150,24 @@ const LEFT = 36;
 /** Ink blurs and pens wobble about this far from where we draw. */
 const REACH = 40;
 /** Spots looked at by eye that are no part of the letter: a neighbour that touches it, a crack, a blot. */
-const looked: number[][] = parse(readFileSync('scripts/looked.yaml', 'utf8'))?.[`${name} ${id} ${when}`] ?? [];
+const looked: [number, number, string?][] = parse(readFileSync('scripts/looked.yaml', 'utf8'))?.[`${name} ${id} ${when}`] ?? [];
+/** Both ends of every stroke: where it is, and which way the pen was heading. */
+const ends = Object.values(stage.strokes).flatMap((s) => {
+  const n = ((typeof s === 'string' ? s : s.d).match(/-?\d*\.?\d+/g) ?? []).map(Number);
+  const p = Array.from({ length: n.length >> 1 }, (_, i) => [n[2 * i], n[2 * i + 1]]);
+  return [p, [...p].reverse()].map((q) => {
+    const from = q.slice(0, -1).reverse().find(([x, y]) => Math.hypot(x - q[q.length - 1][0], y - q[q.length - 1][1]) > 5) ?? q[0];
+    return [q[q.length - 1], from];
+  });
+});
+/** Ink straight ahead of a stroke's end is most likely the rest of that stroke: the curl of the c of 350 was once excused as a neighbour. */
+const ahead = (x: number, y: number) => ends.some(([[ex, ey], [fx, fy]]) => {
+  const [dx, dy, hx, hy] = [x - ex, y - ey, ex - fx, ey - fy];
+  const far = Math.hypot(dx, dy);
+  return far > 10 && far < 120 && (dx * hx + dy * hy) / far / Math.hypot(hx, hy) > 0.1; // a curl turns aside
+});
+/** An excuse for such ink only counts if it says whose the ink is. */
+const excused = (x: number, y: number) => looked.some(([u, v, why]) => Math.hypot(u - x, v - y) < 45 && (why || !ahead(x, y)));
 /** The widest spots of a marked area, no narrower than `least`: [width, x, y] of each. */
 const widest = (deep: number[], least: number) => {
   const found: number[][] = [];
@@ -193,9 +210,9 @@ const reaching = () => {
   if (seen.eye || (stage.seen && photos[stage.seen.photo].rough)) return [];
   const [d, out] = [drawn(stage), leftOut()];
   const far = depths(Array.from(d, (v) => (v < 0.5 ? 1 : 0))).map((v, i) => (out[i] ? v / 2 : 0));
-  return widest(far, REACH).filter(([, x, y]) => options.includes('all') || !looked.some(([u, v]) => Math.hypot(u - x, v - y) < 45));
+  return widest(far, REACH).filter(([, x, y]) => options.includes('all') || !excused(x, y));
 };
-const spurs = () => reaching().map(([size, x, y]) => `, REACHES OUT ${size} at ${x} ${y}`).join('');
+const spurs = () => reaching().map(([size, x, y]) => `, REACHES OUT ${size} at ${x} ${y}${ahead(x, y) ? ' past the END of a stroke' : ''}`).join('');
 const left = () => missed().map(([size, x, y]) => `, LEFT OUT ink ${size} wide at ${x} ${y}`).join('');
 if (options.includes('missed')) { console.log(`${name} ${id} ${when}${left()}${spurs()}`); if (options.includes('sheet') && (missed().length || reaching().length)) draw(); process.exit(); }
 

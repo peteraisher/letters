@@ -167,7 +167,7 @@ lines:
         soft: 6
         seen: { photo: hermopolis, at: [1477, 120], scale: 9, not: [[265, -1150, 620, 500]] }
         strokes:
-          stem: { d: M94 -361 C-66 -331 -149 -148 -93 -39 C-33 78 92 64 189 -68 }
+          stem: { d: M94 -361 C-66 -331 -149 -148 -93 -39 C-33 78 92 64 156 -16 C180 -48 196 -90 202 -126 }
           bar: { d: M-165 -412 L288 -479 }
         hand: { tool: Reed pen, order: [stem, bar], pace: 1.8 }
 

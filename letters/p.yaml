@@ -64,8 +64,8 @@ lines:
         ends: { round: true }
         seen: { photo: formello, at: [1585, 363], scale: 2.48 }
         strokes:
-          stem: { d: M-26 -724 L-57 -43 }
-          bowl: { d: M25 -666 L60 -639 L107 -535 L73 -438 L0 -356 }
+          stem: { d: M-27 -718 C-30 -540 -52 -330 -53 -170 C-53 -100 -50 -50 -39 -8 }
+          bowl: { d: M34 -702 L32 -662 L60 -639 L107 -535 L73 -438 L0 -356 }
 
       - year: 113
         name: Roman capital

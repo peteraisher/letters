@@ -88,6 +88,6 @@ lines:
         soft: 4
         seen: { photo: beowulf, at: [985, 1155], scale: 10 }
         strokes:
-          stem: { d: M-70 -338 L-70 -54 L-40 386 }
+          stem: { d: M-70 -338 L-70 -54 L-50 430 }
           bowl: { d: M-42 -298 C20 -374 118 -370 108 -230 C99 -104 54 -18 -48 78 }
         hand: { tool: Quill, order: [stem, bowl], pace: 1.4 }

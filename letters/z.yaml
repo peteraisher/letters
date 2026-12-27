@@ -136,7 +136,7 @@ lines:
         seen: { photo: hilary, at: [2010, 1175], scale: 9 }
         strokes:
           top: { d: M-255 -384 C-194 -348 -92 -286 -17 -276 }
-          slope: { d: M161 -408 L-225 -16 }
+          slope: { d: M190 -414 L-225 -16 }
           foot: { d: M-225 -16 C-90 -36 46 -75 163 -28 C220 -5 192 76 142 125 }
         hand: { tool: Broad pen, order: [top, slope, foot] }
 

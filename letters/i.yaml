@@ -135,7 +135,7 @@ lines:
         soft: 6
         seen: { photo: ink, at: [920, 1120], scale: 12 }
         strokes:
-          stem: { d: M154 -623 L-12 -127 C-52 -15 -98 11 -126 -7 }
+          stem: { d: M124 -674 C156 -680 174 -668 160 -628 L-12 -127 C-52 -15 -98 11 -126 -7 }
         hand: { tool: Reed pen, order: [stem], pace: 2 }
 
       - year: 350
@@ -148,7 +148,7 @@ lines:
         soft: 6
         seen: { photo: hermopolis, at: [1183, 625], scale: 14 }
         strokes:
-          stem: { d: M4 -444 C32 -350 20 -90 0 26 }
+          stem: { d: M-84 -412 C10 -420 56 -400 46 -300 C38 -190 8 -70 -14 32, width: 62 }
         hand: { tool: Reed pen, order: [stem], pace: 1.4 }
 
       - year: 510

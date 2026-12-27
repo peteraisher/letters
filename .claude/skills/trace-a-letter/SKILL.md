@@ -48,6 +48,7 @@ our Æ of 970 covered the ink well enough, with a bar of even width that no quil
 
 - `fit … check` also names ink we LEFT OUT (a serif, a thickened stem top) and fails from 60 units on. `HOW=missed SHEET=sheet scripts/check-seen.sh x` draws the spots, numbered, into `proofs/missed/`.
   It names thin parts too, such as a wedge, a fork or a tick, by how far they REACH OUT of our drawing: draw them, or, if a neighbour, a stain or a crack is to blame, add the spot to `scripts/looked.yaml`.
+  `past the END of a stroke` is nearly always the rest of that stroke (a curl, a hook, a foot): follow it to its tip. An excuse for it only counts if it says what the ink is: `[x, y, the next letter]`.
   If the ink belongs to a neighbouring letter, mask it: `seen: { …, not: [[left, top, right, bottom]] }`, in letter units. Stone, leather and metal are `rough: true` in `photos.yaml`: there only the eye can judge.
 
 - Forms measured from fonts have no photograph for `merge.sh` to check: `npx vite-node tools/off.ts` (or `-- a g`) lists them all, worst first, and draws

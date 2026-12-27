@@ -201,7 +201,7 @@ lines:
         seen: { photo: hermopolis, at: [1255, 633], scale: 7 }
         strokes:
           back: { d: M-157 -297 C-254 -220 -292 -106 -268 -40 C-243 29 -177 26 -102 6 C-26 -14 46 -34 61 -103 }
-          top: { d: M-157 -297 C-68 -367 146 -526 362 -650 }
+          top: { d: M-157 -297 C-68 -367 100 -500 210 -574 C262 -608 312 -640 358 -639 C388 -638 402 -624 401 -604, swell: [1, 0.9, 0.95, 1.1, 1.2] }
         hand: { tool: Reed pen, order: [back, top], pace: 1.8 }
 
       - year: 510
@@ -309,6 +309,7 @@ lines:
           back: { d: M-42 -330 C-97 -251 -111 -89 -60 -40 C-3 16 90 -8 150 -68, start: { round: false } }
           top: { d: M-42 -330 C6 -399 62 -398 168 -308, swell: [1, 1.2, 1.4, 1.3, 1], start: { round: false } }
           hook: { d: M-6 -20 L-6 82 C76 112 83 194 24 215 C-32 235 -90 250 -137 266, width: 92 }
+          hook.tick: { d: M-142 126 C-110 106 -60 98 -6 102, width: 60 }
 
   # Forms that did not make it.
   - id: chancery

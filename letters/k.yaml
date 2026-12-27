@@ -72,8 +72,8 @@ lines:
         strokes:
           stem: { d: M-66 -710 C-86 -562 -80 -394 -92 -316 L-114 20 }
           arm: { d: M-75 -332 L71 -446 }
-          leg: { d: M-96 -300 L91 -234 }
-          leg.foot: { d: M54 -230 L-97 -65 }
+          leg: { d: M-96 -300 L50 -243 }
+          leg.foot: { d: M108 -274 L-97 -65 }
 
       - year: 1784
         name: Modern face

@@ -48,9 +48,9 @@ lines:
         pen: { width: 78 }
         ends: { cut: 0 }
         strokes:
-          left: { d: M12 -355 L-225 -700, start: { point: 57.5, flat: 76.5 } }
-          right: { d: M-5 -355 L215 -700, start: { point: -55.5, flat: 76.5 } }
-          stem: { d: M3 -385 L3 0 }
+          left: { d: M12 -327 L-244 -700, start: { point: 57.5, flat: 76.5 } }
+          right: { d: M-5 -327 L233 -700, start: { point: -55.5, flat: 76.5 } }
+          stem: { d: M3 -357 L7 0 }
 
       - year: 1927
         name: Geometric
@@ -80,7 +80,7 @@ lines:
         strokes:
           left: { d: M-4 2 L-156 -336 }
           right: { d: M-4 2 C48 -74 160 -170 165 -322, swell: [1, 1, 1, 1.1, 1.5] }
-          stem: { d: M-4 2 L-156 228 L-269 378 }
+          stem: { d: M-4 2 L-156 228 L-306 432 }
           stem.dot: { d: M-5 -468 L25 -448 }
         hand: { tool: Quill, order: [-left, -right, stem, stem.dot], pace: 1.4 }
 

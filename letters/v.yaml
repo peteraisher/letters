@@ -131,8 +131,8 @@ lines:
         soft: 5
         seen: { photo: wax, at: [63, 2098], scale: 12 }
         strokes:
-          left: { d: M36 64 L-182 -340 }
-          right: { d: M36 64 L206 -348 }
+          left: { d: M36 64 L-206 -372 }
+          right: { d: M36 64 L206 -376 }
         hand: { tool: Iron stylus, order: [-left, right], pace: 2 }
 
       - year: 103
