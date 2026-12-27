@@ -292,6 +292,8 @@ above; Marc Drogin, *Medieval Calligraphy*; Bischoff, *Latin Palaeography*.
 - **The closed bowl** is traced from the Godescalc Evangelistary, 781–783. It did not simply replace the open form: the Moutier-Grandval Bible, Tours,
   c. 840 ([detail](https://commons.wikimedia.org/wiki/File:Prologus_Galeatus_-_London_BL_Add_10546_fol_99ra_detail.png), looked at), still writes the half-uncial g with a flat cap.
 - The g of 103 is from Thompson's table of papyri; the insular g from the Book of Durrow (Ireland or Northumbria: disputed).
+  Both g's in our cut (“ergo”, “euangeliis”) end the tail in a flare with a straight, slanted edge, close under the body. We write body and tail in one sweep, then the cap:
+  Peter's reading (2026-12-27). The ink allows it but does not prove it, and we have no written source for the order.
 - **The g at Corbie (777)** is traced from a photograph, below. Other g's still open at the top:
   [Corbie a-b](https://medievalwritings.atillo.com.au/scripts/examples/corbie.htm) (read; specimen from a codex of c. 800),
   [Germanic minuscule](https://medievalwritings.atillo.com.au/scripts/examples/germanic1.htm) (read; Lorsch annals of 791, open and closed g on one page) and

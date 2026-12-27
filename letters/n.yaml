@@ -282,7 +282,7 @@ lines:
           stem: { d: M-234 -472 L-254 -32, angle: 78 }
           diag: { d: M-207 -470 L211 -72 }
           right: { d: M258 -462 L256 -52, angle: 80, swell: [1.2, 0.8, 0.8, 0.9] }
-          right.head: { d: M212 -488 L292 -490, angle: 0, swell: [1, 1.5, 1] }
+          right.head: { d: M230 -488 L274 -490, angle: 0, swell: [1.5, 1.5] }
         hand: { tool: Broad pen, order: [stem, diag, right, right.head] }
 
   - id: textura

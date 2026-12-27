@@ -253,15 +253,15 @@ lines:
         at: [-7.62, 53.33]
         ground: vellum
         note: The islands keep the flat cap.
-        pen: { width: 112, thin: 0.3, angle: 10 }
+        pen: { width: 112, thin: 0.16, angle: 10 }
         soft: 4
         seen: { photo: durrow, at: [1250, 203], scale: 5.3, not: [[-620, -1150, -290, 500]] }
         strokes:
-          back: { d: M-132 -428 C-178 -330 -223 -235 -176 -162 C-128 -89 26 -30 150 12 }
-          tail: { d: M150 12 C284 58 310 132 209 175 C155 198 103 193 60 170 }
-          tail.left: { d: M-148 59 C-72 104 -10 132 60 170, swell: [1, 1.2, 1.6, 1.4, 1] }
-          top: { d: M-232 -438 L258 -406 }
-        hand: { tool: Broad pen, order: [back, tail, tail.left, top] }
+          back: { d: M-130 -426 C-180 -330 -223 -235 -176 -164 C-127 -90 24 -29 144 12 }
+          # One sweep, round and back up to the left. It ends in a flare: the pen turns, and stops on its edge.
+          tail: { d: M144 12 C241 45 301 72 294 106 C286 147 211 181 137 184 C56 187 -22 130 -72 52, sweep: true, angle: 15, swell: [1, 1, 1, 1, 1, 1, 1, 1.05, 1.2, 1.5, 2] }
+          top: { d: M-234 -438 L252 -406 }
+        hand: { tool: Broad pen, order: [back, tail, top] }
 
   - id: textura
     from: small

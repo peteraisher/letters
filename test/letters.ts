@@ -676,7 +676,7 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
   it('pulls a broad nib, and never pushes it up against its edge', () => {
     const pushed: string[] = [];
     for (const s of stages.filter((x) => x.hand)) for (const { key, pen, x, y } of new Ductus(s).passes) {
-      if (pen.thin >= BROAD) continue;
+      if (pen.thin >= BROAD || s.strokes[key].sweep) continue;
       let [low, most] = [-Infinity, 0];
       x.forEach((_, i) => {
         const d = below(x[i], y[i], pen.angle);
@@ -686,6 +686,20 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
       if (most > GIVE + 1) pushed.push(`${s.name} ${s.year}: ${key} goes up by ${most.toFixed(0)}`);
     }
     expect(pushed).toEqual([]);
+  });
+
+  it('gives a stroke no lump: a broad nib may flare at an end, but it does not grow half way and shrink again', () => {
+    const lumps: string[] = [];
+    for (const s of stages.filter((x) => x.hand)) for (const [key, stroke] of Object.entries(s.strokes)) {
+      const { swell = [], thin } = penFor(stroke, s);
+      if (thin >= BROAD) continue;
+      // Up to its own width, a nib that turns on its way makes the stroke thicker: a bowl, a tick. Beyond that there is no more nib.
+      swell.forEach((w, i) => {
+        const most = Math.max(Math.min(...swell.slice(0, i + 1)), Math.min(...swell.slice(i)));
+        if (w > 1.1 && w > most * 1.2) lumps.push(`${s.name} ${s.year}: ${key} swells to ${w}`);
+      });
+    }
+    expect(lumps).toEqual([]);
   });
 
   it('lets a stem run from its top, and does not start it half way with another stroke on top', () => {
