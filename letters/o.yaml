@@ -222,7 +222,7 @@ lines:
         pen: { width: 92, thin: 0.42, angle: 22 }
         soft: 4
         ends: { round: true }
-        seen: { photo: venice, at: [135, 311], scale: 7.5 }
+        seen: { photo: venice, at: [846, 2043], scale: 7.5 }
         strokes:
           left: { d: M-78 -376 C-163 -335 -198 -218 -165 -121 C-133 -26 -25 28 66 -4, start: { round: false }, end: { round: false } }
           right: { d: M-78 -376 C12 -420 117 -364 155 -251 C188 -152 154 -35 66 -4, start: { round: false }, end: { round: false } }

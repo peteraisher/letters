@@ -50,7 +50,7 @@ lines:
         soft: 4
         ends: { round: true }
         serif: { slab: 36, bracket: 46 }
-        seen: { photo: venice, at: [950, 150], scale: 7.5 }
+        seen: { photo: venice, at: [2859, 464], scale: 7.5 }
         strokes:
           left: { d: M134 -72 C94 -39 42 -30 -8 -20 C-102 -1 -141 -52 -141 -162 L-141 -414, end: { cut: 14, serif: [46, 0], round: false } }
           right: { d: M160 -4 L148 -414, start: { cut: 0, serif: [6, 66], round: false }, end: { cut: 14, serif: [62, 0], round: false } }

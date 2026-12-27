@@ -229,11 +229,11 @@ lines:
         soft: 4
         ends: { round: true }
         serif: { slab: 36, bracket: 46 }
-        seen: { photo: venice, at: [365, 150], scale: 7.5 }
+        seen: { photo: venice, at: [1943, 2362], scale: 7.5 }
         strokes:
-          stem: { d: M-8 -361 L-8 32, start: { round: false }, end: { cut: 0, serif: [40, 72], round: false } }
-          bowl: { d: M-118 -366 L14 -372, width: 124, end: { round: false } }
-          leg: { d: M14 -372 C81 -375 146 -366 192 -318, width: 124, start: { round: false } }
+          stem: { d: M-15 -388 L-15 22, width: 72, thin: 1, start: { cut: 28, serif: [48, 0], round: false }, end: { cut: 0, serif: [32, 98], round: false } }
+          bowl: { d: M-12 -300 C-4 -328 20 -340 50 -346, width: 45, thin: 1, end: { round: false } }
+          leg: { d: M50 -346 C90 -354 130 -372 202 -371, width: 94, thin: 1, swell: [0.48, 0.6, 0.82, 1, 1], start: { round: false } }
 
       - year: 1784
         name: Modern face

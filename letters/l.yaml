@@ -210,7 +210,7 @@ lines:
         soft: 4
         ends: { round: true }
         serif: { slab: 36, bracket: 46 }
-        seen: { photo: venice, at: [1035, 150], scale: 7.2 }
+        seen: { photo: venice, at: [2641, 2202], scale: 7.2 }
         strokes:
           stem: { d: M4 -712 L4 2, start: { cut: 24, serif: [58, 0], round: false }, end: { cut: 0, serif: [58, 72], round: false } }
           foot: { d: M-92.5 -16 L115.8 -16, width: 36, thin: 1, start: { cut: 90, round: false }, end: { cut: 90, round: false } }

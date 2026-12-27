@@ -384,6 +384,8 @@ Wikimedia Commons limits downloads; go to the libraries first. Always look at th
 - **The nub on the left of ſ** (Futura's ß has it too): the long s and the f of Corbie, about 777, have a thick knob there, where the pen began the stem before the arch was added.
   [BabelStone](https://www.babelstone.co.uk/Blog/2006/07/long-and-short-of-letter-s.html) (read; a blog, but the only source we found) calls the Carolingian knob "the precursor of the left cross-stroke on the 18th century long-s".
   In Jenson's page of 1471 we looked at 14 impressions of ſ: nearly all have the nub. That Futura's stub comes from it is an inference from the shape and place.
+- **Jenson's roman, 1471:** r, s and f had been traced from blotted copies. They are now drawn to the average of 24, 24 and 4 copies on the same page (`tools/stack.py`).
+  The r has a slanted flag and a drop at the end of its arm, the s ends in wedges, the f has a level bar.
 - **ß:** a ligature of ſ and z. The first is in a fragment of *Wolfdietrich*, about 1300; it is common in handwriting from the early 14th century
   ([ß, Wikipedia](https://en.wikipedia.org/wiki/%C3%9F), read; it cites Brekle 2001). [James Mosley](https://typefoundry.blogspot.com/2008/01/esszett-or.html) (read) agrees that it is ſ and z, and calls its early history
   in need of further investigation. In roman type a printer in Sulzbach used it in the 1660s; German printers hardly did before the 1870s, and schools required it from 1903. So we show no Didot ß. The capital ẞ became official in 2017 (Wikipedia, read).

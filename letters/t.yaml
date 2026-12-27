@@ -208,7 +208,7 @@ lines:
         pen: { width: 92, thin: 0.42, angle: 22 }
         soft: 4
         ends: { round: true }
-        seen: { photo: venice, at: [149, 150], scale: 7.5 }
+        seen: { photo: venice, at: [1074, 1087], scale: 7.5 }
         strokes:
           stem: { d: M6 -430 L-21 -78 C0 30 76 44 184 29 }
           bar: { d: M-118 -326 L195 -326 }

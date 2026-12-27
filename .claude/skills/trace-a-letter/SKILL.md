@@ -34,6 +34,9 @@ our Æ of 970 covered the ink well enough, with a bar of even width that no quil
 - `$P tools/rule.py specimens/v1.png 900 20 photo:x,y,W,H` lays a pixel ruler over a cut. Read off the baseline and the letter's middle (`at`) and its height (`scale` = units per pixel; capitals are 700 high, x-height is about 470).
 - One impression can be a freak. `$P tools/alike.py specimens/v1.png photo` puts every letter traced from a photograph beside the places in it that look most like it: trace the form that most of them share.
   If what it finds is another letter, what tells the two apart is worth drawing, and perhaps a note: the dash of the blackletter x.
+- In print, do better: `$P tools/stack.py specimens/v1.png venice "r small 1471"` is lucky imaging. It finds every copy of the letter on the page, lines them up, drops the blotted ones and
+  averages the rest (24 worn r's give one clean r), lays our outline over it and names the widest difference. Draw to the average, and give `at` the best copy it names, since that is what "The real one" shows.
+  Look at the copies it used: a rare letter gathers strangers. Never for handwriting: the average of written letters is a letter nobody wrote.
 - `$P tools/ink.py` prints the centre line and the width of the ink; `$P tools/font.py` draws a typeface large.
 - A whole new letter can start as a draft, `specimens/drafts/x.txt`: `$P tools/draft.py x measure`, then `$P tools/draft.py x`. Never run it again over a letter that has been fitted.
 - Change one form with `setstage` in `tools/stage.py`, or by hand. The README explains the format.
