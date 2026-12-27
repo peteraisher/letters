@@ -192,7 +192,7 @@ lines:
           top: { d: M-130 -278 C-95 -385 20 -496 206 -606 }
           middle: { d: M-112 -292 C2 -288 160 -326 298 -341 }
           bottom: { d: M-166 -54 C-103 21 -20 18 -4 -52 }
-        hand: { tool: Reed pen, order: [stem, bottom, top, middle], pace: 1.8 }
+        hand: { tool: Reed pen, order: [-top, stem, bottom, middle], pace: 1.8 }
 
       - year: 510
         circa: true
@@ -209,7 +209,7 @@ lines:
           top: { d: M-185 -357 C-86 -430 55 -474 140 -450 C234 -423 276 -358 258 -289 }
           middle: { d: M-196 -304 C-64 -262 148 -247 258 -289 }
           bottom: { d: M-219 -100 C-164 2 54 -8 259 -93 }
-        hand: { tool: Broad pen, order: [stem, bottom, top, middle] }
+        hand: { tool: Broad pen, order: [top/1, stem, bottom, top/2, middle] }
 
       - year: 777
         circa: true
@@ -301,7 +301,7 @@ lines:
           t: { d: M-239 -422 C-180 -398 -129 -388 -94 -372 C-33 -344 3 -311 38 -275 C73 -239 104 -201 130 -176 C174 -135 213 -120 249 -121 C296 -122 335 -142 371 -157 }
           t.bar: { d: M-40 -335 C40 -333 110 -338 185 -340 L394 -340 }
           t.tick: { d: M390 -345 C392 -310 388 -270 384 -235, swell: [0.65, 0.5, 0.25, 0.12] }
-        hand: { tool: Quill, order: [stem, bottom, top, t, t.bar, t.tick], pace: 1.1 }
+        hand: { tool: Quill, order: [top/1, stem, bottom, top/2, t, t.bar, t.tick], pace: 1.1 }
 
       - year: 1471
         name: Ampersand
@@ -402,7 +402,7 @@ lines:
           top.tick: { d: M250 -460 C262 -410 300 -366 334 -322, angle: 6, swell: [0.85, 0.34, 0.16, 0.12] }
           middle: { d: M-140 -302 L318 -304 }
           bottom: { d: M-122 -114 C-36 6 60 28 249 -56 }
-        hand: { tool: Broad pen, order: [stem, bottom, top, top.tick, middle] }
+        hand: { tool: Broad pen, order: [top/1, stem, bottom, top/2, top.tick, middle] }
 
   - id: textura
     from: small

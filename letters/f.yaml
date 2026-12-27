@@ -288,7 +288,7 @@ lines:
         soft: 3
         seen: { photo: malmesbury, at: [575, 590], scale: 6.5, not: [[80, -335, 620, 500]] }
         strokes:
-          stem: { d: M-76 -490 L-76 -52 L-22 2 }
-          top: { d: M-76 -490 L-26 -598 L104 -540 }
+          stem: { d: M-26 -598 L-76 -490 L-76 -52 L-22 2 }
+          top: { d: M-26 -598 L104 -540 }
           middle: { d: M-146 -363 L194 -363 }
         hand: { tool: Broad quill, order: [stem, top, middle], pace: 0.8 }

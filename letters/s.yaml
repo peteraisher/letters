@@ -244,6 +244,7 @@ lines:
         ground: vellum
         pen: { width: 106, thin: 0.26, angle: 30 }
         soft: 5
+        note: A knob marks where the pen began the stem.
         seen: { photo: corbie, at: [730.3, 475.8], scale: 7.14 }
         strokes:
           spine: { d: M-122 -458 C-90 -430 -64 -396 -64 -330 L-64 4, swell: [1.6, 1.25, 1, 0.95, 0.95, 0.95] }
@@ -259,8 +260,8 @@ lines:
         soft: 3
         seen: { photo: malmesbury, at: [755, 455], scale: 6.2 }
         strokes:
-          spine: { d: M-53 -378 L-55 -48 L22 52 }
-          top: { d: M-53 -378 L-53 -453 L8 -537 L133 -481 }
+          spine: { d: M8 -537 L-53 -453 L-55 -48 L22 52 }
+          top: { d: M8 -537 L133 -481 }
         hand: { tool: Broad quill, order: [spine, top], pace: 0.8 }
 
       - year: 1471
@@ -268,14 +269,15 @@ lines:
         place: Venice
         at: [12.33, 45.44]
         ground: paper
-        note: Long s inside a word, round s at its end.
+        note: In print the knob lives on, as a nub.
         pen: { width: 92, thin: 0.42, angle: 22 }
         soft: 4
         ends: { round: true }
         serif: { slab: 36, bracket: 46 }
-        seen: { photo: venice, at: [1047, 303], scale: 7.5 }
+        seen: { photo: venice, at: [3098, 934], scale: 7.5 }
         strokes:
           spine: { d: M-115 -388 L-115 36, start: { round: false }, end: { cut: 0, serif: [44, 76], round: false } }
+          spine.tick: { d: M-196 -386 L-126 -374, width: 60, thin: 0.9 }
           top: { d: M-115 -388 C-115 -559 -16 -655 76 -674 C133 -686 160 -642 186 -606, start: { round: false } }
 
   # Long s and z in one piece. Long s itself goes on, and dies out.
@@ -303,11 +305,12 @@ lines:
         place: Akzidenz, Berlin
         at: [13.40, 52.52]
         ground: handbill
-        note: In roman type its z looks like an s.
+        note: Its z has two bowls, like a handwritten ʒ.
         pen: { width: 72 }
         strokes:
           spine: { d: M-152 -546 L-152 0, end: { cut: 0 } }
-          top: { d: M-152 -546 C-152 -632 -102 -678 -18 -678 C73 -678 118 -628 119 -562 C121 -486 77 -430 0 -422 L-72 -422, swell: [1, 1, 1, 1, 1, 1, 1, 0.8, 0.75], end: { cut: 90 } }
+          top: { d: M-152 -546 C-152 -632 -102 -678 -18 -678 }
+          z.head: { d: M-18 -678 C73 -678 118 -628 119 -562 C121 -486 77 -430 0 -422 L-72 -422, swell: [1, 1, 1, 1, 1, 1, 0.87, 0.79, 0.75], end: { cut: 90 } }
           z: { d: M-72 -422 L-6 -420 C97 -412 149 -328 149 -198 C149 -85 111 -23 37 -24 C-32 -25 -46 -75 -42 -160, swell: [0.75, 0.85, 1, 1, 1, 1, 1, 1], start: { cut: 90 }, end: { cut: 0 } }
 
       - year: 1927
@@ -321,7 +324,8 @@ lines:
         strokes:
           spine: { d: M-136 -566 L-136 0, start: { cut: 0 }, end: { cut: 0 } }
           spine.tick: { d: M-225 -396 L-133 -396, width: 88 }
-          top: { d: M-136 -566 C-136 -676 -78 -727 24 -727 C112 -727 180 -670 176 -581 C172 -486 106 -427 6 -431, start: { cut: 0 } }
+          top: { d: M-136 -566 C-136 -676 -78 -727 24 -727, start: { cut: 0 } }
+          z.head: { d: M24 -727 C112 -727 180 -670 176 -581 C172 -486 106 -427 6 -431 }
           z: { d: M6 -431 C133 -428 229 -362 229 -236 C229 -110 129 -34 4 -34 }
 
   - id: uncial
@@ -343,7 +347,7 @@ lines:
           top: { d: M-130 -372 C-124 -446 -50 -506 20 -508 L142 -500 }
           top.tick: { d: M142 -494 C152 -450 178 -400 202 -346, angle: 6, swell: [0.8, 0.32, 0.16, 0.1] }
           foot: { d: M-108 -51 C-62 -30 0 -10 50 -10 C106 -10 132 -62 135 -112 }
-        hand: { tool: Broad pen, order: [spine, foot, top, top.tick] }
+        hand: { tool: Broad pen, order: [top/1, spine, foot, top/2, top.tick] }
 
   - id: textura
     from: small
@@ -374,7 +378,7 @@ lines:
         soft: 3
         seen: { photo: malmesbury, at: [740, 595], scale: 6.2 }
         strokes:
-          spine: { d: M-136 -300 C-140 -262 -128 -226 -104 -198 L4 -262 C62 -244 94 -186 90 -118 C86 -62 40 -22 -20 4 }
-          top: { d: M-136 -300 C-132 -346 -98 -384 -48 -430 L62 -346 }
+          spine: { d: M-48 -430 C-98 -384 -132 -346 -136 -300 C-140 -262 -128 -226 -104 -198 L4 -262 C62 -244 94 -186 90 -118 C86 -62 40 -22 -20 4 }
+          top: { d: M-48 -430 L62 -346 }
           foot: { d: M-106 -176 C-110 -132 -122 -92 -142 -66 L-20 4 }
         hand: { tool: Broad quill, order: [spine, foot, top], pace: 0.8 }

@@ -37,7 +37,7 @@ our Æ of 970 covered the ink well enough, with a bar of even width that no quil
 - `$P tools/ink.py` prints the centre line and the width of the ink; `$P tools/font.py` draws a typeface large.
 - A whole new letter can start as a draft, `specimens/drafts/x.txt`: `$P tools/draft.py x measure`, then `$P tools/draft.py x`. Never run it again over a letter that has been fitted.
 - Change one form with `setstage` in `tools/stage.py`, or by hand. The README explains the format.
-- Draw a strand in the same direction in every form. Let strokes that touch share a point. Pull a broad nib, do not push it.
+- Draw a strand in the same direction in every form. Let strokes that touch share a point. Pull a broad nib, do not push it: nothing goes up, seen square to the nib's edge. A stem starts at its very top, in its own colour, not half way with another stroke for a head. `$P tools/ways.py specimens/v1.png "s long 1457"` draws the order and direction over the photograph.
 
 - Print with hairlines and drops (Didot) wants a round pen with pressure, not a flat nib: `$P tools/pressure.py "a small 1784" 86 "x,y x,y …"` follows
   the ink along a rough path and prints `d` and `swell`. The drop is the end of the stroke, not a stroke of its own. Smooth out the dents where another

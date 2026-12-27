@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { svgPathProperties } from 'svg-path-properties';
 import { parse } from 'yaml';
-import { Ductus } from '../src/engine/ductus';
+import { below, BROAD, Ductus, GIVE, strokeOf } from '../src/engine/ductus';
 import { family } from '../src/engine/family';
 import { History } from '../src/engine/history';
 import { brink, CAP, inkStage, inkStroke, penFor, strandOf, type Ribbon, type Shape } from '../src/engine/ribbon';
@@ -645,26 +645,34 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
     expect(necks).toEqual([]);
   });
 
-  it('pulls a broad nib, and hardly ever pushes it', () => {
-    for (const s of stages.filter((x) => x.hand)) {
-      // Passes joined without a lift are one stroke, and are judged as one.
-      const strokes: Ductus['passes'][] = [];
-      for (const p of new Ductus(s).passes) p.joined ? strokes.at(-1)!.push(p) : strokes.push([p]);
-      for (const passes of strokes.filter(([p]) => p.pen.thin < 0.5)) {
-        const [{ key, pen: { thin } }] = passes;
-        let [pushed, all] = [0, 0];
-        for (const { x, y, pen } of passes) for (let i = 1; i < x.length; i++) {
-          const [dx, dy] = [x[i] - x[i - 1], y[i] - y[i - 1]];
-          all += Math.hypot(dx, dy);
-          // Down and to the left, a nib is pulled if the stroke is steeper than its edge, and draws a hairline if it runs along it:
-          // the bar of a Gothic e. Any shallower, and the edge is pushed.
-          const slide = Math.sin(Math.atan2(dy, -dx) - (pen.angle * Math.PI) / 180) > -0.05;
-          if (dx < 0 && -dx > dy * 1.2 && !slide) pushed += Math.hypot(dx, dy); // mostly leftward
-        }
-        // Room for the leftward start of a bowl, as in italic; not for a whole stroke.
-        expect(pushed / all, `${s.name}, ${key}, nib ${thin}`).toBeLessThan(0.25);
-      }
+  it('pulls a broad nib, and never pushes it up against its edge', () => {
+    const pushed: string[] = [];
+    for (const s of stages.filter((x) => x.hand)) for (const { key, pen, x, y } of new Ductus(s).passes) {
+      if (pen.thin >= BROAD) continue;
+      let [low, most] = [-Infinity, 0];
+      x.forEach((_, i) => {
+        const d = below(x[i], y[i], pen.angle);
+        low = Math.max(low, d);
+        most = Math.max(most, low - d);
+      });
+      if (most > GIVE + 1) pushed.push(`${s.name} ${s.year}: ${key} goes up by ${most.toFixed(0)}`);
     }
+    expect(pushed).toEqual([]);
+  });
+
+  it('lets a stem run from its top, and does not start it half way with another stroke on top', () => {
+    const cut: string[] = [];
+    for (const s of stages.filter((x) => x.hand)) {
+      const { passes } = new Ductus(s);
+      // A pull that ends where another stroke, written before it, began, and in the same direction, is the head of that stroke.
+      passes.forEach((p, n) => passes.slice(0, n).forEach((q) => {
+        if (p.pen.thin >= BROAD || p.key === q.key || passes.some((r) => r !== q && r.key === q.key) || p.x.length < 4 || q.x.length < 4) return;
+        if (Math.hypot(p.x.at(-1)! - q.x[0], p.y.at(-1)! - q.y[0]) > 3) return;
+        const [a, b] = [Math.atan2(p.y.at(-1)! - p.y.at(-3)!, p.x.at(-1)! - p.x.at(-3)!), Math.atan2(q.y[2] - q.y[0], q.x[2] - q.x[0])];
+        if (Math.cos(a - b) > 0.9) cut.push(`${s.name} ${s.year}: ${p.key} is the head of ${q.key}`);
+      }));
+    }
+    expect(cut).toEqual([]);
   });
 
   it('writes on parchment with a pen, as scribes did, and does not cut letters there like type', () => {
@@ -707,15 +715,15 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
 
   it('writes every stroke of a handwritten form', () => {
     for (const s of stages.filter((x) => x.hand)) {
-      expect(s.hand!.order.map((k) => k.replace(/^-/, '')).sort(), s.name).toEqual(Object.keys(s.strokes).sort());
+      expect([...new Set(s.hand!.order.map(strokeOf))].sort(), s.name).toEqual(Object.keys(s.strokes).sort());
       // A foot or a tick finishes a stroke, so it is written after it: the bottom of p's bowl closes what the right side left open.
-      const order = s.hand!.order.map((k) => k.replace(/^-/, ''));
+      const order = [...new Set(s.hand!.order.map(strokeOf))];
       for (const k of order.filter((k) => /\.(foot|tick)$/.test(k))) expect(order.indexOf(k), `${s.name}: ${k}`).toBeGreaterThan(order.indexOf(k.replace(/\.\w+$/, '')));
       const d = new Ductus(s);
       expect(d.duration, s.name).toBeGreaterThan(0.5);
       expect(d.duration, s.name).toBeLessThan(12);
       const { inked } = d.at(d.duration);
-      expect(inked.size).toBe(s.hand!.order.length);
+      expect(inked.size).toBe(new Set(s.hand!.order.map(strokeOf)).size);
       for (const [key, [from, to]] of inked) expect(to - from, `${s.name}, ${key}: the whole stroke`).toBe(inkStroke(s.strokes[key], s).angle.length - 1);
     }
   });

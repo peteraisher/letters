@@ -32,7 +32,7 @@ Forms are drawn as **strokes, not outlines**: a centre line, and the pen that mo
 | `pen` | `width`; `thin` (1 round point, 0.2 broad nib); `angle` in degrees; `swell` for pressure along the stroke. |
 | `ends`, `start`, `end` | `round`, `cut` (angle of the end), `serif` (reach to left and right), `point` (trim to a point along this angle), `flat` (with `point`: leave this much of the end blunt). |
 | `seen` | The real letter this was traced from: `photo` (in `letters/photos/photos.yaml`; `light: true` there means pale ink on dark), `at` (pixel under the origin) and `scale` (units to a pixel). `npm run seen` draws every such letter over its photograph. |
-| `hand` | The tool, stroke `order` (a leading `-` means drawn from end to start) and `pace`. |
+| `hand` | The tool, stroke `order` (a leading `-` means drawn from end to start). A broad nib is only pulled: where a stroke would go up against the nib's edge, the pen lifts and pulls that part from its top. `top/1` is the first of these pulls on its own, for when another stroke comes in between and `pace`. |
 | `painted` | A grand initial, drawn and coloured in instead of written. Anything else on parchment needs a `hand`. |
 
 To keep a morph clean, draw a strand in the same direction in every stage, and let strokes that touch share a point.

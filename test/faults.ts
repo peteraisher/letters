@@ -153,7 +153,7 @@ export function parted(shape: Shape): { gap: number; key: string } {
 
 /** Strokes that carry straight on from an earlier one, with something else written in between: the pen would not have left. */
 export function split(stage: Stage): string[] {
-  const moves = stage.hand!.order.map((entry) => {
+  const moves = stage.hand!.order.filter((entry) => !/\/\d$/.test(entry)).map((entry) => {
     const [key, back] = [entry.replace(/^-/, ''), entry.startsWith('-')];
     const path = new svgPathProperties(stage.strokes[key].d);
     const [first, last] = [0, path.getTotalLength()].map((l) => path.getPropertiesAtLength(l));

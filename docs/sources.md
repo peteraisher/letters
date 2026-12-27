@@ -381,9 +381,13 @@ Wikimedia Commons limits downloads; go to the libraries first. Always look at th
   Ours are traced from "& pietatis", last line of the Hilary page (before 510), and "alia & grauis" in Jenson's Quintilian of 1471. Didot's and Futura's are measured from the fonts, that of 1898 from the Accidenz-Grotesk sheet.
   Corbie has one too ("uocant & ad", 777), but its top has faded. Which stroke is the e and which the t is our reading of the shapes.
   The name, from "and, per se and": attested by 1797 ([Etymonline](https://www.etymonline.com/word/ampersand), search extract). It is not Tiro's sign ⁊, which blackletter uses.
+- **The nub on the left of ſ** (Futura's ß has it too): the long s and the f of Corbie, about 777, have a thick knob there, where the pen began the stem before the arch was added.
+  [BabelStone](https://www.babelstone.co.uk/Blog/2006/07/long-and-short-of-letter-s.html) (read; a blog, but the only source we found) calls the Carolingian knob "the precursor of the left cross-stroke on the 18th century long-s".
+  In Jenson's page of 1471 we looked at 14 impressions of ſ: nearly all have the nub. That Futura's stub comes from it is an inference from the shape and place.
 - **ß:** a ligature of ſ and z. The first is in a fragment of *Wolfdietrich*, about 1300; it is common in handwriting from the early 14th century
   ([ß, Wikipedia](https://en.wikipedia.org/wiki/%C3%9F), read; it cites Brekle 2001). [James Mosley](https://typefoundry.blogspot.com/2008/01/esszett-or.html) (read) agrees that it is ſ and z, and calls its early history
   in need of further investigation. In roman type a printer in Sulzbach used it in the 1660s; German printers hardly did before the 1870s, and schools required it from 1903. So we show no Didot ß. The capital ẞ became official in 2017 (Wikipedia, read).
+  - Which part is z: the user's reading, from the handwritten ʒ with its two bowls. So in the roman ß the ſ ends at the crest of the arch, and the upper right bowl is already z.
   - Traced from "groß" in [Der Bierbreuwer](https://commons.wikimedia.org/wiki/File:Crop_of_Der_Bierbreuwer_from_Jost_Amman%27s_St%C3%A4nde_und_Handwerker_Wellcome_L0069606.jpg) (CC BY-SA 4.0, Wellcome): rhyme by Hans Sachs, woodcut by Jost Amman.
     Commons gives no date; the book, *Eygentliche Beschreibung aller Stände*, came out at Frankfurt in 1568.
   - Handwritten, about 1500: ["vſz"](https://commons.wikimedia.org/wiki/File:Crop_of_vsz_from_History_vom_Herr_Flordimar_Cod_Don_140_fol_37r.jpg) in Cod. Donaueschingen 140 (CC BY-SA 4.0, looked at, not traced: we do not know where it was written).

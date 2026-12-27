@@ -457,8 +457,10 @@ export function inkStage(stage: Stage): Shape {
   // A ring in one ink needs no more than that. Two strokes stop at the line where they meet.
   for (const [p, q] of one) if (p.into !== q.into) for (const [here, there] of [[p, q], [q, p]]) (shape.get(here.into)!.runs ??= [])[here.end] = { into: there.into, end: there.end, how: 1 };
   // Strokes written one after the other that meet, going the same way with the same nib, are one movement.
+  // A stroke written in several pulls is no part of this: only its halves would run on.
   const order = stage.hand?.order ?? [];
   order.slice(1).forEach((entry, i) => {
+    if (/\/\d/.test(order[i] + entry)) return;
     const [p, q] = [order[i], entry].map((e) => ({ key: e.replace(/^-/, ''), back: e.startsWith('-') }));
     const [r, s] = [shape.get(p.key)!, shape.get(q.key)!];
     const [out, into] = [p.back ? CAP : r.angle.length - 1 - CAP, q.back ? s.angle.length - 1 - CAP : CAP];
