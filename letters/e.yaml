@@ -234,12 +234,12 @@ lines:
         note: Printers tilt its bar like a pen’s.
         pen: { width: 82, thin: 0.42, angle: 22 }
         ends: { round: true }
-        seen: { photo: quintilian, at: [620, 495], scale: 7.2 }
+        seen: { photo: quintilian, at: [642.5, 654.5], scale: 7.2 }
         strokes:
-          stem: { d: M-18 -334 C-70 -269 -86 -187 -70 -116, start: { round: false }, end: { round: false } }
-          top: { d: M-18 -334 C35 -400 136 -392 164 -254, start: { round: false }, end: { cut: 13, round: false } }
-          middle: { d: M-78 -213 C12 -234 104 -256 217 -290, start: { round: false }, end: { cut: -40, round: false } }
-          bottom: { d: M-70 -116 C-41 11 80 30 187 -31, start: { round: false } }
+          stem: { d: M-20 -358 C-61 -313 -90 -216 -80 -136, start: { round: false }, end: { round: false } }
+          top: { d: M-20 -358 C28 -410 126 -384 186 -294, swell: [1, 1, 1.25], start: { round: false }, end: { cut: 16, round: false } }
+          middle: { d: M-84 -226 C20 -240 130 -266 244 -302, start: { round: false }, end: { cut: -40, round: false } }
+          bottom: { d: M-80 -136 C-66 -22 90 32 220 -82, start: { round: false } }
 
       - year: 1784
         name: Modern face

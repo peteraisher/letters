@@ -315,11 +315,11 @@ lines:
         ground: vellum
         pen: { width: 128, thin: 0.1, angle: 40 }
         soft: 3
-        seen: { photo: malmesbury, at: [866, 328], scale: 6.5, not: [[150, -1150, 620, 500], [-620, -1150, -180, 500]] }
+        seen: { photo: malmesbury, at: [905, 328], scale: 6.5, not: [[190, -1150, 620, 500], [-620, -1150, -130, 500]] }
         strokes:
-          stem: { d: M-194 -486 L-104 -422 L-88 -94 L16 -22 }
-          bowl: { d: M-78 -356 L-6 -482 }
-          leg: { d: M-6 -482 L116 -376 }
+          stem: { d: M-89 -433 L-55 -400 L-52 -108 L37 -8 }
+          bowl: { d: M-10 -368 L73 -438 }
+          leg: { d: M73 -438 L146 -378 }
         hand: { tool: Broad quill, order: [stem, bowl, leg], pace: 0.8 }
 
   - id: rotunda

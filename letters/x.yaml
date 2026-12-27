@@ -228,10 +228,12 @@ lines:
         place: Herne, near Brussels
         at: [4.02, 50.72]
         ground: vellum
+        note: A tail and a thin dash tell it from an r.
         pen: { width: 128, thin: 0.1, angle: 40 }
         soft: 3
         seen: { photo: malmesbury, at: [829, 460], scale: 6.2, not: [[-620, -1150, -125, 500], [235, -1150, 620, 500]] }
         strokes:
           fall: { d: M-132 -368 L-20 -386 L-20 -70 L86 26 }
-          rise: { d: M196 -338 L98 -414 L34 -316 L-16 -72 L-226 112 }
-        hand: { tool: Broad quill, order: [fall, rise], pace: 0.8 }
+          rise: { d: M196 -338 L98 -414 L26 -340 L26 -92 L-10 -64 L-272 142 }
+          rise.dash: { d: M-60 -236 L74 -222, angle: -6 }
+        hand: { tool: Broad quill, order: [fall, rise, rise.dash], pace: 0.8 }

@@ -74,7 +74,9 @@ main { position: relative; }
 
 /* The real letter shows through, ringed by ours. */
 .real { opacity: 0; transition: opacity 0.35s; pointer-events: none; }
-.is-real .real { opacity: 1; }
+/* Too faint to see, but painted: so it is there at once when it is wanted. */
+.real.ready { opacity: 0.001; }
+.real.is-real { opacity: 1; }
 /* A pale edge, so that the outline shows on black ink too. */
 .is-real .ink { --ink: var(--day) !important; fill-opacity: 0.12; stroke-width: 9; mix-blend-mode: normal; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff); }
 .credit { position: absolute; left: clamp(16px, 2.4vw, 34px); top: calc(8px + 1.15 * clamp(30px, 4.6vw, 68px)); width: min(210px, 44vw); font-size: 13px; line-height: 1.35; color: inherit; }

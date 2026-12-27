@@ -4,7 +4,8 @@ import { inks, photos, view as viewOf } from '../data';
 import { SOFT, windowOn } from '../engine/window';
 import { Ductus } from '../engine/ductus';
 import { formatDate, formatYear, type Figure, type History } from '../engine/history';
-import { nibPath } from '../engine/ribbon';
+import { inkStage, nibPath } from '../engine/ribbon';
+import type { Seen, Stage } from '../engine/types';
 import { html, svg, watchSize } from './dom';
 import { Glyph } from './glyph';
 import { latest, reach, settled, slot, WIDE } from '../engine/row';
@@ -49,8 +50,9 @@ interface Actor {
   group: SVGGElement;
   glyph: Glyph;
   pen: SVGGElement;
-  /** The photograph behind the letter, once asked for. */
+  /** The photograph behind the letter, laid ready before anyone asks for it, and what it shows. */
   real: SVGGElement;
+  laid?: Seen;
   caption: HTMLElement;
   text: { name: HTMLElement; when: HTMLElement; note: HTMLElement; write: HTMLButtonElement; real: HTMLButtonElement; link: HTMLAnchorElement };
   figure?: Figure;
@@ -73,11 +75,14 @@ export class StageView {
   private mark: SVGRectElement;
   /** Held on to, so that the browser keeps them ready. */
   private pictures: HTMLImageElement[] = [];
+  /** The photographs, behind all the letters, so that no page covers one. */
+  private pages: SVGGElement;
   /** The corner the map takes up, without its faded edges. */
   private map = { left: Infinity, bottom: 0 };
 
   constructor(private host: HTMLElement, private history: History, map: HTMLElement, gone: AbortSignal) {
     this.root = svg('svg', { class: 'letters', role: 'img' }, host);
+    this.pages = svg('g', {}, this.root);
     this.captions = html('div', { class: 'captions' }, host);
     this.mark = svg('rect', { class: 'picked', width: 28, height: 3, rx: 1.5 }, this.root);
     this.root.addEventListener('click', (e) => this.pick(e.clientX - this.root.getBoundingClientRect().left));
@@ -87,7 +92,8 @@ export class StageView {
       this.draw(this.year);
     });
     gone.addEventListener('abort', () => this.still());
-    this.fetch();
+    // The page draws first: that asks for the photographs on show, and these may not wait for the others.
+    setTimeout(() => gone.aborted || this.fetch());
   }
 
   private actor(figure: Figure): Actor {
@@ -95,7 +101,7 @@ export class StageView {
     const known = this.actors.get(id);
     if (known) return known;
     const group = svg('g', {}, this.root);
-    const real = svg('g', { class: 'real' }, group);
+    const real = svg('g', { class: 'real' }, this.pages);
     const caption = html('div', { class: 'caption' }, this.captions);
     const parts = { name: html('strong', {}, caption), when: html('span', {}, caption), note: html('p', {}, caption) };
     const choices = html('div', { class: 'choices' }, caption);
@@ -161,6 +167,7 @@ export class StageView {
     for (const { seen } of this.history.file.lines.flatMap((l) => l.stages)) {
       if (!seen) continue;
       const picture = new Image();
+      picture.fetchPriority = 'low';
       picture.src = viewOf(seen).src;
       // Unpacked too, or the first look would wait for that.
       picture.decode().catch(() => {});
@@ -275,7 +282,7 @@ export class StageView {
 
     for (const [id, actor] of this.actors) {
       const on = slots.has(id);
-      actor.group.style.display = actor.caption.style.display = on ? '' : 'none';
+      actor.group.style.display = actor.real.style.display = actor.caption.style.display = on ? '' : 'none';
       if (!on) actor.figure = undefined;
     }
     for (const { f, width: slot } of slots.values()) {
@@ -284,7 +291,7 @@ export class StageView {
       actor.figure = f;
       const x = place(f.line.id);
       const size = k * f.size;
-      actor.group.setAttribute('transform', `translate(${x.toFixed(2)} ${base.toFixed(2)}) scale(${size.toFixed(4)})`);
+      for (const g of [actor.group, actor.real]) g.setAttribute('transform', `translate(${x.toFixed(2)} ${base.toFixed(2)}) scale(${size.toFixed(4)})`);
       actor.group.style.opacity = f.opacity.toFixed(3);
       if (!actor.writing) actor.glyph.draw(f.shape);
 
@@ -309,6 +316,8 @@ export class StageView {
       actor.group.classList.toggle('writable', ready);
       const seen = !!stage.seen && f.near > 0.97 && Math.abs(year - stage.year) < 1;
       actor.text.real.hidden = !seen;
+      actor.real.classList.toggle('ready', seen);
+      if (seen) this.lay(actor, stage);
       if (!seen && actor.group.classList.contains('is-real')) {
         actor.text.real.ariaPressed = 'false';
         this.reveal(actor, false);
@@ -344,31 +353,36 @@ export class StageView {
     });
   }
 
-  /** Lays the letter over a photograph of the very one it was traced from. */
+  /** Shows the photograph of the very letter this one was traced from, or hides it. */
   private reveal(actor: Actor, on: boolean) {
-    const { group, real, figure } = actor;
-    group.classList.toggle('is-real', on);
-    const seen = figure?.stage.seen;
+    const seen = actor.figure?.stage.seen;
+    for (const g of [actor.group, actor.real]) g.classList.toggle('is-real', on);
     this.credit.hidden = !on || !seen;
     if (!on || !seen) return;
     actor.writing?.stop();
-    // Behind the other letters, so that the page never covers them.
-    this.root.prepend(group);
     const photo = photos[seen.photo];
+    this.credit.href = photo.source;
+    this.credit.textContent = `${photo.what}. ${photo.credit}. ${photo.licence}${photo.faint ? ', contrast raised' : ''}`;
+  }
+
+  /** Puts the photograph in its place, unseen. A picture made only when someone points at the button is one the browser may still have to ask the server for. */
+  private lay(actor: Actor, stage: Stage) {
+    const { real } = actor;
+    const seen = stage.seen!;
+    if (actor.laid === seen) return;
+    actor.laid = seen;
     const [[x, y], k] = [seen.at, seen.scale];
     const { src, box } = viewOf(seen);
     real.replaceChildren();
     // A window on the page: the letter with its neighbours, soft at the edges.
-    const { left, top, right, bottom } = windowOn(figure.shape, seen, photo);
+    const { left, top, right, bottom } = windowOn(inkStage(stage), seen, photos[seen.photo]);
     const [wide, tall] = [right - left, bottom - top];
-    const id = `window-${figure.line.id}`;
+    const id = `window-${actor.figure!.line.id}`;
     svg('feGaussianBlur', { stdDeviation: 14 }, svg('filter', { id: `${id}-soft` }, real));
     const mask = svg('mask', { id, maskUnits: 'userSpaceOnUse', x: left, y: top, width: wide, height: tall }, real);
     svg('rect', { x: left + SOFT, y: top + SOFT, width: wide - 2 * SOFT, height: tall - 2 * SOFT, rx: 60, fill: '#fff', filter: `url(#${id}-soft)` }, mask);
     const view = svg('g', { mask: `url(#${id})` }, real);
     svg('image', { href: src, x: box.left, y: box.top, width: box.width, height: box.height, transform: `scale(${k}) translate(${-x} ${-y})` }, view);
-    this.credit.href = photo.source;
-    this.credit.textContent = `${photo.what}. ${photo.credit}. ${photo.licence}${photo.faint ? ', contrast raised' : ''}`;
   }
 
   /** Handwritten forms documented in exactly this year. */

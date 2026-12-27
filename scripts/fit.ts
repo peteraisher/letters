@@ -166,8 +166,8 @@ const ahead = (x: number, y: number) => ends.some(([[ex, ey], [fx, fy]]) => {
   const far = Math.hypot(dx, dy);
   return far > 10 && far < 120 && (dx * hx + dy * hy) / far / Math.hypot(hx, hy) > 0.1; // a curl turns aside
 });
-/** An excuse for such ink only counts if it says whose the ink is. */
-const excused = (x: number, y: number) => looked.some(([u, v, why]) => Math.hypot(u - x, v - y) < 45 && (why || !ahead(x, y)));
+/** An excuse only counts if it says what the ink is: the dash through the x of 1457 was once excused without a word. */
+const excused = (x: number, y: number) => looked.some(([u, v, why]) => Math.hypot(u - x, v - y) < 45 && why);
 /** The widest spots of a marked area, no narrower than `least`: [width, x, y] of each. */
 const widest = (deep: number[], least: number) => {
   const found: number[][] = [];

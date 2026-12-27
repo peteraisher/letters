@@ -25,7 +25,7 @@ const address = process.argv[3] ?? 'http://localhost:5199/';
       const start = performance.now();
       button.click();
       let image;
-      while (!(image = document.querySelector('.is-real image'))) await new Promise(requestAnimationFrame);
+      while (!(image = document.querySelector('.real.is-real image'))) await new Promise(requestAnimationFrame);
       const picture = new Image();
       picture.src = image.href.baseVal;
       await picture.decode();

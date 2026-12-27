@@ -32,6 +32,8 @@ our Æ of 970 covered the ink well enough, with a bar of even width that no quil
 - Draw that, with one nib. If only a lot of `swell`, or an odd `width`, makes it fit, the strokes are probably wrong. Then check it against the ink.
 
 - `$P tools/rule.py specimens/v1.png 900 20 photo:x,y,W,H` lays a pixel ruler over a cut. Read off the baseline and the letter's middle (`at`) and its height (`scale` = units per pixel; capitals are 700 high, x-height is about 470).
+- One impression can be a freak. `$P tools/alike.py specimens/v1.png photo` puts every letter traced from a photograph beside the places in it that look most like it: trace the form that most of them share.
+  If what it finds is another letter, what tells the two apart is worth drawing, and perhaps a note: the dash of the blackletter x.
 - `$P tools/ink.py` prints the centre line and the width of the ink; `$P tools/font.py` draws a typeface large.
 - A whole new letter can start as a draft, `specimens/drafts/x.txt`: `$P tools/draft.py x measure`, then `$P tools/draft.py x`. Never run it again over a letter that has been fitted.
 - Change one form with `setstage` in `tools/stage.py`, or by hand. The README explains the format.
@@ -47,7 +49,7 @@ our Æ of 970 covered the ink well enough, with a bar of even width that no quil
 - Look at the result large: `$P tools/fitsheet.py x-small-510`. A low number is not enough, and a high one may only mean faint ink.
 
 - `fit … check` also names ink we LEFT OUT (a serif, a thickened stem top) and fails from 60 units on. `HOW=missed SHEET=sheet scripts/check-seen.sh x` draws the spots, numbered, into `proofs/missed/`.
-  It names thin parts too, such as a wedge, a fork or a tick, by how far they REACH OUT of our drawing: draw them, or, if a neighbour, a stain or a crack is to blame, add the spot to `scripts/looked.yaml`.
+  It names thin parts too, such as a wedge, a fork or a tick, by how far they REACH OUT of our drawing: draw them, or, if a neighbour, a stain or a crack is to blame, add the spot to `scripts/looked.yaml`, saying what the ink is: an entry without a reason does not count.
   `past the END of a stroke` is nearly always the rest of that stroke (a curl, a hook, a foot): follow it to its tip. An excuse for it only counts if it says what the ink is: `[x, y, the next letter]`.
   If the ink belongs to a neighbouring letter, mask it: `seen: { …, not: [[left, top, right, bottom]] }`, in letter units. Stone, leather and metal are `rough: true` in `photos.yaml`: there only the eye can judge.
 
@@ -58,7 +60,7 @@ our Æ of 970 covered the ink well enough, with a bar of even width that no quil
 
 - `npm run proof -- x`: read `x-large.png` for the joints and `x-morphs.png` for the in-betweens.
 - `npx vite-node tools/zoom.ts -- J,small,1457,.5,tail,25,144,2` shows one spot of one in-between close up.
-- Open `http://localhost:5199/#X/year` (`npx vite --port 5199`), press "The real one", and check that the caption, the timeline and the map have room. `tools/overlap.js` checks the map for every letter, `tools/captions.js` whether captions and buttons touch on a desktop screen, `tools/phones.js` the layout on phones, `tools/jumps.js` whether anything jumps as the years go by, `tools/safari.cjs` the letter sheet and the swipe in Safari.
+- Open `http://localhost:5199/#X/year` (`npx vite --port 5199`), press "The real one", and check that the caption, the timeline and the map have room. `tools/overlap.js` checks the map for every letter, `tools/captions.js` whether captions and buttons touch on a desktop screen, `tools/phones.js` the layout on phones, `tools/glance.cjs` whether "The real one" is there at once on a slow line, `tools/jumps.js` whether anything jumps as the years go by, `tools/safari.cjs` the letter sheet and the swipe in Safari.
 - `HOW=added SHEET=sheet scripts/check-seen.sh x` marks ink of ours where the letter has none, such as a stem's corner beside a pointed diagonal.
 - In Didot and other print, compare the ends: does the hairline run into its ball, does the stem stay thick as far down as in the original?
 

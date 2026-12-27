@@ -130,6 +130,9 @@ Drawings and photographs that hold most of the alphabet. The cuts we show are in
 ## X
 
 - Added by the Greeks; where the shape came from is unknown. In the west it spelled *ks*, in the east *kh*. The page claims only the first.
+- **The dash through the blackletter x:** seen in the Malmesbury Bible of 1457 ("sexcenti", fourth full line of our cut). `tools/alike.py` finds that what looks most like
+  this x on the page are its r's: same stem, same shoulder, no dash and no tail. So the page says that these tell it from an r. That this was the *reason* for the dash is our reading:
+  no source found (Derolez would be the place to look). It was not universal: a [modern scribe's textura](http://www.thepensivepen.com/2013/11/technique-gothic-textura-quadrata.html) (seen) has the tail only.
 
 ## Z
 
