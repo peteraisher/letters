@@ -147,7 +147,7 @@ export class StageView {
   /** How far a form reaches into the map's corner, in pixels. Nothing if it stays below or to the left of it. */
   private intrusion(f: Figure, x: number, base: number, k: number): number {
     const { right, up } = reach(f);
-    return f.opacity * Math.max(0, Math.min(x + right * k - this.map.left, 3 * (this.map.bottom - base + up * k)));
+    return Math.max(0, Math.min(x + right * k - this.map.left, 3 * (this.map.bottom - base + up * k)));
   }
 
   /** Touching a letter, or near it, brings its caption. */
@@ -243,7 +243,12 @@ export class StageView {
     };
     settle();
     // Tall forms make way for the map: the row moves left as far as it can, and shrinks by the rest.
-    const crowd = Math.max(0, ...figures.map((f) => this.intrusion(f, place(f.line.id), foot(), k)));
+    const deep = new Map(figures.map((f) => [f.line.id, this.intrusion(f, place(f.line.id), foot(), k)]));
+    // One that is only half here counts by as much; but it stands where its parent does, and takes over from it without a jump.
+    const crowd = Math.max(0, ...figures.map((f) => {
+      const own = deep.get(f.line.id)!;
+      return own * f.opacity + Math.min(own, deep.get(f.line.from ?? '') ?? 0) * (1 - f.opacity);
+    }));
     if (crowd > 0) {
       const start = middle - (total * k) / 2;
       const shift = Math.min(crowd, Math.max(0, start - 8));

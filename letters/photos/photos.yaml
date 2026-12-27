@@ -338,3 +338,11 @@ holar:
   credit: Guðbrandur Þorláksson, baekur.is
   licence: Public domain
   source: https://commons.wikimedia.org/wiki/File:Gudbrand%27s_Bible_-_title_page.jpg
+sachs:
+  # Cut from the crop at (1290, 0), 587 × 300, enlarged twice.
+  file: sachs.jpg
+  size: [1174, 600]
+  what: The Brewer, a rhyme by Hans Sachs in Jost Amman's book of trades, Frankfurt, 1568
+  credit: Wellcome Collection
+  licence: CC BY-SA 4.0
+  source: https://commons.wikimedia.org/wiki/File:Crop_of_Der_Bierbreuwer_from_Jost_Amman%27s_St%C3%A4nde_und_Handwerker_Wellcome_L0069606.jpg

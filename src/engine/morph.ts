@@ -262,6 +262,10 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
           const held = Math.min(...reach) < TOUCH && touching(far, TOUCH, r);
           if (held) return held;
         }
+        // The bar of a new t crosses its stem somewhere on the way: it holds where the stem does.
+        const crossing = r.c.some((x, i) => i % 2 === 0 && Math.hypot(w.c[2 * (n >> 1)] - x, w.c[2 * (n >> 1) + 1] - r.c[i + 1]) < TOUCH);
+        const held = crossing && (touching(0, TOUCH, r) ?? touching(m, TOUCH, r));
+        if (held) return held;
       }
       return undefined;
     };

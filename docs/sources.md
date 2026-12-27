@@ -373,6 +373,21 @@ Wikimedia Commons limits downloads; go to the libraries first. Always look at th
 
 - That the arm and shaft of the Y of 156 are one stroke was pointed out by a reader, and the ink bears it out. Where a stroke starts exactly where the one before it ended, in the same direction, we now draw them as one movement.
 
+## Ligatures: ct, & and ß
+
+- **ct:** traced from "Cuncta" on Jenson's Eusebius page of 1470, which also has ſt in "eſt". That it went out of use about 1800 is our guess: it did so along with
+  the long s ([Ligature, Wikipedia](https://en.wikipedia.org/wiki/Ligature_(writing)), search extract), but no source we found dates the ct itself.
+- **&:** the oldest known is a graffito at Pompeii, by 79 ([Shady Characters](https://shadycharacters.co.uk/2011/06/the-ampersand-part-1-of-2), search extract). We have no picture of it that we may show.
+  Ours are traced from "& pietatis", last line of the Hilary page (before 510), and "alia & grauis" in Jenson's Quintilian of 1471. Didot's and Futura's are measured from the fonts, that of 1898 from the Accidenz-Grotesk sheet.
+  Corbie has one too ("uocant & ad", 777), but its top has faded. Which stroke is the e and which the t is our reading of the shapes.
+  The name, from "and, per se and": attested by 1797 ([Etymonline](https://www.etymonline.com/word/ampersand), search extract). It is not Tiro's sign ⁊, which blackletter uses.
+- **ß:** a ligature of ſ and z. The first is in a fragment of *Wolfdietrich*, about 1300; it is common in handwriting from the early 14th century
+  ([ß, Wikipedia](https://en.wikipedia.org/wiki/%C3%9F), read; it cites Brekle 2001). [James Mosley](https://typefoundry.blogspot.com/2008/01/esszett-or.html) (read) agrees that it is ſ and z, and calls its early history
+  in need of further investigation. In roman type a printer in Sulzbach used it in the 1660s; German printers hardly did before the 1870s, and schools required it from 1903. So we show no Didot ß. The capital ẞ became official in 2017 (Wikipedia, read).
+  - Traced from "groß" in [Der Bierbreuwer](https://commons.wikimedia.org/wiki/File:Crop_of_Der_Bierbreuwer_from_Jost_Amman%27s_St%C3%A4nde_und_Handwerker_Wellcome_L0069606.jpg) (CC BY-SA 4.0, Wellcome): rhyme by Hans Sachs, woodcut by Jost Amman.
+    Commons gives no date; the book, *Eygentliche Beschreibung aller Stände*, came out at Frankfurt in 1568.
+  - Handwritten, about 1500: ["vſz"](https://commons.wikimedia.org/wiki/File:Crop_of_vsz_from_History_vom_Herr_Flordimar_Cod_Don_140_fol_37r.jpg) in Cod. Donaueschingen 140 (CC BY-SA 4.0, looked at, not traced: we do not know where it was written).
+
 ## Capitals of the lost letters
 
 - **Exeter Book**, first line of *Juliana*: *HǷÆT ǷE ÐÆT HYRDON* ([Commons](https://commons.wikimedia.org/wiki/File:First_lines_of_Juliana.jpg), public domain, traced and shown): Ƿ, Æ and Ð as capitals in one line.

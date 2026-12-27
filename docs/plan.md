@@ -23,12 +23,14 @@ All 26 letters are drawn from examples. Still wanted: a dated manuscript with th
 
 ## Ligatures
 
-Shown as an aside, where there is a good place for one. Not a branch: the letter goes on unchanged.
+Shown as an aside, where there is a good place for one. The letter itself goes on unchanged.
+
+Each is a line of its own in the letter's file (`ct` in `c.yaml`, `ampersand` in `e.yaml`, `eszett` in `s.yaml`): the second letter grows out of the first in another ink.
 
 | Ligature | Page | Seen in | Status |
 | --- | --- | --- | --- |
-| ct | C | “Cuncta”, on Jenson's Eusebius page of 1470, which we already show | to do |
-| æ | A, then E | the 1898 Accidenz-Grotesk sheet has Æ and æ | to do |
-| & (et) | E | the same sheet | to do |
-| st, ſt | S | | to do |
-| ß (ſ + s or z) | S | the same sheet | to do |
+| ct | C | “Cuncta”, on Jenson's Eusebius page of 1470 | done |
+| & (et) | E | Hilary, before 510; Jenson, 1471 | done |
+| ß (ſ + z) | S | Hans Sachs's rhyme on the brewer, 1568 | done |
+| æ | A | has a page of its own, linked from A | done |
+| st, ſt | S | “eſt”, on the same Jenson page as ct | to do |

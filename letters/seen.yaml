@@ -200,3 +200,8 @@ ash ash 1927: { file: specimens/faces/futura_ue6.png, size: [802, 1400], at: [36
 ash capital 1927: { file: specimens/faces/futura_cap_ae.png, size: [933, 1400], at: [427, 910], scale: 1.326 }
 eth capital 1927: { file: specimens/faces/futura_cap_eth.png, size: [708, 1400], at: [330, 910], scale: 1.326 }
 thorn capital 1927: { file: specimens/faces/futura_cap_thorn.png, size: [578, 1400], at: [270, 910], scale: 1.326 }
+e ampersand 1784: { file: specimens/faces/didot_u26.png, size: [744, 1400], at: [335, 910], scale: 1.4 }
+e ampersand 1898: { file: specimens/ag48.jpg, size: [2060, 2560], at: [1470, 1483], scale: 7 }
+e ampersand 1927: { file: specimens/faces/futura_u26.png, size: [711, 1400], at: [335, 910], scale: 1.326 }
+s eszett 1898: { file: specimens/ag48.jpg, size: [2060, 2560], at: [1396, 1483], scale: 7, "not": [[215, -1150, 620, 500]] }
+s eszett 1927: { file: specimens/faces/futura_udf.png, size: [635, 1400], at: [250, 910], scale: 1.326 }

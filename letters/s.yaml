@@ -7,6 +7,7 @@ strands:
   spine: { ink: crimson, story: "middle of the bow → spine" }
   top: { ink: blue, story: "one end → upper curve → arm" }
   foot: { ink: green, story: "other end → lower curve" }
+  z: { ink: umber, story: "a z, tied to the long s" }
 
 lines:
   - id: capital
@@ -276,6 +277,52 @@ lines:
         strokes:
           spine: { d: M-115 -388 L-115 36, start: { round: false }, end: { cut: 0, serif: [44, 76], round: false } }
           top: { d: M-115 -388 C-115 -559 -16 -655 76 -674 C133 -686 160 -642 186 -606, start: { round: false } }
+
+  # Long s and z in one piece. Long s itself goes on, and dies out.
+  - id: eszett
+    from: long
+    size: 0.5
+    stages:
+      - year: 1568
+        name: Eszett
+        place: Frankfurt
+        at: [8.68, 50.11]
+        ground: paper
+        note: Long s and z in one. German keeps it.
+        pen: { width: 122, thin: 0.25, angle: 40 }
+        soft: 6
+        ends: { round: true }
+        seen: { photo: sachs, at: [836, 264], scale: 4, not: [[-620, -1150, -300, 500], [230, -1150, 620, 500]] }
+        strokes:
+          spine: { d: M-150 -492 C-159 -306 -157 -102 -168 54 C-174 142 -178 218 -184 296, swell: [1, 1, 1, 1, 0.9, 0.6], start: { round: false } }
+          top: { d: M-150 -492 C-145 -595 -98 -676 8 -670 L140 -626, swell: [1, 0.95, 0.9, 1, 1], start: { round: false } }
+          z: { d: M-94 -324 L36 -424 L148 -340 L4 -158 L114 -54 L-42 158, width: 138, thin: 0.32, start: { round: false, cut: 40 }, end: { round: false, cut: 40 } }
+
+      - year: 1898
+        name: Grotesque
+        place: Akzidenz, Berlin
+        at: [13.40, 52.52]
+        ground: handbill
+        note: In roman type its z looks like an s.
+        pen: { width: 72 }
+        strokes:
+          spine: { d: M-152 -546 L-152 0, end: { cut: 0 } }
+          top: { d: M-152 -546 C-152 -632 -102 -678 -18 -678 C73 -678 118 -628 119 -562 C121 -486 77 -430 0 -422 L-72 -422, swell: [1, 1, 1, 1, 1, 1, 1, 0.8, 0.75], end: { cut: 90 } }
+          z: { d: M-72 -422 L-6 -420 C97 -412 149 -328 149 -198 C149 -85 111 -23 37 -24 C-32 -25 -46 -75 -42 -160, swell: [0.75, 0.85, 1, 1, 1, 1, 1, 1], start: { cut: 90 }, end: { cut: 0 } }
+
+      - year: 1927
+        name: Geometric
+        place: Futura, Frankfurt
+        at: [8.68, 50.11]
+        ground: modern
+        note: It got a capital, ẞ, only in 2017.
+        pen: { width: 100 }
+        ends: { cut: 90 }
+        strokes:
+          spine: { d: M-136 -566 L-136 0, start: { cut: 0 }, end: { cut: 0 } }
+          spine.tick: { d: M-225 -396 L-133 -396, width: 88 }
+          top: { d: M-136 -566 C-136 -676 -78 -727 24 -727 C112 -727 180 -670 176 -581 C172 -486 106 -427 6 -431, start: { cut: 0 } }
+          z: { d: M6 -431 C133 -428 229 -362 229 -236 C229 -110 129 -34 4 -34 }
 
   - id: uncial
     from: capital
