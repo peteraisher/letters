@@ -382,7 +382,12 @@ export class StageView {
     const mask = svg('mask', { id, maskUnits: 'userSpaceOnUse', x: left, y: top, width: wide, height: tall }, real);
     svg('rect', { x: left + SOFT, y: top + SOFT, width: wide - 2 * SOFT, height: tall - 2 * SOFT, rx: 60, fill: '#fff', filter: `url(#${id}-soft)` }, mask);
     const view = svg('g', { mask: `url(#${id})` }, real);
-    svg('image', { href: src, x: box.left, y: box.top, width: box.width, height: box.height, transform: `scale(${k}) translate(${-x} ${-y})` }, view);
+    const image = svg('image', { href: src, x: box.left, y: box.top, width: box.width, height: box.height, transform: `scale(${k}) translate(${-x} ${-y})` }, view);
+    // Safari does not paint a picture that arrives behind a mask until something else changes: so it goes in only once it is here and unpacked.
+    image.remove();
+    const picture = new Image();
+    picture.src = src;
+    void picture.decode().catch(() => {}).then(() => view.append(image));
   }
 
   /** Handwritten forms documented in exactly this year. */

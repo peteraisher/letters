@@ -25,6 +25,8 @@ const address = process.argv[3] ?? 'http://localhost:5199/';
       const many = await buttons.count();
       for (let i = 0; i < many; i++) {
         await buttons.nth(i).hover();
+        // It goes in when it has arrived.
+        await page.waitForSelector('.is-real image', { state: 'attached' });
         const src = await page.evaluate(() => new URL(document.querySelector('.is-real image').href.baseVal, document.baseURI).href);
         const nth = asked.indexOf(src) + 1;
         if (!nth || nth > many) faults.push(`${engine} ${place}, button ${i + 1}: its photograph is number ${nth} of ${asked.length} to be asked for`);
