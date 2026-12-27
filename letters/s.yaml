@@ -277,7 +277,7 @@ lines:
         seen: { photo: venice, at: [3098, 934], scale: 7.5 }
         strokes:
           spine: { d: M-115 -388 L-115 36, start: { round: false }, end: { cut: 0, serif: [44, 76], round: false } }
-          spine.tick: { d: M-196 -386 L-126 -374, width: 60, thin: 0.9 }
+          spine.tick: { d: M-206 -370 L-156 -370, width: 42, thin: 1, start: { round: false, cut: 90 }, end: { round: false, cut: 90 } }
           top: { d: M-115 -388 C-115 -559 -16 -655 76 -674 C133 -686 160 -642 186 -606, start: { round: false } }
 
   # Long s and z in one piece. Long s itself goes on, and dies out.
