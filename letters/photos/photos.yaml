@@ -24,9 +24,9 @@ malmesbury:
   licence: Public domain
   source: https://commons.wikimedia.org/wiki/File:Calligraphy.malmesbury.bible.arp.jpg
 jenson:
-  # Cut from the page at (1060, 580), 260 × 300, enlarged four times.
+  # The text of the page cut at (225, 290) and enlarged twice: whole, so that tools/stack.py finds many copies of a letter.
   file: jenson.jpg
-  size: [1040, 1200]
+  size: [2660, 3920]
   what: Eusebius, printed by Nicolas Jenson, Venice, 1470
   credit: f. 1r
   licence: Public domain
@@ -172,10 +172,10 @@ beowulf:
   licence: Public domain
   source: https://commons.wikimedia.org/wiki/File:Beowulf_Cotton_MS_Vitellius_A_XV_f._132r_(cropped).jpg
 caxton:
-  # Cut at (265, 860) and enlarged four times. A facsimile of 1877.
+  # The text of the page, both leaves, cut at (262, 120) and enlarged twice. A facsimile of 1877: whole, so that tools/stack.py finds many copies of a letter.
   file: caxton.jpg
-  size: [3080, 1000]
-  what: Dictes and Sayings of the Philosophers, Caxton, Westminster, 1477 (facsimile, 1877)
+  size: [3696, 2360]
+  what: Dictes and Sayings, Caxton, Westminster, 1477 (photographic facsimile, 1877)
   credit: Internet Archive
   licence: Public domain
   source: https://commons.wikimedia.org/wiki/File:Caxton_dictes_and_sayings_1477.jpg

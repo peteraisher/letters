@@ -1,8 +1,9 @@
 import palette from '../letters/palette.yaml';
 import { family } from './engine/family';
 import book from '../letters/photos/photos.yaml';
+import means from '../letters/photos/averages.yaml';
 import { nightGround } from './engine/night';
-import type { LetterFile, Palette, Photo, Seen } from './engine/types';
+import type { Average, LetterFile, Palette, Photo, Seen } from './engine/types';
 import { windowKey } from './engine/window';
 import windows from 'virtual:windows';
 
@@ -13,6 +14,8 @@ export const letters = family(new Map(Object.values(files).map((f) => [f.letter,
 export const photos = book as Record<string, Photo>;
 /** What a photograph shows of a letter: where the browser finds it, and where in the photograph it lies. */
 export const view = (seen: Seen) => windows[windowKey(seen)];
+/** The letter as many copies of it on the same page have it, if it was printed and there are enough. */
+export const average = (seen: Seen) => (means as Record<string, Average>)[windowKey(seen)] as Average | undefined;
 const colours = palette as Palette;
 /** Whether the reader's screen is dark. Settled once: when it changes, the page starts afresh (ui/dom.ts). */
 export const night = typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches;

@@ -197,7 +197,7 @@ lines:
         soft: 4
         ends: { round: true }
         serif: { slab: 36, bracket: 46 }
-        seen: { photo: venice, at: [2836.4, 150.7], scale: 6.98, not: [[118, -560, 620, 500]] }
+        seen: { photo: venice, at: [2836.4, 150.7], scale: 6.98, copies: [[2836, 148], [492, 148], [57, 155], [1062, 457]], not: [[118, -560, 620, 500]] }
         strokes:
           stem: { d: M-91 -370 L-91 22, width: 78, thin: 1, start: { round: false }, end: { cut: 0, serif: [58, 90], round: false } }
           top: { d: M-91 -370 C-91 -560 -40 -678 82 -678 C132 -678 176 -664 212 -640, width: 78, thin: 1, swell: [1, 1, 0.98, 0.94, 0.98, 1.06], start: { round: false } }

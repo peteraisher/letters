@@ -11,13 +11,14 @@ import { MAP, Places } from '../src/engine/places';
 import { morph } from '../src/engine/morph';
 import { Lineage } from '../src/engine/lineage';
 import { latest, reach, slot } from '../src/engine/row';
-import { inkBox, SOFT, windowOn } from '../src/engine/window';
+import { inkBox, SOFT, windowKey, windowOn } from '../src/engine/window';
 import { loops, loose, misses, needle, parted, split, steps } from './faults';
-import type { LetterFile, Palette, Photo, Stage } from '../src/engine/types';
+import type { Average, LetterFile, Palette, Photo, Stage } from '../src/engine/types';
 
 const read = (f: string) => parse(readFileSync(`letters/${f}`, 'utf8'));
 const palette: Palette = read('palette.yaml');
 const photos: Record<string, Photo> = read('photos/photos.yaml');
+const averages: Record<string, Average> = read('photos/averages.yaml');
 
 // Every letter file, present and future, is held to the same rules.
 type Point = [number, number];
@@ -729,9 +730,16 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
   });
 });
 
-export const checkExamples = () => it('has a real example behind every form', () => {
-  const forms = files.flatMap((f) => f.lines.filter((l) => !l.visits).flatMap((l) => l.stages.map((s) => ({ seen: s.seen, name: `${f.file} ${l.id} ${s.year}` }))));
-  const names = new Set(forms.map((f) => f.name));
-  expect(forms.filter((f) => !f.seen && !traced.includes(f.name)).map((f) => f.name), 'drawn from memory?').toEqual([]);
-  expect(traced.filter((n) => !names.has(n)), 'no such form any more').toEqual([]);
-});
+export const checkExamples = () => {
+  it('has an average only for print, made since the letter was last moved', () => {
+    const prints = new Set(files.flatMap((f) => f.lines.flatMap((l) => (l.stages ?? []).filter((s) => s.seen && !s.hand).map((s) => `${f.file} ${l.id} ${s.year}, ${windowKey(s.seen!)}, ${s.seen!.scale}`))));
+    expect(Object.entries(averages).map(([key, a]) => `${a.form}, ${key}, ${a.scale}`).filter((a) => !prints.has(a)), 'run tools/stack.py with save').toEqual([]);
+  });
+
+  it('has a real example behind every form', () => {
+    const forms = files.flatMap((f) => f.lines.filter((l) => !l.visits).flatMap((l) => l.stages.map((s) => ({ seen: s.seen, name: `${f.file} ${l.id} ${s.year}` }))));
+    const names = new Set(forms.map((f) => f.name));
+    expect(forms.filter((f) => !f.seen && !traced.includes(f.name)).map((f) => f.name), 'drawn from memory?').toEqual([]);
+    expect(traced.filter((n) => !names.has(n)), 'no such form any more').toEqual([]);
+  });
+};

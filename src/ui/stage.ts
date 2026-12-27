@@ -1,6 +1,6 @@
 import { animate } from 'motion';
 import { address } from '../address';
-import { inks, photos, view as viewOf } from '../data';
+import { average, inks, photos, view as viewOf } from '../data';
 import { SOFT, windowOn } from '../engine/window';
 import { Ductus } from '../engine/ductus';
 import { formatDate, formatYear, type Figure, type History } from '../engine/history';
@@ -46,6 +46,9 @@ const drop = ({ shape, size, weight, present }: Figure) => {
   return low;
 };
 
+/** What to lay under our letter: the photograph it was traced from, or the average of all its copies on that page. */
+type View = 'real' | 'mean';
+
 interface Actor {
   group: SVGGElement;
   glyph: Glyph;
@@ -53,8 +56,10 @@ interface Actor {
   /** The photograph behind the letter, laid ready before anyone asks for it, and what it shows. */
   real: SVGGElement;
   laid?: Seen;
+  /** Which of the two someone has pressed. */
+  held?: View;
   caption: HTMLElement;
-  text: { name: HTMLElement; when: HTMLElement; note: HTMLElement; write: HTMLButtonElement; real: HTMLButtonElement; link: HTMLAnchorElement };
+  text: { name: HTMLElement; when: HTMLElement; note: HTMLElement; write: HTMLButtonElement; real: HTMLButtonElement; mean: HTMLButtonElement; link: HTMLAnchorElement };
   figure?: Figure;
   writing?: { stop(): void };
 }
@@ -113,18 +118,18 @@ export class StageView {
         ...parts,
         write: html('button', { type: 'button', class: 'write' }, choices, 'Write it'),
         real: html('button', { type: 'button', class: 'write', 'aria-pressed': 'false' }, choices, 'The real one'),
+        mean: html('button', { type: 'button', class: 'write', 'aria-pressed': 'false' }, choices),
         link: html('a', { class: 'link' }, choices),
       },
     };
     actor.text.write.addEventListener('click', () => void this.write(id));
-    // Pointing at the button is a glance; pressing it keeps the photograph there.
-    const { real: button } = actor.text;
-    button.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && this.reveal(actor, true));
-    button.addEventListener('pointerleave', () => button.ariaPressed !== 'true' && this.reveal(actor, false));
-    button.addEventListener('click', () => {
-      button.ariaPressed = String(button.ariaPressed !== 'true');
-      this.reveal(actor, button.ariaPressed === 'true');
-    });
+    // Pointing at a button is a glance; pressing it keeps the picture there.
+    for (const view of ['real', 'mean'] as const) {
+      const button = actor.text[view];
+      button.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && this.reveal(actor, view));
+      button.addEventListener('pointerleave', () => this.reveal(actor, actor.held));
+      button.addEventListener('click', () => this.hold(actor, actor.held === view ? undefined : view));
+    }
     actor.glyph.el.addEventListener('click', () => void ((!this.current || this.current === id) && this.write(id)));
     this.actors.set(id, actor);
     return actor;
@@ -156,8 +161,7 @@ export class StageView {
     const far = (id: string) => Math.abs((this.places.get(id) ?? Infinity) - x);
     this.picked = [...this.places.keys()].reduce((a, b) => (far(b) < far(a) ? b : a));
     for (const [id, actor] of this.actors) if (id !== this.picked && actor.group.classList.contains('is-real')) {
-      actor.text.real.ariaPressed = 'false';
-      this.reveal(actor, false);
+      this.hold(actor);
     }
     this.draw(this.year);
   }
@@ -321,11 +325,13 @@ export class StageView {
       actor.group.classList.toggle('writable', ready);
       const seen = !!stage.seen && f.near > 0.97 && Math.abs(year - stage.year) < 1;
       actor.text.real.hidden = !seen;
+      const mean = seen ? average(stage.seen!) : undefined;
+      actor.text.mean.hidden = !mean;
+      if (mean) actor.text.mean.textContent = `Average of ${mean.copies}`;
       actor.real.classList.toggle('ready', seen);
       if (seen) this.lay(actor, stage);
       if (!seen && actor.group.classList.contains('is-real')) {
-        actor.text.real.ariaPressed = 'false';
-        this.reveal(actor, false);
+        this.hold(actor);
       }
     }
     if (!single) this.part(slots.keys());
@@ -358,16 +364,25 @@ export class StageView {
     });
   }
 
-  /** Shows the photograph of the very letter this one was traced from, or hides it. */
-  private reveal(actor: Actor, on: boolean) {
+  /** Keeps one of the two pictures there, or neither. */
+  private hold(actor: Actor, view?: View) {
+    actor.held = view;
+    for (const v of ['real', 'mean'] as const) actor.text[v].ariaPressed = String(v === view);
+    this.reveal(actor, view);
+  }
+
+  /** Shows the photograph of the very letter this one was traced from, or the average of its copies, or hides them. */
+  private reveal(actor: Actor, view?: View) {
     const seen = actor.figure?.stage.seen;
-    for (const g of [actor.group, actor.real]) g.classList.toggle('is-real', on);
-    this.credit.hidden = !on || !seen;
-    if (!on || !seen) return;
+    for (const g of [actor.group, actor.real]) g.classList.toggle('is-real', !!view);
+    this.credit.hidden = !view || !seen;
+    if (!view || !seen) return;
+    actor.real.classList.toggle('is-mean', view === 'mean');
     actor.writing?.stop();
     const photo = photos[seen.photo];
+    const how = view === 'mean' ? `Average of ${average(seen)!.copies} copies, in plain black and white. ` : '';
     this.credit.href = photo.source;
-    this.credit.textContent = `${photo.what}. ${photo.credit}. ${photo.licence}${photo.faint ? ', contrast raised' : ''}`;
+    this.credit.textContent = `${how}${photo.what}. ${photo.credit}. ${photo.licence}${photo.faint ? ', contrast raised' : ''}`;
   }
 
   /** Puts the photograph in its place, unseen. A picture made only when someone points at the button is one the browser may still have to ask the server for. */
@@ -386,7 +401,13 @@ export class StageView {
     svg('feGaussianBlur', { stdDeviation: 14 }, svg('filter', { id: `${id}-soft` }, real));
     const mask = svg('mask', { id, maskUnits: 'userSpaceOnUse', x: left, y: top, width: wide, height: tall }, real);
     svg('rect', { x: left + SOFT, y: top + SOFT, width: wide - 2 * SOFT, height: tall - 2 * SOFT, rx: 60, fill: '#fff', filter: `url(#${id}-soft)` }, mask);
-    const view = svg('g', { mask: `url(#${id})` }, real);
+    const view = svg('g', { mask: `url(#${id})`, class: 'photo' }, real);
+    const mean = average(seen);
+    if (mean) {
+      const paper = svg('g', { mask: `url(#${id})`, class: 'mean' }, real);
+      svg('rect', { x: left, y: top, width: wide, height: tall }, paper);
+      svg('path', { d: mean.d }, paper);
+    }
     const image = svg('image', { href: src, x: box.left, y: box.top, width: box.width, height: box.height, transform: `scale(${k}) translate(${-x} ${-y})` }, view);
     // Safari does not paint a picture that arrives behind a mask until something else changes: so it goes in only once it is here and unpacked.
     image.remove();

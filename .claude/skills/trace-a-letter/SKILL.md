@@ -37,6 +37,8 @@ our Æ of 970 covered the ink well enough, with a bar of even width that no quil
 - In print, do better: `$P tools/stack.py specimens/v1.png venice "r small 1471"` is lucky imaging. It finds every copy of the letter on the page, lines them up, drops the blotted ones and
   averages the rest (24 worn r's give one clean r), lays our outline over it and names the widest difference. Draw to the average, and give `at` the best copy it names, since that is what "The real one" shows.
   Look at the copies it used: a rare letter gathers strangers. Never for handwriting: the average of written letters is a letter nobody wrote.
+- For print, `$P tools/stack.py specimens/v1.png photo grid "g small 1470"` averages the copies on the page and draws a ruler in letter units over them, with our outline in green: draw from `specimens/stack/…-grid.png`.
+  Keep whole pages in `letters/photos/`, not small cuts, so that there are many copies. After any change to a printed letter or its `at`, run it for the photograph with `save`.
 - `$P tools/ink.py` prints the centre line and the width of the ink; `$P tools/font.py` draws a typeface large.
 - A whole new letter can start as a draft, `specimens/drafts/x.txt`: `$P tools/draft.py x measure`, then `$P tools/draft.py x`. Never run it again over a letter that has been fitted.
 - Change one form with `setstage` in `tools/stage.py`, or by hand. The README explains the format.

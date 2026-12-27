@@ -261,7 +261,7 @@ lines:
         note: Carolingian, mistaken for Roman.
         pen: { width: 88, thin: 0.42, angle: 22 }
         soft: 7
-        seen: { photo: jenson, at: [678.3, 953.2], scale: 5.12 }
+        seen: { photo: jenson, at: [972.4, 737.1], scale: 10.14 }
         strokes:
           right: { d: M189 -29.4 C126 0 50.4 21 50.4 -84 C50.4 -147 50.4 -231 50.4 -262.5 C50.4 -399 -84 -399 -147 -304.5, swell: [0.6, 0.8, 1, 1, 1, 1, 0.9, 0.9], end: { round: true } }
           left: { d: M42 -84 C0 -10.5 -168 42 -172.2 -63 C-174.3 -105 -147 -127 -105 -140.7, swell: [0.8, 0.8, 1, 0.8] }

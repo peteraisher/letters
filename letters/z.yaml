@@ -190,7 +190,7 @@ lines:
         pen: { width: 179, thin: 0.46, angle: 46 }
         soft: 5
         ends: { cut: 46 }
-        seen: { photo: caxton, at: [345, 850], scale: 7.8 }
+        seen: { photo: caxton, at: [178.5, 1905.0], scale: 15.6, copies: [[178.5, 1905]] }
         strokes:
           top: { d: M-158 -312 C-123 -331 -106 -369 -66 -368 C-11 -367 33 -348 86 -352 }
           slope: { d: M149 -420 C100 -342 80 -273 32 -196 C-10 -128 -47 -74 -94 2 }

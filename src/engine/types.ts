@@ -78,6 +78,17 @@ export interface Seen {
   eye?: boolean;
   /** Neighbouring letters that touch this one, or crowd it: boxes [left, top, right, bottom] in letter units that measuring and fitting pass over. */
   not?: [number, number, number, number][];
+  /** Every copy of this letter on the page, for a rare one: left to itself, tools/stack.py would count others that look like it. */
+  copies?: [number, number][];
+}
+
+/** A printed letter averaged over many copies on its page, each point then called ink or paper: tools/stack.py. */
+export interface Average {
+  form: string;
+  copies: number;
+  scale: number;
+  /** The outline, in letter units. */
+  d: string;
 }
 
 export interface Photo {

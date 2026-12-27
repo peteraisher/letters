@@ -131,7 +131,7 @@ lines:
         ground: paper
         pen: { width: 98, thin: 0.38, angle: 20 }
         serif: { slab: 8, bracket: 60 }
-        seen: { photo: jenson, at: [231.4, 954.4], scale: 5.01 }
+        seen: { photo: jenson, at: [1785.7, 1057.2], scale: 10.02, copies: [[1785.7, 1057.2]] }
         strokes:
           back: { d: M-151 -584 C-241 -504 -252 -403 -252 -323 C-252 -136 -122 -24 46 -14 C151 -8 225 -24 259 -100, swell: [1, 1, 1, 1, 1, 0.8] }
           top: { d: M-151 -584 C-80 -647 2 -647 65 -651 C151 -656 212 -632 277 -599, end: { cut: 86, serif: [95, 14] } }
@@ -241,7 +241,7 @@ lines:
         ground: paper
         pen: { width: 82, thin: 0.42, angle: 22 }
         ends: { round: true }
-        seen: { photo: jenson, at: [845.2, 304.9], scale: 4.99 }
+        seen: { photo: jenson, at: [782.6, 3336.6], scale: 9.88 }
         strokes:
           back: { d: M-34 -351 C-76 -310 -109 -250 -113 -179 C-119 -90 -65 -21 21 -13 C74 -8 115 -34 140 -64, swell: [1, 1, 1, 1, 0.9, 0.7], start: { round: false } }
           top: { d: M-34 -351 C15 -398 56 -385 163 -339, swell: [1, 1.1, 1.4], start: { round: false } }
@@ -327,7 +327,7 @@ lines:
         note: Two letters cast on one piece of type.
         pen: { width: 82, thin: 0.42, angle: 22 }
         ends: { round: true }
-        seen: { photo: jenson, at: [568, 953], scale: 5, not: [[330, -1150, 620, 500]] }
+        seen: { photo: jenson, at: [1954.0, 1056.5], scale: 10, not: [[330, -1150, 620, 500]] }
         strokes:
           back: { d: M-230 -347 C-269 -309 -291 -246 -295 -181 C-300 -92 -251 -11 -165 -5 C-105 0 -52 -16 -7 -48, swell: [1, 1, 1, 1, 0.9, 0.7], start: { round: false } }
           top: { d: M-230 -347 C-206 -370.4 -130 -362 -62 -341, swell: [1, 1.1, 1.2], start: { round: false } }

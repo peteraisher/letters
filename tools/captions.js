@@ -6,7 +6,7 @@ async (page) => {
     const p = await page.context().newPage();
     while (all.length) {
       const L = all.shift();
-      for (const y of [-650, 113, 350, 510, 700, 777, 970, 1270, 1400, 1457, 1471, 1784, 1927]) {
+      for (const y of [-650, 113, 350, 510, 700, 777, 970, 1270, 1400, 1457, 1470, 1471, 1477, 1784, 1927]) {
         // The page puts its own address in place of this one, which can break off the loading: then once more.
         for (let tries = 0; tries < 5; tries++) try { await p.goto('about:blank'); await p.goto(`http://localhost:5199/#${L}/${y}`); break; } catch { await p.waitForTimeout(300); }
         await p.waitForFunction(() => document.querySelector('#year')?.textContent);

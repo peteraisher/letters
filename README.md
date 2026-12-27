@@ -57,7 +57,7 @@ Every letter and every documented year has an address of its own, such as `K/61/
 
 Going from letter to letter changes the page in place (`src/main.ts`): `open` in `src/page.ts` and `src/door.ts` gives back how to leave. Listeners outside a page's own elements take its `gone` signal. `tools/turns.cjs` checks that nothing stays behind, stalls or is loaded again.
 
-The page never loads a whole photograph. The build cuts out the window round each letter (`scripts/windows.ts`), and opening a letter fetches its windows; `tools/real.cjs` times that on a slow line. `faint: true` in `photos.yaml` raises the contrast of what is shown, never of what we measure.
+The page never loads a whole photograph. The build cuts out the window round each letter (`scripts/windows.ts`), and opening a letter fetches its windows; `tools/real.cjs` times that on a slow line. A printed letter with four copies or more on its page also has "Average of 24": `tools/stack.py out.png photo save` lays the copies over each other, calls each point ink or paper, and keeps the outline in `letters/photos/averages.yaml`. `faint: true` in `photos.yaml` raises the contrast of what is shown, never of what we measure.
 
 Publishing removes the files of the version before, while a browser may keep the old page for ten minutes. A page that misses a file fetches itself afresh, once (`index.html`); `tools/stale.cjs` tries it.
 
