@@ -157,7 +157,8 @@ function meet(shape: Shape) {
  * Prepares a morph between two shapes.
  *
  * The best overall rotation is found first and turned through, so a letter that history tipped
- * over tips over. Then each stroke's spine, direction and nib are blended separately, so ink
+ * over tips over; one that was mirrored is folded over from left to right instead, while it
+ * blends into the mirror image of the next. Then each stroke's spine, direction and nib are blended separately, so ink
  * keeps its width as it swings. A stroke found in only one of the shapes stays attached to
  * whatever it touches, and has its ink only in the half of the morph nearest its own shape.
  */
@@ -190,7 +191,19 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
     flip += (py - c0[1]) * (qy - c1[1]) - (px - c0[0]) * (qx - c1[0]);
   }
   // When writing changed direction, letters were mirrored: they turn like a page, not like a wheel.
-  const turn = flip > Math.hypot(dot, cross) ? 0 : Math.atan2(cross, dot);
+  const mirrored = flip > Math.hypot(dot, cross);
+  const turn = mirrored ? 0 : Math.atan2(cross, dot);
+  /** How wide the page looks as it turns: 1 face up, 0 on edge, -1 turned over. */
+  const spread = (t: number) => Math.cos(Math.PI * t);
+  /** From the first shape's orientation to the one at `t`: turned over, or turned round. */
+  const lay = (points: Points, t: number, [x, y]: readonly number[] = [0, 0]) =>
+    mirrored ? points.map((v, i) => (i % 2 ? v + y : v * spread(t) + x)) : around(points, turn * t, [0, 0], [x, y]);
+  const head = (angle: Points, t: number) => {
+    if (!mirrored) return angle.map((v) => v + turn * t);
+    const out = angle.map((v) => Math.atan2(Math.sin(v), Math.cos(v) * spread(t)));
+    for (let i = 1; i < out.length; i++) out[i] += Math.round((out[i - 1] - out[i]) / (2 * Math.PI)) * 2 * Math.PI;
+    return out;
+  };
 
   // Everything below happens in the first shape's orientation, about the shared centre.
   const walk = (r: Ribbon, spin: number, centre: readonly [number, number]): Walk => ({
@@ -205,7 +218,11 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
     written: r.written,
   });
   const starts = new Map([...from].map(([k, r]) => [k, walk(r, 0, c0)]));
-  const goals = new Map([...to].map(([k, r]) => [k, walk(r, -turn, c1)]));
+  const goals = new Map([...to].map(([k, r]) => {
+    const w = walk(r, -turn, c1);
+    // The edges stay as the walker sees them: only the way is mirrored.
+    return [k, mirrored ? { ...w, c: w.c.map((v, i) => (i % 2 ? v : -v)), angle: w.angle.map((v) => Math.PI - v) } : w];
+  }));
   const matches = new Map(shared.map((k) => [k, match(starts.get(k)!, goals.get(k)!)]));
 
   const along = (w: Walk, at: number[], lap = 0): Walk => ({
@@ -265,7 +282,7 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
   /** What a printed stroke has that a pen could not give it, such as a cut end: its edges, less those the same nib would write. */
   const print = (w: Walk) => {
     if (!w.nib) return undefined;
-    const pen = write(around(w.c, turn).slice(2 * CAP, -2 * CAP), w.nib, w.nib.size.slice(CAP, -CAP), w.soft, w.angle.slice(CAP, -CAP).map((v) => v + turn), ROUND);
+    const pen = write(lay(w.c, 1).slice(2 * CAP, -2 * CAP), w.nib, w.nib.size.slice(CAP, -CAP), w.soft, head(w.angle, 1).slice(CAP, -CAP), ROUND);
     const across = (side: 'a' | 'b') => less(w[side], turnEach(less(pen[side], pen.c), pen.angle, -1));
     return { a: across('a'), b: across('b') };
   };
@@ -306,7 +323,7 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
         const budding = (bud: number[], whole: Points, spot: Points, gone: number) =>
           whole.map((v, i) => bud[i % 2] + (spot[i] - bud[i % 2]) * gone + (v - bud[i % 2]) * wet);
         const place = p.bud ? budding(p.bud, q.c, p.c, 1 - t) : q.bud ? budding(q.bud, p.c, q.c, t) : mix(p.c, q.c, t);
-        const c = around(place, turn * t, [0, 0], centre);
+        const c = lay(place, t, centre);
         const soft = (p.soft + (q.soft - p.soft) * t) * wet;
         const [m, n] = [p.nib, q.nib];
         const at = (x: number, y: number) => x + (y - x) * t;
@@ -316,7 +333,7 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
           // On the way to a written form, the pen writes: it keeps its own angle whichever way the stroke turns.
           return [[key, write(c.slice(2 * CAP, -2 * CAP), nib, size.slice(CAP, -CAP), soft)] as const];
         }
-        const angle = mix(p.angle, q.angle, t).map((v) => v + turn * t);
+        const angle = head(mix(p.angle, q.angle, t), t);
         const feet = (side: 'a' | 'b') =>
           p.feet && q.feet ? mix(p.feet[side], q.feet[side], t)
           : p.feet ? p.feet[side].map((v) => v * leaving(1.6 * t))

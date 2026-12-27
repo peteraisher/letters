@@ -6,7 +6,7 @@ import { parse } from 'yaml';
 import { Ductus } from '../src/engine/ductus';
 import { family } from '../src/engine/family';
 import { History } from '../src/engine/history';
-import { brink, CAP, inkStage, inkStroke, penFor, strandOf, type Ribbon } from '../src/engine/ribbon';
+import { brink, CAP, inkStage, inkStroke, penFor, strandOf, type Ribbon, type Shape } from '../src/engine/ribbon';
 import { MAP, Places } from '../src/engine/places';
 import { morph } from '../src/engine/morph';
 import { Lineage } from '../src/engine/lineage';
@@ -470,6 +470,47 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
           if (share < 0.6 && !turning) faults.push(`${line.id}, after ${steps[i].year}, ${key}: ${share.toFixed(2)} at ${t}`);
         }
       }
+    });
+    expect(faults).toEqual([]);
+  });
+
+  it('folds a letter over from left to right where it was mirrored, even if a stroke is drawn the other way', () => {
+    const N = 48;
+    const spines = (shape: Shape, keys: string[]) => {
+      const points = keys.flatMap((k) => Array.from({ length: N }, (_, i) => {
+        const { c } = shape.get(k)!;
+        const at = 2 * Math.round((i / (N - 1)) * (c.length / 2 - 1));
+        return [c[at], c[at + 1]];
+      }));
+      const [x, y] = [0, 1].map((k) => points.reduce((sum, p) => sum + p[k], 0) / points.length);
+      return points.map((p) => [p[0] - x, p[1] - y]);
+    };
+    const faults: string[] = [];
+    for (const { line, steps, blends } of new History(file).tracks) blends.forEach((blend, n) => {
+      if (steps[n].year >= 0) return;
+      const [from, to] = [blend(0), blend(1)];
+      const keys = [...from.keys()].filter((k) => to.has(k));
+      if (!keys.length) return;
+      const [p, q] = [spines(from, keys), spines(to, keys)];
+      const size = Math.sqrt([p, q].map((s) => s.reduce((sum, [x, y]) => sum + x * x + y * y, 0)).reduce((a, b) => a * b));
+      // How well the two agree, as mirror images or turned round, whichever way each stroke is drawn.
+      let [mirror, round] = [-1, -1];
+      for (let ways = 0; ways < 1 << keys.length; ways++) {
+        let [dot, cross, flip] = [0, 0, 0];
+        p.forEach(([x, y], i) => {
+          const s = Math.floor(i / N);
+          const [u, v] = q[(ways >> s) & 1 ? s * N + N - 1 - (i % N) : i];
+          dot += x * u + y * v;
+          cross += x * v - y * u;
+          flip += y * v - x * u;
+        });
+        mirror = Math.max(mirror, flip / size);
+        round = Math.max(round, Math.hypot(dot, cross) / size);
+      }
+      if (mirror < round + 0.03) return; // it did not turn over, or it looks the same either way
+      const xs = spines(blend(0.5), keys).map(([x]) => x);
+      const wide = Math.max(...xs) - Math.min(...xs);
+      if (wide > 5) faults.push(`${line.id}, after ${steps[n].year}: ${wide.toFixed(0)} wide on edge`);
     });
     expect(faults).toEqual([]);
   });
