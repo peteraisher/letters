@@ -125,7 +125,7 @@ export class Glyph {
     }
   }
 
-  draw(shape: Shape, inked?: Map<string, [number, number]>) {
+  draw(shape: Shape, inked?: Map<string, [number, number][]>) {
     for (const [key, stroke] of this.strokes) {
       if (shape.has(key)) continue;
       this.join(key, stroke, { ...EMPTY });
@@ -135,10 +135,10 @@ export class Glyph {
     for (const [key, ribbon] of shape) {
       const stroke = this.strokes.get(key) ?? this.add(key);
       this.join(key, stroke, ribbon);
-      const span = inked ? (inked.get(key) ?? [0, 0]) : [];
-      const d = ribbonPath(ribbon, ...span);
+      const spans = inked && (inked.get(key) ?? []);
+      const d = spans ? spans.map((span) => ribbonPath(ribbon, ...span)).join('') : ribbonPath(ribbon);
       const [flows, seams] = [0, 1].map((n) => stroke.flows.map((f) => f?.[n]));
-      seams.forEach((path, end) => path?.setAttribute('d', seamPath(ribbon, end as 0 | 1, span)));
+      seams.forEach((path, end) => path?.setAttribute('d', seamPath(ribbon, end as 0 | 1, spans)));
       for (const path of [stroke.path, ...flows]) path?.setAttribute('d', d);
       for (const path of [stroke.path, ...flows, ...seams]) {
         path?.setAttribute('stroke-width', Math.max(ribbon.soft, SPREAD).toFixed(1));
@@ -149,11 +149,11 @@ export class Glyph {
 }
 
 /** The last stretch of a stroke before it runs on, and a little further, straight ahead: enough to hold the seam. */
-function seamPath(ribbon: Ribbon, end: 0 | 1, [from, to]: number[]): string {
+function seamPath(ribbon: Ribbon, end: 0 | 1, spans?: [number, number][]): string {
   const { a, b, c } = ribbon;
   const last = c.length / 2 - 1;
   const [tip, step] = end ? [last - CAP, -1] : [CAP, 1];
-  if (from !== undefined && (tip < from || tip > to)) return ''; // not inked so far yet
+  if (spans && !spans.some(([from, to]) => tip >= from && tip <= to)) return ''; // not inked so far yet
   const { out } = brink(ribbon, end);
   const back = [tip];
   while (back.at(-1)! + step >= CAP && back.at(-1)! + step <= last - CAP && Math.hypot(c[2 * back.at(-1)!] - c[2 * tip], c[2 * back.at(-1)! + 1] - c[2 * tip + 1]) < 1.5 * SEAM) back.push(back.at(-1)! + step);

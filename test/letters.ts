@@ -755,6 +755,27 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
     }
   });
 
+  it('puts no ink where the pen has not been yet', () => {
+    const early: string[] = [];
+    for (const s of stages.filter((x) => x.hand)) {
+      const d = new Ductus(s);
+      const ribbons = new Map(Object.entries(s.strokes).map(([key, stroke]) => [key, inkStroke(stroke, s)]));
+      const been: [number, number][] = [];
+      const bad = new Set<string>();
+      for (let n = 0; n <= 150; n++) {
+        const { inked, nib } = d.at((n / 150) * d.duration);
+        been.push([nib.x, nib.y]);
+        if (n % 5) continue;
+        for (const [key, spans] of inked) for (const [from, to] of spans) for (let i = Math.ceil(from); i <= to; i += 4) {
+          const { c } = ribbons.get(key)!;
+          if (!been.some(([x, y]) => Math.hypot(x - c[2 * i], y - c[2 * i + 1]) < 40)) bad.add(key);
+        }
+      }
+      for (const key of bad) early.push(`${s.name} ${s.year}: ${key}`);
+    }
+    expect(early).toEqual([]);
+  });
+
   it('writes every stroke of a handwritten form', () => {
     for (const s of stages.filter((x) => x.hand)) {
       expect([...new Set(s.hand!.order.map(strokeOf))].sort(), s.name).toEqual(Object.keys(s.strokes).sort());
@@ -766,7 +787,7 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
       expect(d.duration, s.name).toBeLessThan(12);
       const { inked } = d.at(d.duration);
       expect(inked.size).toBe(new Set(s.hand!.order.map(strokeOf)).size);
-      for (const [key, [from, to]] of inked) expect(to - from, `${s.name}, ${key}: the whole stroke`).toBe(inkStroke(s.strokes[key], s).angle.length - 1);
+      for (const [key, spans] of inked) expect(spans, `${s.name}, ${key}: the whole stroke`).toEqual([[0, inkStroke(s.strokes[key], s).angle.length - 1]]);
     }
   });
 });

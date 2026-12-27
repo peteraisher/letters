@@ -57,8 +57,8 @@ interface Pass {
 }
 
 export interface Moment {
-  /** How much of each stroke is on the page, as positions along its ribbon. */
-  inked: Map<string, [number, number]>;
+  /** The stretches of each stroke that are on the page, as positions along its ribbon. A stroke pulled from both ends has two until they meet. */
+  inked: Map<string, [number, number][]>;
   nib: { x: number; y: number; rx: number; ry: number; angle: number; lifted: number; strand: string };
 }
 
@@ -161,8 +161,13 @@ export class Ductus {
       const edge = (n: number) => (n <= 0 ? 0 : n >= SAMPLES - 1 ? SAMPLES - 1 + 2 * CAP : CAP + n);
       const [first, way] = [p.on[0], Math.sign(p.on.at(-1)! - p.on[0])];
       const reached = over ? edge(p.on.at(-1)!) : CAP + p.on[i] + f * way;
-      const had = inked.get(p.key) ?? [edge(first), edge(first)];
-      inked.set(p.key, [Math.min(had[0], edge(first), reached), Math.max(had[1], edge(first), reached)]);
+      const spans = [...(inked.get(p.key) ?? []), [Math.min(edge(first), reached), Math.max(edge(first), reached)] as [number, number]].sort((q, r) => q[0] - r[0]);
+      inked.set(p.key, spans.slice(1).reduce((all, [from, to]) => {
+        const last = all.at(-1)!;
+        if (from > last[1]) all.push([from, to]);
+        else last[1] = Math.max(last[1], to);
+        return all;
+      }, [spans[0]]));
       place(p, i, f);
     });
     return { inked, nib };
