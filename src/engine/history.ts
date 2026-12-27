@@ -101,7 +101,7 @@ export class History {
     }
     return { line, steps, parent, blends: steps.slice(1).map((s, i) => {
       let blend: ReturnType<typeof morph> | undefined;
-      return (t: number) => (blend ??= morph(steps[i].shape, s.shape))(t);
+      return (t: number) => (blend ??= morph(steps[i].shape, s.shape, steps[i].year < 0))(t);
     }) };
   }
 
@@ -123,7 +123,7 @@ export class History {
     // A branch leaves its parent as the parent is now, which may itself be on the move.
     const live = i === 0 && parent ? this.pose(parent, year) : undefined;
     const at = geoInterpolate(live?.at ?? here.at, next.at)(smooth(t));
-    const shape = (live ? morph(live.shape, next.shape) : blends[i])(smooth(t));
+    const shape = (live ? morph(live.shape, next.shape, here.year < 0) : blends[i])(smooth(t));
     // A form stands until the next has nearly arrived: the past is known, the future is not.
     const turn = here.stage ? 0.8 : 0;
     const [stage, near] = t < turn ? [here.stage!, 1 - t / turn] : [next.stage!, (t - turn) / (1 - turn)];

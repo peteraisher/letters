@@ -85,7 +85,7 @@ export class Ductus {
       const all = samples(path);
       if (backwards) all.reverse();
       const spots = all.map((t) => path.getPropertiesAtLength(t * length));
-      const parts: [number, number][] = pen.thin < BROAD && !stroke.sweep ? pulls(spots.map((p) => below(p.x, p.y, pen.angle))) : [[0, SAMPLES - 1]];
+      const parts: [number, number][] = pen.thin < BROAD ? pulls(spots.map((p) => below(p.x, p.y, pen.angle))) : [[0, SAMPLES - 1]];
       // Go on from where the pen is, if one end of the stroke is there.
       const before = this.passes.at(-1);
       const far = ([i]: [number, number]) => (before ? Math.hypot(spots[i].x - before.x.at(-1)!, spots[i].y - before.y.at(-1)!) : 0);

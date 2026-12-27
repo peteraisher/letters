@@ -676,7 +676,7 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
   it('pulls a broad nib, and never pushes it up against its edge', () => {
     const pushed: string[] = [];
     for (const s of stages.filter((x) => x.hand)) for (const { key, pen, x, y } of new Ductus(s).passes) {
-      if (pen.thin >= BROAD || s.strokes[key].sweep) continue;
+      if (pen.thin >= BROAD) continue;
       let [low, most] = [-Infinity, 0];
       x.forEach((_, i) => {
         const d = below(x[i], y[i], pen.angle);
@@ -708,7 +708,7 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
       const { passes } = new Ductus(s);
       // A pull that ends where another stroke, written before it, began, and in the same direction, is the head of that stroke.
       passes.forEach((p, n) => passes.slice(0, n).forEach((q) => {
-        if (p.pen.thin >= BROAD || p.key === q.key || passes.some((r) => r !== q && r.key === q.key) || p.x.length < 4 || q.x.length < 4) return;
+        if (p.pen.thin >= BROAD || p.key === q.key || p.x.length < 4 || q.x.length < 4) return;
         if (Math.hypot(p.x.at(-1)! - q.x[0], p.y.at(-1)! - q.y[0]) > 3) return;
         const [a, b] = [Math.atan2(p.y.at(-1)! - p.y.at(-3)!, p.x.at(-1)! - p.x.at(-3)!), Math.atan2(q.y[2] - q.y[0], q.x[2] - q.x[0])];
         if (Math.cos(a - b) > 0.9) cut.push(`${s.name} ${s.year}: ${p.key} is the head of ${q.key}`);

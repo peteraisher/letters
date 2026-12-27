@@ -185,7 +185,7 @@ function meet(shape: Shape) {
  * keeps its width as it swings. A stroke found in only one of the shapes stays attached to
  * whatever it touches, and has its ink only in the half of the morph nearest its own shape.
  */
-export function morph(from: Shape, to: Shape): (t: number) => Shape {
+export function morph(from: Shape, to: Shape, early = true): (t: number) => Shape {
   const shared = [...from.keys()].filter((k) => to.has(k));
 
   // Compare spines at equal shares of their points, to find centres and rotation.
@@ -213,8 +213,8 @@ export function morph(from: Shape, to: Shape): (t: number) => Shape {
     cross += (px - c0[0]) * (qy - c1[1]) - (py - c0[1]) * (qx - c1[0]);
     flip += (py - c0[1]) * (qy - c1[1]) - (px - c0[0]) * (qx - c1[0]);
   }
-  // When writing changed direction, letters were mirrored: they turn like a page, not like a wheel.
-  const mirrored = flip > Math.hypot(dot, cross);
+  // When writing changed direction, letters were mirrored: they turn like a page, not like a wheel. That was early: a later letter that looks mirrored only does so by chance.
+  const mirrored = early && flip > Math.hypot(dot, cross);
   const turn = mirrored ? 0 : Math.atan2(cross, dot);
   /** How wide the page looks as it turns: 1 face up, 0 on edge, -1 turned over. */
   const spread = (t: number) => Math.cos(Math.PI * t);

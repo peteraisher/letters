@@ -59,7 +59,7 @@ export class Lineage {
   prepare(): boolean {
     const i = this.blends.length;
     if (i >= this.stages.length - 1) return false;
-    this.blends.push(morph(this.shape(i), this.shape(i + 1)));
+    this.blends.push(morph(this.shape(i), this.shape(i + 1), this.stages[i + 1].year < 0));
     return true;
   }
 

@@ -35,8 +35,6 @@ export interface Stroke extends Partial<Pen> {
   d: string;
   start?: End;
   end?: End;
-  /** Written in one movement, even where a broad nib goes up against its edge. For a light sweep that the original shows; without it the pen lifts there. */
-  sweep?: boolean;
 }
 
 export interface Stage {
