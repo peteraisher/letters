@@ -39,6 +39,44 @@ const pulls = (down: number[]): [number, number][] => {
   return cuts.slice(1).map((to, n) => (down[to] < down[cuts[n]] - GIVE ? [to, cuts[n]] : [cuts[n], to]));
 };
 
+interface Movement {
+  key: string;
+  pen: ReturnType<typeof penFor>;
+  length: number;
+  /** The samples of the whole stroke, as it lies in the file: how far along each is, and where. */
+  all: number[];
+  spots: ReturnType<InstanceType<typeof svgPathProperties>['getPropertiesAtLength']>[];
+  /** Those that this movement crosses, in the order in which the pen does. */
+  on: number[];
+}
+
+/** What the pen does, one pull after the other. */
+export function movements(stage: Stage): Movement[] {
+  const moves: Movement[] = [];
+  for (const entry of stage.hand!.order) {
+    const backwards = entry.startsWith('-');
+    const key = strokeOf(entry);
+    const only = entry.match(/\/(\d)$/)?.[1];
+    const pen = penFor(stage.strokes[key], stage);
+    const path = new svgPathProperties(stage.strokes[key].d);
+    const length = path.getTotalLength();
+    const all = samples(path);
+    const spots = all.map((t) => path.getPropertiesAtLength(t * length));
+    const way = all.map((_, i) => (backwards ? SAMPLES - 1 - i : i));
+    const parts: [number, number][] = pen.thin < BROAD ? pulls(way.map((i) => below(spots[i].x, spots[i].y, pen.angle))) : [[0, SAMPLES - 1]];
+    // Go on from where the pen is, if one end of the stroke is there.
+    const before = moves.at(-1);
+    const tip = before?.spots[before.on.at(-1)!];
+    const far = ([i]: [number, number]) => (tip ? Math.hypot(spots[way[i]].x - tip.x, spots[way[i]].y - tip.y) : 0);
+    if (!only && far(parts.at(-1)!) < Math.min(JOINED, far(parts[0]))) parts.reverse();
+    for (const [from, to] of only ? parts.slice(+only - 1, +only) : parts) {
+      const step = from < to ? 1 : -1;
+      moves.push({ key, pen, length, all, spots, on: Array.from({ length: Math.abs(to - from) + 1 }, (_, i) => way[from + i * step]) });
+    }
+  }
+  return moves;
+}
+
 interface Pass {
   key: string;
   strand: string;
@@ -74,27 +112,8 @@ export class Ductus {
     this.tool = tool;
     this.angle = penFor(stage.strokes[strokeOf(order[0])], stage).angle;
     let time = 0;
-    for (const entry of order) {
-      const backwards = entry.startsWith('-');
-      const key = strokeOf(entry);
-      const only = entry.match(/\/(\d)$/)?.[1];
-      const stroke = stage.strokes[key];
-      const pen = penFor(stroke, stage);
-      const path = new svgPathProperties(stroke.d);
-      const length = path.getTotalLength();
-      const all = samples(path);
-      if (backwards) all.reverse();
-      const spots = all.map((t) => path.getPropertiesAtLength(t * length));
-      const parts: [number, number][] = pen.thin < BROAD ? pulls(spots.map((p) => below(p.x, p.y, pen.angle))) : [[0, SAMPLES - 1]];
-      // Go on from where the pen is, if one end of the stroke is there.
-      const before = this.passes.at(-1);
-      const far = ([i]: [number, number]) => (before ? Math.hypot(spots[i].x - before.x.at(-1)!, spots[i].y - before.y.at(-1)!) : 0);
-      if (!only && far(parts.at(-1)!) < Math.min(JOINED, far(parts[0]))) parts.reverse();
-      for (const [from, to] of only ? parts.slice(+only - 1, +only) : parts) {
-        const step = from < to ? 1 : -1;
-        const on = Array.from({ length: Math.abs(to - from) + 1 }, (_, i) => from + i * step);
-        time = this.pull(key, pen, pace, length, on.map((i) => all[i]), on.map((i) => spots[i]), on.map((i) => (backwards ? SAMPLES - 1 - i : i)), time);
-      }
+    for (const { key, pen, length, all, spots, on } of movements(stage)) {
+      time = this.pull(key, pen, pace, length, on.map((i) => all[i]), on.map((i) => spots[i]), on, time);
     }
     this.duration = time;
   }

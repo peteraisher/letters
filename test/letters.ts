@@ -755,6 +755,24 @@ export const check = (part: number) => describe.each(all.filter((_, i) => i % PA
     }
   });
 
+  it('shows two strokes as one where the pen carries straight on from one into the other', () => {
+    const cut: string[] = [];
+    for (const s of stages.filter((x) => x.hand)) {
+      const shape = inkStage(s);
+      const { passes } = new Ductus(s);
+      passes.slice(1).forEach((p, i) => {
+        const q = passes[i];
+        const n = q.x.length - 1;
+        if (p.key === q.key || n < 3 || p.x.length < 4 || Math.hypot(q.x[n] - p.x[0], q.y[n] - p.y[0]) > 3) return;
+        const [a, b] = [Math.atan2(q.y[n] - q.y[n - 2], q.x[n] - q.x[n - 2]), Math.atan2(p.y[2] - p.y[0], p.x[2] - p.x[0])];
+        if (Math.cos(a - b) < 0.995) return;
+        // A pen that turns, however little, in the middle of a movement also counts: then the ink does not run on.
+        if (shape.get(q.key)!.runs?.[q.on.at(-1)! > q.on[0] ? 1 : 0]?.into !== p.key) cut.push(`${s.name} ${s.year}: ${q.key} (${q.pen.angle}°) into ${p.key} (${p.pen.angle}°)`);
+      });
+    }
+    expect(cut).toEqual([]);
+  });
+
   it('puts no ink where the pen has not been yet', () => {
     const early: string[] = [];
     for (const s of stages.filter((x) => x.hand)) {

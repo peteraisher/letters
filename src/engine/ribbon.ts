@@ -1,4 +1,5 @@
 import { svgPathProperties } from 'svg-path-properties';
+import { movements } from './ductus';
 import type { End, Pen, Stage, Stroke } from './types';
 
 /** A stroke as ink: matching points down its spine and its two edges. */
@@ -457,11 +458,12 @@ export function inkStage(stage: Stage): Shape {
   // A ring in one ink needs no more than that. Two strokes stop at the line where they meet.
   for (const [p, q] of one) if (p.into !== q.into) for (const [here, there] of [[p, q], [q, p]]) (shape.get(here.into)!.runs ??= [])[here.end] = { into: there.into, end: there.end, how: 1 };
   // Strokes written one after the other that meet, going the same way with the same nib, are one movement.
-  // A stroke written in several pulls is no part of this: only its halves would run on.
-  const order = stage.hand?.order ?? [];
-  order.slice(1).forEach((entry, i) => {
-    if (/\/\d/.test(order[i] + entry)) return;
-    const [p, q] = [order[i], entry].map((e) => ({ key: e.replace(/^-/, ''), back: e.startsWith('-') }));
+  const moves = stage.hand ? movements(stage) : [];
+  moves.slice(1).forEach((next, i) => {
+    const [end, start] = [moves[i].on.at(-1)!, next.on[0]];
+    // Only at the tips of both: where two pulls of one stroke meet, or in the middle of one, nothing runs on.
+    if (moves[i].key === next.key || ![end, start].every((n) => n === 0 || n === SAMPLES - 1)) return;
+    const [p, q] = [{ key: moves[i].key, back: end === 0 }, { key: next.key, back: start !== 0 }];
     const [r, s] = [shape.get(p.key)!, shape.get(q.key)!];
     const [out, into] = [p.back ? CAP : r.angle.length - 1 - CAP, q.back ? s.angle.length - 1 - CAP : CAP];
     const gap = Math.hypot(r.c[2 * out] - s.c[2 * into], r.c[2 * out + 1] - s.c[2 * into + 1]);
